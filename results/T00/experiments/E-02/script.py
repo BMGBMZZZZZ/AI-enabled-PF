@@ -80,7 +80,7 @@ def gui_check(db):
     os.environ["AIPF_GUI_PID"] = str(gui["ProcessId"])
     result = p.powershell("""
         $cmd = (Get-CimInstance Win32_Process -Filter "ProcessId=$env:AIPF_GUI_PID").CommandLine
-        $cmd.EndsWith('/general.workspacedirectory "' + $env:AIPF_GUI_DB + '"',
+        $cmd.TrimEnd().EndsWith('/general.workspacedirectory "' + $env:AIPF_GUI_DB + '"',
                       [System.StringComparison]::OrdinalIgnoreCase)
     """)
     p.check(result == "True", "无法确认界面使用本次实验库")
