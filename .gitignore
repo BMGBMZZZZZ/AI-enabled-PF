@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+# 本机工作目录和本机生成的 PF 文档索引：不得提交
+_ref/
+workspace/
+runs/
+# PowerFactory 数据库和临时文件
+*.dz
+*.bak

@@ -1,0 +1,127 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N05_ISL_GFM",
+ "title": "离网，纯变流器供电（11 kV，构网型储能作参考）",
+ "purpose": "纯变流器孤岛：参考电源必填、IEC 最小短路无有效馈入、完整法上限校核、结果应为 C 级",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "M11",
+   "un_kv": 11
+  },
+  {
+   "name": "LD1",
+   "un_kv": 11
+  },
+  {
+   "name": "PVB",
+   "un_kv": 11
+  }
+ ],
+ "ext_grids": [],
+ "trafos": [],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L_M1",
+   "type": "CAB11_185",
+   "frm": "M11",
+   "to": "LD1",
+   "km": 0.6
+  },
+  {
+   "name": "L_PV",
+   "type": "CAB11_95",
+   "frm": "M11",
+   "to": "PVB",
+   "km": 0.9
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_M",
+   "bus": "M11",
+   "p_mw": 0.8,
+   "q_mvar": 0.2
+  },
+  {
+   "name": "LD_1",
+   "bus": "LD1",
+   "p_mw": 2.0,
+   "q_mvar": 0.6
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [],
+ "converters": [
+  {
+   "name": "BESS_A",
+   "bus": "M11",
+   "sn_mva": 2.5,
+   "p_mw": null,
+   "q_mvar": null,
+   "control": "grid_forming",
+   "k_limit": 1.5,
+   "neg_seq_injection": false,
+   "kind": "bess",
+   "reference": true,
+   "u_set_pu": 1.0,
+   "i_rated_ka": 0.131216
+  },
+  {
+   "name": "BESS_B",
+   "bus": "M11",
+   "sn_mva": 2.5,
+   "p_mw": 0.8,
+   "q_mvar": 0.2,
+   "control": "grid_forming",
+   "k_limit": 1.5,
+   "neg_seq_injection": false,
+   "kind": "bess",
+   "reference": false,
+   "i_rated_ka": 0.131216
+  },
+  {
+   "name": "PV1",
+   "bus": "PVB",
+   "sn_mva": 1.5,
+   "p_mw": 1.0,
+   "q_mvar": 0.0,
+   "control": "grid_following",
+   "k_limit": 1.2,
+   "neg_seq_injection": false,
+   "kind": "pv",
+   "reference": false,
+   "i_rated_ka": 0.07873
+  }
+ ],
+ "switches": [],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "CAB11_95": {
+   "r1": 0.32,
+   "x1": 0.115,
+   "c1_nf": 250,
+   "r0": 1.28,
+   "x0": 0.46,
+   "c0_nf": 250,
+   "i_rated_ka": 0.22,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {},
+ "trafo3w_types": {}
+}

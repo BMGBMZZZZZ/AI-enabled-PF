@@ -1,0 +1,197 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N10_DC",
+ "title": "数据中心供电：双路 11 kV 市电、母联、四台 11/0.4 kV 变压器、两台备用柴发",
+ "purpose": "双电源和母联备自投方式；多个外部电网；备用柴发经开关投入后的离网运行；低压侧大短路电流；重要负荷与全部负荷",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "MV_A",
+   "un_kv": 11
+  },
+  {
+   "name": "MV_B",
+   "un_kv": 11
+  },
+  {
+   "name": "LV_A1",
+   "un_kv": 0.4
+  },
+  {
+   "name": "LV_A2",
+   "un_kv": 0.4
+  },
+  {
+   "name": "LV_B1",
+   "un_kv": 0.4
+  },
+  {
+   "name": "LV_B2",
+   "un_kv": 0.4
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID_A",
+   "bus": "MV_A",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 350,
+   "sk_min_mva": 250,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  },
+  {
+   "name": "GRID_B",
+   "bus": "MV_B",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 350,
+   "sk_min_mva": 250,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "TA1",
+   "type": "T11_04_2500KVA",
+   "hv": "MV_A",
+   "lv": "LV_A1",
+   "tap_pos": 0
+  },
+  {
+   "name": "TA2",
+   "type": "T11_04_2500KVA",
+   "hv": "MV_A",
+   "lv": "LV_A2",
+   "tap_pos": 0
+  },
+  {
+   "name": "TB1",
+   "type": "T11_04_2500KVA",
+   "hv": "MV_B",
+   "lv": "LV_B1",
+   "tap_pos": 0
+  },
+  {
+   "name": "TB2",
+   "type": "T11_04_2500KVA",
+   "hv": "MV_B",
+   "lv": "LV_B2",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [],
+ "loads": [
+  {
+   "name": "IT_A1",
+   "bus": "LV_A1",
+   "p_mw": 1.6,
+   "q_mvar": 0.53
+  },
+  {
+   "name": "IT_A2",
+   "bus": "LV_A2",
+   "p_mw": 1.6,
+   "q_mvar": 0.53
+  },
+  {
+   "name": "IT_B1",
+   "bus": "LV_B1",
+   "p_mw": 1.6,
+   "q_mvar": 0.53
+  },
+  {
+   "name": "IT_B2",
+   "bus": "LV_B2",
+   "p_mw": 1.6,
+   "q_mvar": 0.53
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [
+  {
+   "name": "DG_A",
+   "bus": "MV_A",
+   "sn_mva": 2.5,
+   "un_kv": 11,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.16,
+   "ra_pu": 0.016,
+   "p_mw": null,
+   "u_set_pu": 1.0,
+   "reference": false,
+   "ra_ohm": 0.7744,
+   "xd2_ohm": 7.744
+  },
+  {
+   "name": "DG_B",
+   "bus": "MV_B",
+   "sn_mva": 2.5,
+   "un_kv": 11,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.16,
+   "ra_pu": 0.016,
+   "p_mw": 1.5,
+   "u_set_pu": 1.0,
+   "reference": false,
+   "ra_ohm": 0.7744,
+   "xd2_ohm": 7.744
+  }
+ ],
+ "converters": [],
+ "switches": [
+  {
+   "name": "QF_TIE",
+   "kind": "bus_bus",
+   "bus": "MV_A",
+   "element": "MV_B",
+   "closed": false
+  },
+  {
+   "name": "QF_DG_A",
+   "kind": "gen",
+   "bus": "MV_A",
+   "element": "DG_A",
+   "closed": false
+  },
+  {
+   "name": "QF_DG_B",
+   "kind": "gen",
+   "bus": "MV_B",
+   "element": "DG_B",
+   "closed": false
+  }
+ ],
+ "line_types": {},
+ "trafo_types": {
+  "T11_04_2500KVA": {
+   "sn_mva": 2.5,
+   "hv_kv": 11,
+   "lv_kv": 0.4,
+   "uk_pct": 6.25,
+   "ukr_pct": 0.9,
+   "pfe_kw": 2.5,
+   "i0_pct": 0.15,
+   "vector": "Dyn11",
+   "uk0_pct": 6.25,
+   "ukr0_pct": 0.9,
+   "tap_side": "hv",
+   "tap_min": -2,
+   "tap_max": 2,
+   "tap_step_pct": 2.5,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

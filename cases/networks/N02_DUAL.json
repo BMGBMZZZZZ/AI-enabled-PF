@@ -1,0 +1,202 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N02_DUAL",
+ "title": "双主变单母分段加环网（33/11 kV）",
+ "purpose": "开关状态批量、母联分合、合环、N-1、过负荷判据、状态恢复",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B33",
+   "un_kv": 33
+  },
+  {
+   "name": "B11_I",
+   "un_kv": 11
+  },
+  {
+   "name": "B11_II",
+   "un_kv": 11
+  },
+  {
+   "name": "R1",
+   "un_kv": 11
+  },
+  {
+   "name": "R2",
+   "un_kv": 11
+  },
+  {
+   "name": "R3",
+   "un_kv": 11
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B33",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 1500,
+   "sk_min_mva": 900,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T33_11_16MVA",
+   "hv": "B33",
+   "lv": "B11_I",
+   "tap_pos": 0
+  },
+  {
+   "name": "T2",
+   "type": "T33_11_16MVA",
+   "hv": "B33",
+   "lv": "B11_II",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L1",
+   "type": "CAB11_185",
+   "frm": "B11_I",
+   "to": "R1",
+   "km": 1.2
+  },
+  {
+   "name": "L2",
+   "type": "CAB11_185",
+   "frm": "R1",
+   "to": "R2",
+   "km": 1.0
+  },
+  {
+   "name": "L3",
+   "type": "CAB11_185",
+   "frm": "B11_II",
+   "to": "R3",
+   "km": 1.5
+  },
+  {
+   "name": "L4",
+   "type": "CAB11_185",
+   "frm": "R3",
+   "to": "R2",
+   "km": 0.8
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_I",
+   "bus": "B11_I",
+   "p_mw": 5.0,
+   "q_mvar": 1.6
+  },
+  {
+   "name": "LD_II",
+   "bus": "B11_II",
+   "p_mw": 5.5,
+   "q_mvar": 1.8
+  },
+  {
+   "name": "LD_R1",
+   "bus": "R1",
+   "p_mw": 2.0,
+   "q_mvar": 0.7
+  },
+  {
+   "name": "LD_R2",
+   "bus": "R2",
+   "p_mw": 1.8,
+   "q_mvar": 0.6
+  },
+  {
+   "name": "LD_R3",
+   "bus": "R3",
+   "p_mw": 2.2,
+   "q_mvar": 0.7
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [],
+ "converters": [],
+ "switches": [
+  {
+   "name": "QF_TIE",
+   "kind": "bus_bus",
+   "bus": "B11_I",
+   "element": "B11_II",
+   "closed": false
+  },
+  {
+   "name": "QF_T1",
+   "kind": "trafo",
+   "bus": "B11_I",
+   "element": "T1",
+   "closed": true
+  },
+  {
+   "name": "QF_T2",
+   "kind": "trafo",
+   "bus": "B11_II",
+   "element": "T2",
+   "closed": true
+  },
+  {
+   "name": "QF_L1",
+   "kind": "line",
+   "bus": "B11_I",
+   "element": "L1",
+   "closed": true
+  },
+  {
+   "name": "QS_NOP",
+   "kind": "line",
+   "bus": "R2",
+   "element": "L4",
+   "closed": false
+  }
+ ],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {
+  "T33_11_16MVA": {
+   "sn_mva": 16,
+   "hv_kv": 33,
+   "lv_kv": 11,
+   "uk_pct": 9.0,
+   "ukr_pct": 0.5,
+   "pfe_kw": 12,
+   "i0_pct": 0.1,
+   "vector": "Dyn11",
+   "uk0_pct": 9.0,
+   "ukr0_pct": 0.5,
+   "tap_side": "hv",
+   "tap_min": -8,
+   "tap_max": 8,
+   "tap_step_pct": 1.25,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

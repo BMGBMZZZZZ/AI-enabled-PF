@@ -1,0 +1,155 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N06_CN35",
+ "title": "国内典型 35/10 kV 变电站（10 kV 不接地）",
+ "purpose": "变压器额定电压不等于母线标称电压（10.5 kV 对 10 kV）；分接头不在主分接；并联电容器；两相短路；不接地系统不做单相短路",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B35",
+   "un_kv": 35
+  },
+  {
+   "name": "B10",
+   "un_kv": 10
+  },
+  {
+   "name": "K1",
+   "un_kv": 10
+  },
+  {
+   "name": "K2",
+   "un_kv": 10
+  },
+  {
+   "name": "K3",
+   "un_kv": 10
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B35",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 800,
+   "sk_min_mva": 500,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T35_10_10MVA",
+   "hv": "B35",
+   "lv": "B10",
+   "tap_pos": -1
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L1",
+   "type": "CAB10_CU240",
+   "frm": "B10",
+   "to": "K1",
+   "km": 1.5
+  },
+  {
+   "name": "L2",
+   "type": "OHL10_120",
+   "frm": "K1",
+   "to": "K2",
+   "km": 3.0
+  },
+  {
+   "name": "L3",
+   "type": "OHL10_120",
+   "frm": "B10",
+   "to": "K3",
+   "km": 5.0
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_K1",
+   "bus": "K1",
+   "p_mw": 2.5,
+   "q_mvar": 0.9
+  },
+  {
+   "name": "LD_K2",
+   "bus": "K2",
+   "p_mw": 1.2,
+   "q_mvar": 0.5
+  },
+  {
+   "name": "LD_K3",
+   "bus": "K3",
+   "p_mw": 1.8,
+   "q_mvar": 0.7
+  }
+ ],
+ "motors": [],
+ "shunts": [
+  {
+   "name": "CAP1",
+   "bus": "B10",
+   "q_mvar_rated": 1.2,
+   "un_kv": 10,
+   "kind": "capacitor"
+  }
+ ],
+ "sync_gens": [],
+ "converters": [],
+ "switches": [],
+ "line_types": {
+  "CAB10_CU240": {
+   "r1": 0.0754,
+   "x1": 0.087,
+   "c1_nf": 370,
+   "r0": 0.3016,
+   "x0": 0.348,
+   "c0_nf": 370,
+   "i_rated_ka": 0.48,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "OHL10_120": {
+   "r1": 0.27,
+   "x1": 0.335,
+   "c1_nf": 10,
+   "r0": 0.42,
+   "x0": 1.34,
+   "c0_nf": 5,
+   "i_rated_ka": 0.38,
+   "end_temp_c": 200,
+   "kind": "overhead"
+  }
+ },
+ "trafo_types": {
+  "T35_10_10MVA": {
+   "sn_mva": 10,
+   "hv_kv": 35,
+   "lv_kv": 10.5,
+   "uk_pct": 7.5,
+   "ukr_pct": 0.6,
+   "pfe_kw": 9,
+   "i0_pct": 0.15,
+   "vector": "YNd11",
+   "uk0_pct": 7.5,
+   "ukr0_pct": 0.6,
+   "tap_side": "hv",
+   "tap_min": -3,
+   "tap_max": 3,
+   "tap_step_pct": 2.5,
+   "lv_neutral": "isolated"
+  }
+ },
+ "trafo3w_types": {}
+}

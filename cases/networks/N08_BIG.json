@@ -1,0 +1,931 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N08_BIG",
+ "title": "较大规模配电网（51 母线，6 条馈线）",
+ "purpose": "批量任务的耗时、全母线短路扫描、大结果文件的处理；数值本身与 N2 同类",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B33",
+   "un_kv": 33
+  },
+  {
+   "name": "B11_I",
+   "un_kv": 11
+  },
+  {
+   "name": "B11_II",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F1N8",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F2N8",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F3N8",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F4N8",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F5N8",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N1",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N2",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N3",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N4",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N5",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N6",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N7",
+   "un_kv": 11
+  },
+  {
+   "name": "F6N8",
+   "un_kv": 11
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B33",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 1500,
+   "sk_min_mva": 900,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T33_11_20MVA",
+   "hv": "B33",
+   "lv": "B11_I",
+   "tap_pos": 0
+  },
+  {
+   "name": "T2",
+   "type": "T33_11_20MVA",
+   "hv": "B33",
+   "lv": "B11_II",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L_F1_1",
+   "type": "CAB11_185",
+   "frm": "B11_I",
+   "to": "F1N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_2",
+   "type": "CAB11_185",
+   "frm": "F1N1",
+   "to": "F1N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_3",
+   "type": "CAB11_185",
+   "frm": "F1N2",
+   "to": "F1N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_4",
+   "type": "CAB11_185",
+   "frm": "F1N3",
+   "to": "F1N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_5",
+   "type": "CAB11_95",
+   "frm": "F1N4",
+   "to": "F1N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_6",
+   "type": "CAB11_95",
+   "frm": "F1N5",
+   "to": "F1N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_7",
+   "type": "CAB11_95",
+   "frm": "F1N6",
+   "to": "F1N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F1_8",
+   "type": "CAB11_95",
+   "frm": "F1N7",
+   "to": "F1N8",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_1",
+   "type": "CAB11_185",
+   "frm": "B11_I",
+   "to": "F2N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_2",
+   "type": "CAB11_185",
+   "frm": "F2N1",
+   "to": "F2N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_3",
+   "type": "CAB11_185",
+   "frm": "F2N2",
+   "to": "F2N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_4",
+   "type": "CAB11_185",
+   "frm": "F2N3",
+   "to": "F2N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_5",
+   "type": "CAB11_95",
+   "frm": "F2N4",
+   "to": "F2N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_6",
+   "type": "CAB11_95",
+   "frm": "F2N5",
+   "to": "F2N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_7",
+   "type": "CAB11_95",
+   "frm": "F2N6",
+   "to": "F2N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F2_8",
+   "type": "CAB11_95",
+   "frm": "F2N7",
+   "to": "F2N8",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_1",
+   "type": "CAB11_185",
+   "frm": "B11_I",
+   "to": "F3N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_2",
+   "type": "CAB11_185",
+   "frm": "F3N1",
+   "to": "F3N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_3",
+   "type": "CAB11_185",
+   "frm": "F3N2",
+   "to": "F3N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_4",
+   "type": "CAB11_185",
+   "frm": "F3N3",
+   "to": "F3N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_5",
+   "type": "CAB11_95",
+   "frm": "F3N4",
+   "to": "F3N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_6",
+   "type": "CAB11_95",
+   "frm": "F3N5",
+   "to": "F3N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_7",
+   "type": "CAB11_95",
+   "frm": "F3N6",
+   "to": "F3N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F3_8",
+   "type": "CAB11_95",
+   "frm": "F3N7",
+   "to": "F3N8",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_1",
+   "type": "CAB11_185",
+   "frm": "B11_II",
+   "to": "F4N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_2",
+   "type": "CAB11_185",
+   "frm": "F4N1",
+   "to": "F4N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_3",
+   "type": "CAB11_185",
+   "frm": "F4N2",
+   "to": "F4N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_4",
+   "type": "CAB11_185",
+   "frm": "F4N3",
+   "to": "F4N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_5",
+   "type": "CAB11_95",
+   "frm": "F4N4",
+   "to": "F4N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_6",
+   "type": "CAB11_95",
+   "frm": "F4N5",
+   "to": "F4N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_7",
+   "type": "CAB11_95",
+   "frm": "F4N6",
+   "to": "F4N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F4_8",
+   "type": "CAB11_95",
+   "frm": "F4N7",
+   "to": "F4N8",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_1",
+   "type": "CAB11_185",
+   "frm": "B11_II",
+   "to": "F5N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_2",
+   "type": "CAB11_185",
+   "frm": "F5N1",
+   "to": "F5N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_3",
+   "type": "CAB11_185",
+   "frm": "F5N2",
+   "to": "F5N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_4",
+   "type": "CAB11_185",
+   "frm": "F5N3",
+   "to": "F5N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_5",
+   "type": "CAB11_95",
+   "frm": "F5N4",
+   "to": "F5N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_6",
+   "type": "CAB11_95",
+   "frm": "F5N5",
+   "to": "F5N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_7",
+   "type": "CAB11_95",
+   "frm": "F5N6",
+   "to": "F5N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F5_8",
+   "type": "CAB11_95",
+   "frm": "F5N7",
+   "to": "F5N8",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_1",
+   "type": "CAB11_185",
+   "frm": "B11_II",
+   "to": "F6N1",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_2",
+   "type": "CAB11_185",
+   "frm": "F6N1",
+   "to": "F6N2",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_3",
+   "type": "CAB11_185",
+   "frm": "F6N2",
+   "to": "F6N3",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_4",
+   "type": "CAB11_185",
+   "frm": "F6N3",
+   "to": "F6N4",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_5",
+   "type": "CAB11_95",
+   "frm": "F6N4",
+   "to": "F6N5",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_6",
+   "type": "CAB11_95",
+   "frm": "F6N5",
+   "to": "F6N6",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_7",
+   "type": "CAB11_95",
+   "frm": "F6N6",
+   "to": "F6N7",
+   "km": 0.6
+  },
+  {
+   "name": "L_F6_8",
+   "type": "CAB11_95",
+   "frm": "F6N7",
+   "to": "F6N8",
+   "km": 0.6
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_F1N1",
+   "bus": "F1N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N2",
+   "bus": "F1N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N3",
+   "bus": "F1N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N4",
+   "bus": "F1N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N5",
+   "bus": "F1N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N6",
+   "bus": "F1N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N7",
+   "bus": "F1N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F1N8",
+   "bus": "F1N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N1",
+   "bus": "F2N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N2",
+   "bus": "F2N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N3",
+   "bus": "F2N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N4",
+   "bus": "F2N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N5",
+   "bus": "F2N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N6",
+   "bus": "F2N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N7",
+   "bus": "F2N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F2N8",
+   "bus": "F2N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N1",
+   "bus": "F3N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N2",
+   "bus": "F3N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N3",
+   "bus": "F3N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N4",
+   "bus": "F3N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N5",
+   "bus": "F3N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N6",
+   "bus": "F3N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N7",
+   "bus": "F3N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F3N8",
+   "bus": "F3N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N1",
+   "bus": "F4N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N2",
+   "bus": "F4N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N3",
+   "bus": "F4N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N4",
+   "bus": "F4N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N5",
+   "bus": "F4N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N6",
+   "bus": "F4N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N7",
+   "bus": "F4N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F4N8",
+   "bus": "F4N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N1",
+   "bus": "F5N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N2",
+   "bus": "F5N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N3",
+   "bus": "F5N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N4",
+   "bus": "F5N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N5",
+   "bus": "F5N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N6",
+   "bus": "F5N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N7",
+   "bus": "F5N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F5N8",
+   "bus": "F5N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N1",
+   "bus": "F6N1",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N2",
+   "bus": "F6N2",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N3",
+   "bus": "F6N3",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N4",
+   "bus": "F6N4",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N5",
+   "bus": "F6N5",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N6",
+   "bus": "F6N6",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N7",
+   "bus": "F6N7",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  },
+  {
+   "name": "LD_F6N8",
+   "bus": "F6N8",
+   "p_mw": 0.25,
+   "q_mvar": 0.08
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [],
+ "converters": [],
+ "switches": [
+  {
+   "name": "QF_TIE",
+   "kind": "bus_bus",
+   "bus": "B11_I",
+   "element": "B11_II",
+   "closed": false
+  }
+ ],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "CAB11_95": {
+   "r1": 0.32,
+   "x1": 0.115,
+   "c1_nf": 250,
+   "r0": 1.28,
+   "x0": 0.46,
+   "c0_nf": 250,
+   "i_rated_ka": 0.22,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {
+  "T33_11_20MVA": {
+   "sn_mva": 20,
+   "hv_kv": 33,
+   "lv_kv": 11,
+   "uk_pct": 10.0,
+   "ukr_pct": 0.5,
+   "pfe_kw": 14,
+   "i0_pct": 0.1,
+   "vector": "Dyn11",
+   "uk0_pct": 10.0,
+   "ukr0_pct": 0.5,
+   "tap_side": "hv",
+   "tap_min": -8,
+   "tap_max": 8,
+   "tap_step_pct": 1.25,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

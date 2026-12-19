@@ -1,0 +1,161 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N07_3W_SG",
+ "title": "110/35/10 kV 三绕组变压器，10 kV 侧并网同步机",
+ "purpose": "三绕组变压器；并网同步机的潮流（PV 节点）和短路贡献；机组额定电压不等于母线标称电压",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B110",
+   "un_kv": 110
+  },
+  {
+   "name": "B35",
+   "un_kv": 35
+  },
+  {
+   "name": "B10",
+   "un_kv": 10
+  },
+  {
+   "name": "F35",
+   "un_kv": 35
+  },
+  {
+   "name": "F10",
+   "un_kv": 10
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B110",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 3000,
+   "sk_min_mva": 1800,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [],
+ "trafos3w": [
+  {
+   "name": "T3W",
+   "type": "T110_35_10_40MVA",
+   "hv": "B110",
+   "mv": "B35",
+   "lv": "B10",
+   "tap_pos": 2
+  }
+ ],
+ "lines": [
+  {
+   "name": "L35",
+   "type": "OHL35_185",
+   "frm": "B35",
+   "to": "F35",
+   "km": 8.0
+  },
+  {
+   "name": "L10",
+   "type": "CAB10_CU240",
+   "frm": "B10",
+   "to": "F10",
+   "km": 2.0
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_F35",
+   "bus": "F35",
+   "p_mw": 12.0,
+   "q_mvar": 4.0
+  },
+  {
+   "name": "LD_F10",
+   "bus": "F10",
+   "p_mw": 3.0,
+   "q_mvar": 1.0
+  },
+  {
+   "name": "LD_B10",
+   "bus": "B10",
+   "p_mw": 2.0,
+   "q_mvar": 0.7
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [
+  {
+   "name": "SG1",
+   "bus": "B10",
+   "sn_mva": 6.0,
+   "un_kv": 10.5,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.14,
+   "ra_pu": 0.014,
+   "p_mw": 4.0,
+   "u_set_pu": 1.02,
+   "reference": false,
+   "ra_ohm": 0.25725,
+   "xd2_ohm": 2.5725
+  }
+ ],
+ "converters": [],
+ "switches": [],
+ "line_types": {
+  "CAB10_CU240": {
+   "r1": 0.0754,
+   "x1": 0.087,
+   "c1_nf": 370,
+   "r0": 0.3016,
+   "x0": 0.348,
+   "c0_nf": 370,
+   "i_rated_ka": 0.48,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "OHL35_185": {
+   "r1": 0.17,
+   "x1": 0.38,
+   "c1_nf": 9.5,
+   "r0": 0.32,
+   "x0": 1.14,
+   "c0_nf": 5,
+   "i_rated_ka": 0.51,
+   "end_temp_c": 200,
+   "kind": "overhead"
+  }
+ },
+ "trafo_types": {},
+ "trafo3w_types": {
+  "T110_35_10_40MVA": {
+   "sn_hv_mva": 40,
+   "sn_mv_mva": 40,
+   "sn_lv_mva": 20,
+   "hv_kv": 110,
+   "mv_kv": 38.5,
+   "lv_kv": 10.5,
+   "uk_hm_pct": 10.5,
+   "uk_ml_pct": 6.5,
+   "uk_hl_pct": 17.5,
+   "ukr_hm_pct": 0.3,
+   "ukr_ml_pct": 0.3,
+   "ukr_hl_pct": 0.3,
+   "pfe_kw": 30,
+   "i0_pct": 0.1,
+   "vector": "YNyn0d11",
+   "tap_side": "hv",
+   "tap_min": -8,
+   "tap_max": 8,
+   "tap_step_pct": 1.25,
+   "uk_base": "pandapower：每对绕组的短路电压以该对绕组中较小的额定容量为基准"
+  }
+ }
+}

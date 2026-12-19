@@ -1,0 +1,40 @@
+﻿case_id,network,switch_overrides,load_scale,gen_scale,reference_source,outage,calc,sc_method,sc_minmax,sc_fault_types,sc_locations,expect,expect_grade,covers,note
+N01-C01,N01_RAD,,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,B11;F1B;F2A;LV1,ok,A或B,REQ-LF-01 REQ-SC-01 REQ-SC-03 REQ-SC-04 REQ-CHK-01,基准：正常方式，最大短路
+N01-C02,N01_RAD,,1.0,1.0,,,lf+sc,iec60909,min,3ph;1ph_g,B11;F1B;F2A;LV1,ok,A或B,REQ-SC-02 REQ-SC-03,同一方式，最小短路
+N01-C03,N01_RAD,,0.3,1.0,,,lf,,,,,ok,A或B,REQ-LF-01 REQ-BAT-01,轻载，负荷缩放 0.3（电动机不缩放）
+N01-C04,N01_RAD,,1.0,1.0,,L_F2,lf+sc,iec60909,max,3ph,B11;F1B,ok,A或B,REQ-MDL-02 REQ-LF-01 REQ-SC-01,线路 L_F2 停运，母线 F2A 失电
+N02-C01,N02_DUAL,,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,B11_I;B11_II;R2,ok,A或B,REQ-LF-01 REQ-SC-01 REQ-SC-03 REQ-BAT-02,分列运行：母联分、环网开环点分
+N02-C02,N02_DUAL,QF_TIE=closed,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,B11_I;B11_II;R2,ok,A或B,REQ-MDL-02 REQ-SC-01 REQ-BAT-02,并列运行：母联合
+N02-C03,N02_DUAL,QF_TIE=closed,1.0,1.0,,T1,lf+sc,iec60909,max,3ph;1ph_g,B11_I;B11_II;R2,ok,A或B,REQ-MDL-02 REQ-CHK-01 REQ-BAT-02,T1 停运，母联合，T2 带全部负荷（过负荷）
+N02-C04,N02_DUAL,QS_NOP=closed,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,B11_I;B11_II;R2,ok,A或B,REQ-MDL-02 REQ-LF-01 REQ-BAT-02,母联分，环网合环
+N02-C05,N02_DUAL,QS_NOP=closed,1.0,1.0,,L1,lf+sc,iec60909,max,3ph;1ph_g,B11_I;B11_II;R2,ok,A或B,REQ-MDL-02 REQ-CHK-01 REQ-BAT-02,L1 停运，经开环点转供
+N03-C01,N03_IBR,,1.0,1.0,,,lf+sc,iec60909,max,3ph,B11;F1B;F2A;LV1,ok,A或B,REQ-SC-06 REQ-LF-01,光伏和储能投入，最大短路
+N03-C02,N03_IBR,,0.3,1.0,,,lf,,,,,ok,A或B,REQ-LF-01,轻载加光伏大发，功率倒送
+N03-C03,N03_IBR,,1.0,1.0,,PV1;BESS1,lf+sc,iec60909,max,3ph;1ph_g,B11;F1B;F2A;LV1,ok,A或B,REQ-SC-06 REQ-BAT-02,变流器全部退出：结果应与 N01-C01 一致
+N04-C01,N04_ISL_SG,,1.0,1.0,DG1,,lf+sc,iec60909,max,3ph,G11;LD1;LD2,ok,A或B,REQ-LF-03 REQ-SC-05 REQ-CHK-02,双机运行，DG1 为参考
+N04-C02,N04_ISL_SG,,0.6,1.0,DG1,DG2,lf+sc,iec60909,max,3ph,G11;LD1;LD2,ok,A或B,REQ-LF-03 REQ-SC-05 REQ-CHK-02,单机运行，负荷缩放 0.6
+N05-C01,N05_ISL_GFM,,1.0,1.0,BESS_A,,lf+sc,iec60909,max,3ph,M11;LD1;PVB,ok,C,REQ-LF-03 REQ-SC-06 REQ-SC-07 REQ-CHK-02,纯变流器孤岛，BESS_A 为参考；短路参考值为解析上限
+N05-C02,N05_ISL_GFM,,1.0,1.0,BESS_A,,lf+sc,iec60909,min,3ph,M11,ok_no_infeed,C,REQ-SC-02 REQ-SC-06 REQ-CHK-02,IEC 60909 最小短路：无有效馈入，不得用于灵敏度判定
+N06-C01,N06_CN35,,1.0,1.0,,,lf+sc,iec60909,max,3ph;2ph,B10;K1;K2;K3,ok,A或B,REQ-LF-01 REQ-SC-01 REQ-SC-03 REQ-UNIT-01,国内 35/10 kV 站，电容器投入，最大短路
+N06-C02,N06_CN35,,1.0,1.0,,,lf+sc,iec60909,min,3ph;2ph,B10;K1;K2;K3,ok,A或B,REQ-SC-02 REQ-SC-03,同一方式，最小短路（两相最小用于保护灵敏度）
+N06-C03,N06_CN35,,1.0,1.0,,CAP1,lf,,,,,ok,A或B,REQ-MDL-02 REQ-LF-01,电容器退出，电压降低
+N07-C01,N07_3W_SG,,1.0,1.0,,,lf+sc,iec60909,max,3ph,B35;B10;F35;F10,ok,A或B,REQ-LF-01 REQ-SC-05,三绕组变压器，同步机并网，最大短路
+N07-C02,N07_3W_SG,,1.0,1.0,,SG1,lf+sc,iec60909,max,3ph,B35;B10;F35;F10,ok,A或B,REQ-MDL-02 REQ-SC-01,同步机退出
+N07-C03,N07_3W_SG,,1.0,1.0,,,lf+sc,iec60909,min,3ph,B35;B10;F35;F10,ok,A或B,REQ-SC-02 REQ-SC-05,同步机并网，最小短路
+N08-C01,N08_BIG,,1.0,1.0,,,lf+sc,iec60909,max,3ph,all_buses,ok,A或B,REQ-SC-01 REQ-OUT-01 REQ-BAT-01,51 母线全母线三相短路扫描
+N08-C02,N08_BIG,QF_TIE=closed,1.0,1.0,,T1,lf+sc,iec60909,max,3ph,all_buses,ok,A或B,REQ-MDL-02 REQ-SC-01 REQ-OUT-01,T1 停运，母联合，T2 带全部负荷
+N09-C01,N09_MG,,1.0,1.0,,,lf+sc,iec60909,max,3ph,M11;LDA;LDB,ok,A或B,REQ-LF-01 REQ-SC-05 REQ-SC-06,并网：电网、柴发、储能、光伏同时供电
+N09-C02,N09_MG,QF_PCC=open,1.0,1.0,DG1,,lf+sc,iec60909,max,3ph,M11;LDA;LDB,ok,A或B,REQ-LF-03 REQ-SC-05 REQ-SC-06 REQ-CHK-02 REQ-BAT-02,离网，柴发为参考；有同步电源，等级不应自动降为 C
+N09-C03,N09_MG,QF_PCC=open,1.0,1.0,BESS1,DG1,lf+sc,iec60909,max,3ph,M11;LDA;LDB,ok,C,REQ-LF-03 REQ-SC-06 REQ-SC-07 REQ-CHK-02,离网，柴发退出，储能为参考；纯变流器，短路参考值为解析上限，等级应为 C
+N10-C01,N10_DC,,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,MV_A;LV_A1;LV_B2,ok,A或B,REQ-LF-01 REQ-SC-01 REQ-SC-03,数据中心正常方式：两路市电分列，柴发备用，最大短路
+N10-C02,N10_DC,,1.0,1.0,,,lf+sc,iec60909,min,3ph;1ph_g,MV_A;LV_A1;LV_B2,ok,A或B,REQ-SC-02 REQ-SC-03,同一方式，最小短路
+N10-C03,N10_DC,QF_TIE=closed,1.0,1.0,,GRID_A,lf+sc,iec60909,max,3ph;1ph_g,MV_A;LV_A1;LV_B2,ok,A或B,REQ-MDL-02 REQ-LF-01 REQ-SC-01,A 路市电失电，母联合，由 B 路带全部负荷
+N10-C04,N10_DC,QF_TIE=closed;QF_DG_A=closed;QF_DG_B=closed,0.6,1.0,DG_A,GRID_A;GRID_B,lf+sc,iec60909,max,3ph,MV_A;LV_A1;LV_B2,ok,A或B,REQ-LF-03 REQ-SC-05 REQ-CHK-02 REQ-MDL-02,两路市电全失，两台柴发带 60% 负荷离网运行；有同步电源，等级不应自动降为 C
+N11-C01,N11_60HZ,,1.0,1.0,,,lf+sc,iec60909,max,3ph;1ph_g,B138B;LV048,ok,A或B,REQ-LF-01 REQ-SC-01 REQ-SC-03 REQ-SC-04 REQ-UNIT-01,60 Hz 系统，最大短路
+N11-C02,N11_60HZ,,1.0,1.0,,,lf+sc,iec60909,min,3ph;1ph_g,B138B;LV048,ok,A或B,REQ-SC-02 REQ-SC-03,60 Hz 系统，最小短路
+N01-X01,N01_RAD,,8.0,1.0,,,lf+sc,iec60909,max,3ph,B11,reject:E_GATE_LF_NOT_CONVERGED,,REQ-LF-04 REQ-GATE-01,负荷缩放 8.0，潮流不收敛；短路应被拒绝
+N02-X01,N02_DUAL,QF_TIE=closed,1.0,1.0,,T1;T2,lf,,,,,reject:E_TOPOLOGY_INVALID,,REQ-PRJ-03 REQ-GATE-01,11 kV 侧形成无电源的电气岛，应在拓扑核对时拒绝
+N03-X01,N03X_IBR_MISSING,,1.0,1.0,,,lf+sc,iec60909,max,3ph,B11,reject:E_GATE_MISSING_CONVERTER_DATA,,REQ-SC-08 REQ-GATE-01,PV1 缺限流倍数；潮流可算，短路应被拒绝
+N05-X01,N05_ISL_GFM,,1.0,1.0,,,lf,,,,,reject:E_TOPOLOGY_INVALID,,REQ-PRJ-03 REQ-LF-03 REQ-GATE-01,离网未指定参考电源，应拒绝
+N09-X01,N09_MG,QF_PCC=open,1.0,1.0,,,lf,,,,,reject:E_TOPOLOGY_INVALID,,REQ-PRJ-03 REQ-LF-03 REQ-GATE-01,微电网转离网但未指定参考电源，应拒绝
+N10-X01,N10_DC,QF_TIE=closed,1.0,1.0,,GRID_A;GRID_B,lf,,,,,reject:E_TOPOLOGY_INVALID,,REQ-PRJ-03 REQ-GATE-01,两路市电全失而柴发未投入：全部母线无电源，应拒绝

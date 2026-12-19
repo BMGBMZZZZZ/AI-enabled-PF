@@ -1,0 +1,121 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N11_60HZ",
+ "title": "60 Hz 系统：13.8/0.48 kV，带低压电动机",
+ "purpose": "系统频率不是 50 Hz 时的处理（线路电抗按 60 Hz 给出）；13.8 kV 和 0.48 kV 电压等级",
+ "data_status": "fictional",
+ "f_hz": 60,
+ "buses": [
+  {
+   "name": "B138",
+   "un_kv": 13.8
+  },
+  {
+   "name": "B138B",
+   "un_kv": 13.8
+  },
+  {
+   "name": "LV048",
+   "un_kv": 0.48
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B138",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 500,
+   "sk_min_mva": 300,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T138_048_2MVA",
+   "hv": "B138B",
+   "lv": "LV048",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L1",
+   "type": "CAB14_AL150_60HZ",
+   "frm": "B138",
+   "to": "B138B",
+   "km": 2.0
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_MV",
+   "bus": "B138B",
+   "p_mw": 4.0,
+   "q_mvar": 1.3
+  },
+  {
+   "name": "LD_LV",
+   "bus": "LV048",
+   "p_mw": 1.2,
+   "q_mvar": 0.4
+  }
+ ],
+ "motors": [
+  {
+   "name": "M_LV",
+   "bus": "LV048",
+   "p_mech_mw": 0.3,
+   "cos_phi": 0.86,
+   "eff_pct": 94,
+   "i_lr_pu": 6.0,
+   "rx": 0.15,
+   "un_kv": 0.48,
+   "p_el_mw": 0.319149,
+   "q_mvar": 0.189372
+  }
+ ],
+ "shunts": [],
+ "sync_gens": [],
+ "converters": [],
+ "switches": [],
+ "line_types": {
+  "CAB14_AL150_60HZ": {
+   "r1": 0.206,
+   "x1": 0.125,
+   "c1_nf": 240,
+   "r0": 0.824,
+   "x0": 0.5,
+   "c0_nf": 240,
+   "i_rated_ka": 0.3,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {
+  "T138_048_2MVA": {
+   "sn_mva": 2.0,
+   "hv_kv": 13.8,
+   "lv_kv": 0.48,
+   "uk_pct": 5.75,
+   "ukr_pct": 1.0,
+   "pfe_kw": 3.0,
+   "i0_pct": 0.2,
+   "vector": "Dyn11",
+   "uk0_pct": 5.75,
+   "ukr0_pct": 1.0,
+   "tap_side": "hv",
+   "tap_min": -2,
+   "tap_max": 2,
+   "tap_step_pct": 2.5,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

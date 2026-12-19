@@ -1,0 +1,230 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N03_IBR",
+ "title": "并网含变流器（N1 加光伏和储能）",
+ "purpose": "变流器电流源贡献；变流器全部退出时结果应与 N1 完全一致；缺参数关口",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B33",
+   "un_kv": 33
+  },
+  {
+   "name": "B11",
+   "un_kv": 11
+  },
+  {
+   "name": "F1A",
+   "un_kv": 11
+  },
+  {
+   "name": "F1B",
+   "un_kv": 11
+  },
+  {
+   "name": "F2A",
+   "un_kv": 11
+  },
+  {
+   "name": "LV1",
+   "un_kv": 0.4
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B33",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 1500,
+   "sk_min_mva": 900,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T33_11_20MVA",
+   "hv": "B33",
+   "lv": "B11",
+   "tap_pos": 0
+  },
+  {
+   "name": "T_LV",
+   "type": "T11_04_1MVA",
+   "hv": "F1A",
+   "lv": "LV1",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L_F1a",
+   "type": "CAB11_185",
+   "frm": "B11",
+   "to": "F1A",
+   "km": 2.0
+  },
+  {
+   "name": "L_F1b",
+   "type": "CAB11_95",
+   "frm": "F1A",
+   "to": "F1B",
+   "km": 1.5
+  },
+  {
+   "name": "L_F2",
+   "type": "OHL11_120",
+   "frm": "B11",
+   "to": "F2A",
+   "km": 4.0
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_F1A",
+   "bus": "F1A",
+   "p_mw": 3.0,
+   "q_mvar": 1.0
+  },
+  {
+   "name": "LD_F1B",
+   "bus": "F1B",
+   "p_mw": 1.5,
+   "q_mvar": 0.5
+  },
+  {
+   "name": "LD_F2A",
+   "bus": "F2A",
+   "p_mw": 2.5,
+   "q_mvar": 0.8
+  },
+  {
+   "name": "LD_LV1",
+   "bus": "LV1",
+   "p_mw": 0.6,
+   "q_mvar": 0.2
+  }
+ ],
+ "motors": [
+  {
+   "name": "M_F2A",
+   "bus": "F2A",
+   "p_mech_mw": 0.8,
+   "cos_phi": 0.88,
+   "eff_pct": 95,
+   "i_lr_pu": 6.0,
+   "rx": 0.1,
+   "un_kv": 11,
+   "p_el_mw": 0.842105,
+   "q_mvar": 0.45452
+  }
+ ],
+ "shunts": [],
+ "sync_gens": [],
+ "converters": [
+  {
+   "name": "PV1",
+   "bus": "F1B",
+   "sn_mva": 4.0,
+   "p_mw": 3.5,
+   "q_mvar": 0.0,
+   "control": "grid_following",
+   "k_limit": 1.2,
+   "neg_seq_injection": false,
+   "kind": "pv",
+   "i_rated_ka": 0.209946
+  },
+  {
+   "name": "BESS1",
+   "bus": "B11",
+   "sn_mva": 5.0,
+   "p_mw": 2.0,
+   "q_mvar": 0.0,
+   "control": "grid_following",
+   "k_limit": 1.5,
+   "neg_seq_injection": false,
+   "kind": "bess",
+   "i_rated_ka": 0.262432
+  }
+ ],
+ "switches": [],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "CAB11_95": {
+   "r1": 0.32,
+   "x1": 0.115,
+   "c1_nf": 250,
+   "r0": 1.28,
+   "x0": 0.46,
+   "c0_nf": 250,
+   "i_rated_ka": 0.22,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "OHL11_120": {
+   "r1": 0.253,
+   "x1": 0.35,
+   "c1_nf": 10,
+   "r0": 0.4,
+   "x0": 1.4,
+   "c0_nf": 5,
+   "i_rated_ka": 0.38,
+   "end_temp_c": 200,
+   "kind": "overhead"
+  }
+ },
+ "trafo_types": {
+  "T11_04_1MVA": {
+   "sn_mva": 1.0,
+   "hv_kv": 11,
+   "lv_kv": 0.4,
+   "uk_pct": 6.0,
+   "ukr_pct": 1.0,
+   "pfe_kw": 1.2,
+   "i0_pct": 0.2,
+   "vector": "Dyn11",
+   "uk0_pct": 6.0,
+   "ukr0_pct": 1.0,
+   "tap_side": "hv",
+   "tap_min": -2,
+   "tap_max": 2,
+   "tap_step_pct": 2.5,
+   "lv_neutral": "solid"
+  },
+  "T33_11_20MVA": {
+   "sn_mva": 20,
+   "hv_kv": 33,
+   "lv_kv": 11,
+   "uk_pct": 10.0,
+   "ukr_pct": 0.5,
+   "pfe_kw": 14,
+   "i0_pct": 0.1,
+   "vector": "Dyn11",
+   "uk0_pct": 10.0,
+   "ukr0_pct": 0.5,
+   "tap_side": "hv",
+   "tap_min": -8,
+   "tap_max": 8,
+   "tap_step_pct": 1.25,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

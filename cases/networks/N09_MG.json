@@ -1,0 +1,181 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N09_MG",
+ "title": "并网型微电网，可并网可离网（柴发、储能、光伏）",
+ "purpose": "同一网络的并网和离网两种方式；参考电源随方式切换；离网有同步电源与纯变流器两种情形的等级判定",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "B33",
+   "un_kv": 33
+  },
+  {
+   "name": "M11",
+   "un_kv": 11
+  },
+  {
+   "name": "LDA",
+   "un_kv": 11
+  },
+  {
+   "name": "LDB",
+   "un_kv": 11
+  }
+ ],
+ "ext_grids": [
+  {
+   "name": "GRID",
+   "bus": "B33",
+   "u_set_pu": 1.0,
+   "sk_max_mva": 1500,
+   "sk_min_mva": 900,
+   "rx_max": 0.1,
+   "rx_min": 0.1,
+   "x0x1_max": 1.0,
+   "r0x0_max": 0.1,
+   "x0x1_min": 1.0,
+   "r0x0_min": 0.1
+  }
+ ],
+ "trafos": [
+  {
+   "name": "T1",
+   "type": "T33_11_16MVA",
+   "hv": "B33",
+   "lv": "M11",
+   "tap_pos": 0
+  }
+ ],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L_A",
+   "type": "CAB11_185",
+   "frm": "M11",
+   "to": "LDA",
+   "km": 1.0
+  },
+  {
+   "name": "L_B",
+   "type": "CAB11_95",
+   "frm": "M11",
+   "to": "LDB",
+   "km": 1.5
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_A",
+   "bus": "LDA",
+   "p_mw": 2.5,
+   "q_mvar": 0.8
+  },
+  {
+   "name": "LD_B",
+   "bus": "LDB",
+   "p_mw": 1.5,
+   "q_mvar": 0.5
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [
+  {
+   "name": "DG1",
+   "bus": "M11",
+   "sn_mva": 2.5,
+   "un_kv": 11,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.16,
+   "ra_pu": 0.016,
+   "p_mw": 1.0,
+   "u_set_pu": 1.0,
+   "reference": false,
+   "ra_ohm": 0.7744,
+   "xd2_ohm": 7.744
+  }
+ ],
+ "converters": [
+  {
+   "name": "BESS1",
+   "bus": "M11",
+   "sn_mva": 3.0,
+   "p_mw": 0.5,
+   "q_mvar": 0.0,
+   "control": "grid_forming",
+   "k_limit": 1.5,
+   "neg_seq_injection": false,
+   "kind": "bess",
+   "reference": false,
+   "u_set_pu": 1.0,
+   "i_rated_ka": 0.157459
+  },
+  {
+   "name": "PV1",
+   "bus": "M11",
+   "sn_mva": 3.0,
+   "p_mw": 2.0,
+   "q_mvar": 0.0,
+   "control": "grid_following",
+   "k_limit": 1.2,
+   "neg_seq_injection": false,
+   "kind": "pv",
+   "reference": false,
+   "i_rated_ka": 0.157459
+  }
+ ],
+ "switches": [
+  {
+   "name": "QF_PCC",
+   "kind": "trafo",
+   "bus": "M11",
+   "element": "T1",
+   "closed": true
+  }
+ ],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "CAB11_95": {
+   "r1": 0.32,
+   "x1": 0.115,
+   "c1_nf": 250,
+   "r0": 1.28,
+   "x0": 0.46,
+   "c0_nf": 250,
+   "i_rated_ka": 0.22,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {
+  "T33_11_16MVA": {
+   "sn_mva": 16,
+   "hv_kv": 33,
+   "lv_kv": 11,
+   "uk_pct": 9.0,
+   "ukr_pct": 0.5,
+   "pfe_kw": 12,
+   "i0_pct": 0.1,
+   "vector": "Dyn11",
+   "uk0_pct": 9.0,
+   "ukr0_pct": 0.5,
+   "tap_side": "hv",
+   "tap_min": -8,
+   "tap_max": 8,
+   "tap_step_pct": 1.25,
+   "lv_neutral": "solid"
+  }
+ },
+ "trafo3w_types": {}
+}

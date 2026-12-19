@@ -1,0 +1,123 @@
+{
+ "schema": "pf-neutral-network/1.0",
+ "id": "N04_ISL_SG",
+ "title": "离网，同步柴发供电（11 kV）",
+ "purpose": "离网参考电源、同步机短路贡献、单机与双机方式、离网但非变流器主导（等级不应自动降为 C）",
+ "data_status": "fictional",
+ "f_hz": 50,
+ "buses": [
+  {
+   "name": "G11",
+   "un_kv": 11
+  },
+  {
+   "name": "LD1",
+   "un_kv": 11
+  },
+  {
+   "name": "LD2",
+   "un_kv": 11
+  }
+ ],
+ "ext_grids": [],
+ "trafos": [],
+ "trafos3w": [],
+ "lines": [
+  {
+   "name": "L_D1",
+   "type": "CAB11_185",
+   "frm": "G11",
+   "to": "LD1",
+   "km": 0.8
+  },
+  {
+   "name": "L_D2",
+   "type": "CAB11_95",
+   "frm": "G11",
+   "to": "LD2",
+   "km": 1.2
+  }
+ ],
+ "loads": [
+  {
+   "name": "LD_1",
+   "bus": "LD1",
+   "p_mw": 1.5,
+   "q_mvar": 0.5
+  },
+  {
+   "name": "LD_2",
+   "bus": "LD2",
+   "p_mw": 1.0,
+   "q_mvar": 0.35
+  }
+ ],
+ "motors": [],
+ "shunts": [],
+ "sync_gens": [
+  {
+   "name": "DG1",
+   "bus": "G11",
+   "sn_mva": 2.5,
+   "un_kv": 11,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.16,
+   "ra_pu": 0.016,
+   "p_mw": null,
+   "u_set_pu": 1.0,
+   "reference": true,
+   "ra_ohm": 0.7744,
+   "xd2_ohm": 7.744
+  },
+  {
+   "name": "DG2",
+   "bus": "G11",
+   "sn_mva": 2.5,
+   "un_kv": 11,
+   "cos_phi_n": 0.8,
+   "xd2_pu": 0.16,
+   "ra_pu": 0.016,
+   "p_mw": 1.2,
+   "u_set_pu": 1.0,
+   "reference": false,
+   "ra_ohm": 0.7744,
+   "xd2_ohm": 7.744
+  }
+ ],
+ "converters": [],
+ "switches": [
+  {
+   "name": "QF_DG2",
+   "kind": "gen",
+   "bus": "G11",
+   "element": "DG2",
+   "closed": true
+  }
+ ],
+ "line_types": {
+  "CAB11_185": {
+   "r1": 0.164,
+   "x1": 0.105,
+   "c1_nf": 330,
+   "r0": 0.656,
+   "x0": 0.42,
+   "c0_nf": 330,
+   "i_rated_ka": 0.32,
+   "end_temp_c": 250,
+   "kind": "cable"
+  },
+  "CAB11_95": {
+   "r1": 0.32,
+   "x1": 0.115,
+   "c1_nf": 250,
+   "r0": 1.28,
+   "x0": 0.46,
+   "c0_nf": 250,
+   "i_rated_ka": 0.22,
+   "end_temp_c": 250,
+   "kind": "cable"
+  }
+ },
+ "trafo_types": {},
+ "trafo3w_types": {}
+}
