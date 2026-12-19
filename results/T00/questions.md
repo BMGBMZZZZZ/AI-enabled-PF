@@ -44,3 +44,5 @@
 ## 停止点 1 后：验收分支尚未合入主干
 
 在 `task/T00-environment-and-facts`（`16ff002`）执行 `git fetch origin` 和 `git merge origin/main`，Git 返回 `Already up to date.`。`git ls-remote` 核对 `origin/main` 仍为 `3e37143`，其 `tasks/README.md` 仍要求停在停止点 1。`origin/review/T00-review-1`（`d7f17eb`）相对主干新增验收记录并修改看板和任务文件。未将该分支合入任务分支，未开展新实验。请项目负责人确认主干更新安排及阅读依据。
+
+项目负责人选择先合入主干，后反馈页面显示 Merged。累计三次获取后，Git 远程引用和 GitHub 分支 API 均报告主干仍为 `3e37143`，`refs/pull/1/head` 指向 `d7f17eb`，主干目录树中仍没有 `reviews/T00-review-1.md`。按守则第 3 节第 7 项停止，等待核实合并提交或明确后续只读范围。
