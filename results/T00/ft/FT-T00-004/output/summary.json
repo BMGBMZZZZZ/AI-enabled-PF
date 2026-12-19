@@ -1,0 +1,60 @@
+{
+  "same_process": [
+    {
+      "at": "2026-12-19T19:34:24.328+08:00",
+      "pid": 43612,
+      "event": "same_process_rejected",
+      "trial": 1,
+      "exception": "ExitError",
+      "code": 7000,
+      "message": "Exit with error code 7000",
+      "line": 23
+    },
+    {
+      "at": "2026-12-19T19:35:01.273+08:00",
+      "pid": 12716,
+      "event": "same_process_rejected",
+      "trial": 2,
+      "exception": "ExitError",
+      "code": 7000,
+      "message": "Exit with error code 7000",
+      "line": 67
+    },
+    {
+      "at": "2026-12-19T19:35:35.731+08:00",
+      "pid": 27388,
+      "event": "same_process_rejected",
+      "trial": 3,
+      "exception": "ExitError",
+      "code": 7000,
+      "message": "Exit with error code 7000",
+      "line": 111
+    }
+  ],
+  "new_process": [
+    {
+      "at": "2026-12-19T19:34:42.773+08:00",
+      "pid": 35300,
+      "event": "acquired",
+      "trial": 1,
+      "stage": "new_process",
+      "line": 41
+    },
+    {
+      "at": "2026-12-19T19:35:19.508+08:00",
+      "pid": 43944,
+      "event": "acquired",
+      "trial": 2,
+      "stage": "new_process",
+      "line": 85
+    },
+    {
+      "at": "2026-12-19T19:35:51.698+08:00",
+      "pid": 24884,
+      "event": "acquired",
+      "trial": 3,
+      "stage": "new_process",
+      "line": 129
+    }
+  ]
+}

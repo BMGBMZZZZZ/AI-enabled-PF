@@ -1,0 +1,89 @@
+{"at": "2026-12-19T19:11:03.922+08:00", "pid": 33140, "event": "run", "experiment": "E-01", "command": "python -I -B experiments/E-01/script.py", "timeout_s": 120, "database": "workspace/E-01", "initial_empty": true}
+{"at": "2026-12-19T19:11:05.650+08:00", "pid": 33140, "event": "preflight", "sample": "start", "params": [1], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:05.871+08:00", "pid": 32784, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:11:05.878+08:00", "pid": 32784, "event": "end", "method": "import powerfactory", "seconds": 0.007233799999085022}
+{"at": "2026-12-19T19:11:05.879+08:00", "pid": 32784, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:11:05.879+08:00", "pid": 32784, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:11:05.879+08:00", "pid": 32784, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:11:18.562+08:00", "pid": 32784, "event": "end", "method": "GetApplicationExt", "seconds": 12.682602400000178}
+{"at": "2026-12-19T19:11:18.562+08:00", "pid": 32784, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:11:19.061+08:00", "pid": 32784, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.4989101999999548}
+{"at": "2026-12-19T19:11:19.064+08:00", "pid": 32784, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:11:19.065+08:00", "pid": 32784, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.00025180000011459924}
+{"at": "2026-12-19T19:11:19.068+08:00", "pid": 32784, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 259162112}
+{"at": "2026-12-19T19:11:19.068+08:00", "pid": 32784, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:11:19.069+08:00", "pid": 32784, "event": "end", "method": "GetActiveProject", "seconds": 0.0007881999990786426}
+{"at": "2026-12-19T19:11:20.311+08:00", "pid": 32784, "event": "connected", "active_project": null, "engines": [], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:11:20.311+08:00", "pid": 32784, "event": "success", "trial": 1}
+{"at": "2026-12-19T19:11:20.311+08:00", "pid": 32784, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:11:20.466+08:00", "pid": 32784, "event": "end", "method": "release", "seconds": 0.15532030000031227}
+{"at": "2026-12-19T19:11:20.466+08:00", "pid": 32784, "event": "done"}
+{"at": "2026-12-19T19:11:25.425+08:00", "pid": 33140, "event": "exit", "worker": 32784, "exit_code": 0, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:27.110+08:00", "pid": 33140, "event": "preflight", "sample": "start", "params": [2], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:27.312+08:00", "pid": 42624, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:11:27.319+08:00", "pid": 42624, "event": "end", "method": "import powerfactory", "seconds": 0.007095200002368074}
+{"at": "2026-12-19T19:11:27.320+08:00", "pid": 42624, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:11:27.320+08:00", "pid": 42624, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:11:27.320+08:00", "pid": 42624, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:11:34.994+08:00", "pid": 42624, "event": "end", "method": "GetApplicationExt", "seconds": 7.674034600000596}
+{"at": "2026-12-19T19:11:34.995+08:00", "pid": 42624, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:11:35.189+08:00", "pid": 42624, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.19448100000226987}
+{"at": "2026-12-19T19:11:35.190+08:00", "pid": 42624, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:11:35.191+08:00", "pid": 42624, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.0003590000014810357}
+{"at": "2026-12-19T19:11:35.192+08:00", "pid": 42624, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 258936832}
+{"at": "2026-12-19T19:11:35.192+08:00", "pid": 42624, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:11:35.192+08:00", "pid": 42624, "event": "end", "method": "GetActiveProject", "seconds": 0.00019669999892357737}
+{"at": "2026-12-19T19:11:36.287+08:00", "pid": 42624, "event": "connected", "active_project": null, "engines": [], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:11:36.287+08:00", "pid": 42624, "event": "success", "trial": 2}
+{"at": "2026-12-19T19:11:36.287+08:00", "pid": 42624, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:11:36.423+08:00", "pid": 42624, "event": "end", "method": "release", "seconds": 0.13512740000078338}
+{"at": "2026-12-19T19:11:36.423+08:00", "pid": 42624, "event": "done"}
+{"at": "2026-12-19T19:11:38.896+08:00", "pid": 33140, "event": "exit", "worker": 42624, "exit_code": 0, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:40.555+08:00", "pid": 33140, "event": "preflight", "sample": "start", "params": [3], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:40.738+08:00", "pid": 16700, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:11:40.744+08:00", "pid": 16700, "event": "end", "method": "import powerfactory", "seconds": 0.005619799998385133}
+{"at": "2026-12-19T19:11:40.745+08:00", "pid": 16700, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:11:40.745+08:00", "pid": 16700, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:11:40.745+08:00", "pid": 16700, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:11:50.895+08:00", "pid": 16700, "event": "end", "method": "GetApplicationExt", "seconds": 10.149892999997974}
+{"at": "2026-12-19T19:11:50.895+08:00", "pid": 16700, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:11:51.077+08:00", "pid": 16700, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.18176650000168593}
+{"at": "2026-12-19T19:11:51.078+08:00", "pid": 16700, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:11:51.078+08:00", "pid": 16700, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.00021149999884073623}
+{"at": "2026-12-19T19:11:51.080+08:00", "pid": 16700, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 259813376}
+{"at": "2026-12-19T19:11:51.080+08:00", "pid": 16700, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:11:51.080+08:00", "pid": 16700, "event": "end", "method": "GetActiveProject", "seconds": 0.00032049999936134554}
+{"at": "2026-12-19T19:11:52.151+08:00", "pid": 16700, "event": "connected", "active_project": null, "engines": [], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:11:52.151+08:00", "pid": 16700, "event": "success", "trial": 3}
+{"at": "2026-12-19T19:11:52.151+08:00", "pid": 16700, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:11:52.282+08:00", "pid": 16700, "event": "end", "method": "release", "seconds": 0.13029459999961546}
+{"at": "2026-12-19T19:11:52.282+08:00", "pid": 16700, "event": "done"}
+{"at": "2026-12-19T19:11:57.173+08:00", "pid": 33140, "event": "exit", "worker": 16700, "exit_code": 0, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:58.878+08:00", "pid": 33140, "event": "preflight", "sample": "start", "params": [4], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:11:59.075+08:00", "pid": 41000, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:11:59.084+08:00", "pid": 41000, "event": "end", "method": "import powerfactory", "seconds": 0.00769620000210125}
+{"at": "2026-12-19T19:11:59.085+08:00", "pid": 41000, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:11:59.085+08:00", "pid": 41000, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:11:59.085+08:00", "pid": 41000, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:12:16.044+08:00", "pid": 41000, "event": "end", "method": "GetApplicationExt", "seconds": 16.95851010000115}
+{"at": "2026-12-19T19:12:16.044+08:00", "pid": 41000, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:12:16.283+08:00", "pid": 41000, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.2399016000017582}
+{"at": "2026-12-19T19:12:16.284+08:00", "pid": 41000, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:12:16.285+08:00", "pid": 41000, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.00021130000095581636}
+{"at": "2026-12-19T19:12:16.286+08:00", "pid": 41000, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 258957312}
+{"at": "2026-12-19T19:12:16.286+08:00", "pid": 41000, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:12:16.287+08:00", "pid": 41000, "event": "end", "method": "GetActiveProject", "seconds": 0.00026219999926979654}
+{"at": "2026-12-19T19:12:17.479+08:00", "pid": 41000, "event": "connected", "active_project": null, "engines": [], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:12:17.479+08:00", "pid": 41000, "event": "success", "trial": 4}
+{"at": "2026-12-19T19:12:17.479+08:00", "pid": 41000, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:12:17.626+08:00", "pid": 41000, "event": "end", "method": "release", "seconds": 0.14674249999734457}
+{"at": "2026-12-19T19:12:17.626+08:00", "pid": 41000, "event": "done"}
+{"at": "2026-12-19T19:12:20.263+08:00", "pid": 33140, "event": "exit", "worker": 41000, "exit_code": 0, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:12:21.912+08:00", "pid": 33140, "event": "preflight", "sample": "start", "params": [5], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:12:22.111+08:00", "pid": 37780, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:12:22.117+08:00", "pid": 37780, "event": "end", "method": "import powerfactory", "seconds": 0.0071499000005132984}
+{"at": "2026-12-19T19:12:22.118+08:00", "pid": 37780, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:12:22.119+08:00", "pid": 37780, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:12:22.119+08:00", "pid": 37780, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:12:48.817+08:00", "pid": 33140, "event": "exit", "worker": 37780, "exit_code": 3221226505, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:12:48.819+08:00", "pid": 33140, "event": "halt", "exception": "RuntimeError", "code": null, "message": "样本未完成，停止"}

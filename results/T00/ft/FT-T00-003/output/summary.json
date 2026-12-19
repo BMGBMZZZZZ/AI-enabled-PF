@@ -1,0 +1,193 @@
+{
+  "attempts": 8,
+  "samples": [
+    {
+      "lines": [
+        2,
+        43
+      ],
+      "worker": 43336,
+      "params": [
+        "AIPF_T00_closed_normal_1",
+        "normal",
+        false
+      ],
+      "exit_code": 0,
+      "call_s": 10.033111299999291,
+      "status": "connected",
+      "working_set_bytes": 258744320,
+      "recheck_line": 67,
+      "present_on_recheck": true,
+      "active_working_set_bytes": 266616832,
+      "persistent": true,
+      "deleted_line": 72
+    },
+    {
+      "lines": [
+        77,
+        118
+      ],
+      "worker": 9336,
+      "params": [
+        "AIPF_T00_closed_normal_2",
+        "normal",
+        false
+      ],
+      "exit_code": 0,
+      "call_s": 7.7868786999970325,
+      "status": "connected",
+      "working_set_bytes": 259055616,
+      "recheck_line": 142,
+      "present_on_recheck": true,
+      "active_working_set_bytes": 267456512,
+      "persistent": true,
+      "deleted_line": 147
+    },
+    {
+      "lines": [
+        152,
+        193
+      ],
+      "worker": 32448,
+      "params": [
+        "AIPF_T00_closed_memory_1",
+        "memory",
+        false
+      ],
+      "exit_code": 0,
+      "call_s": 17.486447299997963,
+      "status": "connected",
+      "working_set_bytes": 992264192,
+      "recheck_line": 213,
+      "present_on_recheck": false,
+      "active_working_set_bytes": 1000173568,
+      "persistent": false
+    },
+    {
+      "lines": [
+        218,
+        259
+      ],
+      "worker": 33912,
+      "params": [
+        "AIPF_T00_closed_memory_2",
+        "memory",
+        false
+      ],
+      "exit_code": 0,
+      "call_s": 12.734503600000608,
+      "status": "connected",
+      "working_set_bytes": 992317440,
+      "recheck_line": 279,
+      "present_on_recheck": false,
+      "active_working_set_bytes": 1000263680,
+      "persistent": false
+    },
+    {
+      "lines": [
+        287,
+        296
+      ],
+      "worker": 43604,
+      "params": [
+        "AIPF_T00_open_normal_1",
+        "normal",
+        true
+      ],
+      "exit_code": 0,
+      "call_s": 7.37368509999942,
+      "status": "occupied",
+      "error": 4002,
+      "recheck_line": 387,
+      "present_on_recheck": false,
+      "persistent": null
+    },
+    {
+      "lines": [
+        298,
+        307
+      ],
+      "worker": 2016,
+      "params": [
+        "AIPF_T00_open_normal_2",
+        "normal",
+        true
+      ],
+      "exit_code": 0,
+      "call_s": 7.412769700000354,
+      "status": "occupied",
+      "error": 4002,
+      "recheck_line": 390,
+      "present_on_recheck": false,
+      "persistent": null
+    },
+    {
+      "lines": [
+        309,
+        315
+      ],
+      "worker": 39232,
+      "params": [
+        "AIPF_T00_open_memory_1",
+        "memory",
+        true
+      ],
+      "exit_code": 3221226505,
+      "call_s": null,
+      "status": "abnormal_exit",
+      "hex_exit": "0xc0000409",
+      "recheck_line": 393,
+      "present_on_recheck": false,
+      "persistent": null
+    },
+    {
+      "lines": [
+        320,
+        361
+      ],
+      "worker": 34768,
+      "params": [
+        "AIPF_T00_open_memory_2",
+        "memory",
+        true
+      ],
+      "exit_code": 0,
+      "call_s": 11.548717800000304,
+      "status": "connected",
+      "working_set_bytes": 991928320,
+      "recheck_line": 396,
+      "present_on_recheck": false,
+      "active_working_set_bytes": 999788544,
+      "persistent": false
+    }
+  ],
+  "halts": [
+    {
+      "at": "2026-12-19T19:25:39.901+08:00",
+      "pid": 4180,
+      "event": "halt",
+      "exception": "RuntimeError",
+      "code": null,
+      "message": "样本未完成，停止",
+      "line": 316
+    },
+    {
+      "at": "2026-12-19T19:29:31.442+08:00",
+      "pid": 43544,
+      "event": "halt",
+      "exception": "RuntimeError",
+      "code": null,
+      "message": "PF 进程与预期不符",
+      "line": 366
+    },
+    {
+      "at": "2026-12-19T19:32:46.206+08:00",
+      "pid": 37608,
+      "event": "halt",
+      "exception": "PermissionError",
+      "code": null,
+      "message": "<REDACTED>",
+      "line": 401
+    }
+  ]
+}
