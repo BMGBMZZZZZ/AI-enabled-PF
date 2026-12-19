@@ -1,4 +1,5 @@
 """T00 后续实验的进程监督与诊断，仅用于隔离工作库。"""
+from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime
 import faulthandler
@@ -22,12 +23,26 @@ START_CRASH = 0xC0000409
 check = p.check
 emit = p.emit
 _sender = None
+_last_ms = -1
+
+
+def now_ms():
+    return time.time_ns() // 1_000_000
 
 
 def call(obj, method, *args):
-    # 每次进入 PF 前通知控制进程；调用阻塞时由进程外超时。
-    _sender.send(("call", method))
-    return getattr(obj, method)(*args)
+    global _last_ms
+    # 原生日志精度为毫秒。相邻调用分开到不同毫秒，计时不包含等待。
+    if now_ms() == _last_ms:
+        time.sleep(0.001)
+    _sender.send(("begin", method, now_ms()))
+    try:
+        result = getattr(obj, method)(*args)
+    finally:
+        _last_ms = now_ms()
+        _sender.send(("end", method, _last_ms))
+    _guard()
+    return result
 
 
 def attach(stderr):
@@ -39,8 +54,9 @@ def attach(stderr):
 
 
 def worker(sender, fn, db, params, stderr, fast):
-    global _sender
+    global _sender, _guard
     _sender = p._pipe = sender
+    _guard = guard(db)
     attach(stderr)
     try:
         emit("diagnostics", file=stderr.name, faulthandler=faulthandler.is_enabled())
@@ -51,6 +67,7 @@ def worker(sender, fn, db, params, stderr, fast):
             app = pf.GetApplicationExt(None, None, args)
         check(app is not None, "未取得应用对象")
         if not fast:
+            _guard()
             actual = Path(call(app, "GetWorkspaceDirectory")).resolve()
             home = Path(call(app, "GetInstallationDirectory")).resolve()
             initial = call(app, "GetActiveProject")
@@ -87,28 +104,87 @@ def scrub(path):
     return len(raw)
 
 
-def logs(db, pid):
-    stamps, levels = [], []
+HEADER = re.compile(rb"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d[,.]\d{3})\s+(\d+):\d+\s+(\w+)\s+(.*)$")
+RISK = re.compile(r"(?i)\b(?:lock\w*|unlock\w*|deadlock\w*|repair\w*|damag\w*|corrupt\w*|"
+                  r"licen[cs]\w*|recover\w*)\b|锁定|锁住|加锁|解锁|修复|损坏|破损|许可|授权")
+
+
+def classify(line, pid):
+    match = HEADER.match(line)
+    if not match or int(match[2]) != pid:
+        return None
+    stamp = match[1].decode().replace(",", ".")
+    level = match[3].decode().upper()
+    if level in {"INFO", "TRACE", "DEBUG"}:
+        return stamp, level, None, False
+    body = match[4]
+    source = ("图层辅助模块长度断言" if b"LayerHelper.cpp" in body and b"desc.Length()" in body
+              else "内部断言" if b"DigAssert" in body else "其他原生模块")
+    risk = any(RISK.search(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030"))
+    return stamp, level, source, risk or level not in {"WARN", "WARNING"}
+
+
+def guard(db):
+    # 调用返回后只读新增行；进程退出后再由父进程独立核查全部记录。
+    positions = {}
+    def scan():
+        for file in db.rglob("*.log"):
+            with file.open("rb") as stream:
+                size = stream.seek(0, 2)
+                offset = positions.get(file, 0)
+                stream.seek(offset if offset <= size else 0)
+                for line in stream:
+                    if not line.endswith(b"\n"):
+                        break
+                    record = classify(line, os.getpid())
+                    if record:
+                        check(not record[3], "工作库日志达到停止条件")
+                    positions[file] = stream.tell()
+    return scan
+
+
+def logs(db, pid, calls=(), started=None):
+    rows, warnings = [], []
+    start = started.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3] if started else ""
     for file in db.rglob("*.log"):
         for line in file.read_bytes().splitlines():
-            if not re.search(rb"(?<!\d)" + str(pid).encode() + rb":\d+\b", line):
-                continue
-            stamp = re.search(rb"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d[,.]\d+", line)
-            stamps.append(stamp[0].decode() if stamp else None)
-            if re.search(rb"\b(?:WARN(?:ING)?|ERROR|FATAL|CRITICAL)\b", line, re.I):
-                levels.append(len(stamps))
-    times = sorted(t for t in stamps if t)
-    return dict(lines=len(stamps), first=times[0] if times else None, last=times[-1] if times else None,
-                timestamps=times, warning_lines=levels)
+            record = classify(line, pid)
+            if record and record[0] >= start:
+                rows.append(record)
+    rows.sort()
+    for stamp, level, source, stop in rows:
+        if source is None:
+            continue
+        at = round(datetime.fromisoformat(stamp).timestamp() * 1000)
+        matching = [(i, method) for i, (method, begin, end) in enumerate(calls, 1)
+                    if begin <= at <= end]
+        warnings.append(dict(at=stamp, level=level, category=source, calls=matching, stop=stop))
+    times = [r[0] for r in rows]
+    return dict(lines=len(rows), first=times[0] if times else None, last=times[-1] if times else None,
+                timestamps=times, warning_count=len(warnings), warnings=warnings,
+                warning_first=warnings[0]["at"] if warnings else None,
+                warning_last=warnings[-1]["at"] if warnings else None)
 
 
-def windows_event(pid, started):
+def fault_counts(stderr):
+    codes = re.findall(rb"Windows fatal exception:\s*(?:code )?([^\r\n]+)", stderr.read_bytes())
+    return dict(Counter(c.decode("utf-8", "replace") for c in codes))
+
+
+def windows_event(pid, started, ended=None):
     # 只导出任务准许的四个字段；进程号与时间仅用作过滤条件。
     os.environ["AIPF_PID"] = str(pid)
     os.environ["AIPF_START"] = started.isoformat()
+    os.environ["AIPF_END"] = (ended or datetime.now().astimezone()).isoformat()
     raw = p.powershell("""
-        $events = Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;
-            StartTime=[DateTime]::Parse($env:AIPF_START)} -ErrorAction SilentlyContinue
+        $ErrorActionPreference='Stop'
+        try {
+            $events = Get-WinEvent -FilterHashtable @{LogName='Application';Id=1000;
+                StartTime=[DateTime]::Parse($env:AIPF_START);EndTime=[DateTime]::Parse($env:AIPF_END)}
+        } catch {
+            if ($_.FullyQualifiedErrorId -notlike 'NoMatchingEventsFound,*') {throw}
+            $events = @()
+        }
         foreach ($event in $events) {
             $m = @{}
             ([xml]$event.ToXml()).Event.EventData.Data | ForEach-Object { $m[$_.Name]=$_.InnerText }
@@ -118,6 +194,7 @@ def windows_event(pid, started):
                 break
             }
         }
+        exit 0
     """)
     return json.loads(raw) if raw else dict.fromkeys(
         ["TimeCreated", "ExceptionCode", "ModuleName", "FaultingOffset"])
@@ -148,13 +225,15 @@ def preflight(gui=None):
 
 def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     stderr = Path(p._log.name).parent / f"stderr-{label}.txt"
+    trace = stderr.with_name(f"calls-{label}.tsv")
+    calls = []
     stderr.touch(exist_ok=False)
     read, write = mp.Pipe(duplex=False)
     proc = mp.Process(target=worker, args=(write, fn, db, params, stderr, fast))
     start = datetime.now().astimezone()
     proc.start()
     write.close()
-    emit("start", label=label, worker=proc.pid, stderr=stderr.name)
+    emit("start", label=label, worker=proc.pid, stderr=stderr.name, calls=trace.name)
     phase, last, done = "before", "spawn", False
     killing, elapsed, timeout, pipe_error = None, None, False, None
     begin = None
@@ -167,9 +246,20 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
                 break
             row = read.recv()
             if isinstance(row, tuple):
-                last = row[1]
+                kind, last, at = row
+                if kind == "begin":
+                    calls.append([last, at, None])
+                else:
+                    calls[-1][2] = at
                 continue
             p.save(row)
+            if row["event"] in ("begin", "end", "exception"):
+                at = round(datetime.fromisoformat(row["at"]).timestamp() * 1000)
+                last = row["method"]
+                if row["event"] == "begin":
+                    calls.append([last, at, None])
+                else:
+                    calls[-1][2] = at
             if row["event"] == "begin" and row["method"] == "GetApplicationExt":
                 phase, begin, last = "starting", time.perf_counter(), "GetApplicationExt"
             if row["event"] in ("end", "exception") and row.get("method") == "GetApplicationExt":
@@ -192,13 +282,28 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     check(not proc.is_alive(), "工作进程未退出")
     observed = time.perf_counter() - begin if begin is not None else None
     code = proc.exitcode
+    with trace.open("x", encoding="utf-8", newline="\n") as out:
+        print("id\tmethod\tstart_unix_ms\tend_unix_ms\tend_source", file=out)
+        for i, record in enumerate(calls, 1):
+            interrupted = record[2] is None
+            if interrupted:
+                record[2] = now_ms()
+            print(i, *record, "exit_observed" if interrupted else "worker", sep="\t", file=out)
     evidence = dict(label=label, worker=proc.pid, phase=phase, call_s=elapsed,
                     begin_to_exit_s=observed, exit_code=code, done=done, interrupted=killing is not None,
-                    stderr_bytes=scrub(stderr), workspace_log=logs(db, proc.pid))
+                    stderr_bytes=scrub(stderr), faulthandler_counts=fault_counts(stderr),
+                    calls=len(calls), workspace_log=logs(db, proc.pid, calls, start))
     if code:
-        evidence["windows_event"] = windows_event(proc.pid, start)
+        try:
+            evidence["windows_event"] = windows_event(proc.pid, start)
+        except Exception:
+            emit("exit", **evidence, event_query_failed=True)
+            raise
     emit("exit", **evidence)
-    check(not timeout and not evidence["workspace_log"]["warning_lines"], "调用超时或工作库告警")
+    warnings = evidence["workspace_log"]["warnings"]
+    check(not timeout and not any(w["stop"] for w in warnings), "调用超时或工作库日志达到停止条件")
+    check(not warnings or not code, "工作库告警伴随异常退出")
+    check(all(len(w["calls"]) == 1 for w in warnings), "告警无法唯一对应调用")
     if killing:
         check(code == -15 and pipe_error and phase == "returned", "未确认计划中断")
         return evidence
@@ -230,12 +335,18 @@ def run(file, stage=""):
         path = folder / "workspace" / datetime.now().strftime("%Y%m%d-%H%M%S") / path.name
         path.parent.mkdir(parents=True)
     db = p.ROOT / "workspace" / (base + suffix)
+    check(not db.parent.is_junction() and not db.parent.is_symlink() and db.resolve() == db, "库路径异常")
     db.mkdir(parents=True, exist_ok=False)
+    version = win32api.GetFileVersionInfo(str(p.HOME / "PowerFactory.exe"), "\\")
+    hi, lo = version["FileVersionMS"], version["FileVersionLS"]
+    pf_version = f"{hi >> 16}.{hi & 65535}.{lo >> 16}.{lo & 65535}"
     with path.open("x", encoding="utf-8", newline="\n") as p._log:
         emit("run", experiment=base, command=f"python -I -B experiments/{base}/script.py " + " ".join(sys.argv[1:]),
              workspace=db.name, initially_empty=not any(db.iterdir()), timeout_s=p.LIMIT,
-             python=sys.version.split()[0], pf_version="24.0.2.0")
+             python=sys.version.split()[0], python_bits=64 if sys.maxsize > 2**32 else 32,
+             pf_version=pf_version)
         try:
+            check(pf_version == "24.0.2.0", "安装版本不符")
             yield db
             wait_logs(db)
             p.cleanup(db)

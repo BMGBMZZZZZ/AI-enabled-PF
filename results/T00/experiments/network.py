@@ -1,5 +1,6 @@
 """E-05 最小网络，其他实验仅在自己的空库复用其创建步骤。"""
 import math
+from collections import Counter
 from types import SimpleNamespace
 from session import call, check, emit
 
@@ -68,14 +69,92 @@ def activate(app, project):
     case = call(app, "GetActiveStudyCase")
     if case is None:
         cases = call(project, "GetContents", "*.IntCase", 1)
+        if not cases:
+            cases = [create(call(app, "GetProjectFolder", "study", 1), "IntCase", "AIPF_T00_CASE")]
         check(len(cases) == 1, "未找到唯一算例")
         check(call(cases[0], "Activate") == 0, "算例激活失败")
         case = call(app, "GetActiveStudyCase")
-    grids = call(app, "GetCalcRelevantObjects", "*.ElmNet")
-    emit("context", project=value(project), case=value(case), grids=value(grids),
-         scenario=value(call(app, "GetActiveScenario")))
-    check(case is not None and len(grids) == 1, "活动上下文不唯一")
-    return case, verify(grids[0], "ElmNet", GRID)
+        check(case == cases[0], "算例回读不符")
+    scenario = call(app, "GetActiveScenario")
+    emit("context", project=value(project), case=value(case), case_path=path(project, case),
+         scenario=value(scenario))
+    check(scenario is None and call(case, "GetClassName") == "IntCase", "活动上下文异常")
+    return case
+
+
+def path(project, obj):
+    root = call(project, "GetFullName")
+    full = call(obj, "GetFullName")
+    check(root.rsplit("\\", 1)[-1] == PROJECT + ".IntPrj" and
+          (full == root or full.startswith(root + "\\")), "对象不在本次工程内")
+    return "<REDACTED>\\" + PROJECT + ".IntPrj" + full[len(root):]
+
+
+def check_grids(app, project, case, target, folder, *, empty=True):
+    # 对象句柄与父目录、完整路径交叉核对；不用 PF 本地化的名称或返回顺序选网。
+    all_grids = call(project, "GetContents", "*.ElmNet", 1)
+    in_folder = call(folder, "GetContents", "*.ElmNet", 0)
+    active = call(app, "GetCalcRelevantObjects", "*.ElmNet")
+    summary = call(app, "GetSummaryGrid")
+    counts = [items.count(target) for items in (all_grids, in_folder, active)]
+    target_path = path(project, target)
+    unique = (counts == [1, 1, 1] and call(target, "GetParent") == folder and
+              target_path == path(project, folder) + "\\" + GRID + ".ElmNet" and
+              sum(path(project, g) == target_path for g in all_grids) == 1 and
+              call(app, "GetActiveProject") == project and call(app, "GetActiveStudyCase") == case)
+    emit("grid_identity", target=target_path, matches_project_folder_active=counts,
+         unique=unique, summary_exists=summary is not None)
+    check(unique and summary is not None and summary != target, "无法唯一确认自建电网")
+    check(call(summary, "GetParent") == case and summary in all_grids, "汇总电网归属不符")
+    check(all(g in all_grids for g in active), "活动电网超出工程范围")
+    safe = True
+    for grid in all_grids:
+        parent = call(grid, "GetParent")
+        direct = call(grid, "GetContents")
+        contents = call(grid, "GetContents", "*.*", 1)
+        classes = Counter(call(child, "GetClassName") for child in contents)
+        refs = [child for child in contents if call(child, "GetClassName") == "IntRef"]
+        targets = [bool(call(ref, "HasAttribute", "obj_id")) and get(ref, "obj_id") == target
+                   for ref in refs]
+        relevant = call(grid, "IsCalcRelevant")
+        role = "created" if grid == target else "summary" if grid == summary else "other"
+        emit("grid_inventory", role=role, obj=value(grid), path=path(project, grid),
+             parent=value(parent), parent_path=path(project, parent), direct=len(direct),
+             recursive=len(contents), classes=classes, refs_to_created=targets,
+             calc_relevant=relevant, listed=grid in active)
+        if grid == target:
+            safe &= bool(relevant) and (not empty or not (direct or contents))
+        else:
+            # 仅允许无元件的容器或指向活动电网的引用；未知对象先停止。
+            safe &= (all(child in contents for child in direct) and set(classes) <= {"IntRef"}
+                     and all(targets))
+    check(safe, "电网内含元件、未识别对象或自建网未激活")
+    emit("grid_verified", target=target_path, before_elements=empty)
+
+
+def new_grid(app):
+    user = call(app, "GetCurrentUser")
+    check(not call(user, "GetContents", PROJECT + ".IntPrj", 0), "已有同名工程")
+    # 省略可选电网参数，单独创建并保留 CreateObject 返回的电网对象。
+    project = verify(call(app, "CreateProject", PROJECT), "IntPrj", PROJECT)
+    check(call(project, "GetParent") == user, "工程父级不符")
+    case = activate(app, project)
+    folder = call(app, "GetProjectFolder", "netdat", 1)
+    check(folder is not None and call(folder, "GetProjectFolderType") == "netdat", "网络数据目录不符")
+    before = call(project, "GetContents", "*.ElmNet", 1)
+    grid = create(folder, "ElmNet", GRID)
+    check(grid not in before, "创建电网返回既有对象")
+    active = call(grid, "IsCalcRelevant")
+    rc = None if active else call(grid, "Activate")
+    emit("grid_activation", initially_active=active, rc=rc, readback=call(grid, "IsCalcRelevant"))
+    check(active or rc == 0, "电网激活失败")
+    check_grids(app, project, case, grid, folder)
+    return project, case, grid
+
+
+def grid_only(app, pf):
+    project, case, grid = new_grid(app)
+    delete(app, project)
 
 
 def command(app, case, cls):
@@ -88,16 +167,13 @@ def command(app, case, cls):
 
 
 def skeleton(app):
-    user = call(app, "GetCurrentUser")
-    check(not call(user, "GetContents", PROJECT + ".IntPrj", 0), "已有同名工程")
-    project = verify(call(app, "CreateProject", PROJECT, GRID), "IntPrj", PROJECT)
-    case, grid = activate(app, project)
+    project, case, grid = new_grid(app)
     equip = call(app, "GetProjectFolder", "equip", 1)
     check(equip is not None, "未找到设备类型库")
     return SimpleNamespace(app=app, project=project, case=case, grid=grid,
-                           a=create(grid, "ElmTerm", "A"), b=create(grid, "ElmTerm", "B"),
-                           line=create(grid, "ElmLne", "AB"), typ=create(equip, "TypLne", "AB_type"),
-                           source=create(grid, "ElmXnet", "Source"), load=create(grid, "ElmLod", "Load"),
+                           a=create(grid, "ElmTerm", "AIPF_A"), b=create(grid, "ElmTerm", "AIPF_B"),
+                           line=create(grid, "ElmLne", "AIPF_AB"), typ=create(equip, "TypLne", "AIPF_AB_type"),
+                           source=create(grid, "ElmXnet", "AIPF_Source"), load=create(grid, "ElmLod", "AIPF_Load"),
                            lf=command(app, case, "ComLdf"), sc=command(app, case, "ComShc"))
 
 

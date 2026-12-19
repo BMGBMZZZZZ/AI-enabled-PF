@@ -8,6 +8,9 @@ import network as net
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["inspect"]:
-        with s.run(__file__, "inspect") as db:
-            s.sample(db, "inspect", net.inventory)
+    stages = {"grid": net.grid_only, "fields": net.inventory, "inspect": net.inventory}
+    if len(sys.argv) != 2 or sys.argv[1] not in stages:
+        sys.exit("指定 grid 或 fields")
+    stage = sys.argv[1]
+    with s.run(__file__, stage) as db:
+        s.sample(db, stage, stages[stage])
