@@ -14,3 +14,8 @@ ProcessId=0x9940
 关键词：error|warn|fatal|failed|denied|locked|repair|license|licence|exception|unavailable|corrupt|restriction
 Get-Process -Id 43236 | Select-Object ProcessName,Id,Responding
 PowerFactory 43236 True
+P1：按上述进程号复核 Application 事件 1000。
+TimeCreated=2026-12-19T19:25:26.8324624+08:00
+ExceptionCode=c0000409
+ModuleName=ucrtbase.dll
+FaultingOffset=0000000000011858
