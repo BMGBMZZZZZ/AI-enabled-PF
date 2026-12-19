@@ -5,3 +5,18 @@ F-003,project,单独创建电网后激活并回读,ElmNet,Activate,返回 0；Is
 F-004,project,汇总电网属于活动算例,ElmNet,GetSummaryGrid,父级 IntCase；<REDACTED>\AIPF_T00_MIN.IntPrj\研究工况.IntPrjfolder\研究工况.IntCase\摘要的电网.ElmNet；直接及递归均 1 个 IntRef；无元件,,实测;手册,E-05/output-grid.txt:18；User Manual 12.3,由 Application.GetSummaryGrid 返回对象识别；显示名不参与选择
 F-005,project,汇总电网被列出但自身计算相关标志为否,ElmNet,IsCalcRelevant,汇总对象返回 0；自建网返回 1；GetCalcRelevantObjects 同时列出二者,,实测,E-05/output-grid.txt:16-19,不得用返回总数判定实际电网数
 F-006,project,汇总电网引用自建电网,IntRef,obj_id,回读对象等于创建返回的 ElmNet,,实测,E-05/output-grid.txt:18,引用不作为第二套网络元件
+F-007,element,在电网创建母线,ElmTerm,CreateObject,uknom 为线电压 kV；电网 frnom 为 Hz,6 kV；50 Hz,实测,E-05/output-fields.txt:28-29；output.txt:20-30,两母线均写入 11 kV
+F-008,element,在电网创建外部电网并指定参考节点,ElmXnet,CreateObject,bustp=SL；usetp 为 p.u.；phiini 为 deg；snss 为 MVA；rntxn 为 R/X,PV,实测,E-05/output-fields.txt:32；output.txt:41-46及76,本次按给定电压与相角核实
+F-009,element,在电网创建线路,ElmLne,CreateObject,typ_id 指向 TypLne；dline 单位 km；nlnum 并联数,1 km；1 回,实测,E-05/output-fields.txt:30；output.txt:38-40,线路没有独立复制类型参数
+F-010,element,设备目录中创建线路类型,TypLne,CreateObject,rline 和 xline 为 Ohm/km；cline 为 uF/km；sline 和 InomAir 为 kA,,实测,E-05/output.txt:31-37,额定电流两项均写入 0.32 kA
+F-011,element,在电网创建负荷,ElmLod,CreateObject,plini 为 MW；qlini 为 Mvar,输入方式 DEF,实测,E-05/output-fields.txt:33；output.txt:47-48及78,恒功率工况关闭电压依赖
+F-012,element,元件通过母线下的间隔连接,StaCubic,CreateObject,元件 bus1 或 bus2 引用间隔；obj_id 指回该元件,,实测,E-05/output.txt:49-60,母线由间隔的 GetParent 确定
+F-013,result,母线电压标幺值和相角,ElmTerm,m:u,幅值 p.u.；m:phiu 为 deg；uknom 为 kV,,实测,E-05/output.txt:29-30及76-77,平衡潮流
+F-014,result,有名值电压的测量基准,ElmTerm,m:U,对地电压 kV,,实测,E-05/output.txt:29-30及76-77,本次线电压可由 uknom 乘 m:u 得到
+F-015,result,线路两端有功和无功,ElmLne,m:P:bus1,MW；m:Q:bus1 为 Mvar；另一端使用 bus2,,实测,E-05/output.txt:54-57及78,正方向为从端口流入线路
+F-016,result,线路端电流和负载率,ElmLne,m:I:bus1,kA；另一端 m:I:bus2；c:loading 为 %,,实测,E-05/output.txt:78,本例两端幅值相等
+F-017,result,线路有功损耗,ElmLne,c:Ploss,MW,,实测,E-05/output.txt:78及99,与两端有功代数和互校；本机该线路未发现 c:LossP
+F-018,result,三相短路故障点初始电流和容量,ElmTerm,m:Ikss,kA；m:Skss 为 MVA,,实测,E-05/output.txt:90-93,故障点总量
+F-019,result,三相短路峰值开断稳态和热等效电流,ElmTerm,m:ip,峰值；m:Ib 开断；m:Ik 稳态；m:Ith 热等效；单位均 kA,,实测,E-05/output.txt:92-93,本次为 IEC 60909 三相最大
+F-020,loadflow,本机平衡潮流执行有效,ComLdf,Execute,本次返回 0 且 Application.IsLdfValid 为 1,,实测;手册,E-05/output.txt:74-78；Python Reference IsLdfValid,另核对当次输出窗口
+F-021,shortcircuit,本机短路执行有效,ComShc,Execute,本次返回 0 且 Application.IsShcValid 为 1,,实测;手册,E-05/output.txt:89-93；Python Reference IsShcValid,原生消息和工作库日志分别检查
