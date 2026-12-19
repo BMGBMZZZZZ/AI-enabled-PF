@@ -1,0 +1,180 @@
+{
+  "os": {
+    "windows": "11",
+    "DisplayVersion": "26H2",
+    "CurrentBuildNumber": "26300",
+    "UBR": 10248
+  },
+  "pf": {
+    "exe": "<PF_HOME>/PowerFactory.exe",
+    "machine": "0x8664",
+    "bits": 64,
+    "file_version": "24.0.2.0",
+    "interfaces": [
+      "3.10",
+      "3.11",
+      "3.12",
+      "3.8",
+      "3.9"
+    ],
+    "startup_version_markers": [],
+    "service_pack": "读不到"
+  },
+  "python": {
+    "py_launcher_versions_bits": [
+      "3.14.3 64",
+      "3.12.10 64",
+      "3.10.11 64",
+      "3.7.8 64"
+    ],
+    "selected": "3.12.10",
+    "bits": 64,
+    "venv": true,
+    "reason": "本机已注册且有 PF 接口的最高 64 位 CPython 版本，同时符合 MCP 的最低版本要求"
+  },
+  "sdk": {
+    "name": "mcp",
+    "version": "2.4.0",
+    "requires_python": ">=3.11",
+    "import_ok": true,
+    "environment_packages": {
+      "annotated-types": [
+        "0.8.0",
+        "MIT"
+      ],
+      "anyio": [
+        "4.16.0",
+        "MIT"
+      ],
+      "attrs": [
+        "26.1.0",
+        "MIT"
+      ],
+      "cffi": [
+        "2.1.1",
+        "MIT-0"
+      ],
+      "click": [
+        "8.5.1",
+        "BSD-3-Clause"
+      ],
+      "cryptography": [
+        "51.0.1",
+        "Apache-2.0 OR BSD-3-Clause"
+      ],
+      "h11": [
+        "0.16.0",
+        "MIT"
+      ],
+      "httpcore2": [
+        "2.18.1",
+        "BSD-3-Clause"
+      ],
+      "httpx2": [
+        "2.18.1",
+        "BSD-3-Clause"
+      ],
+      "idna": [
+        "3.22",
+        "BSD-3-Clause"
+      ],
+      "jsonschema": [
+        "4.26.0",
+        "MIT"
+      ],
+      "jsonschema-specifications": [
+        "2025.9.1",
+        "MIT"
+      ],
+      "mcp": [
+        "2.4.0",
+        "MIT"
+      ],
+      "mcp-types": [
+        "2.4.0",
+        "MIT"
+      ],
+      "opentelemetry-api": [
+        "1.46.2",
+        "Apache-2.0"
+      ],
+      "pip": [
+        "25.0.1",
+        "MIT"
+      ],
+      "pycparser": [
+        "3.12",
+        "BSD-3-Clause"
+      ],
+      "pydantic": [
+        "2.14.4",
+        "MIT"
+      ],
+      "pydantic_core": [
+        "2.50.5",
+        "MIT"
+      ],
+      "PyJWT": [
+        "2.15.1",
+        "MIT"
+      ],
+      "python-multipart": [
+        "0.0.37",
+        "Apache-2.0"
+      ],
+      "pywin32": [
+        "312",
+        "PSF"
+      ],
+      "referencing": [
+        "0.37.0",
+        "MIT"
+      ],
+      "rpds-py": [
+        "2026.9.1",
+        "MIT"
+      ],
+      "sse-starlette": [
+        "4.0.1",
+        "BSD-3-Clause"
+      ],
+      "starlette": [
+        "1.11.1",
+        "BSD-3-Clause"
+      ],
+      "truststore": [
+        "0.10.5",
+        "MIT"
+      ],
+      "typing_extensions": [
+        "4.16.0",
+        "PSF-2.0"
+      ],
+      "typing-inspection": [
+        "0.4.5",
+        "MIT"
+      ],
+      "uvicorn": [
+        "0.58.0",
+        "BSD-3-Clause"
+      ]
+    }
+  },
+  "agent": {
+    "version": "opencode v2.6.4",
+    "config_found": [
+      "<WORKSPACE>/opencode.jsonc"
+    ],
+    "stdio_supported": true,
+    "directory_skills_supported": true,
+    "basis": [
+      "https://opencode.ai/docs/mcp-servers#local",
+      "https://opencode.ai/docs/skills#discovery",
+      "https://opencode.ai/docs/config#locations"
+    ]
+  },
+  "license": {
+    "script_start": true,
+    "type": "读不到"
+  }
+}
