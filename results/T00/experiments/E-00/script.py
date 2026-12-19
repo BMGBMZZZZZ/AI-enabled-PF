@@ -61,8 +61,8 @@ def probe(db):
     p.emit("inventory", **data)
     pf = p.load()
     app = p.connect(pf, db)
-    window = p.call(app.GetOutputWindow)
-    messages = p.call(window.GetContent)
+    window = p.call(app, "GetOutputWindow")
+    messages = p.call(window, "GetContent")
     # 仅取产品标识和版本，不输出窗口中的账号、路径或许可细节。
     markers = [m.group() for line in messages for m in
                re.finditer(r"(?i)PowerFactory\s+2024(?:\s+SP\s*\d+)?|\b24\.0\.\d+(?:\.\d+)?\b", line)]

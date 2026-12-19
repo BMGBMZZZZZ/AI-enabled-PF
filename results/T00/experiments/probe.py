@@ -47,6 +47,21 @@ def memory():
     return win32process.GetProcessMemoryInfo(win32api.GetCurrentProcess())["WorkingSetSize"]
 
 
+def modules():
+    handle = win32api.GetCurrentProcess()
+    files = (Path(win32process.GetModuleFileNameEx(handle, mod))
+             for mod in win32process.EnumProcessModules(handle))
+    return sorted(f.name for f in files if f.is_relative_to(HOME)
+                  and (f.name.lower().startswith("dig") or f.name == "powerfactory.pyd"))
+
+
+def other_workers():
+    return json.loads(powershell("""$ErrorActionPreference='Stop'
+        @((Get-Process -Name python,pythonw -ErrorAction SilentlyContinue) |
+        Where-Object { $_.Modules.ModuleName -contains 'powerfactory.pyd' }).Count |
+        ConvertTo-Json"""))
+
+
 def emit(event, **fields):
     row = dict(at=datetime.now().astimezone().isoformat(timespec="milliseconds"),
                pid=os.getpid(), event=event, **fields)
@@ -87,9 +102,9 @@ def timing(method):
         emit("end", method=method, seconds=time.perf_counter() - start)
 
 
-def call(method, *args):
-    with timing(getattr(method, "__name__", type(method).__name__)):
-        return method(*args)
+def call(obj, name, *args):
+    with timing(name):
+        return getattr(obj, name)(*args)
 
 
 def check(ok, message):
@@ -119,13 +134,13 @@ def connect(pf, db, mode="normal"):
         app = pf.GetApplicationExt(None, None, args)
     check(app is not None, "PF 未返回应用对象")
     rss = memory()
-    actual = Path(call(app.GetWorkspaceDirectory)).resolve()
-    installation = Path(call(app.GetInstallationDirectory)).resolve()
+    actual = Path(call(app, "GetWorkspaceDirectory")).resolve()
+    installation = Path(call(app, "GetInstallationDirectory")).resolve()
     emit("location", workspace_matches=actual == db, installation_matches=installation == HOME,
          working_set_bytes=rss)
     check(actual == db and installation == HOME, "工作库或安装路径与指定位置不一致")
-    check(call(app.GetActiveProject) is None, "启动时有活动工程，立即停止")
-    emit("connected", active_project=None, engines=engines())
+    check(call(app, "GetActiveProject") is None, "启动时有活动工程，立即停止")
+    emit("connected", active_project=None, engines=engines(), process_modules=modules())
     return app
 
 
@@ -142,7 +157,9 @@ def _child(pipe, fn, db, params):
 
 def sample(fn, db, *params, gui=None):
     before = engines()
-    emit("preflight", sample=fn.__name__, params=params, engines=before)
+    count = other_workers()
+    emit("preflight", sample=fn.__name__, params=params, engines=before, python_engines=count)
+    check(count == 0, "检测到其他 Python 引擎")
     check(before == ([] if gui is None else [gui]), "PF 进程与预期不符")
     read, write = mp.Pipe(duplex=False)
     proc = mp.Process(target=_child, args=(write, fn, db, params))
@@ -175,8 +192,9 @@ def sample(fn, db, *params, gui=None):
             proc.join(10)
             completed = False
     after = engines()
-    emit("exit", worker=proc.pid, exit_code=proc.exitcode, engines=after)
-    check(after == before, "引擎未释放或界面已变化")
+    remaining = other_workers()
+    emit("exit", worker=proc.pid, exit_code=proc.exitcode, engines=after, python_engines=remaining)
+    check(after == before and remaining == 0, "引擎未释放或界面已变化")
     check(completed and proc.exitcode == 0, "样本未完成，停止")
 
 
