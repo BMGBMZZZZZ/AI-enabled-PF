@@ -1,0 +1,7 @@
+﻿fact_id,topic,subject,pf_class,pf_name,values,pf_default,evidence,evidence_ref,note
+F-001,project,建工程时省略电网参数再单独建网,Application,CreateProject,返回 IntPrj；用 GetActiveProject 核对,,实测;手册,E-05/output-grid.txt:12-16；Python Reference Application.CreateProject,工程名 AIPF_T00_MIN；省略电网参数与传空字符串不同
+F-002,project,自建电网在网络数据目录下唯一,ElmNet,CreateObject,父级 IntPrjfolder；<REDACTED>\AIPF_T00_MIN.IntPrj\电网模型.IntPrjfolder\电网数据.IntPrjfolder\AIPF_T00_GRID.ElmNet；建元件前直接和递归内容均为 0,,实测,E-05/output-grid.txt:14-19,在 GetProjectFolder(netdat) 返回对象上创建；按返回对象与三份清单交叉核对
+F-003,project,单独创建电网后激活并回读,ElmNet,Activate,返回 0；IsCalcRelevant 从 0 变为 1,,实测,E-05/output-grid.txt:15-17,已核实活动算例
+F-004,project,汇总电网属于活动算例,ElmNet,GetSummaryGrid,父级 IntCase；<REDACTED>\AIPF_T00_MIN.IntPrj\研究工况.IntPrjfolder\研究工况.IntCase\摘要的电网.ElmNet；直接及递归均 1 个 IntRef；无元件,,实测;手册,E-05/output-grid.txt:18；User Manual 12.3,由 Application.GetSummaryGrid 返回对象识别；显示名不参与选择
+F-005,project,汇总电网被列出但自身计算相关标志为否,ElmNet,IsCalcRelevant,汇总对象返回 0；自建网返回 1；GetCalcRelevantObjects 同时列出二者,,实测,E-05/output-grid.txt:16-19,不得用返回总数判定实际电网数
+F-006,project,汇总电网引用自建电网,IntRef,obj_id,回读对象等于创建返回的 ElmNet,,实测,E-05/output-grid.txt:18,引用不作为第二套网络元件
