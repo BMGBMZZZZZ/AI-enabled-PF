@@ -282,3 +282,35 @@
 {"at": "2026-12-19T19:18:49.304+08:00", "pid": 10960, "event": "done"}
 {"at": "2026-12-19T19:18:51.711+08:00", "pid": 42876, "event": "exit", "worker": 10960, "exit_code": 0, "engines": [], "python_engines": 0}
 {"at": "2026-12-19T19:18:51.711+08:00", "pid": 42876, "event": "phase_complete", "phase": "closed"}
+{"at": "2026-12-19T19:24:39.020+08:00", "pid": 4180, "event": "run", "phase": "open", "timeout_s": 120, "database": "workspace/E-02", "command": "python -I -B experiments/E-02/script.py open"}
+{"at": "2026-12-19T19:24:41.394+08:00", "pid": 4180, "event": "gui_verified", "ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true}
+{"at": "2026-12-19T19:24:43.312+08:00", "pid": 4180, "event": "preflight", "sample": "create", "params": ["AIPF_T00_open_normal_1", "normal", true], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:24:43.505+08:00", "pid": 43604, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:24:43.514+08:00", "pid": 43604, "event": "end", "method": "import powerfactory", "seconds": 0.007404200001474237}
+{"at": "2026-12-19T19:24:43.514+08:00", "pid": 43604, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:24:43.514+08:00", "pid": 43604, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:24:43.514+08:00", "pid": 43604, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:24:50.888+08:00", "pid": 43604, "event": "exception", "method": "GetApplicationExt", "seconds": 7.37368509999942, "exception": "ExitError", "code": 4002, "message": "Exit with error code 4002"}
+{"at": "2026-12-19T19:24:50.888+08:00", "pid": 43604, "event": "occupied", "name": "AIPF_T00_open_normal_1", "mode": "normal", "exception": "ExitError", "code": 4002, "message": "Exit with error code 4002"}
+{"at": "2026-12-19T19:24:50.888+08:00", "pid": 43604, "event": "done"}
+{"at": "2026-12-19T19:24:53.570+08:00", "pid": 4180, "event": "exit", "worker": 43604, "exit_code": 0, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:24:55.971+08:00", "pid": 4180, "event": "gui_verified", "ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true}
+{"at": "2026-12-19T19:24:57.934+08:00", "pid": 4180, "event": "preflight", "sample": "create", "params": ["AIPF_T00_open_normal_2", "normal", true], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:24:58.120+08:00", "pid": 2016, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:24:58.127+08:00", "pid": 2016, "event": "end", "method": "import powerfactory", "seconds": 0.006760799999028677}
+{"at": "2026-12-19T19:24:58.128+08:00", "pid": 2016, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:24:58.128+08:00", "pid": 2016, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:24:58.128+08:00", "pid": 2016, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:25:05.541+08:00", "pid": 2016, "event": "exception", "method": "GetApplicationExt", "seconds": 7.412769700000354, "exception": "ExitError", "code": 4002, "message": "Exit with error code 4002"}
+{"at": "2026-12-19T19:25:05.542+08:00", "pid": 2016, "event": "occupied", "name": "AIPF_T00_open_normal_2", "mode": "normal", "exception": "ExitError", "code": 4002, "message": "Exit with error code 4002"}
+{"at": "2026-12-19T19:25:05.542+08:00", "pid": 2016, "event": "done"}
+{"at": "2026-12-19T19:25:08.251+08:00", "pid": 4180, "event": "exit", "worker": 2016, "exit_code": 0, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:25:10.626+08:00", "pid": 4180, "event": "gui_verified", "ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true}
+{"at": "2026-12-19T19:25:12.591+08:00", "pid": 4180, "event": "preflight", "sample": "create", "params": ["AIPF_T00_open_memory_1", "memory", true], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:25:12.776+08:00", "pid": 39232, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:25:12.784+08:00", "pid": 39232, "event": "end", "method": "import powerfactory", "seconds": 0.007530400001996895}
+{"at": "2026-12-19T19:25:12.786+08:00", "pid": 39232, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:25:12.786+08:00", "pid": 39232, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\" /inMemory /instance AIPF_T00"]}
+{"at": "2026-12-19T19:25:12.786+08:00", "pid": 39232, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:25:39.900+08:00", "pid": 4180, "event": "exit", "worker": 39232, "exit_code": 3221226505, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:25:39.901+08:00", "pid": 4180, "event": "halt", "exception": "RuntimeError", "code": null, "message": "样本未完成，停止"}
