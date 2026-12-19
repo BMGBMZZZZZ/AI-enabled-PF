@@ -1,5 +1,6 @@
 """在外部启动调用尚未返回时终止本实验工作进程；再连接同一个隔离库。"""
 from pathlib import Path
+import json
 import re
 import sys
 from time import perf_counter
@@ -60,11 +61,12 @@ def interrupt(db, trial):
         elapsed = perf_counter() - sent
         p.check(not proc.is_alive(), "终止后进程未退出")
         eof = False
-        if read.poll(max(0, p.LIMIT - elapsed)):
-            try:
+        try:
+            if read.poll(max(0, p.LIMIT - elapsed)):
                 p.save(read.recv())
-            except EOFError:
-                eof = True
+        except (EOFError, BrokenPipeError) as exc:
+            p.emit("disconnected", trial=trial, observed_s=perf_counter() - sent, **p.error(exc))
+            eof = True
         p.emit("terminated", trial=trial, worker=proc.pid, exit_code=proc.exitcode,
                exit_s=elapsed, pipe_eof=eof, observed_s=perf_counter() - sent)
         p.check(eof and proc.exitcode != 0, "未确认通信中断或异常退出")
@@ -80,7 +82,32 @@ def interrupt(db, trial):
     p.check(not remaining and not workers, "工作进程未完全释放")
 
 
-if __name__ == "__main__":
+def finish_first():
+    # 首次运行的 Windows 管道在 poll 处直接抛出 109。保留该观测，只续做重连和下一轮。
+    log = Path(__file__).with_name("output.txt")
+    db = p.ROOT / "workspace/E-04"
+    rows = [json.loads(s) for s in log.read_text(encoding="utf-8").splitlines()]
+    target, result = rows[-2:]
+    p.check(target["event"] == "target" and target["call_pending"] and target["pf_in_worker"]
+            and result.get("exception") == "BrokenPipeError" and "109" in result["message"]
+            and sum(r["event"] == "target" for r in rows) == 1, "原始记录不匹配")
+    p.check(db.is_dir() and not db.is_junction() and not db.is_symlink(), "实验库不可用")
+    with log.open("a", encoding="utf-8", newline="\n") as p._log:
+        p.emit("resume", command="python -I -B experiments/E-04/script.py finish-first",
+               prior_worker=target["worker"])
+        try:
+            p.sample(connect_check, db, 1)
+            interrupt(db, 2)
+            p.sample(connect_check, db, 2)
+            p.cleanup(db)
+        except Exception as exc:
+            p.emit("halt", **p.error(exc))
+            raise
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["finish-first"]:
+    finish_first()
+elif __name__ == "__main__":
     with p.run(__file__) as workspace:
         p.sample(connect_check, workspace, 0)
         for trial in (1, 2):
