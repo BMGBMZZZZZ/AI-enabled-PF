@@ -2,7 +2,6 @@
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 from datetime import datetime
 
@@ -91,9 +90,7 @@ def gui_check(db):
 def operate(db, phase, resume=False):
     if phase == "verify":
         p.sample(verify, db, *[f"AIPF_T00_open_{m}_{i}" for m in ("normal", "memory") for i in (1, 2)])
-        p.check(not p.engines(), "清理前界面未关闭")
-        shutil.rmtree(db)
-        p.emit("cleanup", removed=not db.exists())
+        p.cleanup(db)
         return
     gui = gui_check(db) if phase == "open" else None
     if resume:

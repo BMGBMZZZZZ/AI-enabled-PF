@@ -47,12 +47,31 @@ def memory():
     return win32process.GetProcessMemoryInfo(win32api.GetCurrentProcess())["WorkingSetSize"]
 
 
-def modules():
-    handle = win32api.GetCurrentProcess()
+def modules(handle=None):
+    if handle is None:
+        handle = win32api.GetCurrentProcess()
     files = (Path(win32process.GetModuleFileNameEx(handle, mod))
              for mod in win32process.EnumProcessModules(handle))
     return sorted(f.name for f in files if f.is_relative_to(HOME)
                   and (f.name.lower().startswith("dig") or f.name == "powerfactory.pyd"))
+
+
+def cleanup(db):
+    check(not engines() and not other_workers(), "清理前仍有 PF 进程")
+    check(db.parent == ROOT / "workspace" and not db.is_junction() and not db.is_symlink(),
+          "清理范围不正确")
+    # 两个实验中 Windows 在进程退出后仍短暂占用日志。只等待共享冲突，不调整任何权限。
+    for attempt in range(2):
+        try:
+            shutil.rmtree(db)
+            emit("cleanup", removed=not db.exists())
+            return
+        except PermissionError as exc:
+            if exc.winerror != 32 or attempt:
+                raise
+            emit("sharing_violation", winerror=exc.winerror, wait_s=15)
+            time.sleep(15)
+            check(not engines() and not other_workers(), "等待日志释放期间出现 PF 进程")
 
 
 def other_workers():
@@ -217,6 +236,4 @@ def run(script):
             emit("halt", **error(exc))
             raise
         else:
-            check(not engines(), "清理前仍有 PF 进程")
-            shutil.rmtree(db)
-            emit("cleanup", removed=not db.exists())
+            cleanup(db)
