@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from datetime import datetime
 import faulthandler
 import gc
+import hashlib
 import json
 import multiprocessing as mp
 import msvcrt
@@ -118,8 +119,12 @@ def classify(line, pid):
     if level in {"INFO", "TRACE", "DEBUG"}:
         return stamp, level, None, False
     body = match[4]
+    site = re.search(rb"([^\\/\s]+\.(?:cpp|h|hpp|cxx)\(\d+\)):", body)
+    component = body.split(maxsplit=1)[0] if body else b""
+    location = component + b":" + (site[1] if site else b"")
     source = ("图层辅助模块长度断言" if b"LayerHelper.cpp" in body and b"desc.Length()" in body
-              else "内部断言" if b"DigAssert" in body else "其他原生模块")
+              else ("内部断言" if b"DigAssert" in component else "原生模块") +
+              "-" + hashlib.sha256(location).hexdigest()[:12])
     risk = any(RISK.search(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030"))
     return stamp, level, source, risk or level not in {"WARN", "WARNING"}
 
