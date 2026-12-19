@@ -88,7 +88,7 @@ def gui_check(db):
     return gui
 
 
-def operate(db, phase):
+def operate(db, phase, resume=False):
     if phase == "verify":
         p.sample(verify, db, *[f"AIPF_T00_open_{m}_{i}" for m in ("normal", "memory") for i in (1, 2)])
         p.check(not p.engines(), "清理前界面未关闭")
@@ -96,6 +96,23 @@ def operate(db, phase):
         p.emit("cleanup", removed=not db.exists())
         return
     gui = gui_check(db) if phase == "open" else None
+    if resume:
+        # 只接受原计划前两次明确拒绝、第三次已退出且没有返回应用对象的中断点。
+        rows = [json.loads(s) for s in Path(p._log.name).read_text(encoding="utf-8").splitlines()]
+        prior = [r for r in rows if r["event"] == "preflight" and r["sample"] == "create"
+                 and r["params"][-1] is True]
+        p.check([r["params"][0] for r in prior] == ["AIPF_T00_open_normal_1", "AIPF_T00_open_normal_2",
+                                                  "AIPF_T00_open_memory_1"], "中断位置不匹配")
+        p.check(all(r["engines"] == [gui] for r in prior), "界面已改变")
+        p.check([r["code"] for r in rows if r["event"] == "occupied"] == [4002, 4002],
+                "常规组原始结果不符")
+        last = [r for r in rows if r["event"] == "exit"][-1]
+        p.check(last["exit_code"] == 0xC0000409 and not any(
+            r["pid"] == last["worker"] and r["event"] == "connected" for r in rows), "退出状态不符")
+        p.emit("resume", retained_failed_worker=last["worker"])
+        p.sample(create, db, "AIPF_T00_open_memory_2", "memory", True, gui=gui)
+        p.check(gui_check(db) == gui, "实验界面已变化")
+        return
     for mode in ("normal", "memory"):
         for i in (1, 2):
             name = f"AIPF_T00_{phase}_{mode}_{i}"
@@ -107,6 +124,9 @@ def operate(db, phase):
 
 
 def main(phase):
+    resume = phase == "resume"
+    if resume:
+        phase = "open"
     db = p.ROOT / "workspace" / "E-02"
     folder = Path(__file__).resolve().parent
     marker = db.with_suffix(".json")
@@ -124,9 +144,9 @@ def main(phase):
                 and log.is_file() and db.is_dir() and not db.is_junction(), "阶段或工作库不符")
     with log.open("x" if phase == "closed" else "a", encoding="utf-8", newline="\n") as p._log:
         p.emit("run", phase=phase, timeout_s=p.LIMIT, database="workspace/E-02",
-               command=f"python -I -B experiments/E-02/script.py {phase}")
+               command=f"python -I -B experiments/E-02/script.py {sys.argv[1]}")
         try:
-            operate(db, phase)
+            operate(db, phase, resume)
         except Exception as exc:
             p.emit("halt", **p.error(exc))
             raise
@@ -139,5 +159,5 @@ def main(phase):
 
 
 if __name__ == "__main__":
-    p.check(sys.argv[1:] in (["closed"], ["open"], ["verify"]), "参数：closed / open / verify")
+    p.check(sys.argv[1:] in (["closed"], ["open"], ["verify"], ["resume"]), "参数：closed / open / verify / resume")
     main(sys.argv[1])

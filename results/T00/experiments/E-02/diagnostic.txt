@@ -1,0 +1,16 @@
+本次只读检查摘录。事件时间范围 2026-12-19 19:25:11–19:25:45（本机时间）。
+Get-WinEvent -FilterHashtable @{LogName='Application';StartTime=[datetime]'2026-12-19T19:25:11';EndTime=[datetime]'2026-12-19T19:25:45';Id=1000,1001,1002}
+只摘录匹配工作进程的公开字段：
+EventName=BEX64
+AppName=python.exe
+AppVersion=3.12.10150.1013
+ModuleName=ucrtbase.dll
+ModuleVersion=10.0.26100.10248
+ExceptionCode=c0000409
+FaultingOffset=0000000000011858
+ProcessId=0x9940
+实验库 *.log 含 39232: 的文件按（行数、INFO 行数、告警关键词命中）统计：
+[(9, 9, [])]
+关键词：error|warn|fatal|failed|denied|locked|repair|license|licence|exception|unavailable|corrupt|restriction
+Get-Process -Id 43236 | Select-Object ProcessName,Id,Responding
+PowerFactory 43236 True
