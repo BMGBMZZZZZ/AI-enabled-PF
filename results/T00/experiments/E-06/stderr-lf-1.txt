@@ -1,0 +1,28 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000ab54 (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000ab54 (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "<WORKSPACE>\experiments\session.py", line 78, in worker
+    fn(app, pf, *params)
+  File "<WORKSPACE>\experiments\E-06\script.py", line 41, in lf_options
+    net.solve(m, pf, "lf", label)
+  File "<WORKSPACE>\experiments\network.py", line 277, in solve
+    check(rc == 0 and valid and not errors and not warnings, "求解状态或原生消息需审查")
+  File "<WORKSPACE>\experiments\probe.py", line 131, in check
+    raise RuntimeError(message)
+RuntimeError: 求解状态或原生消息需审查
