@@ -314,3 +314,53 @@
 {"at": "2026-12-19T19:25:12.786+08:00", "pid": 39232, "event": "begin", "method": "GetApplicationExt"}
 {"at": "2026-12-19T19:25:39.900+08:00", "pid": 4180, "event": "exit", "worker": 39232, "exit_code": 3221226505, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
 {"at": "2026-12-19T19:25:39.901+08:00", "pid": 4180, "event": "halt", "exception": "RuntimeError", "code": null, "message": "样本未完成，停止"}
+{"at": "2026-12-19T19:27:52.168+08:00", "pid": 42480, "event": "run", "phase": "open", "timeout_s": 120, "database": "workspace/E-02", "command": "python -I -B experiments/E-02/script.py resume"}
+{"at": "2026-12-19T19:27:54.555+08:00", "pid": 42480, "event": "gui_verified", "ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true}
+{"at": "2026-12-19T19:27:54.559+08:00", "pid": 42480, "event": "resume", "retained_failed_worker": 39232}
+{"at": "2026-12-19T19:27:56.454+08:00", "pid": 42480, "event": "preflight", "sample": "create", "params": ["AIPF_T00_open_memory_2", "memory", true], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:27:56.639+08:00", "pid": 34768, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:27:56.646+08:00", "pid": 34768, "event": "end", "method": "import powerfactory", "seconds": 0.007078200000250945}
+{"at": "2026-12-19T19:27:56.649+08:00", "pid": 34768, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:27:56.649+08:00", "pid": 34768, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\" /inMemory /instance AIPF_T00"]}
+{"at": "2026-12-19T19:27:56.649+08:00", "pid": 34768, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:28:08.197+08:00", "pid": 34768, "event": "end", "method": "GetApplicationExt", "seconds": 11.548717800000304}
+{"at": "2026-12-19T19:28:08.199+08:00", "pid": 34768, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:28:08.370+08:00", "pid": 34768, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.17119299999831128}
+{"at": "2026-12-19T19:28:08.371+08:00", "pid": 34768, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:28:08.371+08:00", "pid": 34768, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.0002563999987614807}
+{"at": "2026-12-19T19:28:08.373+08:00", "pid": 34768, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 991928320}
+{"at": "2026-12-19T19:28:08.373+08:00", "pid": 34768, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:28:08.373+08:00", "pid": 34768, "event": "end", "method": "GetActiveProject", "seconds": 0.0003372999999555759}
+{"at": "2026-12-19T19:28:09.663+08:00", "pid": 34768, "event": "connected", "active_project": null, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:28:09.664+08:00", "pid": 34768, "event": "begin", "method": "GetCurrentUser"}
+{"at": "2026-12-19T19:28:09.664+08:00", "pid": 34768, "event": "end", "method": "GetCurrentUser", "seconds": 0.00020600000061676838}
+{"at": "2026-12-19T19:28:09.664+08:00", "pid": 34768, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:28:09.665+08:00", "pid": 34768, "event": "end", "method": "GetContents", "seconds": 0.0009042999990924727}
+{"at": "2026-12-19T19:28:09.665+08:00", "pid": 34768, "event": "begin", "method": "CreateObject"}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "end", "method": "CreateObject", "seconds": 0.0009884999999485444}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "end", "method": "GetContents", "seconds": 0.00025180000011459924}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "begin", "method": "GetClassName"}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "end", "method": "GetClassName", "seconds": 0.00018760000239126384}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "begin", "method": "GetFullName"}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "end", "method": "GetFullName", "seconds": 4.73000000056345e-05}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "project", "requested": "AIPF_T00_open_memory_2", "readback": "AIPF_T00_open_memory_2", "class_verified": "IntPrj"}
+{"at": "2026-12-19T19:28:09.666+08:00", "pid": 34768, "event": "begin", "method": "Activate"}
+{"at": "2026-12-19T19:28:09.718+08:00", "pid": 34768, "event": "end", "method": "Activate", "seconds": 0.0517165000019304}
+{"at": "2026-12-19T19:28:09.718+08:00", "pid": 34768, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:28:09.718+08:00", "pid": 34768, "event": "end", "method": "GetActiveProject", "seconds": 0.00011529999756021425}
+{"at": "2026-12-19T19:28:09.718+08:00", "pid": 34768, "event": "activated", "name": "AIPF_T00_open_memory_2", "rc": 0, "active_matches": true, "working_set_bytes": 999788544}
+{"at": "2026-12-19T19:28:09.718+08:00", "pid": 34768, "event": "begin", "method": "Deactivate"}
+{"at": "2026-12-19T19:28:09.755+08:00", "pid": 34768, "event": "end", "method": "Deactivate", "seconds": 0.036719300002005184}
+{"at": "2026-12-19T19:28:09.755+08:00", "pid": 34768, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:28:09.755+08:00", "pid": 34768, "event": "end", "method": "GetActiveProject", "seconds": 0.00011409999933675863}
+{"at": "2026-12-19T19:28:09.755+08:00", "pid": 34768, "event": "deactivated", "name": "AIPF_T00_open_memory_2", "rc": 0, "inactive": true}
+{"at": "2026-12-19T19:28:09.755+08:00", "pid": 34768, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:28:10.866+08:00", "pid": 34768, "event": "end", "method": "release", "seconds": 1.1102928000000247}
+{"at": "2026-12-19T19:28:10.866+08:00", "pid": 34768, "event": "done"}
+{"at": "2026-12-19T19:28:13.625+08:00", "pid": 42480, "event": "exit", "worker": 34768, "exit_code": 0, "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:28:16.117+08:00", "pid": 42480, "event": "gui_verified", "ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true}
+{"at": "2026-12-19T19:28:16.118+08:00", "pid": 42480, "event": "phase_complete", "phase": "open"}
+{"at": "2026-12-19T19:29:29.567+08:00", "pid": 43544, "event": "run", "phase": "verify", "timeout_s": 120, "database": "workspace/E-02", "command": "python -I -B experiments/E-02/script.py verify"}
+{"at": "2026-12-19T19:29:31.442+08:00", "pid": 43544, "event": "preflight", "sample": "verify", "params": ["AIPF_T00_open_normal_1", "AIPF_T00_open_normal_2", "AIPF_T00_open_memory_1", "AIPF_T00_open_memory_2"], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
+{"at": "2026-12-19T19:29:31.442+08:00", "pid": 43544, "event": "halt", "exception": "RuntimeError", "code": null, "message": "PF 进程与预期不符"}
