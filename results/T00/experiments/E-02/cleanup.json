@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-19T19:33:14.213655+08:00",
+  "event": "cleanup_after_exit",
+  "prior_winerror": 32,
+  "exclusive_read": true,
+  "removed": true,
+  "marker_removed": true
+}

@@ -364,3 +364,38 @@
 {"at": "2026-12-19T19:29:29.567+08:00", "pid": 43544, "event": "run", "phase": "verify", "timeout_s": 120, "database": "workspace/E-02", "command": "python -I -B experiments/E-02/script.py verify"}
 {"at": "2026-12-19T19:29:31.442+08:00", "pid": 43544, "event": "preflight", "sample": "verify", "params": ["AIPF_T00_open_normal_1", "AIPF_T00_open_normal_2", "AIPF_T00_open_memory_1", "AIPF_T00_open_memory_2"], "engines": [{"ProcessId": 43236, "ParentProcessId": 40900, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "python_engines": 0}
 {"at": "2026-12-19T19:29:31.442+08:00", "pid": 43544, "event": "halt", "exception": "RuntimeError", "code": null, "message": "PF 进程与预期不符"}
+{"at": "2026-12-19T19:32:21.351+08:00", "pid": 37608, "event": "run", "phase": "verify", "timeout_s": 120, "database": "workspace/E-02", "command": "python -I -B experiments/E-02/script.py verify"}
+{"at": "2026-12-19T19:32:24.211+08:00", "pid": 37608, "event": "preflight", "sample": "verify", "params": ["AIPF_T00_open_normal_1", "AIPF_T00_open_normal_2", "AIPF_T00_open_memory_1", "AIPF_T00_open_memory_2"], "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:32:24.413+08:00", "pid": 42476, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-19T19:32:24.420+08:00", "pid": 42476, "event": "end", "method": "import powerfactory", "seconds": 0.006891600001836196}
+{"at": "2026-12-19T19:32:24.421+08:00", "pid": 42476, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-19T19:32:24.421+08:00", "pid": 42476, "event": "launch", "method": "GetApplicationExt", "args": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-19T19:32:24.421+08:00", "pid": 42476, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-19T19:32:41.231+08:00", "pid": 42476, "event": "end", "method": "GetApplicationExt", "seconds": 16.807737799997994}
+{"at": "2026-12-19T19:32:41.231+08:00", "pid": 42476, "event": "begin", "method": "GetWorkspaceDirectory"}
+{"at": "2026-12-19T19:32:41.406+08:00", "pid": 42476, "event": "end", "method": "GetWorkspaceDirectory", "seconds": 0.17571789999783505}
+{"at": "2026-12-19T19:32:41.407+08:00", "pid": 42476, "event": "begin", "method": "GetInstallationDirectory"}
+{"at": "2026-12-19T19:32:41.408+08:00", "pid": 42476, "event": "end", "method": "GetInstallationDirectory", "seconds": 0.00023700000019744039}
+{"at": "2026-12-19T19:32:41.409+08:00", "pid": 42476, "event": "location", "workspace_matches": true, "installation_matches": true, "working_set_bytes": 258748416}
+{"at": "2026-12-19T19:32:41.409+08:00", "pid": 42476, "event": "begin", "method": "GetActiveProject"}
+{"at": "2026-12-19T19:32:41.409+08:00", "pid": 42476, "event": "end", "method": "GetActiveProject", "seconds": 8.580000212532468e-05}
+{"at": "2026-12-19T19:32:42.500+08:00", "pid": 42476, "event": "connected", "active_project": null, "engines": [], "process_modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-19T19:32:42.500+08:00", "pid": 42476, "event": "begin", "method": "GetCurrentUser"}
+{"at": "2026-12-19T19:32:42.500+08:00", "pid": 42476, "event": "end", "method": "GetCurrentUser", "seconds": 0.00020059999951627105}
+{"at": "2026-12-19T19:32:42.500+08:00", "pid": 42476, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "end", "method": "GetContents", "seconds": 0.0011627999992924742}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "persistence", "name": "AIPF_T00_open_normal_1", "present": false}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "end", "method": "GetContents", "seconds": 8.090000119409524e-05}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "persistence", "name": "AIPF_T00_open_normal_2", "present": false}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "end", "method": "GetContents", "seconds": 9.439999848837033e-05}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "persistence", "name": "AIPF_T00_open_memory_1", "present": false}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "begin", "method": "GetContents"}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "end", "method": "GetContents", "seconds": 5.370000144466758e-05}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "persistence", "name": "AIPF_T00_open_memory_2", "present": false}
+{"at": "2026-12-19T19:32:42.502+08:00", "pid": 42476, "event": "begin", "method": "release"}
+{"at": "2026-12-19T19:32:42.646+08:00", "pid": 42476, "event": "end", "method": "release", "seconds": 0.14455570000063744}
+{"at": "2026-12-19T19:32:42.646+08:00", "pid": 42476, "event": "done"}
+{"at": "2026-12-19T19:32:45.063+08:00", "pid": 37608, "event": "exit", "worker": 42476, "exit_code": 0, "engines": [], "python_engines": 0}
+{"at": "2026-12-19T19:32:46.206+08:00", "pid": 37608, "event": "halt", "exception": "PermissionError", "code": null, "message": "<REDACTED>"}
