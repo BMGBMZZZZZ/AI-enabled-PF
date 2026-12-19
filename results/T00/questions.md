@@ -40,3 +40,7 @@
 剩余一次内存副本连接成功，项目负责人反馈该次界面正常、已退出。但 `experiments/E-02/output.txt` 第 364–366 行显示原实验界面进程 43236 仍可见。复核在外部预检即停止，未启动新引擎，未操作界面或删除实验库。请确认实验窗口及可能的退出提示已正常关闭。
 
 项目负责人随后说明窗口仍是打开时的样子，按 Alt+F4 后确认窗口消失。等待原进程退出后复核正常，未残留实验工程。清理时日志暂被占用（WinError 32）；确认无 PF 会话且可独占读取后仅清理该实验库和阶段标记，见 `experiments/E-02/cleanup.json`。
+
+## 停止点 1 后：验收分支尚未合入主干
+
+在 `task/T00-environment-and-facts`（`16ff002`）执行 `git fetch origin` 和 `git merge origin/main`，Git 返回 `Already up to date.`。`git ls-remote` 核对 `origin/main` 仍为 `3e37143`，其 `tasks/README.md` 仍要求停在停止点 1。`origin/review/T00-review-1`（`d7f17eb`）相对主干新增验收记录并修改看板和任务文件。未将该分支合入任务分支，未开展新实验。请项目负责人确认主干更新安排及阅读依据。
