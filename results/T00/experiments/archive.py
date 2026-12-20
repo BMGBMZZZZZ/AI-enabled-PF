@@ -44,7 +44,21 @@ def trace_check(folder, rows):
             stamp = round(datetime.fromisoformat(w["at"]).timestamp() * 1000)
             actual = [[int(c["id"]), c["method"]] for c in trace
                       if int(c["start_unix_ms"]) <= stamp <= int(c["end_unix_ms"])]
-            assert w["calls"] == actual and len(actual) == 1 and not w["stop"]
+            assert w["calls"] == actual
+            if w.get("expected_rejection"):
+                write = single(rows, "invalid_write_time")
+                ref = trace[w["linked_write"]-1]
+                assert ref["method"] == "SetAttribute" and w["level"] == "ERROR" and not w["stop"]
+                assert int(ref["start_unix_ms"]) == write["start_ms"] and int(ref["end_unix_ms"]) == write["end_ms"]
+                assert write["start_ms"]-1000 <= stamp <= write["end_ms"]+1000
+            elif w["stop"]:
+                # PR #5 之前中止的原样本：只有两个调用之间的 ERROR，保留未归属事实。
+                assert end["exit_code"] != 0 and events(rows, "halt") and w["level"] == "ERROR"
+                assert not actual and any(int(l["end_unix_ms"]) < stamp < int(r["start_unix_ms"])
+                    and (l["method"], r["method"]) == ("SetAttribute", "GetAttribute")
+                    for l, r in zip(trace, trace[1:]))
+            else:
+                assert len(actual) == 1
         if end["exit_code"]:
             assert set(end["windows_event"]) == {"TimeCreated", "ExceptionCode", "ModuleName", "FaultingOffset"}
         else:
@@ -146,6 +160,63 @@ def check_complete(rows):
                 closer_by_bus={k: min(cases, key=lambda m: abs(cases[m]["pf_minus_predicted_ka"][k])) for k in u})
 
 
+def check_method(rows):
+    request, write, readback, window, current, restore, final = [
+        single(rows, key) for key in ("invalid_request", "invalid_write_time", "invalid_readback",
+        "invalid_window", "invalid_results", "invalid_restore", "restoration_check")]
+    assert request["key"] == write["key"] == restore["key"] == "iopt_mde"
+    assert request["before"] == restore["restored"] == 1 and request["requested"] == write["requested"] == 99
+    assert write["start_ms"] <= write["end_ms"] <= readback["start_ms"] <= readback["end_ms"]
+    assert "failure" in readback or readback["readback"] is not None
+    if window["error_count"]:
+        assert write["start_ms"]-1000 <= window["observed_ms"] <= write["end_ms"]+1000
+    baseline, test, recovery = [x for x in events(rows, "solve") if x["kind"] == "sc"]
+    assert baseline["line"] < request["line"] < write["line"] < readback["line"] < test["line"]
+    assert test["line"] < current["line"] < restore["line"] < recovery["line"] < final["line"]
+    assert all(x["valid"] == 1 and x["rc"] == x["error_count"] == 0 for x in events(rows, "solve"))
+    assert {"IEC", "60909", "三相", "最大"} <= set(recovery["markers"])
+    assert current["type_id"] == single(rows, "invalid_after_solve")["type_id"]
+    for start, stop, expected in [(test, current, current["ka"]), (recovery, final, final["current_ka"])]:
+        measured = {}
+        for x in events(rows, "measurement"):
+            if start["line"] < x["line"] < stop["line"]:
+                v = x["fields"]["m:Ikss"]
+                assert v["unit"] == "kA" and math.isfinite(v["value"]) and v["value"] > 0
+                measured[x["obj"][1]] = v["value"]
+        assert measured == expected
+    refs = {"AIPF_A": 26.2432, "AIPF_B": 11.7887}
+    pct = {k: (final["current_ka"][k]-v)/v*100 for k, v in refs.items()}
+    assert final["within_one_pct"] and all(abs(d) <= 1 for d in pct.values())
+    return dict(write_exception=write.get("failure", {}).get("exception"), readback=readback["readback"],
+                current_ka=current["ka"], restored=restore["restored"], restored_ka=final["current_ka"],
+                relative_pct=pct, within_one_pct=final["within_one_pct"])
+
+
+def check_currents(rows):
+    cases = {x["label"]: x for x in events(rows, "fault_results")}
+    assert len(cases) == len(events(rows, "fault_results")) == 16
+    assert all(w["matches"] for w in events(rows, "write"))
+    assert all(s["rc"] == 0 and s["valid"] == 1 and not s["error_count"] for s in events(rows, "solve"))
+    refs = events(rows, "reference")
+    assert len(refs) == 44
+    for i, token in enumerate(("3psc", "spgf", "2psc", "2pgf")):
+        for prefix in ("max", "min", "min20", "min80"):
+            row = cases[prefix+"-"+token]
+            assert row["type_id"] == i
+            if i == 3:
+                assert row["quantity"] == "3I0"
+            for bus, v in row["current_ka"].items():
+                assert 0 < v <= cases["max-"+token]["current_ka"][bus]
+        assert cases["min-"+token]["current_ka"] == cases["min80-"+token]["current_ka"]
+    for x in refs:
+        bus = "AIPF_A" if x["reference_row"].endswith("_a") else "AIPF_B"
+        v = cases[x["label"]]["current_ka"][bus]
+        error = (v-x["reference_ka"])/x["reference_ka"]
+        assert v == x["actual_ka"] and x["relative_pct"] == 100*error and x["analyze"] == (abs(error) >= .01)
+    return dict(cases=len(cases), default_equals_80=True, comparisons=len(refs),
+                differences_at_least_one_pct=[x for x in refs if x["analyze"]])
+
+
 def archive(n, stages):
     folder = root / f"experiments/E-{n:02d}"
     dest = root / f"ft/FT-T00-{n+1:03d}"
@@ -158,9 +229,23 @@ def archive(n, stages):
         record = dict(file=file.name, revision=rev, lines=[len(log)+1, len(log)+len(rows)],
                       sha256_lf=digest(content.encode("utf-8")))
         log.extend(content.splitlines(keepends=True))
-        if suffix == "retire":
+        if suffix in ("retire", "close"):
             record["diagnostic"] = single(rows, "previous_diagnostics")
             assert single(rows, "cleanup")["removed"]
+        elif n == 6 and suffix == "recover":
+            record["diagnostic"] = events(rows, "previous_diagnostics")
+            assert len(events(rows, "cleanup")) == 2 and all(x["removed"] for x in events(rows, "cleanup"))
+        elif n == 6 and suffix in ("lf", "pair", "options", ""):
+            record["halt"] = single(rows, "halt")["line"]
+            if suffix != "pair":
+                record["workers"] = trace_check(folder, rows)
+            else:
+                assert not events(rows, "exit") and events(rows, "done")
+                record["exit_code_missing"] = True
+                repeated = read(folder / "output-repeat.txt")
+                for event, key in (("fault_results", "current_ka"), ("unbalanced_results", "buses"),
+                                   ("line_inputs", "fields"), ("source_inputs", "fields")):
+                    assert [r[key] for r in events(rows, event)] == [r[key] for r in events(repeated, event)]
         elif suffix == "inspect" and n == 5:
             record["halt"] = single(rows, "halt")["line"]
         else:
@@ -170,8 +255,21 @@ def archive(n, stages):
                 record.update(check_e05(rows))
             if n == 6 and suffix == "complete":
                 record["complete"] = check_complete(rows)
-        scripts = [f"{folder.name}/" + ("retire.py" if suffix == "retire" else "script.py"),
+            if n == 6 and suffix == "method":
+                record["method"] = check_method(rows)
+            if n == 6 and suffix == "currents":
+                record["currents"] = check_currents(rows)
+            if n == 6 and suffix == "modes":
+                assert len(events(rows, "trial_result")) == len(events(rows, "solve")) == 19
+                assert all(w["matches"] for w in events(rows, "write"))
+                assert all(s["rc"] == 0 and s["valid"] == 1 and not s["error_count"] for s in events(rows, "solve"))
+        script = suffix if suffix in ("retire", "recover", "close") else "script"
+        scripts = [f"{folder.name}/{script}.py",
                    "probe.py", "session.py", "network.py"]
+        if n == 6 and suffix == "retire":
+            scripts.append("E-06/recover.py")
+        if suffix == "close":
+            scripts.extend(["archive.py", "collect.py"])
         record["source_sha256"] = {k: digest(source(rev, k)) for k in scripts}
         results.append(record)
     (dest / "log.txt").write_text("".join(log), encoding="utf-8", newline="\n")
