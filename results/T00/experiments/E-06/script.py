@@ -144,8 +144,65 @@ def lf_options(app, pf):
     net.delete(app, m.project)
 
 
+# 故障字符串的候选来自安装随附的工作库，编号由本机 Python Reference 的
+# GetFaultType 条目核对。手算表按三相、单相接地、两相、两相接地入地电流排序。
+FAULTS = ("3psc", "spgf", "2psc", "2pgf")
+REF = {
+    "max_a": (26.2432, 26.2432, 22.7273, 26.2432),
+    "max_b": (11.7887, 8.3108, 10.2093, 6.3857),
+    "min_a": (20.9946, 20.9946, 18.1818, 20.9946),
+    "min_b_20": (10.1779, 7.3020, 8.8143, 5.6614),
+    "min_b_80": (9.4470, 6.6032, 8.1814, 5.0455),
+}
+
+
+def compare(label, fault, currents, minimum):
+    for key in (["min_a", "min_b_20", "min_b_80"] if minimum else ["max_a", "max_b"]):
+        ref = REF[key][fault]
+        actual = currents["AIPF_A" if key.endswith("_a") else "AIPF_B"]
+        deviation = (actual - ref) / ref
+        emit("reference", label=label, type_id=fault, reference_row=key, reference_ka=ref,
+             actual_ka=actual, delta_ka=actual-ref, relative_pct=100*deviation,
+             analyze=abs(deviation) >= 0.01)
+
+
+def sc_trial(m, pf, label, fault, buses=None):
+    kind = call(m.sc, "GetFaultType")
+    options = {key: net.get(m.sc, key) for key in (*SC_BASE, "temp", "cfac", "cfac_min", "cfacMax",
+                                                    "cfacMin", "cfac_def", "cfac_use", "iopt_peak_full")}
+    if options["iopt_cur"] == 1:
+        minimum = net.get(m.source, "snssmin")
+        check(minimum == 400.0, "最小短路容量未按要求写入")
+        emit("minimum_source", snssmin_mva=minimum, rx=net.get(m.source, "rntxnmin"))
+    emit("fault", label=label, type_id=kind, options=options,
+         locations=[net.path(m.project, x) for x in (buses or [m.a, m.b])],
+         selection=net.value(net.get(m.sc, "shcobj")))
+    check(kind == fault and options["iopt_shc"] == FAULTS[fault], "故障类型编号或字符串不符")
+    net.solve(m, pf, "sc", label)
+    return fault_results(m, label, kind, buses)
+
+
+def currents(app, pf):
+    m = prepared(app)
+    net.loadflow(m, pf)
+    net.configure(m.sc, **SC_BASE)
+    for series, minimum, user_temp, temp in [
+            ("max", 0, 0, None), ("min", 1, 0, None),
+            ("min20", 1, 1, 20.0), ("min80", 1, 1, 80.0)]:
+        net.configure(m.sc, iopt_cur=minimum, iopt_tdef=user_temp)
+        if temp is not None:
+            net.write(m.sc, "temp", temp)
+        for fault, token in enumerate(FAULTS):
+            label = series + "-" + token
+            net.write(m.sc, "iopt_shc", token)
+            results = sc_trial(m, pf, label, fault)
+            compare(label, fault, results, minimum)
+    net.delete(app, m.project)
+
+
 if __name__ == "__main__":
-    stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options}
+    stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options,
+              "currents": currents}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]
