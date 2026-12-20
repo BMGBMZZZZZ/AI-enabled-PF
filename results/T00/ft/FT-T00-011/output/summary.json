@@ -1,0 +1,319 @@
+[
+  {
+    "file": "output.txt",
+    "revision": "c401f78",
+    "lines": [
+      1,
+      42
+    ],
+    "sha256_lf": "e9b8547912c9d11bd882634e8c3972f8d314c1badea7a4f0559c81a72d2574af",
+    "workers": [
+      {
+        "label": "inventory-1",
+        "worker": 27556,
+        "exit_code": 0,
+        "calls": 221,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "at": "2026-12-20T13:44:15.966+08:00",
+        "pid": 27556,
+        "event": "inventory",
+        "phase": "before",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.5637324999988778,
+        "with_hash_s": 0.5638121999945724,
+        "line": 12
+      },
+      {
+        "at": "2026-12-20T13:44:16.583+08:00",
+        "pid": 27556,
+        "event": "inventory",
+        "phase": "created",
+        "folders_including_user": 22,
+        "count": 1,
+        "sorted_names_sha256": "0d05859424a58325bad946b09c20b47e907ae2c9e67ac429450a20cbea0a2a5f",
+        "listing_s": 0.5665536000014981,
+        "with_hash_s": 0.5794518999900902,
+        "line": 14
+      },
+      {
+        "at": "2026-12-20T13:44:17.248+08:00",
+        "pid": 27556,
+        "event": "inventory",
+        "phase": "deleted",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.583115599991288,
+        "with_hash_s": 0.5831445999938296,
+        "line": 17
+      },
+      {
+        "at": "2026-12-20T13:44:17.834+08:00",
+        "pid": 27556,
+        "event": "inventory",
+        "phase": "after",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.5755612000066321,
+        "with_hash_s": 0.5755902999953832,
+        "line": 20
+      }
+    ],
+    "recycle": [
+      {
+        "at": "2026-12-20T13:44:15.990+08:00",
+        "pid": 27556,
+        "event": "recycle",
+        "phase": "before",
+        "bins": 0,
+        "entries": 0,
+        "target_matches": 0,
+        "line": 13
+      },
+      {
+        "at": "2026-12-20T13:44:17.258+08:00",
+        "pid": 27556,
+        "event": "recycle",
+        "phase": "deleted",
+        "bins": 0,
+        "entries": 0,
+        "target_matches": 0,
+        "line": 18
+      }
+    ],
+    "recheck": [],
+    "halt": [],
+    "source_sha256": {
+      "E-10/script.py": "0849bd072e674acf1259278696253897af9a916d3d068749e896165a21c1af8a",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056"
+    }
+  },
+  {
+    "file": "output-folders.txt",
+    "revision": "23bd88f",
+    "lines": [
+      43,
+      66
+    ],
+    "sha256_lf": "ca5a7364bac647b2c6c3a83e4f97e9c71786c4e6673f75be71673ee8fe5dbb5d",
+    "workers": [
+      {
+        "label": "folders-1",
+        "worker": 47768,
+        "exit_code": 1,
+        "calls": 290,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "at": "2026-12-20T13:46:41.539+08:00",
+        "pid": 47768,
+        "event": "inventory",
+        "phase": "before",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.5598551000002772,
+        "with_hash_s": 0.5599671999952989,
+        "line": 12
+      },
+      {
+        "at": "2026-12-20T13:46:42.679+08:00",
+        "pid": 47768,
+        "event": "inventory",
+        "phase": "created",
+        "folders_including_user": 22,
+        "count": 1,
+        "sorted_names_sha256": "0d05859424a58325bad946b09c20b47e907ae2c9e67ac429450a20cbea0a2a5f",
+        "listing_s": 0.5341218999965349,
+        "with_hash_s": 0.5461619999987306,
+        "line": 14
+      },
+      {
+        "at": "2026-12-20T13:46:43.282+08:00",
+        "pid": 47768,
+        "event": "inventory",
+        "phase": "deleted",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.5230355999956373,
+        "with_hash_s": 0.5230528999964008,
+        "line": 17
+      }
+    ],
+    "recycle": [
+      {
+        "at": "2026-12-20T13:46:42.118+08:00",
+        "pid": 47768,
+        "event": "recycle",
+        "phase": "before",
+        "bins": 0,
+        "entries": 0,
+        "target_matches": 0,
+        "containers": [],
+        "deleted_flags": [],
+        "line": 13
+      },
+      {
+        "at": "2026-12-20T13:46:43.870+08:00",
+        "pid": 47768,
+        "event": "recycle",
+        "phase": "deleted",
+        "bins": 1,
+        "entries": 1,
+        "target_matches": 1,
+        "containers": [
+          {
+            "depth": 1,
+            "cls": "IntFolder",
+            "entries": 1
+          }
+        ],
+        "deleted_flags": [
+          1
+        ],
+        "line": 18
+      },
+      {
+        "at": "2026-12-20T13:46:44.472+08:00",
+        "pid": 47768,
+        "event": "recycle",
+        "phase": "cleared",
+        "bins": 1,
+        "entries": 1,
+        "target_matches": 0,
+        "containers": [
+          {
+            "depth": 3,
+            "cls": "IntFolder",
+            "entries": 1
+          }
+        ],
+        "deleted_flags": [],
+        "line": 19
+      }
+    ],
+    "recheck": [],
+    "halt": [
+      {
+        "at": "2026-12-20T13:46:47.578+08:00",
+        "pid": 47152,
+        "event": "halt",
+        "exception": "RuntimeError",
+        "code": null,
+        "message": "未预期的工作进程退出",
+        "workspace_retained": true,
+        "line": 24
+      }
+    ],
+    "source_sha256": {
+      "E-10/script.py": "0b6e1b165604175b2baf6314c8877c8cddb9a0f0eda42dfe715f9c5a444632b7",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056"
+    }
+  },
+  {
+    "file": "output-verify.txt",
+    "revision": "a6181f6",
+    "lines": [
+      67,
+      88
+    ],
+    "sha256_lf": "643d7e2ac338e385d2097cf262b6e62441a1a2ffaeee29c3d8e6f900d22d3503",
+    "workers": [
+      {
+        "label": "verify-1",
+        "worker": 14784,
+        "exit_code": 0,
+        "calls": 185,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "inventory": [
+      {
+        "at": "2026-12-20T13:53:37.129+08:00",
+        "pid": 14784,
+        "event": "inventory",
+        "phase": "reopened",
+        "folders_including_user": 22,
+        "count": 0,
+        "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "listing_s": 0.6916804000065895,
+        "with_hash_s": 0.6917666000081226,
+        "line": 14
+      }
+    ],
+    "recycle": [],
+    "recheck": [
+      {
+        "at": "2026-12-20T13:53:39.140+08:00",
+        "pid": 14784,
+        "event": "recheck",
+        "projects": 0,
+        "same_hash": true,
+        "containers": 0,
+        "entries": 0,
+        "hidden": 0,
+        "no_active_project": true,
+        "line": 15
+      }
+    ],
+    "halt": [],
+    "source_sha256": {
+      "E-10/verify.py": "0a31bf3027c1895212c6393dea8695fe445362c055bb52679ca188b7032c935a",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "E-10/script.py": "0b6e1b165604175b2baf6314c8877c8cddb9a0f0eda42dfe715f9c5a444632b7",
+      "archive.py": "c153690de747034c2b39554d65b7d9e5ba70a96b81487a8c9b56c15f582b0b3c",
+      "collect.py": "c5791a41ac7698a691ce85e93350d877e85e623f46a19f5badeba632c2041fa1"
+    }
+  },
+  {
+    "file": "output-close.txt",
+    "revision": "2135e11",
+    "lines": [
+      89,
+      95
+    ],
+    "sha256_lf": "6cf6b0e71f3d77db2b3d159239c27f9dec76e8c490d4e0ad78784ff1d3bb0664",
+    "verified": {
+      "at": "2026-12-20T13:56:16.281+08:00",
+      "pid": 41364,
+      "event": "comparison",
+      "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reopened": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projects": 0,
+      "containers": 0,
+      "entries": 0,
+      "hidden": 0,
+      "no_active_project": true,
+      "line": 5
+    },
+    "source_sha256": {
+      "E-10/close.py": "1bf677739c82889c46dbc23dd01dac753ddb3072f287018f358ebab06d927ce9",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "archive.py": "c153690de747034c2b39554d65b7d9e5ba70a96b81487a8c9b56c15f582b0b3c",
+      "collect.py": "c5791a41ac7698a691ce85e93350d877e85e623f46a19f5badeba632c2041fa1"
+    }
+  }
+]

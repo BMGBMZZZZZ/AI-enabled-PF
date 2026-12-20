@@ -217,6 +217,76 @@ def check_currents(rows):
                 differences_at_least_one_pct=[x for x in refs if x["analyze"]])
 
 
+def check_units(rows):
+    expected = [("display-M", False, "MW", 3), ("internal-M", True, "MW", 3),
+                ("display-k", False, "kW", 3000), ("internal-k", True, "MW", 3),
+                ("after-internal-write", False, "kW", 3000), ("restored", False, "MW", 3)]
+    samples = events(rows, "snapshot")
+    assert [(x["label"], x["internal"], x["power"]["unit"], x["power"]["value"])
+            for x in samples] == expected
+    assert all(x["length"]["unit"] == "km" and x["length"]["value"] == 2 for x in samples)
+    assert [x["readback"] for x in events(rows, "write") if x["key"] == "cspqexp"] == ["k", "M"]
+    assert all(x["matches"] for x in events(rows, "write"))
+    assert all(x["requested"] == x["readback"] for x in events(rows, "mode"))
+    assert single(rows, "project_after")["fields"]["cspqexp"]["value"] == "M"
+    flow = single(rows, "solve")
+    assert flow["line"] > samples[-1]["line"] and flow["valid"] == 1 and flow["rc"] == flow["error_count"] == 0
+    return samples
+
+
+def check_series(rows):
+    begin, end = single(rows, "series_begin"), single(rows, "series_end")
+    solves, voltages = events(rows, "solve"), events(rows, "measurement")
+    assert len(solves) == len(voltages) == begin["planned"] == end["completed"] == 100
+    assert end["failed"] == end["unevaluated"] == 0
+    samples = []
+    for i, (solve, measurement) in enumerate(zip(solves, voltages), 1):
+        assert solve["pid"] == measurement["pid"] == begin["pid"] == end["pid"]
+        assert solve["label"] == str(i) and solve["kind"] == "lf" and solve["elapsed_s"] > 0
+        assert solve["rc"] == solve["error_count"] == 0 and solve["valid"] == 1
+        assert begin["line"] < solve["line"] < measurement["line"] < end["line"]
+        assert measurement["obj"] == ["ElmTerm", "AIPF_B"]
+        v = measurement["fields"]["m:u"]
+        assert v["unit"] == "p.u." and abs(v["value"] - .99003) <= .001
+        samples.append(v["value"])
+    assert (min(samples), max(samples)) == (end["min_u_pu"], end["max_u_pu"])
+    total = math.fsum(x["elapsed_s"] for x in solves)
+    assert total == end["execute_total_s"] and total/len(solves) == end["execute_mean_s"]
+    assert end["monitored_total_s"]/len(solves) == end["monitored_mean_s"]
+    assert end["working_set_bytes"]-begin["working_set_bytes"] == end["delta_bytes"]
+    return dict(begin=begin, end=end)
+
+
+def check_inventory(folder, rows, suffix):
+    if suffix == "close":
+        assert len(events(rows, "previous_diagnostics")) == 2 and single(rows, "cleanup")["removed"]
+        comparison = single(rows, "comparison")
+        assert comparison["reopened"] == comparison["baseline"] == digest(b"")
+        return dict(verified=comparison)
+    workers = trace_check(folder, rows)
+    inventory = events(rows, "inventory")
+    if suffix == "verify":
+        check = single(rows, "recheck")
+        assert check["same_hash"] and check["no_active_project"] and workers[-1]["exit_code"] == 0
+        assert check["projects"] == check["containers"] == check["entries"] == check["hidden"] == 0
+        assert len(inventory) == 1 and inventory[0]["sorted_names_sha256"] == digest(b"")
+        assert single(rows, "inspection_complete")["workspace_retained"]
+    else:
+        assert [x["count"] for x in inventory] == ([0, 1, 0] if suffix else [0, 1, 0, 0])
+        for r in inventory:
+            assert r["sorted_names_sha256"] == digest(b"AIPF_T00_TMP" if r["count"] else b"")
+        assert single(rows, "created")["identity_verified"] and single(rows, "delete")["rc"] == 0
+        if suffix == "folders":
+            initial, deleted, after = events(rows, "recycle")
+            assert initial["entries"] == 0 and deleted["target_matches"] == 1 and deleted["deleted_flags"] == [1]
+            assert deleted["containers"][0]["depth"] == 1 and after["containers"][0]["depth"] == 3
+            assert after["entries"] == 1 and workers[-1]["exit_code"] == 1 and single(rows, "halt")["workspace_retained"]
+        else:
+            assert single(rows, "cleanup")["removed"] and all(x["found"] for x in events(rows, "class_probe"))
+    return dict(workers=workers, inventory=inventory, recycle=events(rows, "recycle"),
+                recheck=events(rows, "recheck"), halt=events(rows, "halt"))
+
+
 def archive(n, stages):
     folder = root / f"experiments/E-{n:02d}"
     dest = root / f"ft/FT-T00-{n+1:03d}"
@@ -229,7 +299,15 @@ def archive(n, stages):
         record = dict(file=file.name, revision=rev, lines=[len(log)+1, len(log)+len(rows)],
                       sha256_lf=digest(content.encode("utf-8")))
         log.extend(content.splitlines(keepends=True))
-        if suffix in ("retire", "close"):
+        if n == 7:
+            index, catalog, manual = (single(rows, x) for x in ("index", "catalog", "manual"))
+            assert index["outside_repo"] and manual["searchable"] and manual["pages"] > 0
+            assert sum(x[3] for x in catalog["builds"]) == catalog["rows"]
+            assert all(re.fullmatch("[0-9a-f]{64}", x["sha256"]) for x in [catalog, manual])
+            record.update(index=index, catalog=catalog, manual=manual)
+        elif n == 10:
+            record.update(check_inventory(folder, rows, suffix))
+        elif suffix in ("retire", "close"):
             record["diagnostic"] = single(rows, "previous_diagnostics")
             assert single(rows, "cleanup")["removed"]
         elif n == 6 and suffix == "recover":
@@ -251,6 +329,10 @@ def archive(n, stages):
         else:
             assert single(rows, "cleanup")["removed"]
             record["workers"] = trace_check(folder, rows)
+            if n == 8 and not suffix:
+                record["snapshots"] = check_units(rows)
+            if n == 9:
+                record["series"] = check_series(rows)
             if n == 5 and not suffix:
                 record.update(check_e05(rows))
             if n == 6 and suffix == "complete":
@@ -263,12 +345,17 @@ def archive(n, stages):
                 assert len(events(rows, "trial_result")) == len(events(rows, "solve")) == 19
                 assert all(w["matches"] for w in events(rows, "write"))
                 assert all(s["rc"] == 0 and s["valid"] == 1 and not s["error_count"] for s in events(rows, "solve"))
-        script = suffix if suffix in ("retire", "recover", "close") else "script"
-        scripts = [f"{folder.name}/{script}.py",
-                   "probe.py", "session.py", "network.py"]
+        script = suffix if suffix in ("retire", "recover", "close", "verify") else "script"
+        scripts = [f"{folder.name}/{script}.py"]
+        if n != 7:
+            scripts.extend(["probe.py", "session.py"])
+        if n in (5, 6, 8, 9, 13):
+            scripts.append("network.py")
         if n == 6 and suffix == "retire":
             scripts.append("E-06/recover.py")
-        if suffix == "close":
+        if n == 10 and suffix == "verify":
+            scripts.append("E-10/script.py")
+        if suffix in ("close", "verify"):
             scripts.extend(["archive.py", "collect.py"])
         record["source_sha256"] = {k: digest(source(rev, k)) for k in scripts}
         results.append(record)
@@ -287,3 +374,7 @@ if __name__ == "__main__":
                 ("repeat", "a454d38"), ("recover", "a454d38"), ("modes", "a454d38"),
                 ("currents", "c7e5b74"), ("options", "41564fd"), ("complete", "61307bf"),
                 ("retire", "f342d78"), ("", "45d9ab4"), ("method", "d2227d5"), ("close", "836b203")])
+    archive(7, [("", "836b203")])
+    archive(8, [("inspect", "9f4567f"), ("", "7c12ae0")])
+    archive(9, [("", "7c12ae0")])
+    archive(10, [("", "c401f78"), ("folders", "23bd88f"), ("verify", "a6181f6"), ("close", "2135e11")])

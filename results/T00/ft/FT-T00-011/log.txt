@@ -1,0 +1,95 @@
+{"at": "2026-12-20T13:43:49.141+08:00", "pid": 37084, "event": "run", "experiment": "E-10", "command": "python -I -B experiments/E-10/script.py ", "workspace": "E-10", "initially_empty": true, "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0"}
+{"at": "2026-12-20T13:43:50.523+08:00", "pid": 37084, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:43:50.547+08:00", "pid": 37084, "event": "start", "label": "inventory-1", "worker": 27556, "stderr": "stderr-inventory-1.txt", "calls": "calls-inventory-1.tsv"}
+{"at": "2026-12-20T13:43:50.661+08:00", "pid": 27556, "event": "diagnostics", "file": "stderr-inventory-1.txt", "faulthandler": true}
+{"at": "2026-12-20T13:43:50.661+08:00", "pid": 27556, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:43:50.666+08:00", "pid": 27556, "event": "end", "method": "import powerfactory", "seconds": 0.004690300003858283}
+{"at": "2026-12-20T13:43:50.667+08:00", "pid": 27556, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:43:50.667+08:00", "pid": 27556, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:43:50.667+08:00", "pid": 27556, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:44:14.958+08:00", "pid": 27556, "event": "end", "method": "GetApplicationExt", "seconds": 24.290454299989506}
+{"at": "2026-12-20T13:44:15.376+08:00", "pid": 27556, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-20T13:44:15.966+08:00", "pid": 27556, "event": "inventory", "phase": "before", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.5637324999988778, "with_hash_s": 0.5638121999945724}
+{"at": "2026-12-20T13:44:15.990+08:00", "pid": 27556, "event": "recycle", "phase": "before", "bins": 0, "entries": 0, "target_matches": 0}
+{"at": "2026-12-20T13:44:16.583+08:00", "pid": 27556, "event": "inventory", "phase": "created", "folders_including_user": 22, "count": 1, "sorted_names_sha256": "0d05859424a58325bad946b09c20b47e907ae2c9e67ac429450a20cbea0a2a5f", "listing_s": 0.5665536000014981, "with_hash_s": 0.5794518999900902}
+{"at": "2026-12-20T13:44:16.638+08:00", "pid": 27556, "event": "created", "identity_verified": true, "active": false}
+{"at": "2026-12-20T13:44:16.664+08:00", "pid": 27556, "event": "delete", "rc": 0}
+{"at": "2026-12-20T13:44:17.248+08:00", "pid": 27556, "event": "inventory", "phase": "deleted", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.583115599991288, "with_hash_s": 0.5831445999938296}
+{"at": "2026-12-20T13:44:17.258+08:00", "pid": 27556, "event": "recycle", "phase": "deleted", "bins": 0, "entries": 0, "target_matches": 0}
+{"at": "2026-12-20T13:44:17.258+08:00", "pid": 27556, "event": "purge", "verified": false, "reason": "未看到唯一直接子项，保留至工作库整体清理"}
+{"at": "2026-12-20T13:44:17.834+08:00", "pid": 27556, "event": "inventory", "phase": "after", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.5755612000066321, "with_hash_s": 0.5755902999953832}
+{"at": "2026-12-20T13:44:17.834+08:00", "pid": 27556, "event": "comparison", "same_count": true, "same_hash": true}
+{"at": "2026-12-20T13:44:17.863+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmTr2", "found": true, "description": "2-绕组变压器"}
+{"at": "2026-12-20T13:44:17.889+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmTr3", "found": true, "description": "3绕组变压器"}
+{"at": "2026-12-20T13:44:17.916+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmAsm", "found": true, "description": "异步电机"}
+{"at": "2026-12-20T13:44:17.942+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmSym", "found": true, "description": "同步电机"}
+{"at": "2026-12-20T13:44:17.969+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmGenstat", "found": true, "description": "静态发电机"}
+{"at": "2026-12-20T13:44:17.998+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmShnt", "found": true, "description": "分流器/过滤器"}
+{"at": "2026-12-20T13:44:18.024+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmCoup", "found": true, "description": "断路器/开关"}
+{"at": "2026-12-20T13:44:18.055+08:00", "pid": 27556, "event": "class_probe", "cls": "StaSwitch", "found": true, "description": "开关"}
+{"at": "2026-12-20T13:44:18.083+08:00", "pid": 27556, "event": "class_probe", "cls": "ElmLod", "found": true, "description": "总负荷"}
+{"at": "2026-12-20T13:44:18.110+08:00", "pid": 27556, "event": "class_probe", "cls": "ComPfdexport", "found": true, "description": "PFD导出"}
+{"at": "2026-12-20T13:44:18.139+08:00", "pid": 27556, "event": "class_probe", "cls": "ComPfdimport", "found": true, "description": "PFD导入"}
+{"at": "2026-12-20T13:44:18.165+08:00", "pid": 27556, "event": "class_probe", "cls": "IntRecycle", "found": true, "description": "回收"}
+{"at": "2026-12-20T13:44:18.190+08:00", "pid": 27556, "event": "class_probe", "cls": "IntFolder", "found": true, "description": "文件夹"}
+{"at": "2026-12-20T13:44:18.190+08:00", "pid": 27556, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:44:18.355+08:00", "pid": 27556, "event": "end", "method": "release", "seconds": 0.16371719999006018}
+{"at": "2026-12-20T13:44:18.355+08:00", "pid": 27556, "event": "done"}
+{"at": "2026-12-20T13:44:22.949+08:00", "pid": 37084, "event": "worker_exit", "label": "inventory-1", "worker": 27556, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:44:22.966+08:00", "pid": 37084, "event": "exit", "label": "inventory-1", "worker": 27556, "phase": "returned", "call_s": 24.290454299989506, "begin_to_exit_s": 32.28170160000445, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 221, "workspace_log": {"lines": 15, "first": "2026-12-20 13:44:01.977", "last": "2026-12-20 13:44:18.347", "timestamps": ["2026-12-20 13:44:01.977", "2026-12-20 13:44:01.977", "2026-12-20 13:44:01.983", "2026-12-20 13:44:01.984", "2026-12-20 13:44:01.985", "2026-12-20 13:44:13.336", "2026-12-20 13:44:13.341", "2026-12-20 13:44:13.348", "2026-12-20 13:44:14.492", "2026-12-20 13:44:14.496", "2026-12-20 13:44:14.496", "2026-12-20 13:44:14.501", "2026-12-20 13:44:14.504", "2026-12-20 13:44:18.346", "2026-12-20 13:44:18.347"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}}
+{"at": "2026-12-20T13:44:24.391+08:00", "pid": 37084, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:44:24.402+08:00", "pid": 37084, "event": "logs_available", "files": 2, "wait_s": 0.01600000000325963}
+{"at": "2026-12-20T13:44:26.048+08:00", "pid": 37084, "event": "cleanup", "removed": true}
+{"at": "2026-12-20T13:46:19.621+08:00", "pid": 47152, "event": "run", "experiment": "E-10", "command": "python -I -B experiments/E-10/script.py folders", "workspace": "E-10-folders", "initially_empty": true, "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0"}
+{"at": "2026-12-20T13:46:20.953+08:00", "pid": 47152, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:46:20.978+08:00", "pid": 47152, "event": "start", "label": "folders-1", "worker": 47768, "stderr": "stderr-folders-1.txt", "calls": "calls-folders-1.tsv"}
+{"at": "2026-12-20T13:46:21.090+08:00", "pid": 47768, "event": "diagnostics", "file": "stderr-folders-1.txt", "faulthandler": true}
+{"at": "2026-12-20T13:46:21.090+08:00", "pid": 47768, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:46:21.095+08:00", "pid": 47768, "event": "end", "method": "import powerfactory", "seconds": 0.0046645999973407015}
+{"at": "2026-12-20T13:46:21.096+08:00", "pid": 47768, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:46:21.097+08:00", "pid": 47768, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:46:21.097+08:00", "pid": 47768, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:46:40.518+08:00", "pid": 47768, "event": "end", "method": "GetApplicationExt", "seconds": 19.4218067000038}
+{"at": "2026-12-20T13:46:40.956+08:00", "pid": 47768, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-20T13:46:41.539+08:00", "pid": 47768, "event": "inventory", "phase": "before", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.5598551000002772, "with_hash_s": 0.5599671999952989}
+{"at": "2026-12-20T13:46:42.118+08:00", "pid": 47768, "event": "recycle", "phase": "before", "bins": 0, "entries": 0, "target_matches": 0, "containers": [], "deleted_flags": []}
+{"at": "2026-12-20T13:46:42.679+08:00", "pid": 47768, "event": "inventory", "phase": "created", "folders_including_user": 22, "count": 1, "sorted_names_sha256": "0d05859424a58325bad946b09c20b47e907ae2c9e67ac429450a20cbea0a2a5f", "listing_s": 0.5341218999965349, "with_hash_s": 0.5461619999987306}
+{"at": "2026-12-20T13:46:42.732+08:00", "pid": 47768, "event": "created", "identity_verified": true, "active": false}
+{"at": "2026-12-20T13:46:42.758+08:00", "pid": 47768, "event": "delete", "rc": 0}
+{"at": "2026-12-20T13:46:43.282+08:00", "pid": 47768, "event": "inventory", "phase": "deleted", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.5230355999956373, "with_hash_s": 0.5230528999964008}
+{"at": "2026-12-20T13:46:43.870+08:00", "pid": 47768, "event": "recycle", "phase": "deleted", "bins": 1, "entries": 1, "target_matches": 1, "containers": [{"depth": 1, "cls": "IntFolder", "entries": 1}], "deleted_flags": [1]}
+{"at": "2026-12-20T13:46:44.472+08:00", "pid": 47768, "event": "recycle", "phase": "cleared", "bins": 1, "entries": 1, "target_matches": 0, "containers": [{"depth": 3, "cls": "IntFolder", "entries": 1}], "deleted_flags": []}
+{"at": "2026-12-20T13:46:44.473+08:00", "pid": 47768, "event": "worker_error", "exception": "RuntimeError", "code": null, "message": "清空后仍有内容"}
+{"at": "2026-12-20T13:46:44.649+08:00", "pid": 47152, "event": "pipe_closed", "exception": "EOFError", "code": null, "message": "", "observed_s": null}
+{"at": "2026-12-20T13:46:47.097+08:00", "pid": 47152, "event": "worker_exit", "label": "folders-1", "worker": 47768, "exit_code": 1, "phase": "returned", "done": false}
+{"at": "2026-12-20T13:46:47.577+08:00", "pid": 47152, "event": "exit", "label": "folders-1", "worker": 47768, "phase": "returned", "call_s": 19.4218067000038, "begin_to_exit_s": 26.001038999995217, "exit_code": 1, "done": false, "interrupted": false, "stderr_bytes": 1990, "faulthandler_counts": {"0x80000004": 2}, "calls": 290, "workspace_log": {"lines": 15, "first": "2026-12-20 13:46:28.714", "last": "2026-12-20 13:46:44.639", "timestamps": ["2026-12-20 13:46:28.714", "2026-12-20 13:46:28.714", "2026-12-20 13:46:28.719", "2026-12-20 13:46:28.720", "2026-12-20 13:46:28.720", "2026-12-20 13:46:38.872", "2026-12-20 13:46:38.877", "2026-12-20 13:46:38.884", "2026-12-20 13:46:40.040", "2026-12-20 13:46:40.043", "2026-12-20 13:46:40.043", "2026-12-20 13:46:40.049", "2026-12-20 13:46:40.053", "2026-12-20 13:46:44.638", "2026-12-20 13:46:44.639"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "windows_event": {"TimeCreated": null, "ExceptionCode": null, "ModuleName": null, "FaultingOffset": null}}
+{"at": "2026-12-20T13:46:47.578+08:00", "pid": 47152, "event": "halt", "exception": "RuntimeError", "code": null, "message": "未预期的工作进程退出", "workspace_retained": true}
+{"at": "2026-12-20T13:53:21.500+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:21.502+08:00", "pid": 41656, "event": "logs_available", "files": 2, "wait_s": 0.0}
+{"at": "2026-12-20T13:53:21.521+08:00", "pid": 41656, "event": "run", "experiment": "E-10", "command": "python -I -B experiments/E-10/verify.py", "workspace": "E-10-folders", "previous_log_matches": true, "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0"}
+{"at": "2026-12-20T13:53:22.880+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:22.904+08:00", "pid": 41656, "event": "start", "label": "verify-1", "worker": 14784, "stderr": "stderr-verify-1.txt", "calls": "calls-verify-1.tsv"}
+{"at": "2026-12-20T13:53:23.056+08:00", "pid": 14784, "event": "diagnostics", "file": "stderr-verify-1.txt", "faulthandler": true}
+{"at": "2026-12-20T13:53:23.057+08:00", "pid": 14784, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:53:23.062+08:00", "pid": 14784, "event": "end", "method": "import powerfactory", "seconds": 0.004964499996276572}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:53:35.985+08:00", "pid": 14784, "event": "end", "method": "GetApplicationExt", "seconds": 12.921741300000576}
+{"at": "2026-12-20T13:53:36.404+08:00", "pid": 14784, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-20T13:53:37.129+08:00", "pid": 14784, "event": "inventory", "phase": "reopened", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.6916804000065895, "with_hash_s": 0.6917666000081226}
+{"at": "2026-12-20T13:53:39.140+08:00", "pid": 14784, "event": "recheck", "projects": 0, "same_hash": true, "containers": 0, "entries": 0, "hidden": 0, "no_active_project": true}
+{"at": "2026-12-20T13:53:39.140+08:00", "pid": 14784, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:53:39.296+08:00", "pid": 14784, "event": "end", "method": "release", "seconds": 0.15578719999757595}
+{"at": "2026-12-20T13:53:39.296+08:00", "pid": 14784, "event": "done"}
+{"at": "2026-12-20T13:53:41.707+08:00", "pid": 41656, "event": "worker_exit", "label": "verify-1", "worker": 14784, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:53:41.728+08:00", "pid": 41656, "event": "exit", "label": "verify-1", "worker": 14784, "phase": "returned", "call_s": 12.921741300000576, "begin_to_exit_s": 18.645015500005684, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 185, "workspace_log": {"lines": 15, "first": "2026-12-20 13:53:25.407", "last": "2026-12-20 13:53:39.288", "timestamps": ["2026-12-20 13:53:25.407", "2026-12-20 13:53:25.407", "2026-12-20 13:53:25.409", "2026-12-20 13:53:25.409", "2026-12-20 13:53:25.411", "2026-12-20 13:53:34.521", "2026-12-20 13:53:34.525", "2026-12-20 13:53:34.533", "2026-12-20 13:53:35.483", "2026-12-20 13:53:35.486", "2026-12-20 13:53:35.489", "2026-12-20 13:53:35.495", "2026-12-20 13:53:35.499", "2026-12-20 13:53:39.288", "2026-12-20 13:53:39.288"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}}
+{"at": "2026-12-20T13:53:43.125+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:43.126+08:00", "pid": 41656, "event": "inspection_complete", "workspace_retained": true}
+{"at": "2026-12-20T13:56:16.248+08:00", "pid": 41364, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:56:16.252+08:00", "pid": 41364, "event": "logs_available", "files": 3, "wait_s": 0.0}
+{"at": "2026-12-20T13:56:16.275+08:00", "pid": 41364, "event": "previous_diagnostics", "workspace": "E-10-folders", "workers": [{"label": "folders-1", "worker": 47768, "exit_code": 1, "calls": 290, "warnings": 0, "stderr": {"0x80000004": 2}}], "log_matches": true}
+{"at": "2026-12-20T13:56:16.280+08:00", "pid": 41364, "event": "previous_diagnostics", "workspace": "E-10-folders", "workers": [{"label": "verify-1", "worker": 14784, "exit_code": 0, "calls": 185, "warnings": 0, "stderr": {"0x80000004": 2}}], "log_matches": true}
+{"at": "2026-12-20T13:56:16.281+08:00", "pid": 41364, "event": "comparison", "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "reopened": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "projects": 0, "containers": 0, "entries": 0, "hidden": 0, "no_active_project": true}
+{"at": "2026-12-20T13:56:16.281+08:00", "pid": 41364, "event": "cleanup_target", "workspace": "E-10-folders"}
+{"at": "2026-12-20T13:56:17.736+08:00", "pid": 41364, "event": "cleanup", "removed": true}

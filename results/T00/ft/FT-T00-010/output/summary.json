@@ -1,0 +1,56 @@
+[
+  {
+    "file": "output.txt",
+    "revision": "7c12ae0",
+    "lines": [
+      1,
+      286
+    ],
+    "sha256_lf": "5525b24eeab3534d8bad8eb8bbffb25d6d8e1968a55a0eb17e7d2a122e22c731",
+    "workers": [
+      {
+        "label": "series-1",
+        "worker": 45588,
+        "exit_code": 0,
+        "calls": 2250,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "series": {
+      "begin": {
+        "at": "2026-12-20T13:41:43.931+08:00",
+        "pid": 45588,
+        "event": "series_begin",
+        "planned": 100,
+        "working_set_bytes": 270946304,
+        "line": 75
+      },
+      "end": {
+        "at": "2026-12-20T13:42:05.536+08:00",
+        "pid": 45588,
+        "event": "series_end",
+        "completed": 100,
+        "failed": 0,
+        "unevaluated": 0,
+        "monitored_total_s": 21.603993400000036,
+        "monitored_mean_s": 0.21603993400000035,
+        "execute_total_s": 1.3474571999977343,
+        "execute_mean_s": 0.013474571999977343,
+        "working_set_bytes": 273924096,
+        "delta_bytes": 2977792,
+        "min_u_pu": 0.9900296892289265,
+        "max_u_pu": 0.9900296892289265,
+        "line": 276
+      }
+    },
+    "source_sha256": {
+      "E-09/script.py": "d1d20ea81b317d8766842b500f2be2929586e042609dbc962e9f7cc8a7521a5d",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  }
+]
