@@ -282,11 +282,63 @@ def options(app, pf):
     net.delete(app, m.project)
 
 
+def invalid(app, pf):
+    m = prepared(app)
+    net.loadflow(m, pf)
+    net.configure(m.sc, **SC_BASE)
+    reference = sc_trial(m, pf, "valid-three", 0)
+    net.write(m.sc, "iopt_shc", "2psc")
+    two = sc_trial(m, pf, "valid-two", 2)
+    for key, bad in (("iopt_shc", "AIPF_T00_BAD_FAULT"), ("iopt_mde", 99)):
+        # 先从已核实的两相或 IEC 开始，区分保留原值与退回默认值。
+        if key == "iopt_mde":
+            net.configure(m.sc, iopt_shc="3psc", iopt_mde=1)
+            sc_trial(m, pf, "valid-iec", 0)
+        window = call(app, "GetOutputWindow")
+        call(window, "Clear")
+        call(window, "Flush")
+        before = net.get(m.sc, key)
+        emit("invalid_request", key=key, before=before, requested=bad)
+        try:
+            after = net.write(m.sc, key, bad, exact=False)
+        except Exception as exc:
+            emit("invalid_rejected", key=key, readback=net.get(m.sc, key), **s.p.error(exc))
+            raise
+        call(window, "Flush")
+        mode = pf.OutputWindow.MessageType
+        warnings = call(window, "GetContent", mode.Warn)
+        errors = call(window, "GetContent", mode.Error)
+        emit("invalid_write", key=key, readback=after, warning_count=len(warnings),
+             categories=[s.warning_category(w) for w in warnings], error_count=len(errors))
+        check(not errors and not any(s.RISK.search(w) for w in warnings), "非法写入伴随原生错误或风险")
+        emit("invalid_before_solve", key=key, type_id=call(m.sc, "GetFaultType"),
+             fault=net.get(m.sc, "iopt_shc"), method=net.get(m.sc, "iopt_mde"),
+             allbus=net.get(m.sc, "iopt_allbus"), current=net.get(m.sc, "iopt_cur"))
+        net.solve(m, pf, "sc", "invalid-" + key)
+        kind = call(m.sc, "GetFaultType")
+        emit("invalid_after_solve", key=key, type_id=kind, fault=net.get(m.sc, "iopt_shc"),
+             method=net.get(m.sc, "iopt_mde"))
+        # 记录当前母线数据，即使无效选项本身仍被原样回读，也不由字符串推定实际计算。
+        currents = {}
+        for bus in (m.a, m.b):
+            required = ({"m:Ikss:" + ph: "kA" for ph in "ABC"} if kind in (1, 2, 3)
+                        else {"m:Ikss": "kA"})
+            fields = net.read_measurements(bus, "m:Ikss m:Ikss:A m:Ikss:B m:Ikss:C m:I0x3 m:ip m:Skss",
+                                           required)
+            currents[net.name(bus)] = max(fields[k] for k in required)
+        emit("invalid_results", key=key, ka=currents,
+             delta_from_three_ka={k: v-reference[k] for k, v in currents.items()},
+             delta_from_two_ka={k: v-two[k] for k, v in currents.items()})
+        check(all(v > 0 for v in currents.values()), "故障点电流异常")
+        net.write(m.sc, key, before)
+    net.delete(app, m.project)
+
+
 if __name__ == "__main__":
     stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options,
-              "currents": currents, "options": options, "complete": options}
+              "currents": currents, "options": options, "complete": options, "invalid": invalid}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]
-    with s.run(__file__, stage) as db:
+    with s.run(__file__, "" if stage == "invalid" else stage) as db:
         s.sample(db, stage, stages[stage])
