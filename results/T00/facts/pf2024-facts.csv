@@ -20,3 +20,16 @@ F-018,result,三相短路故障点初始电流和容量,ElmTerm,m:Ikss,kA；m:Sk
 F-019,result,三相短路峰值开断稳态和热等效电流,ElmTerm,m:ip,峰值；m:Ib 开断；m:Ik 稳态；m:Ith 热等效；单位均 kA,,实测,E-05/output.txt:92-93,本次为 IEC 60909 三相最大
 F-020,loadflow,本机平衡潮流执行有效,ComLdf,Execute,本次返回 0 且 Application.IsLdfValid 为 1,,实测;手册,E-05/output.txt:74-78；Python Reference IsLdfValid,另核对当次输出窗口
 F-021,shortcircuit,本机短路执行有效,ComShc,Execute,本次返回 0 且 Application.IsShcValid 为 1,,实测;手册,E-05/output.txt:89-93；Python Reference IsShcValid,原生消息和工作库日志分别检查
+F-022,element,最大方式外部电网零序电抗比,ElmXnet,x0tx1,X0/X1 无量纲；设为 1,1,实测,E-06/output-repeat.txt:69及98-106,按属性描述区分最大与最小
+F-023,element,最大方式外部电网零序电阻电抗比,ElmXnet,r0tx0,R0/X0 无量纲；设为 0.1,约 0.1,实测,E-06/output-repeat.txt:69及98-106,读数含浮点舍入
+F-024,element,最小方式外部电网零序电抗比,ElmXnet,x0tx1min,X0/X1 无量纲；设为 1,1,实测,E-06/output-repeat.txt:69及98-106,在 ElmXnet 实例核实描述和单位
+F-025,element,最小方式外部电网零序电阻电抗比,ElmXnet,r0tx0min,R0/X0 无量纲；设为 0.1,约 0.1,实测,E-06/output-repeat.txt:69及98-106,与正序 rntxnmin 分开
+F-026,element,最小短路容量独立于最大值设置,ElmXnet,snssmin,400 MVA；rntxnmin=0.1；cmin=1,8000 MVA,实测,E-06/output-defaults.txt:81；output-repeat.txt:102-108,只写最大值后最小容量可高于最大容量；必须显式设定
+F-027,element,线路零序参数为零时采用正序阻抗并警告,TypLne,rline0,零值组 R0 和 X0 为零；补参组 0.492 和 0.315 Ohm/km；cline0=0 uF/km,0,实测,E-06/output-repeat.txt:69-131,不平衡潮流和单相接地各一条代用警告；补参后均消失；B 单相接地电流从 11.78868 降至 8.31081 kA
+F-028,loadflow,网络表示,ComLdf,iopt_net,0 平衡交流；1 不平衡交流；2 直流,0,实测,E-06/output-defaults.txt:72；output-modes.txt:87-104,1 的三相角间隔约 120 度且线路功率分相；2 的无功及损耗为零且未取得线路电流
+F-029,loadflow,考虑无功限值,ComLdf,iopt_lim,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:106-117,两值可回读并求解；未触发限值
+F-030,loadflow,变压器分接头自动调节,ComLdf,iopt_at,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:119-130,两值可回读并求解；本网络无变压器
+F-031,loadflow,并联补偿自动调节,ComLdf,iopt_asht,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:132-143,两值可回读并求解；本网络无并联补偿
+F-032,loadflow,负荷电压依赖,ComLdf,iopt_pq,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:145-156,两值可回读并求解；未引入电压相关负荷
+F-033,loadflow,牛顿与外环最大迭代次数,ComLdf,itrlx,内环 25 和 30；外环 ictrlx 为 20 和 25,内环 25；外环 20,实测,E-06/output-defaults.txt:72；output-modes.txt:158-182,均收敛；没有实测触及上限
+F-034,loadflow,允许误差,ComLdf,errlf,高压母线 1 或 0.5 kVA；模型方程 erreq 为 0.1 或 0.05 %,1 kVA；约 0.1 %,实测,E-06/output-defaults.txt:72；output-modes.txt:184-208,记录命令回读及各次结果
