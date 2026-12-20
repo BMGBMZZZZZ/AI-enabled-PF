@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
 from statistics import mean
 import subprocess
 import sys
@@ -114,13 +115,15 @@ def main(db, prior=()):
     emit("summary", **summarize("ABC", all_trials))
 
 
-def read_prior(db, folder):
+def read_prior(db, folder, after_warn=False):
     check(db == s.p.ROOT / "workspace" / "E-11" and db.resolve(strict=True) == db and
           all(not f.is_junction() and not f.is_symlink() for f in [db.parent, db, *db.rglob("*")]),
           "原工作库目录异常")
     files = [f for f in db.rglob("*") if f.is_file()]
     counts = Counter(f.suffix for f in files)
-    check(counts == {".log": 6, ".txt": 1, ".bn": 1, ".bn-shm": 1, ".bn-wal": 1, ".lock": 1},
+    expected = ({".log": 7, ".txt": 1, ".bn": 1, ".lock": 1} if after_warn else
+                {".log": 6, ".txt": 1, ".bn": 1, ".bn-shm": 1, ".bn-wal": 1, ".lock": 1})
+    check(counts == expected and all(f.stat().st_nlink == 1 for f in files),
           "原工作库文件范围不符")
     for f in files:
         handle = win32file.CreateFile(str(f), win32file.GENERIC_READ, 0, None,
@@ -135,19 +138,50 @@ def read_prior(db, folder):
           and [x["label"] for x in prior] == [f"a-{i:02d}" for i in range(1, 6)]
           and [x["exit_code"] for x in prior] == [0, 0, 0, 0, -15] and prior[-1]["worker"] == 47844,
           "非预期中止位置")
+    if after_warn:
+        previous = [json.loads(line) for line in (folder / "output-resume.txt").read_text(encoding="utf-8").splitlines()]
+        sixth, = [x for x in previous if x["event"] == "exit"]
+        check(previous[-1]["event"] == "halt" and previous[-1]["workspace_retained"]
+              and not any(x["event"] == "timeout" for x in previous)
+              and sixth["label"] == "a-06" and sixth["worker"] == 34820 and sixth["done"]
+              and sixth["exit_code"] == 0 and sixth["workspace_log"]["warning_count"] == 1,
+              "第六次样本与中止记录不符")
+        prior.append(sixth)
+        active = {pid for _, pid, _, _ in win32ts.WTSEnumerateProcesses(win32ts.WTS_CURRENT_SERVER_HANDLE, 1, 0)}
+        check(os.getpid() in active and not active.intersection(x["worker"] for x in prior), "历史进程号仍在使用")
+        marker, = [f for f in files if f.suffix == ".lock"]
+        check(marker.parent == db / "db" / "log" and re.fullmatch(r"User\d+\.log\.lock", marker.name, re.I),
+              "日志标记文件范围不符")
+        emit("prior_check", prior_workers_present=0, log_lock_bytes=marker.stat().st_size,
+             previous_exit_to_spawn_ms=sixth["spawn_ms"]-prior[-2]["exit_observed_ms"], after_pause=True,
+             label=sixth["label"])
     emit("file_check", workspace=db.name, exclusive_read=True, files=counts, empty_lock_marker=True)
     lines = [line for f in files if f.suffix == ".log" for line in f.read_bytes().splitlines()]
     headers = [s.HEADER.match(line) for line in lines]
-    check(all(h and h[3] == b"INFO" and not any(s.RISK.search(h[4].decode(enc, "replace"))
-              for enc in ("utf-8", "gb18030")) for h in headers), "日志等级、格式或风险检查未通过")
+    check(all(headers), "工作库日志格式不符")
+    info = [h for h in headers if h[3] == b"INFO"]
+    check(len(headers)-len(info) == int(after_warn) and not any(s.RISK.search(h[4].decode(enc, "replace"))
+          for h in info for enc in ("utf-8", "gb18030")), "日志等级或风险检查未通过")
+    if after_warn:
+        # 只交叉核对已经人工审查的历史记录。新样本继续使用原有监督和停止条件。
+        h, = [h for h in headers if h[3] != b"INFO"]
+        text = h[4].decode("utf-8").replace("\\", "/")
+        target = re.escape(marker.as_posix())
+        check(int(h[2]) == sixth["worker"] and h[3] == b"WARN"
+              and h[1].decode().replace(",", ".") == "2026-12-20 14:07:51.569"
+              and re.search(r"\bcannot\s+delete\s+file\b.{0,6}" + target + r"\b.*\berror\s+code\s*[:=]?\s*32\b", text, re.I)
+              and not s.RISK.search(re.sub(target, "", text, flags=re.I)), "历史警告与已核实的记录不符")
+        emit("prior_warning", label=sixth["label"], original_stop=True, worker=sixth["worker"],
+             category="删除日志锁文件共享冲突", winerror=32, exclusive_read=True)
     check({int(h[2]) for h in headers} == {x["worker"] for x in prior}, "有其他工作进程的日志")
     for row in prior:
         pid = row["worker"]
         with (folder / ("calls-" + row["label"] + ".tsv")).open(encoding="utf-8") as f:
             trace = list(csv.DictReader(f, delimiter="\t"))
+        calls = [(x["method"], int(x["start_unix_ms"]), int(x["end_unix_ms"])) for x in trace]
         check([x["method"] for x in trace] == ["import powerfactory", "GetApplicationExt", "release"]
               and row["phase"] == "returned" and row["call_s"] > 0 and
-              row["workspace_log"] == s.logs(db, pid) and
+              row["workspace_log"] == json.loads(json.dumps(s.logs(db, pid, calls))) and
               row["faulthandler_counts"] == s.fault_counts(folder / ("stderr-" + row["label"] + ".txt")),
               "历史样本证据不一致")
         release = int(trace[-1]["start_unix_ms"])
@@ -157,29 +191,31 @@ def read_prior(db, folder):
             if delta < 0:
                 continue
             body = h[4].lower()
-            category = ("心跳" if b"heartbeat" in body and b"ping" in body else
+            category = ("删除日志锁文件共享冲突" if h[3] == b"WARN" else
+                        "心跳" if b"heartbeat" in body and b"ping" in body else
                         "终止" if b"terminate" in body else "停止" if b"stop" in body else "未分类")
             categories.append(category)
             offsets.append(delta)
-        emit("previous_release", label=row["label"], worker=pid, info_lines=row["workspace_log"]["lines"],
-             risk_found=False, release_categories=categories, after_release_begin_ms=offsets,
+        emit("previous_release", label=row["label"], worker=pid, info_lines=sum(int(h[2]) == pid for h in info),
+             risk_found=bool(row["workspace_log"]["warning_count"]), release_categories=categories, after_release_begin_ms=offsets,
              exit_code=row["exit_code"], startup_returned=True)
-    prior[-1]["release_timeout"] = True
+    prior[4]["release_timeout"] = True
     return prior
 
 
-def resume():
+def resume(stage):
     folder = Path(__file__).resolve().parent
     db = s.p.ROOT / "workspace" / "E-11"
-    with (folder / "output-resume.txt").open("x", encoding="utf-8", newline="\n") as s.p._log:
+    with (folder / f"output-{stage}.txt").open("x", encoding="utf-8", newline="\n") as s.p._log:
         try:
             s.preflight()
             version = win32api.GetFileVersionInfo(str(s.p.HOME / "PowerFactory.exe"), "\\")
             hi, lo = version["FileVersionMS"], version["FileVersionLS"]
             pf_version = f"{hi >> 16}.{hi & 65535}.{lo >> 16}.{lo & 65535}"
             check(pf_version == "24.0.2.0" and s.p.PY == "3.12" and sys.maxsize > 2**32, "环境不符")
-            prior = read_prior(db, folder)
-            emit("resume", command="python -I -B experiments/E-11/script.py resume", next_label="a-06",
+            quick_check()
+            prior = read_prior(db, folder, after_warn=stage == "continue")
+            emit("resume", command=f"python -I -B experiments/E-11/script.py {stage}", next_label=f"a-{len(prior)+1:02d}",
                  workspace=db.name, python=sys.version.split()[0], python_bits=64, pf_version=pf_version,
                  timeout_s=s.p.LIMIT, prior_release_timeouts=1, same_workspace=True)
             main(db, prior)
@@ -191,9 +227,9 @@ def resume():
 
 
 if __name__ == "__main__":
-    check(sys.argv[1:] in ([], ["resume"]), "仅允许无参数或 resume")
+    check(sys.argv[1:] in ([], ["resume"], ["continue"]), "仅允许无参数、resume 或 continue")
     if sys.argv[1:]:
-        resume()
+        resume(sys.argv[1])
     else:
         with s.run(__file__) as workspace:
             main(workspace)
