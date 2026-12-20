@@ -102,6 +102,50 @@ def check_e05(rows):
                 without_tolerance=sum(r["within"] is None for r in comparisons))
 
 
+def check_complete(rows):
+    """从回读值独立构造两组外网阻抗。潮流电压不另乘 c。"""
+    writes = events(rows, "write")
+    assert all(w["matches"] for w in writes)
+    def field(key):
+        values = {w["readback"] for w in writes if w["key"] == key}
+        value, = values
+        return value
+    prefault = single(rows, "prefault")
+    check = single(rows, "complete_check")
+    fault, = [r for r in events(rows, "fault") if r["label"] == "complete"]
+    assert fault["type_id"] == 0 and fault["options"]["iopt_mde"] == 3
+    solves = events(rows, "solve")
+    assert len(solves) == 24 and all(s["rc"] == 0 and s["valid"] == 1 and
+           not s["risk"] and not s["error_count"] and
+           sum(s["warning_categories"].values()) == s["warning_count"] for s in solves)
+    assert solves[-2]["kind"] == "lf" and solves[-1]["label"] == "complete"
+    assert prefault["valid"] == 1 and solves[-2]["line"] < prefault["line"] < fault["line"] < solves[-1]["line"]
+    assert {"完整", "三相", "最大"} <= set(solves[-1]["markers"])
+    assert all(x["consistent"] for x in events(rows, "min_max_check"))
+    measured = {}
+    for m in events(rows, "measurement"):
+        if solves[-1]["line"] < m["line"] < check["line"]:
+            item = m["fields"]["m:Ikss"]
+            assert item["unit"] == "kA" and math.isfinite(item["value"]) and item["value"] > 0
+            measured[m["obj"][1]] = item["value"]
+    assert measured == check["current_ka"] and measured["AIPF_A"] > measured["AIPF_B"]
+    assert check["within"] == (23.86 <= measured["AIPF_A"] <= 26.24)
+    un, sn, rx = field("uknom"), field("snss"), field("rntxn")
+    u = {name: v["m:u"]*un for name, v in prefault["voltage"].items()}
+    line = complex(field("rline"), field("xline")) * field("dline")
+    load = u["AIPF_B"]**2 / complex(field("plini"), -field("qlini"))
+    cases = {}
+    for name, multiplier in [("c_Un2_S", field("cmax")), ("Un2_S", 1.0)]:
+        source_z = multiplier*un**2/sn * complex(rx, 1)/math.hypot(rx, 1)
+        z = {"AIPF_A": 1/(1/source_z + 1/(line+load)), "AIPF_B": 1/(1/(source_z+line) + 1/load)}
+        ka = {bus: u[bus]/math.sqrt(3)/abs(z[bus]) for bus in u}
+        cases[name] = dict(source_ohm=abs(source_z), predicted_ka=ka,
+                           pf_minus_predicted_ka={k: measured[k]-ka[k] for k in u})
+    return dict(prefault_kv=u, pf_ka=measured, interval_ka=check["interval_ka"], within=check["within"],
+                load_ohm=[load.real, load.imag], line_ohm=[line.real, line.imag], hypotheses=cases,
+                closer_by_bus={k: min(cases, key=lambda m: abs(cases[m]["pf_minus_predicted_ka"][k])) for k in u})
+
+
 def archive(n, stages):
     folder = root / f"experiments/E-{n:02d}"
     dest = root / f"ft/FT-T00-{n+1:03d}"
@@ -124,6 +168,8 @@ def archive(n, stages):
             record["workers"] = trace_check(folder, rows)
             if n == 5 and not suffix:
                 record.update(check_e05(rows))
+            if n == 6 and suffix == "complete":
+                record["complete"] = check_complete(rows)
         scripts = [f"{folder.name}/" + ("retire.py" if suffix == "retire" else "script.py"),
                    "probe.py", "session.py", "network.py"]
         record["source_sha256"] = {k: digest(source(rev, k)) for k in scripts}

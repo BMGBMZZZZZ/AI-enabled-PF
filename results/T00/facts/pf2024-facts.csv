@@ -33,3 +33,24 @@ F-031,loadflow,并联补偿自动调节,ComLdf,iopt_asht,0 关；1 开,0,实测,
 F-032,loadflow,负荷电压依赖,ComLdf,iopt_pq,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:145-156,两值可回读并求解；未引入电压相关负荷
 F-033,loadflow,牛顿与外环最大迭代次数,ComLdf,itrlx,内环 25 和 30；外环 ictrlx 为 20 和 25,内环 25；外环 20,实测,E-06/output-defaults.txt:72；output-modes.txt:158-182,均收敛；没有实测触及上限
 F-034,loadflow,允许误差,ComLdf,errlf,高压母线 1 或 0.5 kVA；模型方程 erreq 为 0.1 或 0.05 %,1 kVA；约 0.1 %,实测,E-06/output-defaults.txt:72；output-modes.txt:184-208,记录命令回读及各次结果
+F-035,shortcircuit,计算方法,ComShc,iopt_mde,1 为 IEC 60909；3 为带故障前潮流的完整法,0,实测,E-06/output-defaults.txt:74；output-complete.txt:96-112及244-265,用输出标识和电流区分；不把新命令默认值当成 IEC
+F-036,shortcircuit,IEC 版本,ComShc,iec_pub,实测写入 2016,2016,实测,E-06/output-defaults.txt:74；output-complete.txt:97-112,仅核对 2016
+F-037,shortcircuit,短路电流方式,ComShc,iopt_cur,0 最大；1 最小,0,实测,E-06/output-defaults.txt:74；output-currents.txt:108-187,每种故障和两母线分别比较；最小前核实 snssmin
+F-038,shortcircuit,故障类型字符串与编号,ComShc,iopt_shc,3psc 三相 0；spgf 单相接地 1；2psc 两相 2；2pgf 两相接地 3,3psc,实测;手册,E-06/output-defaults.txt:74；output-currents.txt:110-143；Python Reference ComShc.GetFaultType,编号为 GetFaultType 返回值；与 B 母线分相及入地电流互证
+F-039,shortcircuit,故障点范围,ComShc,iopt_allbus,0 指定对象；1 母线和连接节点；2 全部母线,2,实测,E-06/output-defaults.txt:74；output-complete.txt:215-243,本例无额外连接节点；1 和 2 的覆盖差异未实测
+F-040,shortcircuit,指定单个或多个故障点,ComShc,shcobj,单个 ElmTerm 或含两个 ElmTerm 的 SetSelect,空,实测;手册,E-06/output-defaults.txt:74；output-complete.txt:223-243；User Manual 25.3,SetSelect.AddRef 后用 All 核实；逐点短路与同时多点故障不同
+F-041,shortcircuit,IEC 电压系数选择,ComShc,iopt_cdef,0 由标准确定；1 自定义,0,实测,E-06/output-defaults.txt:74；output-complete.txt:101-112及185-216,11 kV 最大最小分别试验；不在完整法故障前电压上再乘 c
+F-042,shortcircuit,自定义最大电压系数,ComShc,cfac,1.05 和 1.10,约 1.10,实测,E-06/output-defaults.txt:74；output-complete.txt:185-197,最大方式 B 母线电流随系数变化
+F-043,shortcircuit,自定义最小电压系数,ComShc,cfac_min,1.00 和 0.95,约 0.95,实测,E-06/output-defaults.txt:74；output-complete.txt:198-214,与外网 cmin 及标准计算值分开
+F-044,shortcircuit,最小分闸时间,ComShc,Ta,0.05 和 0.1 s,约 0.1 s,实测,E-06/output-defaults.txt:74；output-complete.txt:113-124,无旋转电机的本例开断电流未见变化
+F-045,shortcircuit,短路持续时间,ComShc,Tk,0.5 和 1 s,1 s,实测,E-06/output-defaults.txt:74；output-complete.txt:125-136,热等效电流发生变化
+F-046,shortcircuit,故障电阻,ComShc,Rf,0.1 和 0 Ohm,0 Ohm,实测,E-06/output-defaults.txt:74；output-complete.txt:137-148,单独增加电阻后三相电流降低
+F-047,shortcircuit,故障电抗,ComShc,Xf,0.1 和 0 Ohm,0 Ohm,实测,E-06/output-defaults.txt:74；output-complete.txt:149-160,单独增加电抗后三相电流降低
+F-048,shortcircuit,最小短路导体温度选择,ComShc,iopt_tdef,0 默认；1 采用 temp,0,实测,E-06/output-defaults.txt:74；output-currents.txt:83-85及144-277,本例默认等效于 80 °C；线路 tmax 和 rtemp 均为 80 °C 无法区分取值来源
+F-049,shortcircuit,自定义导体温度,ComShc,temp,20 和 80 degC,20 degC,实测,E-06/output-defaults.txt:74；output-currents.txt:188-277,默认关闭自定义；不能仅由 temp 读数判断计算温度
+F-050,shortcircuit,IEC 峰值方法,ComShc,iopt_peak,B；C(1)；C(012)；-,C(1),实测,E-06/output-defaults.txt:74；output-complete.txt:161-184,均回读并执行；本网络峰值近同；不能将短横线解释为无峰值结果
+F-051,shortcircuit,完整法峰值方法,ComShc,iopt_peak_full,C(1) 已写入回读并执行,C(1),实测,E-06/output-defaults.txt:74；output-complete.txt:258-263,与 IEC 方法字段分开
+F-052,result,不对称故障点分相初始电流,ElmTerm,m:Ikss:A,A/B/C 各相 kA,,实测,E-06/output-currents.txt:119-143,单相接地和两相取最大相；保留各相
+F-053,result,两相接地故障点入地电流,ElmTerm,m:I0x3,3I0 幅值 kA,,实测,E-06/output-currents.txt:135-143及178-187,两相接地另保留相电流；入地电流不能用最大相代替
+F-054,result,完整法三相最大短路量的可用范围,ElmTerm,m:Ikss,初始电流 kA；m:ip 和 m:Ib 及 m:Ith 为 kA；m:Skss 为 MVA,,实测,E-06/output-complete.txt:259-265,本次完整法未提供 m:Ik 和母线 A 的 m:Z1；不填零或沿用 IEC 结果
+F-055,shortcircuit,完整法三相最大短路的外网阻抗口径,ElmXnet,cmax,本例与 cmax·Un²/S″k 一致；故障前电压取潮流值,,实测,E-06/output-complete.txt:250-265；E-06/script.py 的 complete 及 experiments/archive.py 的 check_complete,由两处电流反推并计入负荷并联支路；不是直接读取内部阻抗
