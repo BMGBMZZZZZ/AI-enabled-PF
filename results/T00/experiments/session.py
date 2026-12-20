@@ -31,19 +31,65 @@ def now_ms():
     return time.time_ns() // 1_000_000
 
 
-def call(obj, method, *args):
+def _timed(obj, method, *args, trial=None):
     global _last_ms
     # 原生日志精度为毫秒。相邻调用分开到不同毫秒，计时不包含等待。
     if now_ms() == _last_ms:
         time.sleep(0.001)
-    _sender.send(("begin", method, now_ms()))
+    begin = now_ms()
+    _sender.send(("begin", method, begin))
     try:
         result = getattr(obj, method)(*args)
+    except Exception as exc:
+        if trial is None:
+            raise
+        result = None
+        trial["failure"] = p.error(exc)
     finally:
         _last_ms = now_ms()
         _sender.send(("end", method, _last_ms))
+    if trial is not None:
+        trial.update(start_ms=begin, end_ms=_last_ms)
+    return result
+
+
+def call(obj, method, *args):
+    result = _timed(obj, method, *args)
     _guard()
     return result
+
+
+def rejected_option(obj, key, requested, window, mode):
+    """E-06 专用。清空前核实无错误；隔离写入窗口，不让求解或恢复落入它。"""
+    check(call(obj, "GetClassName") == "ComShc" and (key, requested) in
+          {("iopt_mde", 99), ("iopt_shc", "AIPF_T00_BAD_FAULT")}, "非法值实验范围不符")
+    call(window, "Flush")
+    check(not call(window, "GetContent", mode.Error), "试验开始前已有错误")
+    call(window, "Clear")
+    call(window, "Flush")
+    time.sleep(1.01)
+    write, read = {}, {}
+    _timed(obj, "SetAttribute", key, requested, trial=write)
+    bounds = (write["start_ms"]-1000, write["end_ms"]+1000)
+    emit("invalid_write_time", key=key, requested=requested, **write)
+    _guard(bounds)
+    actual = _timed(obj, "GetAttribute", key, trial=read)
+    emit("invalid_readback", key=key, readback=actual, **read)
+    _guard(bounds)
+    _timed(window, "Flush")
+    warnings = _timed(window, "GetContent", mode.Warn)
+    errors = _timed(window, "GetContent", mode.Error)
+    observed = now_ms()
+    emit("invalid_window", warning_count=len(warnings), error_count=len(errors), observed_ms=observed,
+         warnings=[warning_category(x) for x in warnings], errors=[warning_category(x) for x in errors])
+    check(not any(RISK.search(x) for x in warnings + errors) and (not errors or observed <= bounds[1]),
+          "非法写入时发现风险或时间范围外的错误")
+    _guard(bounds)
+    time.sleep(max(0, (bounds[1]+2-now_ms())/1000))
+    _guard(bounds)
+    call(window, "Flush")
+    check(call(window, "GetContent", mode.Error) == errors, "非法写入采样后新增输出错误")
+    return actual
 
 
 def attach(stderr):
@@ -145,7 +191,7 @@ def classify(line, pid):
     stamp = match[1].decode().replace(",", ".")
     level = match[3].decode().upper()
     if level in {"INFO", "TRACE", "DEBUG"}:
-        return stamp, level, None, False
+        return stamp, level, None, False, False
     body = match[4]
     site = re.search(rb"([^\\/\s]+\.(?:cpp|h|hpp|cxx)\(\d+\)):", body)
     component = body.split(maxsplit=1)[0] if body else b""
@@ -159,13 +205,20 @@ def classify(line, pid):
         if category != "未分类":
             source = category
             break
-    return stamp, level, source, risk or level not in {"WARN", "WARNING"}
+    return stamp, level, source, risk or level not in {"WARN", "WARNING"}, risk
+
+
+def expected_rejection(record, bounds):
+    if bounds is None or record[1] != "ERROR" or record[4]:
+        return False
+    at = round(datetime.fromisoformat(record[0]).timestamp()*1000)
+    return bounds[0] <= at <= bounds[1]
 
 
 def guard(db):
     # 调用返回后只读新增行；进程退出后再由父进程独立核查全部记录。
     positions = {}
-    def scan():
+    def scan(bounds=None):
         for file in db.rglob("*.log"):
             with file.open("rb") as stream:
                 size = stream.seek(0, 2)
@@ -176,12 +229,12 @@ def guard(db):
                         break
                     record = classify(line, os.getpid())
                     if record:
-                        check(not record[3], "工作库日志达到停止条件")
+                        check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
                     positions[file] = stream.tell()
     return scan
 
 
-def logs(db, pid, calls=(), started=None):
+def logs(db, pid, calls=(), started=None, rejection=None):
     rows, warnings = [], []
     start = started.strftime("%Y-%m-%d %H:%M:%S.%f")[:-3] if started else ""
     for file in db.rglob("*.log"):
@@ -190,13 +243,18 @@ def logs(db, pid, calls=(), started=None):
             if record and record[0] >= start:
                 rows.append(record)
     rows.sort()
-    for stamp, level, source, stop in rows:
+    for record in rows:
+        stamp, level, source, stop, risk = record
         if source is None:
             continue
         at = round(datetime.fromisoformat(stamp).timestamp() * 1000)
         matching = [(i, method) for i, (method, begin, end) in enumerate(calls, 1)
                     if begin <= at <= end]
-        warnings.append(dict(at=stamp, level=level, category=source, calls=matching, stop=stop))
+        item = dict(at=stamp, level=level, category=source, calls=matching, stop=stop)
+        if rejection and expected_rejection(record, rejection["bounds"]):
+            item.update(stop=False, expected_rejection=True, linked_write=rejection["id"],
+                        delta_ms=at-calls[rejection["id"]-1][1])
+        warnings.append(item)
     times = [r[0] for r in rows]
     return dict(lines=len(rows), first=times[0] if times else None, last=times[-1] if times else None,
                 timestamps=times, warning_count=len(warnings), warnings=warnings,
@@ -278,7 +336,7 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     emit("start", label=label, worker=proc.pid, stderr=stderr.name, calls=trace.name)
     phase, last, done = "before", "spawn", False
     killing, elapsed, timeout, pipe_error = None, None, False, None
-    begin = None
+    begin = rejection = None
     try:
         while True:
             if not read.poll(p.LIMIT):
@@ -295,6 +353,12 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
                     calls[-1][2] = at
                 continue
             p.save(row)
+            if row["event"] == "invalid_write_time":
+                check(db.name in {"E-06-method", "E-06-string"} and rejection is None and
+                      (row["key"], row["requested"]) in {("iopt_mde", 99), ("iopt_shc", "AIPF_T00_BAD_FAULT")}
+                      and calls[-1] == ["SetAttribute", row["start_ms"], row["end_ms"]],
+                      "非法写入时间与调用不符")
+                rejection = dict(id=len(calls), bounds=(row["start_ms"]-1000, row["end_ms"]+1000))
             if row["event"] in ("begin", "end", "exception"):
                 at = round(datetime.fromisoformat(row["at"]).timestamp() * 1000)
                 last = row["method"]
@@ -336,7 +400,7 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     evidence = dict(label=label, worker=proc.pid, phase=phase, call_s=elapsed,
                     begin_to_exit_s=observed, exit_code=code, done=done, interrupted=killing is not None,
                     stderr_bytes=size, faulthandler_counts=signals,
-                    calls=len(calls), workspace_log=logs(db, proc.pid, calls, start))
+                    calls=len(calls), workspace_log=logs(db, proc.pid, calls, start, rejection))
     if code:
         try:
             evidence["windows_event"] = windows_event(proc.pid, start)
@@ -347,7 +411,8 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     warnings = evidence["workspace_log"]["warnings"]
     check(not timeout and not any(w["stop"] for w in warnings), "调用超时或工作库日志达到停止条件")
     check(not warnings or not code, "工作库告警伴随异常退出")
-    check(all(len(w["calls"]) == 1 for w in warnings), "告警无法唯一对应调用")
+    check(all(len(w["calls"]) == 1 or (w.get("expected_rejection") and not w["calls"])
+              for w in warnings), "告警无法唯一对应调用")
     if killing:
         check(code == -15 and pipe_error and phase == "returned", "未确认计划中断")
         return evidence
