@@ -186,3 +186,16 @@ R09 预查：本机 `ElmXnet` 的最大方式 `x0tx1`、`r0tx0` 已在 `experime
 负责人允许。按进程、时间和级别唯一匹配后，确认第 6、7 次均为删除同一个日志锁文件时发生 Windows 共享冲突（错误 32），系统说明相符；遮去目标路径后均无其他风险命中。前 7 个工作进程已退出，无其他引擎，11 个文件均可独占读取，日志锁文件为零字节。逐进程核对 105 条 INFO 和上述 2 条 WARN，与已提交记录一致。未确定占用方。续跑入口 `next` 只复核这两次已获确认的历史暂停，保留原始判定及锁文件，新样本沿用原停止条件。
 
 `6affe8e` 由第 8 次继续，余下 23 次全部正常退出。`experiments/E-11/output-next.txt:374–377` 已核对引擎退出并清理原库。前述超时和两次警告保留，完整统计见 `ft/FT-T00-012/record.md`。
+
+## E-12 已登录后的界面安装路径预检未通过
+
+负责人反馈已登录。在 `94f3af2` 上，执行 `open` 阶段前用独立解释器加载 `experiments/E-12/script.py`（`runpy.run_path`，未调用入口），只读检查阶段状态、目录身份及 `gui_check()`。本次预检输出摘录如下，未启动 PF 工作进程：
+
+```text
+phase open matching True engine_empty True PF_loaded False
+engines [{'ProcessId': 50644, 'ParentProcessId': 48660, 'Name': 'PowerFactory.exe', 'visible': True, 'installation': False}] other_python_engines 0
+```
+
+`experiments/E-12/script.py:33–37` 因无法确认指定安装的可见界面抛出 `RuntimeError`。`experiments/probe.py:36–43` 将 `Win32_Process.ExecutablePath` 与 `<PF_HOME>/PowerFactory.exe` 比较；当前布尔值不能区分路径不可读和路径不同。检查在比对命令行和界面库日志前停止，未确认界面使用的库。`experiments/E-12/output.txt:1–4` 仅包含 `prepare` 阶段，两次连接均未执行。未操作界面、未清理两库。
+
+请确认能否在普通用户权限下，只读核实该进程的路径是否可读、是否指向指定安装、命令行是否指定本次界面库、该库日志是否匹配进程号；仅记录脱敏结果。若原有 `gui_check()` 和其他预检随后全部通过，继续两次连接。若仍不通过、进程已更换或出现新异常，保留现场并报告。不提升权限、不修改检查条件。
