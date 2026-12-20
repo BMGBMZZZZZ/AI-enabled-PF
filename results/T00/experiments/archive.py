@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path
 import re
+from statistics import mean
 import subprocess
 import sys
 
@@ -51,6 +52,9 @@ def trace_check(folder, rows):
                 assert ref["method"] == "SetAttribute" and w["level"] == "ERROR" and not w["stop"]
                 assert int(ref["start_unix_ms"]) == write["start_ms"] and int(ref["end_unix_ms"]) == write["end_ms"]
                 assert write["start_ms"]-1000 <= stamp <= write["end_ms"]+1000
+            elif w["stop"] and folder.name == "E-11":
+                assert events(rows, "halt") and w["level"] == "WARN" and end["done"]
+                assert end["exit_code"] == 0 and actual == [[3, "release"]]
             elif w["stop"]:
                 # PR #5 之前中止的原样本：只有两个调用之间的 ERROR，保留未归属事实。
                 assert end["exit_code"] != 0 and events(rows, "halt") and w["level"] == "ERROR"
@@ -287,11 +291,104 @@ def check_inventory(folder, rows, suffix):
                 recheck=events(rows, "recheck"), halt=events(rows, "halt"))
 
 
+def startup_trials(folder, rows, previous):
+    trials, starts, exits = (events(rows, key) for key in ("trial", "start", "exit"))
+    assert len(trials) == len(starts) == len(exits)
+    offset = previous[-1]["exit_observed_ms"] if previous else None
+    samples = []
+    for trial, start, end in zip(trials, starts, exits):
+        group, label = trial["group"], trial["label"]
+        assert label == start["label"] == end["label"] == f"{group.lower()}-{trial['index']:02d}"
+        assert trial["occupancy_checked"] and trial["exclusive_check"] == (group == "B")
+        assert trial["launcher"] == ("subprocess" if group == "C" else "multiprocessing")
+        if group == "B":
+            wait = rows[trial["line"]-2]
+            assert wait["event"] == "logs_available" and wait["files"] > 0
+        else:
+            wait = {}
+        block = rows[start["line"]-1:end["line"]]
+        assert single(block, "diagnostics")["faulthandler"]
+        assert single(block, "worker_exit")["exit_code"] == end["exit_code"]
+        assert single(block, "launch")["arguments"] == [None, None, '/general.workspacedirectory "<WORKSPACE>"']
+        with (folder / start["calls"]).open(encoding="utf-8") as stream:
+            trace = list(csv.DictReader(stream, delimiter="\t"))
+        returned = end["phase"] == "returned"
+        methods = ["import powerfactory", "GetApplicationExt"] + (["release"] if returned else [])
+        assert [t["method"] for t in trace] == methods
+        begin, finish = (int(trace[1][key]) for key in ("start_unix_ms", "end_unix_ms"))
+        assert end["spawn_ms"] <= begin <= finish <= end["exit_observed_ms"]
+        assert offset is None or offset <= end["spawn_ms"]
+        wall = None if offset is None else end["spawn_ms"]-offset
+        offset = end["exit_observed_ms"]
+        pause = bool(previous and not samples)
+        intervals = [x for x in events(rows, "interval") if x["label"] == label]
+        if intervals:
+            interval, = intervals
+            assert interval["previous_exit_to_spawn_ms"] == wall and interval.get("after_pause", False) == pause
+        else:
+            assert events(rows, "halt") and end == exits[-1]
+        timeout = events(block, "timeout")
+        if timeout:
+            assert len(timeout) == 1 and timeout[0]["method"] == "release" and timeout[0]["limit_s"] == 120
+            assert trace[-1]["end_source"] == "exit_observed" and end["exit_code"] == -15
+        if returned:
+            assert trace[1]["end_source"] == "worker"
+            assert math.isfinite(end["call_s"]) and end["call_s"] > 0
+            assert any(x["method"] == "GetApplicationExt" and x["seconds"] == end["call_s"]
+                       for x in events(block, "end"))
+            assert end["done"] or timeout
+        else:
+            assert end["phase"] == "starting" and end["exit_code"] and end["call_s"] is None
+            assert trace[1]["end_source"] == "exit_observed" and not end["done"]
+        log = end["workspace_log"]
+        timestamps = log["timestamps"]
+        assert log["lines"] == len(timestamps) and timestamps == sorted(timestamps)
+        if timestamps:
+            assert (log["first"], log["last"]) == (timestamps[0], timestamps[-1])
+        # 只用启动调用内的时间戳，避免把释放期间的心跳计入启动间隔。
+        times = [round(datetime.fromisoformat(t).timestamp()*1000) for t in timestamps]
+        times = [x for x in times if begin <= x <= finish]
+        gaps = [b-a for a, b in zip(times, times[1:])]
+        samples.append(dict(label=label, group=group, worker=end["worker"], line=end["line"],
+                            exit_code=end["exit_code"], exit_observed_ms=offset, after_pause=pause,
+                            previous_exit_to_spawn_ms=wall, wait_for_logs_s=wait.get("wait_s"),
+                            call_s=end["call_s"], begin_to_exit_s=end["begin_to_exit_s"],
+                            release_timeout=bool(timeout), warning_count=log["warning_count"],
+                            startup_log_lines=len(times), return_observed=returned,
+                            to_first_log_ms=times[0]-begin if times else None,
+                            longest_gap_ms=max(gaps) if gaps else None,
+                            gap_after_row=gaps.index(max(gaps))+1 if gaps else None,
+                            last_log_to_return_ms=finish-times[-1] if returned and times else None))
+    return samples
+
+
+def startup_summary(samples, rows):
+    assert [x["label"] for x in samples] == [f"{g}-{i:02d}" for g in "abc" for i in range(1, 11)]
+    assert len(events(rows, "group_summary")) == 3 and single(rows, "cleanup")["removed"]
+    result = []
+    for summary in events(rows, "group_summary") + [single(rows, "summary")]:
+        group = summary["group"]
+        batch = [x for x in samples if x["group"] in group]
+        times = [x["call_s"] for x in batch if x["return_observed"]]
+        normal = [x["call_s"] for x in batch if not x["exit_code"]]
+        codes = Counter(str(x["exit_code"]) for x in batch)
+        assert summary["attempts"] == len(batch) and summary["exit_codes"] == codes
+        assert summary["starts_returned"] == len(times) and summary["startup_crashes"] == len(batch)-len(times)
+        assert summary["normal_exits"] == len(normal) and summary["abnormal_exits"] == len(batch)-len(normal)
+        assert summary["mean_start_s"] == mean(times) and summary["mean_normal_s"] == mean(normal)
+        assert summary["release_timeouts"] == sum(x["release_timeout"] for x in batch)
+        result.append(dict(summary, min_start_s=min(times), max_start_s=max(times),
+                           warnings=sum(x["warning_count"] for x in batch),
+                           pauses=sum(x["after_pause"] for x in batch)))
+    assert [x["group"] for x in result] == ["A", "B", "C", "ABC"]
+    return result
+
+
 def archive(n, stages):
     folder = root / f"experiments/E-{n:02d}"
     dest = root / f"ft/FT-T00-{n+1:03d}"
     (dest / "output").mkdir(parents=True, exist_ok=True)
-    results, log = [], []
+    results, log, samples = [], [], []
     for suffix, rev in stages:
         file = folder / ("output" + ("-" + suffix if suffix else "") + ".txt")
         rows = read(file)
@@ -307,6 +404,15 @@ def archive(n, stages):
             record.update(index=index, catalog=catalog, manual=manual)
         elif n == 10:
             record.update(check_inventory(folder, rows, suffix))
+        elif n == 11:
+            record["workers"] = trace_check(folder, rows)
+            record["trials"] = startup_trials(folder, rows, samples)
+            samples.extend(record["trials"])
+            if events(rows, "halt"):
+                assert single(rows, "halt")["workspace_retained"]
+                record["halt"] = single(rows, "halt")["line"]
+            else:
+                record["summary"] = startup_summary(samples, rows)
         elif suffix in ("retire", "close"):
             record["diagnostic"] = single(rows, "previous_diagnostics")
             assert single(rows, "cleanup")["removed"]
@@ -355,6 +461,8 @@ def archive(n, stages):
             scripts.append("E-06/recover.py")
         if n == 10 and suffix == "verify":
             scripts.append("E-10/script.py")
+        if n == 11:
+            scripts.append("E-11/direct.py")
         if suffix in ("close", "verify"):
             scripts.extend(["archive.py", "collect.py"])
         record["source_sha256"] = {k: digest(source(rev, k)) for k in scripts}
