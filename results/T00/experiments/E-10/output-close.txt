@@ -1,0 +1,7 @@
+{"at": "2026-12-20T13:56:16.248+08:00", "pid": 41364, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:56:16.252+08:00", "pid": 41364, "event": "logs_available", "files": 3, "wait_s": 0.0}
+{"at": "2026-12-20T13:56:16.275+08:00", "pid": 41364, "event": "previous_diagnostics", "workspace": "E-10-folders", "workers": [{"label": "folders-1", "worker": 47768, "exit_code": 1, "calls": 290, "warnings": 0, "stderr": {"0x80000004": 2}}], "log_matches": true}
+{"at": "2026-12-20T13:56:16.280+08:00", "pid": 41364, "event": "previous_diagnostics", "workspace": "E-10-folders", "workers": [{"label": "verify-1", "worker": 14784, "exit_code": 0, "calls": 185, "warnings": 0, "stderr": {"0x80000004": 2}}], "log_matches": true}
+{"at": "2026-12-20T13:56:16.281+08:00", "pid": 41364, "event": "comparison", "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "reopened": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "projects": 0, "containers": 0, "entries": 0, "hidden": 0, "no_active_project": true}
+{"at": "2026-12-20T13:56:16.281+08:00", "pid": 41364, "event": "cleanup_target", "workspace": "E-10-folders"}
+{"at": "2026-12-20T13:56:17.736+08:00", "pid": 41364, "event": "cleanup", "removed": true}

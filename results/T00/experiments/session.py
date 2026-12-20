@@ -323,13 +323,17 @@ def preflight(gui=None):
     check(not workers and engines == ([] if gui is None else [gui]), "PF 进程与预期不符")
 
 
-def supervise(db, label, fn, params=(), fast=False, interrupt=None):
+def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=None):
     stderr = Path(p._log.name).parent / f"stderr-{label}.txt"
     trace = stderr.with_name(f"calls-{label}.tsv")
     calls = []
     stderr.touch(exist_ok=False)
     read, write = mp.Pipe(duplex=False)
-    proc = mp.Process(target=worker, args=(write, fn, db, params, stderr, fast))
+    stress = fast and db.name == "E-11"
+    check(not fast or stress, "快速释放仅用于启动压力测试")
+    check(launcher is None or stress, "替代启动器仅用于启动压力测试")
+    proc = (launcher(write, db, stderr) if launcher else
+            mp.Process(target=worker, args=(write, fn, db, params, stderr, fast)))
     start = datetime.now().astimezone()
     proc.start()
     write.close()
@@ -388,19 +392,22 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     check(not proc.is_alive(), "工作进程未退出")
     observed = time.perf_counter() - begin if begin is not None else None
     code = proc.exitcode
+    exit_ms = now_ms()
     emit("worker_exit", label=label, worker=proc.pid, exit_code=code, phase=phase, done=done)
     with trace.open("x", encoding="utf-8", newline="\n") as out:
         print("id\tmethod\tstart_unix_ms\tend_unix_ms\tend_source", file=out)
         for i, record in enumerate(calls, 1):
             interrupted = record[2] is None
             if interrupted:
-                record[2] = now_ms()
+                record[2] = exit_ms
             print(i, *record, "exit_observed" if interrupted else "worker", sep="\t", file=out)
     size, signals = scrub(stderr)
     evidence = dict(label=label, worker=proc.pid, phase=phase, call_s=elapsed,
                     begin_to_exit_s=observed, exit_code=code, done=done, interrupted=killing is not None,
                     stderr_bytes=size, faulthandler_counts=signals,
                     calls=len(calls), workspace_log=logs(db, proc.pid, calls, start, rejection))
+    if stress:
+        evidence.update(spawn_ms=round(start.timestamp()*1000), exit_observed_ms=exit_ms)
     if code:
         try:
             evidence["windows_event"] = windows_event(proc.pid, start)
@@ -415,6 +422,9 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
               for w in warnings), "告警无法唯一对应调用")
     if killing:
         check(code == -15 and pipe_error and phase == "returned", "未确认计划中断")
+        return evidence
+    if stress and code and phase == "starting":
+        # E-11 中仅原生启动调用尚未返回就退出时计入崩溃序列，组内不重试。
         return evidence
     if code == START_CRASH and phase == "starting":
         check(all(evidence["windows_event"].values()), "启动崩溃诊断字段不完整")
