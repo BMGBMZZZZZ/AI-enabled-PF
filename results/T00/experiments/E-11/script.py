@@ -1,6 +1,7 @@
 """E-11 同一空库串行启动。A、C 不额外等待，B 在下次启动前检查独占读取。"""
 from collections import Counter
 import csv
+import ctypes
 from datetime import datetime
 import json
 import os
@@ -13,6 +14,7 @@ import win32api
 import win32process
 import win32ts
 import win32file
+import winerror
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import session as s
@@ -115,13 +117,22 @@ def main(db, prior=()):
     emit("summary", **summarize("ABC", all_trials))
 
 
-def read_prior(db, folder, after_warn=False):
+# 仅限已逐次核实、经负责人确认可继续的两次历史暂停。新样本仍由 supervise 判定。
+REVIEWED = (
+    ("resume", "a-06", 34820, "2026-12-20 14:07:51.569"),
+    ("continue", "a-07", 26864, "2026-12-20 14:42:29.279"),
+)
+STAGES = ("resume", "continue", "next")
+
+
+def read_prior(db, folder, stage):
+    reviewed = REVIEWED[:STAGES.index(stage)]
     check(db == s.p.ROOT / "workspace" / "E-11" and db.resolve(strict=True) == db and
           all(not f.is_junction() and not f.is_symlink() for f in [db.parent, db, *db.rglob("*")]),
           "原工作库目录异常")
     files = [f for f in db.rglob("*") if f.is_file()]
     counts = Counter(f.suffix for f in files)
-    expected = ({".log": 7, ".txt": 1, ".bn": 1, ".lock": 1} if after_warn else
+    expected = ({".log": 6+len(reviewed), ".txt": 1, ".bn": 1, ".lock": 1} if reviewed else
                 {".log": 6, ".txt": 1, ".bn": 1, ".bn-shm": 1, ".bn-wal": 1, ".lock": 1})
     check(counts == expected and all(f.stat().st_nlink == 1 for f in files),
           "原工作库文件范围不符")
@@ -138,41 +149,45 @@ def read_prior(db, folder, after_warn=False):
           and [x["label"] for x in prior] == [f"a-{i:02d}" for i in range(1, 6)]
           and [x["exit_code"] for x in prior] == [0, 0, 0, 0, -15] and prior[-1]["worker"] == 47844,
           "非预期中止位置")
-    if after_warn:
-        previous = [json.loads(line) for line in (folder / "output-resume.txt").read_text(encoding="utf-8").splitlines()]
-        sixth, = [x for x in previous if x["event"] == "exit"]
+    for suffix, label, pid, stamp in reviewed:
+        path = folder / f"output-{suffix}.txt"
+        previous = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+        sample, = [x for x in previous if x["event"] == "exit"]
+        warning, = sample["workspace_log"]["warnings"]
         check(previous[-1]["event"] == "halt" and previous[-1]["workspace_retained"]
               and not any(x["event"] == "timeout" for x in previous)
-              and sixth["label"] == "a-06" and sixth["worker"] == 34820 and sixth["done"]
-              and sixth["exit_code"] == 0 and sixth["workspace_log"]["warning_count"] == 1,
-              "第六次样本与中止记录不符")
-        prior.append(sixth)
+              and sample["label"] == label and sample["worker"] == pid and sample["done"]
+              and sample["exit_code"] == 0 and sample["workspace_log"]["warning_count"] == 1
+              and warning["at"] == stamp and warning["stop"] and warning["calls"] == [[3, "release"]],
+              "历史样本与中止记录不符")
+        prior.append(sample)
+    if reviewed:
         active = {pid for _, pid, _, _ in win32ts.WTSEnumerateProcesses(win32ts.WTS_CURRENT_SERVER_HANDLE, 1, 0)}
         check(os.getpid() in active and not active.intersection(x["worker"] for x in prior), "历史进程号仍在使用")
         marker, = [f for f in files if f.suffix == ".lock"]
         check(marker.parent == db / "db" / "log" and re.fullmatch(r"User\d+\.log\.lock", marker.name, re.I),
               "日志标记文件范围不符")
-        emit("prior_check", prior_workers_present=0, log_lock_bytes=marker.stat().st_size,
-             previous_exit_to_spawn_ms=sixth["spawn_ms"]-prior[-2]["exit_observed_ms"], after_pause=True,
-             label=sixth["label"])
+        for before, after in zip(prior[4:], prior[5:]):
+            emit("prior_check", prior_workers_present=0, log_lock_bytes=marker.stat().st_size,
+                 previous_exit_to_spawn_ms=after["spawn_ms"]-before["exit_observed_ms"], after_pause=True,
+                 label=after["label"])
     emit("file_check", workspace=db.name, exclusive_read=True, files=counts, empty_lock_marker=True)
     lines = [line for f in files if f.suffix == ".log" for line in f.read_bytes().splitlines()]
     headers = [s.HEADER.match(line) for line in lines]
     check(all(headers), "工作库日志格式不符")
     info = [h for h in headers if h[3] == b"INFO"]
-    check(len(headers)-len(info) == int(after_warn) and not any(s.RISK.search(h[4].decode(enc, "replace"))
+    check(len(headers)-len(info) == len(reviewed) and not any(s.RISK.search(h[4].decode(enc, "replace"))
           for h in info for enc in ("utf-8", "gb18030")), "日志等级或风险检查未通过")
-    if after_warn:
-        # 只交叉核对已经人工审查的历史记录。新样本继续使用原有监督和停止条件。
-        h, = [h for h in headers if h[3] != b"INFO"]
+    for _, label, pid, stamp in reviewed:
+        h, = [h for h in headers if h[3] == b"WARN" and int(h[2]) == pid]
         text = h[4].decode("utf-8").replace("\\", "/")
         target = re.escape(marker.as_posix())
-        check(int(h[2]) == sixth["worker"] and h[3] == b"WARN"
-              and h[1].decode().replace(",", ".") == "2026-12-20 14:07:51.569"
+        check(h[1].decode().replace(",", ".") == stamp
               and re.search(r"\bcannot\s+delete\s+file\b.{0,6}" + target + r"\b.*\berror\s+code\s*[:=]?\s*32\b", text, re.I)
+              and ctypes.FormatError(winerror.ERROR_SHARING_VIOLATION).strip() in text
               and not s.RISK.search(re.sub(target, "", text, flags=re.I)), "历史警告与已核实的记录不符")
-        emit("prior_warning", label=sixth["label"], original_stop=True, worker=sixth["worker"],
-             category="删除日志锁文件共享冲突", winerror=32, exclusive_read=True)
+        emit("prior_warning", label=label, original_stop=True, worker=pid, warning_at=stamp,
+             category="删除日志锁文件共享冲突", winerror=32, exclusive_read=True, marker_matches=True)
     check({int(h[2]) for h in headers} == {x["worker"] for x in prior}, "有其他工作进程的日志")
     for row in prior:
         pid = row["worker"]
@@ -214,7 +229,7 @@ def resume(stage):
             pf_version = f"{hi >> 16}.{hi & 65535}.{lo >> 16}.{lo & 65535}"
             check(pf_version == "24.0.2.0" and s.p.PY == "3.12" and sys.maxsize > 2**32, "环境不符")
             quick_check()
-            prior = read_prior(db, folder, after_warn=stage == "continue")
+            prior = read_prior(db, folder, stage)
             emit("resume", command=f"python -I -B experiments/E-11/script.py {stage}", next_label=f"a-{len(prior)+1:02d}",
                  workspace=db.name, python=sys.version.split()[0], python_bits=64, pf_version=pf_version,
                  timeout_s=s.p.LIMIT, prior_release_timeouts=1, same_workspace=True)
@@ -227,7 +242,7 @@ def resume(stage):
 
 
 if __name__ == "__main__":
-    check(sys.argv[1:] in ([], ["resume"], ["continue"]), "仅允许无参数、resume 或 continue")
+    check(len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1] in STAGES), "参数：resume / continue / next")
     if sys.argv[1:]:
         resume(sys.argv[1])
     else:
