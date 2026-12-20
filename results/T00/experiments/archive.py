@@ -384,6 +384,22 @@ def startup_summary(samples, rows):
     return result
 
 
+def startup_gaps(samples):
+    """按本轮观察到的间隔分段描述，不用分段筛选计算样本。"""
+    bands = []
+    for lo, hi in [(0, 10000), (10000, 15000), (15000, math.inf)]:
+        batch = [x for x in samples if x["longest_gap_ms"] is not None and lo <= x["longest_gap_ms"] < hi]
+        if batch:
+            entry = dict(count=len(batch), groups=Counter(x["group"] for x in batch),
+                         labels=[x["label"] for x in batch])
+            for key in ("longest_gap_ms", "call_s", "to_first_log_ms", "last_log_to_return_ms"):
+                values = [x[key] for x in batch if x[key] is not None]
+                entry[key] = [min(values), max(values)] if values else None
+            bands.append(entry)
+    return dict(bands=bands, longest_after=Counter(x["gap_after_row"] for x in samples),
+                startup_log_counts=Counter(x["startup_log_lines"] for x in samples))
+
+
 def archive(n, stages):
     folder = root / f"experiments/E-{n:02d}"
     dest = root / f"ft/FT-T00-{n+1:03d}"
@@ -413,6 +429,7 @@ def archive(n, stages):
                 record["halt"] = single(rows, "halt")["line"]
             else:
                 record["summary"] = startup_summary(samples, rows)
+                record["startup_gaps"] = startup_gaps(samples)
         elif suffix in ("retire", "close"):
             record["diagnostic"] = single(rows, "previous_diagnostics")
             assert single(rows, "cleanup")["removed"]
@@ -486,3 +503,4 @@ if __name__ == "__main__":
     archive(8, [("inspect", "9f4567f"), ("", "7c12ae0")])
     archive(9, [("", "7c12ae0")])
     archive(10, [("", "c401f78"), ("folders", "23bd88f"), ("verify", "a6181f6"), ("close", "2135e11")])
+    archive(11, [("", "5e35097"), ("resume", "20d303d"), ("continue", "2f12f0e"), ("next", "6affe8e")])

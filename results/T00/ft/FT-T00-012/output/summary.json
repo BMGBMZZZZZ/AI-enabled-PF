@@ -1,0 +1,1220 @@
+[
+  {
+    "file": "output.txt",
+    "revision": "5e35097",
+    "lines": [
+      1,
+      76
+    ],
+    "sha256_lf": "3829dcd7b29ea3f7131583aeff4961af0217fb5c6f7d15915694bceab832e1a8",
+    "workers": [
+      {
+        "label": "a-01",
+        "worker": 48000,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-02",
+        "worker": 26280,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-03",
+        "worker": 13268,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-04",
+        "worker": 12972,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-05",
+        "worker": 47844,
+        "exit_code": -15,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "trials": [
+      {
+        "label": "a-01",
+        "group": "A",
+        "worker": 48000,
+        "line": 16,
+        "exit_code": 0,
+        "exit_observed_ms": 1797746301449,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": null,
+        "wait_for_logs_s": null,
+        "call_s": 29.736720699991565,
+        "begin_to_exit_s": 32.87834270000167,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 10690,
+        "longest_gap_ms": 17465,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 463
+      },
+      {
+        "label": "a-02",
+        "group": "A",
+        "worker": 26280,
+        "line": 31,
+        "exit_code": 0,
+        "exit_observed_ms": 1797746326870,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 42,
+        "wait_for_logs_s": null,
+        "call_s": 22.238767000002554,
+        "begin_to_exit_s": 25.201671799994074,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3602,
+        "longest_gap_ms": 17217,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 468
+      },
+      {
+        "label": "a-03",
+        "group": "A",
+        "worker": 13268,
+        "line": 46,
+        "exit_code": 0,
+        "exit_observed_ms": 1797746343453,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 46,
+        "wait_for_logs_s": null,
+        "call_s": 13.18157020000217,
+        "begin_to_exit_s": 16.36606980000215,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2371,
+        "longest_gap_ms": 9284,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 546
+      },
+      {
+        "label": "a-04",
+        "group": "A",
+        "worker": 12972,
+        "line": 61,
+        "exit_code": 0,
+        "exit_observed_ms": 1797746368873,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 58,
+        "wait_for_logs_s": null,
+        "call_s": 22.194116300001042,
+        "begin_to_exit_s": 25.191177400003653,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3626,
+        "longest_gap_ms": 17165,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 448
+      },
+      {
+        "label": "a-05",
+        "group": "A",
+        "worker": 47844,
+        "line": 75,
+        "exit_code": -15,
+        "exit_observed_ms": 1797746503966,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 62,
+        "wait_for_logs_s": null,
+        "call_s": 14.794115099997725,
+        "begin_to_exit_s": 134.86379719999968,
+        "release_timeout": true,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4746,
+        "longest_gap_ms": 8644,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 451
+      }
+    ],
+    "halt": 76,
+    "source_sha256": {
+      "E-11/script.py": "3d85f7f268a7aaf1dfef927f01a714b9f0eb7a72bef0737c302303d5b7c6e319",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "d7ea3825403825069960a32e05220b58819c4f7327b63904debc5bec39be91bd",
+      "E-11/direct.py": "19e8baa4804bdbc462a4f602b750399bbc3902f3440b6f0a81c8e97e52f01350"
+    }
+  },
+  {
+    "file": "output-resume.txt",
+    "revision": "20d303d",
+    "lines": [
+      77,
+      100
+    ],
+    "sha256_lf": "d56210dc8b4a1fa7a62ef79d4079da2ae654afdbdf2b05460ceb28fd944ec207",
+    "workers": [
+      {
+        "label": "a-06",
+        "worker": 34820,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 1,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "trials": [
+      {
+        "label": "a-06",
+        "group": "A",
+        "worker": 34820,
+        "line": 23,
+        "exit_code": 0,
+        "exit_observed_ms": 1797746874077,
+        "after_pause": true,
+        "previous_exit_to_spawn_ms": 344343,
+        "wait_for_logs_s": null,
+        "call_s": 22.51775460000499,
+        "begin_to_exit_s": 25.620087400006014,
+        "release_timeout": false,
+        "warning_count": 1,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3804,
+        "longest_gap_ms": 17226,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 498
+      }
+    ],
+    "halt": 24,
+    "source_sha256": {
+      "E-11/script.py": "6a3764c97abf2d97291e27ba61e7bba40c3145fef427a82dd49a9322b1922bbb",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "d7ea3825403825069960a32e05220b58819c4f7327b63904debc5bec39be91bd",
+      "E-11/direct.py": "19e8baa4804bdbc462a4f602b750399bbc3902f3440b6f0a81c8e97e52f01350"
+    }
+  },
+  {
+    "file": "output-continue.txt",
+    "revision": "2f12f0e",
+    "lines": [
+      101,
+      127
+    ],
+    "sha256_lf": "8553bbbf53543806727d6fe9d8a0c65c3dd9439d82d41b0a917c78c23cebc793",
+    "workers": [
+      {
+        "label": "a-07",
+        "worker": 26864,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 1,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "trials": [
+      {
+        "label": "a-07",
+        "group": "A",
+        "worker": 26864,
+        "line": 26,
+        "exit_code": 0,
+        "exit_observed_ms": 1797748951786,
+        "after_pause": true,
+        "previous_exit_to_spawn_ms": 2052689,
+        "wait_for_logs_s": null,
+        "call_s": 21.7721365000034,
+        "begin_to_exit_s": 24.869430799997644,
+        "release_timeout": false,
+        "warning_count": 1,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3900,
+        "longest_gap_ms": 16460,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 468
+      }
+    ],
+    "halt": 27,
+    "source_sha256": {
+      "E-11/script.py": "2d4883ff2abcab735eb9b394aa3700f87607a69d9ed8fd561307ac2d252fdcc4",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "d7ea3825403825069960a32e05220b58819c4f7327b63904debc5bec39be91bd",
+      "E-11/direct.py": "19e8baa4804bdbc462a4f602b750399bbc3902f3440b6f0a81c8e97e52f01350"
+    }
+  },
+  {
+    "file": "output-next.txt",
+    "revision": "6affe8e",
+    "lines": [
+      128,
+      504
+    ],
+    "sha256_lf": "6e0857ad6f763cc11fe231f490de796a2760a9a7c11ec5ee37340cf1b350c567",
+    "workers": [
+      {
+        "label": "a-08",
+        "worker": 14668,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-09",
+        "worker": 13120,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "a-10",
+        "worker": 44352,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-01",
+        "worker": 37096,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-02",
+        "worker": 14804,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-03",
+        "worker": 12008,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-04",
+        "worker": 45240,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-05",
+        "worker": 46388,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-06",
+        "worker": 37136,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-07",
+        "worker": 37036,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-08",
+        "worker": 46272,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-09",
+        "worker": 29948,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "b-10",
+        "worker": 46712,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-01",
+        "worker": 46160,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-02",
+        "worker": 8688,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-03",
+        "worker": 47680,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-04",
+        "worker": 47296,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-05",
+        "worker": 43496,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-06",
+        "worker": 46476,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-07",
+        "worker": 21972,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-08",
+        "worker": 47932,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-09",
+        "worker": 28400,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      },
+      {
+        "label": "c-10",
+        "worker": 4824,
+        "exit_code": 0,
+        "calls": 3,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "trials": [
+      {
+        "label": "a-08",
+        "group": "A",
+        "worker": 14668,
+        "line": 29,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751691747,
+        "after_pause": true,
+        "previous_exit_to_spawn_ms": 2714312,
+        "wait_for_logs_s": null,
+        "call_s": 22.34984809999878,
+        "begin_to_exit_s": 25.503761300002225,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3351,
+        "longest_gap_ms": 17578,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 457
+      },
+      {
+        "label": "a-09",
+        "group": "A",
+        "worker": 13120,
+        "line": 44,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751717825,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 77,
+        "wait_for_logs_s": null,
+        "call_s": 22.439124399999855,
+        "begin_to_exit_s": 25.820283099994413,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3483,
+        "longest_gap_ms": 17492,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 460
+      },
+      {
+        "label": "a-10",
+        "group": "A",
+        "worker": 44352,
+        "line": 59,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751733771,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 72,
+        "wait_for_logs_s": null,
+        "call_s": 12.630774600009318,
+        "begin_to_exit_s": 15.6924721999967,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2241,
+        "longest_gap_ms": 8938,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 470
+      },
+      {
+        "label": "b-01",
+        "group": "B",
+        "worker": 37096,
+        "line": 76,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751756814,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 105,
+        "wait_for_logs_s": 0.031000000002677552,
+        "call_s": 17.749485899999854,
+        "begin_to_exit_s": 22.74914909999643,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4614,
+        "longest_gap_ms": 11669,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 470
+      },
+      {
+        "label": "b-02",
+        "group": "B",
+        "worker": 14804,
+        "line": 92,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751779767,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 105,
+        "wait_for_logs_s": 0.031000000002677552,
+        "call_s": 17.603708700000425,
+        "begin_to_exit_s": 22.668546000000788,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4596,
+        "longest_gap_ms": 11582,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 467
+      },
+      {
+        "label": "b-03",
+        "group": "B",
+        "worker": 12008,
+        "line": 108,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751798481,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 108,
+        "wait_for_logs_s": 0.031000000002677552,
+        "call_s": 15.306461500003934,
+        "begin_to_exit_s": 18.432760199997574,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4825,
+        "longest_gap_ms": 9018,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 472
+      },
+      {
+        "label": "b-04",
+        "group": "B",
+        "worker": 45240,
+        "line": 124,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751824491,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 122,
+        "wait_for_logs_s": 0.031000000002677552,
+        "call_s": 22.53796560000046,
+        "begin_to_exit_s": 25.711831199994776,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3594,
+        "longest_gap_ms": 17540,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 473
+      },
+      {
+        "label": "b-05",
+        "group": "B",
+        "worker": 46388,
+        "line": 140,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751850634,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 113,
+        "wait_for_logs_s": 0.031000000002677552,
+        "call_s": 22.710281700012274,
+        "begin_to_exit_s": 25.847850799997104,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3754,
+        "longest_gap_ms": 17482,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 485
+      },
+      {
+        "label": "b-06",
+        "group": "B",
+        "worker": 37136,
+        "line": 156,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751876066,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 124,
+        "wait_for_logs_s": 0.04700000000593718,
+        "call_s": 22.236781999992672,
+        "begin_to_exit_s": 25.128636000008555,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3398,
+        "longest_gap_ms": 17402,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 476
+      },
+      {
+        "label": "b-07",
+        "group": "B",
+        "worker": 37036,
+        "line": 172,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751902222,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 123,
+        "wait_for_logs_s": 0.046999999991385266,
+        "call_s": 22.61035869999614,
+        "begin_to_exit_s": 25.86001750000287,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3534,
+        "longest_gap_ms": 17565,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 519
+      },
+      {
+        "label": "b-08",
+        "group": "B",
+        "worker": 46272,
+        "line": 188,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751918754,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 124,
+        "wait_for_logs_s": 0.046999999991385266,
+        "call_s": 13.232367999997223,
+        "begin_to_exit_s": 16.235437700001057,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2308,
+        "longest_gap_ms": 9463,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 468
+      },
+      {
+        "label": "b-09",
+        "group": "B",
+        "worker": 29948,
+        "line": 204,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751937025,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 146,
+        "wait_for_logs_s": 0.04700000000593718,
+        "call_s": 14.889829100007773,
+        "begin_to_exit_s": 17.942423000000417,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4751,
+        "longest_gap_ms": 8666,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 472
+      },
+      {
+        "label": "b-10",
+        "group": "B",
+        "worker": 46712,
+        "line": 220,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751960555,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 159,
+        "wait_for_logs_s": 0.04700000000593718,
+        "call_s": 17.929266200007987,
+        "begin_to_exit_s": 23.18751770000381,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4693,
+        "longest_gap_ms": 11750,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 498
+      },
+      {
+        "label": "c-01",
+        "group": "C",
+        "worker": 46160,
+        "line": 236,
+        "exit_code": 0,
+        "exit_observed_ms": 1797751986470,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 90,
+        "wait_for_logs_s": null,
+        "call_s": 22.45971839998674,
+        "begin_to_exit_s": 25.665673700001207,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3768,
+        "longest_gap_ms": 17223,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 475
+      },
+      {
+        "label": "c-02",
+        "group": "C",
+        "worker": 8688,
+        "line": 251,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752007407,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 129,
+        "wait_for_logs_s": null,
+        "call_s": 17.62735260000045,
+        "begin_to_exit_s": 20.654901900008554,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4557,
+        "longest_gap_ms": 11620,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 463
+      },
+      {
+        "label": "c-03",
+        "group": "C",
+        "worker": 47680,
+        "line": 266,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752033079,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 100,
+        "wait_for_logs_s": null,
+        "call_s": 22.396917000005487,
+        "begin_to_exit_s": 25.4168909,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 3530,
+        "longest_gap_ms": 17380,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 483
+      },
+      {
+        "label": "c-04",
+        "group": "C",
+        "worker": 47296,
+        "line": 281,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752051131,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 105,
+        "wait_for_logs_s": null,
+        "call_s": 14.747221300000092,
+        "begin_to_exit_s": 17.79509530001087,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4675,
+        "longest_gap_ms": 8578,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 503
+      },
+      {
+        "label": "c-05",
+        "group": "C",
+        "worker": 43496,
+        "line": 296,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752069486,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 100,
+        "wait_for_logs_s": null,
+        "call_s": 12.980122099994333,
+        "begin_to_exit_s": 18.096886500003166,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2272,
+        "longest_gap_ms": 9210,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 490
+      },
+      {
+        "label": "c-06",
+        "group": "C",
+        "worker": 46476,
+        "line": 311,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752090511,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 115,
+        "wait_for_logs_s": null,
+        "call_s": 17.693365099999937,
+        "begin_to_exit_s": 20.759307800006354,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4524,
+        "longest_gap_ms": 11720,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 474
+      },
+      {
+        "label": "c-07",
+        "group": "C",
+        "worker": 21972,
+        "line": 326,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752108370,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 104,
+        "wait_for_logs_s": null,
+        "call_s": 12.547738900000695,
+        "begin_to_exit_s": 17.597349999996368,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2239,
+        "longest_gap_ms": 8847,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 467
+      },
+      {
+        "label": "c-08",
+        "group": "C",
+        "worker": 47932,
+        "line": 341,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752126239,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 131,
+        "wait_for_logs_s": null,
+        "call_s": 12.641582999989623,
+        "begin_to_exit_s": 17.584361299988814,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2226,
+        "longest_gap_ms": 8948,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 468
+      },
+      {
+        "label": "c-09",
+        "group": "C",
+        "worker": 28400,
+        "line": 356,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752144096,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 114,
+        "wait_for_logs_s": null,
+        "call_s": 12.714331900002435,
+        "begin_to_exit_s": 17.586890599995968,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 2255,
+        "longest_gap_ms": 9062,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 446
+      },
+      {
+        "label": "c-10",
+        "group": "C",
+        "worker": 4824,
+        "line": 371,
+        "exit_code": 0,
+        "exit_observed_ms": 1797752162359,
+        "after_pause": false,
+        "previous_exit_to_spawn_ms": 121,
+        "wait_for_logs_s": null,
+        "call_s": 14.851619100008975,
+        "begin_to_exit_s": 17.99142859999847,
+        "release_timeout": false,
+        "warning_count": 0,
+        "startup_log_lines": 13,
+        "return_observed": true,
+        "to_first_log_ms": 4641,
+        "longest_gap_ms": 8749,
+        "gap_after_row": 5,
+        "last_log_to_return_ms": 469
+      }
+    ],
+    "summary": [
+      {
+        "at": "2026-12-20T15:28:53.809+08:00",
+        "pid": 47752,
+        "event": "group_summary",
+        "group": "A",
+        "attempts": 10,
+        "starts_returned": 10,
+        "startup_crashes": 0,
+        "normal_exits": 9,
+        "abnormal_exits": 1,
+        "release_timeouts": 1,
+        "mean_start_s": 20.38549275000114,
+        "mean_normal_s": 21.006756933334852,
+        "exit_codes": {
+          "0": 9,
+          "-15": 1
+        },
+        "line": 61,
+        "min_start_s": 12.630774600009318,
+        "max_start_s": 29.736720699991565,
+        "warnings": 2,
+        "pauses": 3
+      },
+      {
+        "at": "2026-12-20T15:32:40.613+08:00",
+        "pid": 47752,
+        "event": "group_summary",
+        "group": "B",
+        "attempts": 10,
+        "starts_returned": 10,
+        "startup_crashes": 0,
+        "normal_exits": 10,
+        "abnormal_exits": 0,
+        "release_timeouts": 0,
+        "mean_start_s": 18.680650740001873,
+        "mean_normal_s": 18.680650740001873,
+        "exit_codes": {
+          "0": 10
+        },
+        "line": 222,
+        "min_start_s": 13.232367999997223,
+        "max_start_s": 22.710281700012274,
+        "warnings": 0,
+        "pauses": 0
+      },
+      {
+        "at": "2026-12-20T15:36:02.443+08:00",
+        "pid": 47752,
+        "event": "group_summary",
+        "group": "C",
+        "attempts": 10,
+        "starts_returned": 10,
+        "startup_crashes": 0,
+        "normal_exits": 10,
+        "abnormal_exits": 0,
+        "release_timeouts": 0,
+        "mean_start_s": 16.065996939998875,
+        "mean_normal_s": 16.065996939998875,
+        "exit_codes": {
+          "0": 10
+        },
+        "line": 373,
+        "min_start_s": 12.547738900000695,
+        "max_start_s": 22.45971839998674,
+        "warnings": 0,
+        "pauses": 0
+      },
+      {
+        "at": "2026-12-20T15:36:03.900+08:00",
+        "pid": 47752,
+        "event": "summary",
+        "group": "ABC",
+        "attempts": 30,
+        "starts_returned": 30,
+        "startup_crashes": 0,
+        "normal_exits": 29,
+        "abnormal_exits": 1,
+        "release_timeouts": 1,
+        "mean_start_s": 18.377380143333962,
+        "mean_normal_s": 18.500941006897282,
+        "exit_codes": {
+          "0": 29,
+          "-15": 1
+        },
+        "line": 375,
+        "min_start_s": 12.547738900000695,
+        "max_start_s": 29.736720699991565,
+        "warnings": 2,
+        "pauses": 3
+      }
+    ],
+    "startup_gaps": {
+      "bands": [
+        {
+          "count": 12,
+          "groups": {
+            "A": 3,
+            "B": 3,
+            "C": 6
+          },
+          "labels": [
+            "a-03",
+            "a-05",
+            "a-10",
+            "b-03",
+            "b-08",
+            "b-09",
+            "c-04",
+            "c-05",
+            "c-07",
+            "c-08",
+            "c-09",
+            "c-10"
+          ],
+          "longest_gap_ms": [
+            8578,
+            9463
+          ],
+          "call_s": [
+            12.547738900000695,
+            15.306461500003934
+          ],
+          "to_first_log_ms": [
+            2226,
+            4825
+          ],
+          "last_log_to_return_ms": [
+            446,
+            546
+          ]
+        },
+        {
+          "count": 5,
+          "groups": {
+            "B": 3,
+            "C": 2
+          },
+          "labels": [
+            "b-01",
+            "b-02",
+            "b-10",
+            "c-02",
+            "c-06"
+          ],
+          "longest_gap_ms": [
+            11582,
+            11750
+          ],
+          "call_s": [
+            17.603708700000425,
+            17.929266200007987
+          ],
+          "to_first_log_ms": [
+            4524,
+            4693
+          ],
+          "last_log_to_return_ms": [
+            463,
+            498
+          ]
+        },
+        {
+          "count": 13,
+          "groups": {
+            "A": 7,
+            "B": 4,
+            "C": 2
+          },
+          "labels": [
+            "a-01",
+            "a-02",
+            "a-04",
+            "a-06",
+            "a-07",
+            "a-08",
+            "a-09",
+            "b-04",
+            "b-05",
+            "b-06",
+            "b-07",
+            "c-01",
+            "c-03"
+          ],
+          "longest_gap_ms": [
+            16460,
+            17578
+          ],
+          "call_s": [
+            21.7721365000034,
+            29.736720699991565
+          ],
+          "to_first_log_ms": [
+            3351,
+            10690
+          ],
+          "last_log_to_return_ms": [
+            448,
+            519
+          ]
+        }
+      ],
+      "longest_after": {
+        "5": 30
+      },
+      "startup_log_counts": {
+        "13": 30
+      }
+    },
+    "source_sha256": {
+      "E-11/script.py": "8083d78d4bddd01c922e891030be5320de27a53471ef3ccfcadcb33ed78d11cb",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "d7ea3825403825069960a32e05220b58819c4f7327b63904debc5bec39be91bd",
+      "E-11/direct.py": "19e8baa4804bdbc462a4f602b750399bbc3902f3440b6f0a81c8e97e52f01350"
+    }
+  }
+]

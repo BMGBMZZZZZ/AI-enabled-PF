@@ -1,0 +1,504 @@
+{"at": "2026-12-20T13:57:47.047+08:00", "pid": 41748, "event": "run", "experiment": "E-11", "command": "python -I -B experiments/E-11/script.py ", "workspace": "E-11", "initially_empty": true, "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0"}
+{"at": "2026-12-20T13:57:48.411+08:00", "pid": 41748, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:57:48.423+08:00", "pid": 41748, "event": "trial", "label": "a-01", "group": "A", "index": 1, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T13:57:48.444+08:00", "pid": 41748, "event": "start", "label": "a-01", "worker": 48000, "stderr": "stderr-a-01.txt", "calls": "calls-a-01.tsv"}
+{"at": "2026-12-20T13:57:48.565+08:00", "pid": 48000, "event": "diagnostics", "file": "stderr-a-01.txt", "faulthandler": true}
+{"at": "2026-12-20T13:57:48.566+08:00", "pid": 48000, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:57:48.570+08:00", "pid": 48000, "event": "end", "method": "import powerfactory", "seconds": 0.0048039000103017315}
+{"at": "2026-12-20T13:57:48.571+08:00", "pid": 48000, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:57:48.571+08:00", "pid": 48000, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:57:48.571+08:00", "pid": 48000, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:58:18.307+08:00", "pid": 48000, "event": "end", "method": "GetApplicationExt", "seconds": 29.736720699991565}
+{"at": "2026-12-20T13:58:18.307+08:00", "pid": 48000, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:58:18.807+08:00", "pid": 48000, "event": "end", "method": "release", "seconds": 0.49831629999971483}
+{"at": "2026-12-20T13:58:18.807+08:00", "pid": 48000, "event": "done"}
+{"at": "2026-12-20T13:58:21.449+08:00", "pid": 41748, "event": "worker_exit", "label": "a-01", "worker": 48000, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:58:21.467+08:00", "pid": 41748, "event": "exit", "label": "a-01", "worker": 48000, "phase": "returned", "call_s": 29.736720699991565, "begin_to_exit_s": 32.87834270000167, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 13:57:59.261", "last": "2026-12-20 13:58:18.798", "timestamps": ["2026-12-20 13:57:59.261", "2026-12-20 13:57:59.261", "2026-12-20 13:57:59.266", "2026-12-20 13:57:59.267", "2026-12-20 13:57:59.269", "2026-12-20 13:58:16.734", "2026-12-20 13:58:16.743", "2026-12-20 13:58:16.745", "2026-12-20 13:58:17.834", "2026-12-20 13:58:17.837", "2026-12-20 13:58:17.837", "2026-12-20 13:58:17.841", "2026-12-20 13:58:17.844", "2026-12-20 13:58:18.797", "2026-12-20 13:58:18.798"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797746268428, "exit_observed_ms": 1797746301449}
+{"at": "2026-12-20T13:58:21.468+08:00", "pid": 41748, "event": "interval", "label": "a-01", "consecutive_abnormal": 0, "previous_exit_to_spawn_ms": null}
+{"at": "2026-12-20T13:58:21.490+08:00", "pid": 41748, "event": "trial", "label": "a-02", "group": "A", "index": 2, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T13:58:21.536+08:00", "pid": 41748, "event": "start", "label": "a-02", "worker": 26280, "stderr": "stderr-a-02.txt", "calls": "calls-a-02.tsv"}
+{"at": "2026-12-20T13:58:21.661+08:00", "pid": 26280, "event": "diagnostics", "file": "stderr-a-02.txt", "faulthandler": true}
+{"at": "2026-12-20T13:58:21.661+08:00", "pid": 26280, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:58:21.667+08:00", "pid": 26280, "event": "end", "method": "import powerfactory", "seconds": 0.004977999997208826}
+{"at": "2026-12-20T13:58:21.668+08:00", "pid": 26280, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:58:21.668+08:00", "pid": 26280, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:58:21.668+08:00", "pid": 26280, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:58:43.907+08:00", "pid": 26280, "event": "end", "method": "GetApplicationExt", "seconds": 22.238767000002554}
+{"at": "2026-12-20T13:58:43.907+08:00", "pid": 26280, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:58:44.396+08:00", "pid": 26280, "event": "end", "method": "release", "seconds": 0.4890644999977667}
+{"at": "2026-12-20T13:58:44.396+08:00", "pid": 26280, "event": "done"}
+{"at": "2026-12-20T13:58:46.870+08:00", "pid": 41748, "event": "worker_exit", "label": "a-02", "worker": 26280, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:58:46.890+08:00", "pid": 41748, "event": "exit", "label": "a-02", "worker": 26280, "phase": "returned", "call_s": 22.238767000002554, "begin_to_exit_s": 25.201671799994074, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 13:58:25.270", "last": "2026-12-20 13:58:44.386", "timestamps": ["2026-12-20 13:58:25.270", "2026-12-20 13:58:25.270", "2026-12-20 13:58:25.276", "2026-12-20 13:58:25.277", "2026-12-20 13:58:25.278", "2026-12-20 13:58:42.495", "2026-12-20 13:58:42.500", "2026-12-20 13:58:42.507", "2026-12-20 13:58:43.428", "2026-12-20 13:58:43.431", "2026-12-20 13:58:43.432", "2026-12-20 13:58:43.436", "2026-12-20 13:58:43.439", "2026-12-20 13:58:44.386", "2026-12-20 13:58:44.386"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797746301491, "exit_observed_ms": 1797746326870}
+{"at": "2026-12-20T13:58:46.891+08:00", "pid": 41748, "event": "interval", "label": "a-02", "consecutive_abnormal": 0, "previous_exit_to_spawn_ms": 42}
+{"at": "2026-12-20T13:58:46.914+08:00", "pid": 41748, "event": "trial", "label": "a-03", "group": "A", "index": 3, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T13:58:46.958+08:00", "pid": 41748, "event": "start", "label": "a-03", "worker": 13268, "stderr": "stderr-a-03.txt", "calls": "calls-a-03.tsv"}
+{"at": "2026-12-20T13:58:47.081+08:00", "pid": 13268, "event": "diagnostics", "file": "stderr-a-03.txt", "faulthandler": true}
+{"at": "2026-12-20T13:58:47.082+08:00", "pid": 13268, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:58:47.086+08:00", "pid": 13268, "event": "end", "method": "import powerfactory", "seconds": 0.0048513000074308366}
+{"at": "2026-12-20T13:58:47.086+08:00", "pid": 13268, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:58:47.086+08:00", "pid": 13268, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:58:47.086+08:00", "pid": 13268, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:59:00.269+08:00", "pid": 13268, "event": "end", "method": "GetApplicationExt", "seconds": 13.18157020000217}
+{"at": "2026-12-20T13:59:00.269+08:00", "pid": 13268, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:59:00.859+08:00", "pid": 13268, "event": "end", "method": "release", "seconds": 0.589711199994781}
+{"at": "2026-12-20T13:59:00.859+08:00", "pid": 13268, "event": "done"}
+{"at": "2026-12-20T13:59:03.453+08:00", "pid": 41748, "event": "worker_exit", "label": "a-03", "worker": 13268, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:59:03.475+08:00", "pid": 41748, "event": "exit", "label": "a-03", "worker": 13268, "phase": "returned", "call_s": 13.18157020000217, "begin_to_exit_s": 16.36606980000215, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 13:58:49.457", "last": "2026-12-20 13:59:00.853", "timestamps": ["2026-12-20 13:58:49.457", "2026-12-20 13:58:49.457", "2026-12-20 13:58:49.459", "2026-12-20 13:58:49.459", "2026-12-20 13:58:49.460", "2026-12-20 13:58:58.744", "2026-12-20 13:58:58.750", "2026-12-20 13:58:58.760", "2026-12-20 13:58:59.708", "2026-12-20 13:58:59.711", "2026-12-20 13:58:59.714", "2026-12-20 13:58:59.720", "2026-12-20 13:58:59.723", "2026-12-20 13:59:00.852", "2026-12-20 13:59:00.853"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797746326916, "exit_observed_ms": 1797746343453}
+{"at": "2026-12-20T13:59:03.476+08:00", "pid": 41748, "event": "interval", "label": "a-03", "consecutive_abnormal": 0, "previous_exit_to_spawn_ms": 46}
+{"at": "2026-12-20T13:59:03.509+08:00", "pid": 41748, "event": "trial", "label": "a-04", "group": "A", "index": 4, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T13:59:03.553+08:00", "pid": 41748, "event": "start", "label": "a-04", "worker": 12972, "stderr": "stderr-a-04.txt", "calls": "calls-a-04.tsv"}
+{"at": "2026-12-20T13:59:03.676+08:00", "pid": 12972, "event": "diagnostics", "file": "stderr-a-04.txt", "faulthandler": true}
+{"at": "2026-12-20T13:59:03.676+08:00", "pid": 12972, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:59:03.681+08:00", "pid": 12972, "event": "end", "method": "import powerfactory", "seconds": 0.004623600005288608}
+{"at": "2026-12-20T13:59:03.681+08:00", "pid": 12972, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:59:03.682+08:00", "pid": 12972, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:59:03.682+08:00", "pid": 12972, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:59:25.875+08:00", "pid": 12972, "event": "end", "method": "GetApplicationExt", "seconds": 22.194116300001042}
+{"at": "2026-12-20T13:59:25.875+08:00", "pid": 12972, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:59:26.366+08:00", "pid": 12972, "event": "end", "method": "release", "seconds": 0.48998659999051597}
+{"at": "2026-12-20T13:59:26.366+08:00", "pid": 12972, "event": "done"}
+{"at": "2026-12-20T13:59:28.873+08:00", "pid": 41748, "event": "worker_exit", "label": "a-04", "worker": 12972, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:59:28.893+08:00", "pid": 41748, "event": "exit", "label": "a-04", "worker": 12972, "phase": "returned", "call_s": 22.194116300001042, "begin_to_exit_s": 25.191177400003653, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 13:59:07.308", "last": "2026-12-20 13:59:26.358", "timestamps": ["2026-12-20 13:59:07.308", "2026-12-20 13:59:07.308", "2026-12-20 13:59:07.313", "2026-12-20 13:59:07.314", "2026-12-20 13:59:07.316", "2026-12-20 13:59:24.481", "2026-12-20 13:59:24.486", "2026-12-20 13:59:24.493", "2026-12-20 13:59:25.415", "2026-12-20 13:59:25.419", "2026-12-20 13:59:25.420", "2026-12-20 13:59:25.424", "2026-12-20 13:59:25.427", "2026-12-20 13:59:26.358", "2026-12-20 13:59:26.358"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797746343511, "exit_observed_ms": 1797746368873}
+{"at": "2026-12-20T13:59:28.894+08:00", "pid": 41748, "event": "interval", "label": "a-04", "consecutive_abnormal": 0, "previous_exit_to_spawn_ms": 58}
+{"at": "2026-12-20T13:59:28.932+08:00", "pid": 41748, "event": "trial", "label": "a-05", "group": "A", "index": 5, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T13:59:28.971+08:00", "pid": 41748, "event": "start", "label": "a-05", "worker": 47844, "stderr": "stderr-a-05.txt", "calls": "calls-a-05.tsv"}
+{"at": "2026-12-20T13:59:29.095+08:00", "pid": 47844, "event": "diagnostics", "file": "stderr-a-05.txt", "faulthandler": true}
+{"at": "2026-12-20T13:59:29.095+08:00", "pid": 47844, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:59:29.100+08:00", "pid": 47844, "event": "end", "method": "import powerfactory", "seconds": 0.004831099999137223}
+{"at": "2026-12-20T13:59:29.101+08:00", "pid": 47844, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:59:29.101+08:00", "pid": 47844, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:59:29.101+08:00", "pid": 47844, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:59:43.895+08:00", "pid": 47844, "event": "end", "method": "GetApplicationExt", "seconds": 14.794115099997725}
+{"at": "2026-12-20T13:59:43.896+08:00", "pid": 47844, "event": "begin", "method": "release"}
+{"at": "2026-12-20T14:01:43.905+08:00", "pid": 41748, "event": "timeout", "method": "release", "limit_s": 120}
+{"at": "2026-12-20T14:01:43.966+08:00", "pid": 41748, "event": "worker_exit", "label": "a-05", "worker": 47844, "exit_code": -15, "phase": "returned", "done": false}
+{"at": "2026-12-20T14:01:44.442+08:00", "pid": 41748, "event": "exit", "label": "a-05", "worker": 47844, "phase": "returned", "call_s": 14.794115099997725, "begin_to_exit_s": 134.86379719999968, "exit_code": -15, "done": false, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 13:59:33.847", "last": "2026-12-20 14:01:42.557", "timestamps": ["2026-12-20 13:59:33.847", "2026-12-20 13:59:33.847", "2026-12-20 13:59:33.852", "2026-12-20 13:59:33.853", "2026-12-20 13:59:33.854", "2026-12-20 13:59:42.498", "2026-12-20 13:59:42.505", "2026-12-20 13:59:42.507", "2026-12-20 13:59:43.430", "2026-12-20 13:59:43.434", "2026-12-20 13:59:43.437", "2026-12-20 13:59:43.441", "2026-12-20 13:59:43.444", "2026-12-20 14:00:42.519", "2026-12-20 14:01:42.557"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797746368935, "exit_observed_ms": 1797746503966, "windows_event": {"TimeCreated": null, "ExceptionCode": null, "ModuleName": null, "FaultingOffset": null}}
+{"at": "2026-12-20T14:01:44.444+08:00", "pid": 41748, "event": "halt", "exception": "RuntimeError", "code": null, "message": "调用超时或工作库日志达到停止条件", "workspace_retained": true}
+{"at": "2026-12-20T14:07:26.876+08:00", "pid": 40916, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T14:07:26.909+08:00", "pid": 40916, "event": "file_check", "workspace": "E-11", "exclusive_read": true, "files": {".txt": 1, ".bn": 1, ".bn-shm": 1, ".bn-wal": 1, ".log": 6, ".lock": 1}, "empty_lock_marker": true}
+{"at": "2026-12-20T14:07:26.920+08:00", "pid": 40916, "event": "previous_release", "label": "a-01", "worker": 48000, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [490, 491], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:07:26.927+08:00", "pid": 40916, "event": "previous_release", "label": "a-02", "worker": 26280, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [479, 479], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:07:26.934+08:00", "pid": 40916, "event": "previous_release", "label": "a-03", "worker": 13268, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [583, 584], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:07:26.941+08:00", "pid": 40916, "event": "previous_release", "label": "a-04", "worker": 12972, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [483, 483], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:07:26.949+08:00", "pid": 40916, "event": "previous_release", "label": "a-05", "worker": 47844, "info_lines": 15, "risk_found": false, "release_categories": ["心跳", "心跳"], "after_release_begin_ms": [58623, 118661], "exit_code": -15, "startup_returned": true}
+{"at": "2026-12-20T14:07:26.949+08:00", "pid": 40916, "event": "resume", "command": "python -I -B experiments/E-11/script.py resume", "next_label": "a-06", "workspace": "E-11", "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "timeout_s": 120, "prior_release_timeouts": 1, "same_workspace": true}
+{"at": "2026-12-20T14:07:28.293+08:00", "pid": 40916, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T14:07:28.304+08:00", "pid": 40916, "event": "trial", "label": "a-06", "group": "A", "index": 6, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T14:07:28.325+08:00", "pid": 40916, "event": "start", "label": "a-06", "worker": 34820, "stderr": "stderr-a-06.txt", "calls": "calls-a-06.tsv"}
+{"at": "2026-12-20T14:07:28.450+08:00", "pid": 34820, "event": "diagnostics", "file": "stderr-a-06.txt", "faulthandler": true}
+{"at": "2026-12-20T14:07:28.451+08:00", "pid": 34820, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T14:07:28.455+08:00", "pid": 34820, "event": "end", "method": "import powerfactory", "seconds": 0.005014299997128546}
+{"at": "2026-12-20T14:07:28.456+08:00", "pid": 34820, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T14:07:28.456+08:00", "pid": 34820, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T14:07:28.456+08:00", "pid": 34820, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T14:07:50.974+08:00", "pid": 34820, "event": "end", "method": "GetApplicationExt", "seconds": 22.51775460000499}
+{"at": "2026-12-20T14:07:50.974+08:00", "pid": 34820, "event": "begin", "method": "release"}
+{"at": "2026-12-20T14:07:51.577+08:00", "pid": 34820, "event": "end", "method": "release", "seconds": 0.60220290000143}
+{"at": "2026-12-20T14:07:51.577+08:00", "pid": 34820, "event": "done"}
+{"at": "2026-12-20T14:07:54.077+08:00", "pid": 40916, "event": "worker_exit", "label": "a-06", "worker": 34820, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T14:07:54.105+08:00", "pid": 40916, "event": "exit", "label": "a-06", "worker": 34820, "phase": "returned", "call_s": 22.51775460000499, "begin_to_exit_s": 25.620087400006014, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 16, "first": "2026-12-20 14:07:32.260", "last": "2026-12-20 14:07:51.569", "timestamps": ["2026-12-20 14:07:32.260", "2026-12-20 14:07:32.260", "2026-12-20 14:07:32.265", "2026-12-20 14:07:32.267", "2026-12-20 14:07:32.267", "2026-12-20 14:07:49.493", "2026-12-20 14:07:49.498", "2026-12-20 14:07:49.505", "2026-12-20 14:07:50.463", "2026-12-20 14:07:50.465", "2026-12-20 14:07:50.468", "2026-12-20 14:07:50.473", "2026-12-20 14:07:50.476", "2026-12-20 14:07:51.565", "2026-12-20 14:07:51.565", "2026-12-20 14:07:51.569"], "warning_count": 1, "warnings": [{"at": "2026-12-20 14:07:51.569", "level": "WARN", "category": "涉及工作库安全或许可", "calls": [[3, "release"]], "stop": true}], "warning_first": "2026-12-20 14:07:51.569", "warning_last": "2026-12-20 14:07:51.569"}, "spawn_ms": 1797746848309, "exit_observed_ms": 1797746874077}
+{"at": "2026-12-20T14:07:54.107+08:00", "pid": 40916, "event": "halt", "exception": "RuntimeError", "code": null, "message": "调用超时或工作库日志达到停止条件", "workspace_retained": true}
+{"at": "2026-12-20T14:42:05.306+08:00", "pid": 46036, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T14:42:05.367+08:00", "pid": 46036, "event": "prior_check", "prior_workers_present": 0, "log_lock_bytes": 0, "previous_exit_to_spawn_ms": 344343, "after_pause": true, "label": "a-06"}
+{"at": "2026-12-20T14:42:05.367+08:00", "pid": 46036, "event": "file_check", "workspace": "E-11", "exclusive_read": true, "files": {".txt": 1, ".bn": 1, ".log": 7, ".lock": 1}, "empty_lock_marker": true}
+{"at": "2026-12-20T14:42:05.371+08:00", "pid": 46036, "event": "prior_warning", "label": "a-06", "original_stop": true, "worker": 34820, "category": "删除日志锁文件共享冲突", "winerror": 32, "exclusive_read": true}
+{"at": "2026-12-20T14:42:05.379+08:00", "pid": 46036, "event": "previous_release", "label": "a-01", "worker": 48000, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [490, 491], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.387+08:00", "pid": 46036, "event": "previous_release", "label": "a-02", "worker": 26280, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [479, 479], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.394+08:00", "pid": 46036, "event": "previous_release", "label": "a-03", "worker": 13268, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [583, 584], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.400+08:00", "pid": 46036, "event": "previous_release", "label": "a-04", "worker": 12972, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [483, 483], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.406+08:00", "pid": 46036, "event": "previous_release", "label": "a-05", "worker": 47844, "info_lines": 15, "risk_found": false, "release_categories": ["心跳", "心跳"], "after_release_begin_ms": [58623, 118661], "exit_code": -15, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.414+08:00", "pid": 46036, "event": "previous_release", "label": "a-06", "worker": 34820, "info_lines": 15, "risk_found": true, "release_categories": ["终止", "停止", "删除日志锁文件共享冲突"], "after_release_begin_ms": [591, 591, 595], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T14:42:05.414+08:00", "pid": 46036, "event": "resume", "command": "python -I -B experiments/E-11/script.py continue", "next_label": "a-07", "workspace": "E-11", "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "timeout_s": 120, "prior_release_timeouts": 1, "same_workspace": true}
+{"at": "2026-12-20T14:42:06.750+08:00", "pid": 46036, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T14:42:06.761+08:00", "pid": 46036, "event": "trial", "label": "a-07", "group": "A", "index": 7, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T14:42:06.783+08:00", "pid": 46036, "event": "start", "label": "a-07", "worker": 26864, "stderr": "stderr-a-07.txt", "calls": "calls-a-07.tsv"}
+{"at": "2026-12-20T14:42:06.910+08:00", "pid": 26864, "event": "diagnostics", "file": "stderr-a-07.txt", "faulthandler": true}
+{"at": "2026-12-20T14:42:06.911+08:00", "pid": 26864, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T14:42:06.915+08:00", "pid": 26864, "event": "end", "method": "import powerfactory", "seconds": 0.004770499988808297}
+{"at": "2026-12-20T14:42:06.916+08:00", "pid": 26864, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T14:42:06.916+08:00", "pid": 26864, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T14:42:06.916+08:00", "pid": 26864, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T14:42:28.689+08:00", "pid": 26864, "event": "end", "method": "GetApplicationExt", "seconds": 21.7721365000034}
+{"at": "2026-12-20T14:42:28.689+08:00", "pid": 26864, "event": "begin", "method": "release"}
+{"at": "2026-12-20T14:42:29.286+08:00", "pid": 26864, "event": "end", "method": "release", "seconds": 0.5975476000021445}
+{"at": "2026-12-20T14:42:29.286+08:00", "pid": 26864, "event": "done"}
+{"at": "2026-12-20T14:42:31.786+08:00", "pid": 46036, "event": "worker_exit", "label": "a-07", "worker": 26864, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T14:42:31.817+08:00", "pid": 46036, "event": "exit", "label": "a-07", "worker": 26864, "phase": "returned", "call_s": 21.7721365000034, "begin_to_exit_s": 24.869430799997644, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 16, "first": "2026-12-20 14:42:10.816", "last": "2026-12-20 14:42:29.279", "timestamps": ["2026-12-20 14:42:10.816", "2026-12-20 14:42:10.816", "2026-12-20 14:42:10.821", "2026-12-20 14:42:10.822", "2026-12-20 14:42:10.823", "2026-12-20 14:42:27.283", "2026-12-20 14:42:27.286", "2026-12-20 14:42:27.288", "2026-12-20 14:42:28.208", "2026-12-20 14:42:28.211", "2026-12-20 14:42:28.213", "2026-12-20 14:42:28.218", "2026-12-20 14:42:28.221", "2026-12-20 14:42:29.276", "2026-12-20 14:42:29.276", "2026-12-20 14:42:29.279"], "warning_count": 1, "warnings": [{"at": "2026-12-20 14:42:29.279", "level": "WARN", "category": "涉及工作库安全或许可", "calls": [[3, "release"]], "stop": true}], "warning_first": "2026-12-20 14:42:29.279", "warning_last": "2026-12-20 14:42:29.279"}, "spawn_ms": 1797748926766, "exit_observed_ms": 1797748951786}
+{"at": "2026-12-20T14:42:31.818+08:00", "pid": 46036, "event": "halt", "exception": "RuntimeError", "code": null, "message": "调用超时或工作库日志达到停止条件", "workspace_retained": true}
+{"at": "2026-12-20T15:27:44.644+08:00", "pid": 47752, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T15:27:44.703+08:00", "pid": 47752, "event": "prior_check", "prior_workers_present": 0, "log_lock_bytes": 0, "previous_exit_to_spawn_ms": 344343, "after_pause": true, "label": "a-06"}
+{"at": "2026-12-20T15:27:44.704+08:00", "pid": 47752, "event": "prior_check", "prior_workers_present": 0, "log_lock_bytes": 0, "previous_exit_to_spawn_ms": 2052689, "after_pause": true, "label": "a-07"}
+{"at": "2026-12-20T15:27:44.704+08:00", "pid": 47752, "event": "file_check", "workspace": "E-11", "exclusive_read": true, "files": {".txt": 1, ".bn": 1, ".log": 8, ".lock": 1}, "empty_lock_marker": true}
+{"at": "2026-12-20T15:27:44.709+08:00", "pid": 47752, "event": "prior_warning", "label": "a-06", "original_stop": true, "worker": 34820, "warning_at": "2026-12-20 14:07:51.569", "category": "删除日志锁文件共享冲突", "winerror": 32, "exclusive_read": true, "marker_matches": true}
+{"at": "2026-12-20T15:27:44.709+08:00", "pid": 47752, "event": "prior_warning", "label": "a-07", "original_stop": true, "worker": 26864, "warning_at": "2026-12-20 14:42:29.279", "category": "删除日志锁文件共享冲突", "winerror": 32, "exclusive_read": true, "marker_matches": true}
+{"at": "2026-12-20T15:27:44.716+08:00", "pid": 47752, "event": "previous_release", "label": "a-01", "worker": 48000, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [490, 491], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.723+08:00", "pid": 47752, "event": "previous_release", "label": "a-02", "worker": 26280, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [479, 479], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.730+08:00", "pid": 47752, "event": "previous_release", "label": "a-03", "worker": 13268, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [583, 584], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.739+08:00", "pid": 47752, "event": "previous_release", "label": "a-04", "worker": 12972, "info_lines": 15, "risk_found": false, "release_categories": ["终止", "停止"], "after_release_begin_ms": [483, 483], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.745+08:00", "pid": 47752, "event": "previous_release", "label": "a-05", "worker": 47844, "info_lines": 15, "risk_found": false, "release_categories": ["心跳", "心跳"], "after_release_begin_ms": [58623, 118661], "exit_code": -15, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.754+08:00", "pid": 47752, "event": "previous_release", "label": "a-06", "worker": 34820, "info_lines": 15, "risk_found": true, "release_categories": ["终止", "停止", "删除日志锁文件共享冲突"], "after_release_begin_ms": [591, 591, 595], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.761+08:00", "pid": 47752, "event": "previous_release", "label": "a-07", "worker": 26864, "info_lines": 15, "risk_found": true, "release_categories": ["终止", "停止", "删除日志锁文件共享冲突"], "after_release_begin_ms": [587, 587, 590], "exit_code": 0, "startup_returned": true}
+{"at": "2026-12-20T15:27:44.761+08:00", "pid": 47752, "event": "resume", "command": "python -I -B experiments/E-11/script.py next", "next_label": "a-08", "workspace": "E-11", "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "timeout_s": 120, "prior_release_timeouts": 1, "same_workspace": true}
+{"at": "2026-12-20T15:27:46.082+08:00", "pid": 47752, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T15:27:46.093+08:00", "pid": 47752, "event": "trial", "label": "a-08", "group": "A", "index": 8, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T15:27:46.115+08:00", "pid": 47752, "event": "start", "label": "a-08", "worker": 14668, "stderr": "stderr-a-08.txt", "calls": "calls-a-08.tsv"}
+{"at": "2026-12-20T15:27:46.237+08:00", "pid": 14668, "event": "diagnostics", "file": "stderr-a-08.txt", "faulthandler": true}
+{"at": "2026-12-20T15:27:46.238+08:00", "pid": 14668, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:27:46.243+08:00", "pid": 14668, "event": "end", "method": "import powerfactory", "seconds": 0.004653899988625199}
+{"at": "2026-12-20T15:27:46.244+08:00", "pid": 14668, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:27:46.244+08:00", "pid": 14668, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:27:46.244+08:00", "pid": 14668, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:28:08.593+08:00", "pid": 14668, "event": "end", "method": "GetApplicationExt", "seconds": 22.34984809999878}
+{"at": "2026-12-20T15:28:08.593+08:00", "pid": 14668, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:28:09.090+08:00", "pid": 14668, "event": "end", "method": "release", "seconds": 0.49652130001049954}
+{"at": "2026-12-20T15:28:09.090+08:00", "pid": 14668, "event": "done"}
+{"at": "2026-12-20T15:28:11.747+08:00", "pid": 47752, "event": "worker_exit", "label": "a-08", "worker": 14668, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:28:11.784+08:00", "pid": 47752, "event": "exit", "label": "a-08", "worker": 14668, "phase": "returned", "call_s": 22.34984809999878, "begin_to_exit_s": 25.503761300002225, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:27:49.595", "last": "2026-12-20 15:28:09.077", "timestamps": ["2026-12-20 15:27:49.595", "2026-12-20 15:27:49.595", "2026-12-20 15:27:49.601", "2026-12-20 15:27:49.602", "2026-12-20 15:27:49.604", "2026-12-20 15:28:07.182", "2026-12-20 15:28:07.187", "2026-12-20 15:28:07.193", "2026-12-20 15:28:08.124", "2026-12-20 15:28:08.126", "2026-12-20 15:28:08.129", "2026-12-20 15:28:08.133", "2026-12-20 15:28:08.136", "2026-12-20 15:28:09.077", "2026-12-20 15:28:09.077"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751666098, "exit_observed_ms": 1797751691747}
+{"at": "2026-12-20T15:28:11.784+08:00", "pid": 47752, "event": "interval", "label": "a-08", "consecutive_abnormal": 0, "after_pause": true, "previous_exit_to_spawn_ms": 2714312}
+{"at": "2026-12-20T15:28:11.821+08:00", "pid": 47752, "event": "trial", "label": "a-09", "group": "A", "index": 9, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T15:28:11.872+08:00", "pid": 47752, "event": "start", "label": "a-09", "worker": 13120, "stderr": "stderr-a-09.txt", "calls": "calls-a-09.tsv"}
+{"at": "2026-12-20T15:28:11.999+08:00", "pid": 13120, "event": "diagnostics", "file": "stderr-a-09.txt", "faulthandler": true}
+{"at": "2026-12-20T15:28:11.999+08:00", "pid": 13120, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:28:12.004+08:00", "pid": 13120, "event": "end", "method": "import powerfactory", "seconds": 0.0046535000001313165}
+{"at": "2026-12-20T15:28:12.005+08:00", "pid": 13120, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:28:12.005+08:00", "pid": 13120, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:28:12.005+08:00", "pid": 13120, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:28:34.443+08:00", "pid": 13120, "event": "end", "method": "GetApplicationExt", "seconds": 22.439124399999855}
+{"at": "2026-12-20T15:28:34.444+08:00", "pid": 13120, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:28:35.147+08:00", "pid": 13120, "event": "end", "method": "release", "seconds": 0.7031298000074457}
+{"at": "2026-12-20T15:28:35.148+08:00", "pid": 13120, "event": "done"}
+{"at": "2026-12-20T15:28:37.825+08:00", "pid": 47752, "event": "worker_exit", "label": "a-09", "worker": 13120, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:28:37.855+08:00", "pid": 47752, "event": "exit", "label": "a-09", "worker": 13120, "phase": "returned", "call_s": 22.439124399999855, "begin_to_exit_s": 25.820283099994413, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:28:15.488", "last": "2026-12-20 15:28:35.138", "timestamps": ["2026-12-20 15:28:15.488", "2026-12-20 15:28:15.488", "2026-12-20 15:28:15.493", "2026-12-20 15:28:15.495", "2026-12-20 15:28:15.496", "2026-12-20 15:28:32.988", "2026-12-20 15:28:32.994", "2026-12-20 15:28:33.002", "2026-12-20 15:28:33.969", "2026-12-20 15:28:33.972", "2026-12-20 15:28:33.974", "2026-12-20 15:28:33.980", "2026-12-20 15:28:33.983", "2026-12-20 15:28:35.137", "2026-12-20 15:28:35.138"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751691824, "exit_observed_ms": 1797751717825}
+{"at": "2026-12-20T15:28:37.856+08:00", "pid": 47752, "event": "interval", "label": "a-09", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 77}
+{"at": "2026-12-20T15:28:37.893+08:00", "pid": 47752, "event": "trial", "label": "a-10", "group": "A", "index": 10, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": false}
+{"at": "2026-12-20T15:28:37.941+08:00", "pid": 47752, "event": "start", "label": "a-10", "worker": 44352, "stderr": "stderr-a-10.txt", "calls": "calls-a-10.tsv"}
+{"at": "2026-12-20T15:28:38.072+08:00", "pid": 44352, "event": "diagnostics", "file": "stderr-a-10.txt", "faulthandler": true}
+{"at": "2026-12-20T15:28:38.072+08:00", "pid": 44352, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:28:38.077+08:00", "pid": 44352, "event": "end", "method": "import powerfactory", "seconds": 0.004739099997095764}
+{"at": "2026-12-20T15:28:38.078+08:00", "pid": 44352, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:28:38.078+08:00", "pid": 44352, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:28:38.078+08:00", "pid": 44352, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:28:50.709+08:00", "pid": 44352, "event": "end", "method": "GetApplicationExt", "seconds": 12.630774600009318}
+{"at": "2026-12-20T15:28:50.709+08:00", "pid": 44352, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:28:51.197+08:00", "pid": 44352, "event": "end", "method": "release", "seconds": 0.48733260000881273}
+{"at": "2026-12-20T15:28:51.197+08:00", "pid": 44352, "event": "done"}
+{"at": "2026-12-20T15:28:53.771+08:00", "pid": 47752, "event": "worker_exit", "label": "a-10", "worker": 44352, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:28:53.808+08:00", "pid": 47752, "event": "exit", "label": "a-10", "worker": 44352, "phase": "returned", "call_s": 12.630774600009318, "begin_to_exit_s": 15.6924721999967, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:28:40.319", "last": "2026-12-20 15:28:51.187", "timestamps": ["2026-12-20 15:28:40.319", "2026-12-20 15:28:40.320", "2026-12-20 15:28:40.321", "2026-12-20 15:28:40.321", "2026-12-20 15:28:40.322", "2026-12-20 15:28:49.260", "2026-12-20 15:28:49.266", "2026-12-20 15:28:49.272", "2026-12-20 15:28:50.223", "2026-12-20 15:28:50.227", "2026-12-20 15:28:50.231", "2026-12-20 15:28:50.235", "2026-12-20 15:28:50.239", "2026-12-20 15:28:51.187", "2026-12-20 15:28:51.187"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751717897, "exit_observed_ms": 1797751733771}
+{"at": "2026-12-20T15:28:53.809+08:00", "pid": 47752, "event": "interval", "label": "a-10", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 72}
+{"at": "2026-12-20T15:28:53.809+08:00", "pid": 47752, "event": "group_summary", "group": "A", "attempts": 10, "starts_returned": 10, "startup_crashes": 0, "normal_exits": 9, "abnormal_exits": 1, "release_timeouts": 1, "mean_start_s": 20.38549275000114, "mean_normal_s": 21.006756933334852, "exit_codes": {"0": 9, "-15": 1}}
+{"at": "2026-12-20T15:28:53.874+08:00", "pid": 47752, "event": "logs_available", "files": 11, "wait_s": 0.031000000002677552}
+{"at": "2026-12-20T15:28:53.874+08:00", "pid": 47752, "event": "trial", "label": "b-01", "group": "B", "index": 1, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:28:53.924+08:00", "pid": 47752, "event": "start", "label": "b-01", "worker": 37096, "stderr": "stderr-b-01.txt", "calls": "calls-b-01.tsv"}
+{"at": "2026-12-20T15:28:54.059+08:00", "pid": 37096, "event": "diagnostics", "file": "stderr-b-01.txt", "faulthandler": true}
+{"at": "2026-12-20T15:28:54.059+08:00", "pid": 37096, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:28:54.064+08:00", "pid": 37096, "event": "end", "method": "import powerfactory", "seconds": 0.004760600000736304}
+{"at": "2026-12-20T15:28:54.065+08:00", "pid": 37096, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:28:54.065+08:00", "pid": 37096, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:28:54.065+08:00", "pid": 37096, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:29:11.814+08:00", "pid": 37096, "event": "end", "method": "GetApplicationExt", "seconds": 17.749485899999854}
+{"at": "2026-12-20T15:29:11.815+08:00", "pid": 37096, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:29:12.293+08:00", "pid": 37096, "event": "end", "method": "release", "seconds": 0.47834420000435784}
+{"at": "2026-12-20T15:29:12.293+08:00", "pid": 37096, "event": "done"}
+{"at": "2026-12-20T15:29:16.814+08:00", "pid": 47752, "event": "worker_exit", "label": "b-01", "worker": 37096, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:29:16.852+08:00", "pid": 47752, "event": "exit", "label": "b-01", "worker": 37096, "phase": "returned", "call_s": 17.749485899999854, "begin_to_exit_s": 22.74914909999643, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:28:58.679", "last": "2026-12-20 15:29:12.284", "timestamps": ["2026-12-20 15:28:58.679", "2026-12-20 15:28:58.679", "2026-12-20 15:28:58.684", "2026-12-20 15:28:58.685", "2026-12-20 15:28:58.687", "2026-12-20 15:29:10.356", "2026-12-20 15:29:10.362", "2026-12-20 15:29:10.369", "2026-12-20 15:29:11.331", "2026-12-20 15:29:11.334", "2026-12-20 15:29:11.336", "2026-12-20 15:29:11.341", "2026-12-20 15:29:11.344", "2026-12-20 15:29:12.283", "2026-12-20 15:29:12.284"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751733876, "exit_observed_ms": 1797751756814}
+{"at": "2026-12-20T15:29:16.853+08:00", "pid": 47752, "event": "interval", "label": "b-01", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 105}
+{"at": "2026-12-20T15:29:16.916+08:00", "pid": 47752, "event": "logs_available", "files": 12, "wait_s": 0.031000000002677552}
+{"at": "2026-12-20T15:29:16.916+08:00", "pid": 47752, "event": "trial", "label": "b-02", "group": "B", "index": 2, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:29:16.966+08:00", "pid": 47752, "event": "start", "label": "b-02", "worker": 14804, "stderr": "stderr-b-02.txt", "calls": "calls-b-02.tsv"}
+{"at": "2026-12-20T15:29:17.093+08:00", "pid": 14804, "event": "diagnostics", "file": "stderr-b-02.txt", "faulthandler": true}
+{"at": "2026-12-20T15:29:17.093+08:00", "pid": 14804, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:29:17.098+08:00", "pid": 14804, "event": "end", "method": "import powerfactory", "seconds": 0.00471079999988433}
+{"at": "2026-12-20T15:29:17.099+08:00", "pid": 14804, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:29:17.099+08:00", "pid": 14804, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:29:17.099+08:00", "pid": 14804, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:29:34.703+08:00", "pid": 14804, "event": "end", "method": "GetApplicationExt", "seconds": 17.603708700000425}
+{"at": "2026-12-20T15:29:34.703+08:00", "pid": 14804, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:29:35.203+08:00", "pid": 14804, "event": "end", "method": "release", "seconds": 0.4995968000002904}
+{"at": "2026-12-20T15:29:35.203+08:00", "pid": 14804, "event": "done"}
+{"at": "2026-12-20T15:29:39.767+08:00", "pid": 47752, "event": "worker_exit", "label": "b-02", "worker": 14804, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:29:39.806+08:00", "pid": 47752, "event": "exit", "label": "b-02", "worker": 14804, "phase": "returned", "call_s": 17.603708700000425, "begin_to_exit_s": 22.668546000000788, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:29:21.695", "last": "2026-12-20 15:29:35.190", "timestamps": ["2026-12-20 15:29:21.695", "2026-12-20 15:29:21.695", "2026-12-20 15:29:21.701", "2026-12-20 15:29:21.702", "2026-12-20 15:29:21.704", "2026-12-20 15:29:33.286", "2026-12-20 15:29:33.290", "2026-12-20 15:29:33.298", "2026-12-20 15:29:34.219", "2026-12-20 15:29:34.223", "2026-12-20 15:29:34.226", "2026-12-20 15:29:34.233", "2026-12-20 15:29:34.236", "2026-12-20 15:29:35.190", "2026-12-20 15:29:35.190"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751756919, "exit_observed_ms": 1797751779767}
+{"at": "2026-12-20T15:29:39.807+08:00", "pid": 47752, "event": "interval", "label": "b-02", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 105}
+{"at": "2026-12-20T15:29:39.872+08:00", "pid": 47752, "event": "logs_available", "files": 13, "wait_s": 0.031000000002677552}
+{"at": "2026-12-20T15:29:39.872+08:00", "pid": 47752, "event": "trial", "label": "b-03", "group": "B", "index": 3, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:29:39.917+08:00", "pid": 47752, "event": "start", "label": "b-03", "worker": 12008, "stderr": "stderr-b-03.txt", "calls": "calls-b-03.tsv"}
+{"at": "2026-12-20T15:29:40.041+08:00", "pid": 12008, "event": "diagnostics", "file": "stderr-b-03.txt", "faulthandler": true}
+{"at": "2026-12-20T15:29:40.043+08:00", "pid": 12008, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:29:40.048+08:00", "pid": 12008, "event": "end", "method": "import powerfactory", "seconds": 0.005114200001116842}
+{"at": "2026-12-20T15:29:40.048+08:00", "pid": 12008, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:29:40.048+08:00", "pid": 12008, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:29:40.048+08:00", "pid": 12008, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:29:55.355+08:00", "pid": 12008, "event": "end", "method": "GetApplicationExt", "seconds": 15.306461500003934}
+{"at": "2026-12-20T15:29:55.356+08:00", "pid": 12008, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:29:55.839+08:00", "pid": 12008, "event": "end", "method": "release", "seconds": 0.48353540000971407}
+{"at": "2026-12-20T15:29:55.840+08:00", "pid": 12008, "event": "done"}
+{"at": "2026-12-20T15:29:58.481+08:00", "pid": 47752, "event": "worker_exit", "label": "b-03", "worker": 12008, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:29:58.528+08:00", "pid": 47752, "event": "exit", "label": "b-03", "worker": 12008, "phase": "returned", "call_s": 15.306461500003934, "begin_to_exit_s": 18.432760199997574, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:29:44.873", "last": "2026-12-20 15:29:55.829", "timestamps": ["2026-12-20 15:29:44.873", "2026-12-20 15:29:44.873", "2026-12-20 15:29:44.879", "2026-12-20 15:29:44.880", "2026-12-20 15:29:44.882", "2026-12-20 15:29:53.900", "2026-12-20 15:29:53.906", "2026-12-20 15:29:53.915", "2026-12-20 15:29:54.867", "2026-12-20 15:29:54.871", "2026-12-20 15:29:54.875", "2026-12-20 15:29:54.880", "2026-12-20 15:29:54.883", "2026-12-20 15:29:55.829", "2026-12-20 15:29:55.829"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751779875, "exit_observed_ms": 1797751798481}
+{"at": "2026-12-20T15:29:58.529+08:00", "pid": 47752, "event": "interval", "label": "b-03", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 108}
+{"at": "2026-12-20T15:29:58.601+08:00", "pid": 47752, "event": "logs_available", "files": 14, "wait_s": 0.031000000002677552}
+{"at": "2026-12-20T15:29:58.601+08:00", "pid": 47752, "event": "trial", "label": "b-04", "group": "B", "index": 4, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:29:58.647+08:00", "pid": 47752, "event": "start", "label": "b-04", "worker": 45240, "stderr": "stderr-b-04.txt", "calls": "calls-b-04.tsv"}
+{"at": "2026-12-20T15:29:58.773+08:00", "pid": 45240, "event": "diagnostics", "file": "stderr-b-04.txt", "faulthandler": true}
+{"at": "2026-12-20T15:29:58.773+08:00", "pid": 45240, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:29:58.778+08:00", "pid": 45240, "event": "end", "method": "import powerfactory", "seconds": 0.004858700005570427}
+{"at": "2026-12-20T15:29:58.779+08:00", "pid": 45240, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:29:58.779+08:00", "pid": 45240, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:29:58.779+08:00", "pid": 45240, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:30:21.317+08:00", "pid": 45240, "event": "end", "method": "GetApplicationExt", "seconds": 22.53796560000046}
+{"at": "2026-12-20T15:30:21.317+08:00", "pid": 45240, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:30:21.793+08:00", "pid": 45240, "event": "end", "method": "release", "seconds": 0.47583169999415986}
+{"at": "2026-12-20T15:30:21.794+08:00", "pid": 45240, "event": "done"}
+{"at": "2026-12-20T15:30:24.491+08:00", "pid": 47752, "event": "worker_exit", "label": "b-04", "worker": 45240, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:30:24.535+08:00", "pid": 47752, "event": "exit", "label": "b-04", "worker": 45240, "phase": "returned", "call_s": 22.53796560000046, "begin_to_exit_s": 25.711831199994776, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:30:02.373", "last": "2026-12-20 15:30:21.784", "timestamps": ["2026-12-20 15:30:02.373", "2026-12-20 15:30:02.374", "2026-12-20 15:30:02.379", "2026-12-20 15:30:02.380", "2026-12-20 15:30:02.381", "2026-12-20 15:30:19.921", "2026-12-20 15:30:19.925", "2026-12-20 15:30:19.932", "2026-12-20 15:30:20.831", "2026-12-20 15:30:20.834", "2026-12-20 15:30:20.837", "2026-12-20 15:30:20.841", "2026-12-20 15:30:20.844", "2026-12-20 15:30:21.784", "2026-12-20 15:30:21.784"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751798603, "exit_observed_ms": 1797751824491}
+{"at": "2026-12-20T15:30:24.535+08:00", "pid": 47752, "event": "interval", "label": "b-04", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 122}
+{"at": "2026-12-20T15:30:24.602+08:00", "pid": 47752, "event": "logs_available", "files": 15, "wait_s": 0.031000000002677552}
+{"at": "2026-12-20T15:30:24.602+08:00", "pid": 47752, "event": "trial", "label": "b-05", "group": "B", "index": 5, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:30:24.641+08:00", "pid": 47752, "event": "start", "label": "b-05", "worker": 46388, "stderr": "stderr-b-05.txt", "calls": "calls-b-05.tsv"}
+{"at": "2026-12-20T15:30:24.779+08:00", "pid": 46388, "event": "diagnostics", "file": "stderr-b-05.txt", "faulthandler": true}
+{"at": "2026-12-20T15:30:24.780+08:00", "pid": 46388, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:30:24.784+08:00", "pid": 46388, "event": "end", "method": "import powerfactory", "seconds": 0.004895600010058843}
+{"at": "2026-12-20T15:30:24.786+08:00", "pid": 46388, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:30:24.786+08:00", "pid": 46388, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:30:24.786+08:00", "pid": 46388, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:30:47.496+08:00", "pid": 46388, "event": "end", "method": "GetApplicationExt", "seconds": 22.710281700012274}
+{"at": "2026-12-20T15:30:47.496+08:00", "pid": 46388, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:30:47.996+08:00", "pid": 46388, "event": "end", "method": "release", "seconds": 0.5001382000045851}
+{"at": "2026-12-20T15:30:47.997+08:00", "pid": 46388, "event": "done"}
+{"at": "2026-12-20T15:30:50.634+08:00", "pid": 47752, "event": "worker_exit", "label": "b-05", "worker": 46388, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:30:50.683+08:00", "pid": 47752, "event": "exit", "label": "b-05", "worker": 46388, "phase": "returned", "call_s": 22.710281700012274, "begin_to_exit_s": 25.847850799997104, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:30:28.540", "last": "2026-12-20 15:30:47.987", "timestamps": ["2026-12-20 15:30:28.540", "2026-12-20 15:30:28.540", "2026-12-20 15:30:28.543", "2026-12-20 15:30:28.543", "2026-12-20 15:30:28.544", "2026-12-20 15:30:46.026", "2026-12-20 15:30:46.031", "2026-12-20 15:30:46.039", "2026-12-20 15:30:46.996", "2026-12-20 15:30:46.999", "2026-12-20 15:30:47.001", "2026-12-20 15:30:47.007", "2026-12-20 15:30:47.011", "2026-12-20 15:30:47.986", "2026-12-20 15:30:47.987"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751824604, "exit_observed_ms": 1797751850634}
+{"at": "2026-12-20T15:30:50.684+08:00", "pid": 47752, "event": "interval", "label": "b-05", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 113}
+{"at": "2026-12-20T15:30:50.755+08:00", "pid": 47752, "event": "logs_available", "files": 16, "wait_s": 0.04700000000593718}
+{"at": "2026-12-20T15:30:50.755+08:00", "pid": 47752, "event": "trial", "label": "b-06", "group": "B", "index": 6, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:30:50.805+08:00", "pid": 47752, "event": "start", "label": "b-06", "worker": 37136, "stderr": "stderr-b-06.txt", "calls": "calls-b-06.tsv"}
+{"at": "2026-12-20T15:30:50.931+08:00", "pid": 37136, "event": "diagnostics", "file": "stderr-b-06.txt", "faulthandler": true}
+{"at": "2026-12-20T15:30:50.931+08:00", "pid": 37136, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:30:50.936+08:00", "pid": 37136, "event": "end", "method": "import powerfactory", "seconds": 0.0046504000056302175}
+{"at": "2026-12-20T15:30:50.937+08:00", "pid": 37136, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:30:50.937+08:00", "pid": 37136, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:30:50.937+08:00", "pid": 37136, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:31:13.173+08:00", "pid": 37136, "event": "end", "method": "GetApplicationExt", "seconds": 22.236781999992672}
+{"at": "2026-12-20T15:31:13.173+08:00", "pid": 37136, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:31:13.524+08:00", "pid": 37136, "event": "end", "method": "release", "seconds": 0.3500381999911042}
+{"at": "2026-12-20T15:31:13.524+08:00", "pid": 37136, "event": "done"}
+{"at": "2026-12-20T15:31:16.066+08:00", "pid": 47752, "event": "worker_exit", "label": "b-06", "worker": 37136, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:31:16.113+08:00", "pid": 47752, "event": "exit", "label": "b-06", "worker": 37136, "phase": "returned", "call_s": 22.236781999992672, "begin_to_exit_s": 25.128636000008555, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:30:54.335", "last": "2026-12-20 15:31:13.518", "timestamps": ["2026-12-20 15:30:54.335", "2026-12-20 15:30:54.335", "2026-12-20 15:30:54.341", "2026-12-20 15:30:54.342", "2026-12-20 15:30:54.342", "2026-12-20 15:31:11.744", "2026-12-20 15:31:11.749", "2026-12-20 15:31:11.759", "2026-12-20 15:31:12.682", "2026-12-20 15:31:12.685", "2026-12-20 15:31:12.688", "2026-12-20 15:31:12.694", "2026-12-20 15:31:12.697", "2026-12-20 15:31:13.518", "2026-12-20 15:31:13.518"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751850758, "exit_observed_ms": 1797751876066}
+{"at": "2026-12-20T15:31:16.113+08:00", "pid": 47752, "event": "interval", "label": "b-06", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 124}
+{"at": "2026-12-20T15:31:16.187+08:00", "pid": 47752, "event": "logs_available", "files": 17, "wait_s": 0.046999999991385266}
+{"at": "2026-12-20T15:31:16.187+08:00", "pid": 47752, "event": "trial", "label": "b-07", "group": "B", "index": 7, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:31:16.230+08:00", "pid": 47752, "event": "start", "label": "b-07", "worker": 37036, "stderr": "stderr-b-07.txt", "calls": "calls-b-07.tsv"}
+{"at": "2026-12-20T15:31:16.356+08:00", "pid": 37036, "event": "diagnostics", "file": "stderr-b-07.txt", "faulthandler": true}
+{"at": "2026-12-20T15:31:16.356+08:00", "pid": 37036, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:31:16.361+08:00", "pid": 37036, "event": "end", "method": "import powerfactory", "seconds": 0.004569299999275245}
+{"at": "2026-12-20T15:31:16.362+08:00", "pid": 37036, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:31:16.362+08:00", "pid": 37036, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:31:16.362+08:00", "pid": 37036, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:31:38.972+08:00", "pid": 37036, "event": "end", "method": "GetApplicationExt", "seconds": 22.61035869999614}
+{"at": "2026-12-20T15:31:38.972+08:00", "pid": 37036, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:31:39.454+08:00", "pid": 37036, "event": "end", "method": "release", "seconds": 0.4818966000020737}
+{"at": "2026-12-20T15:31:39.454+08:00", "pid": 37036, "event": "done"}
+{"at": "2026-12-20T15:31:42.222+08:00", "pid": 47752, "event": "worker_exit", "label": "b-07", "worker": 37036, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:31:42.270+08:00", "pid": 47752, "event": "exit", "label": "b-07", "worker": 37036, "phase": "returned", "call_s": 22.61035869999614, "begin_to_exit_s": 25.86001750000287, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:31:19.896", "last": "2026-12-20 15:31:39.450", "timestamps": ["2026-12-20 15:31:19.896", "2026-12-20 15:31:19.896", "2026-12-20 15:31:19.902", "2026-12-20 15:31:19.903", "2026-12-20 15:31:19.904", "2026-12-20 15:31:37.469", "2026-12-20 15:31:37.474", "2026-12-20 15:31:37.481", "2026-12-20 15:31:38.437", "2026-12-20 15:31:38.440", "2026-12-20 15:31:38.443", "2026-12-20 15:31:38.449", "2026-12-20 15:31:38.453", "2026-12-20 15:31:39.450", "2026-12-20 15:31:39.450"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751876189, "exit_observed_ms": 1797751902222}
+{"at": "2026-12-20T15:31:42.270+08:00", "pid": 47752, "event": "interval", "label": "b-07", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 123}
+{"at": "2026-12-20T15:31:42.344+08:00", "pid": 47752, "event": "logs_available", "files": 18, "wait_s": 0.046999999991385266}
+{"at": "2026-12-20T15:31:42.345+08:00", "pid": 47752, "event": "trial", "label": "b-08", "group": "B", "index": 8, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:31:42.387+08:00", "pid": 47752, "event": "start", "label": "b-08", "worker": 46272, "stderr": "stderr-b-08.txt", "calls": "calls-b-08.tsv"}
+{"at": "2026-12-20T15:31:42.512+08:00", "pid": 46272, "event": "diagnostics", "file": "stderr-b-08.txt", "faulthandler": true}
+{"at": "2026-12-20T15:31:42.512+08:00", "pid": 46272, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:31:42.517+08:00", "pid": 46272, "event": "end", "method": "import powerfactory", "seconds": 0.004534200008492917}
+{"at": "2026-12-20T15:31:42.518+08:00", "pid": 46272, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:31:42.518+08:00", "pid": 46272, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:31:42.518+08:00", "pid": 46272, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:31:55.750+08:00", "pid": 46272, "event": "end", "method": "GetApplicationExt", "seconds": 13.232367999997223}
+{"at": "2026-12-20T15:31:55.750+08:00", "pid": 46272, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:31:56.240+08:00", "pid": 46272, "event": "end", "method": "release", "seconds": 0.49003889999585226}
+{"at": "2026-12-20T15:31:56.241+08:00", "pid": 46272, "event": "done"}
+{"at": "2026-12-20T15:31:58.754+08:00", "pid": 47752, "event": "worker_exit", "label": "b-08", "worker": 46272, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:31:58.804+08:00", "pid": 47752, "event": "exit", "label": "b-08", "worker": 46272, "phase": "returned", "call_s": 13.232367999997223, "begin_to_exit_s": 16.235437700001057, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:31:44.826", "last": "2026-12-20 15:31:56.229", "timestamps": ["2026-12-20 15:31:44.826", "2026-12-20 15:31:44.826", "2026-12-20 15:31:44.828", "2026-12-20 15:31:44.828", "2026-12-20 15:31:44.830", "2026-12-20 15:31:54.293", "2026-12-20 15:31:54.298", "2026-12-20 15:31:54.304", "2026-12-20 15:31:55.264", "2026-12-20 15:31:55.268", "2026-12-20 15:31:55.272", "2026-12-20 15:31:55.278", "2026-12-20 15:31:55.282", "2026-12-20 15:31:56.229", "2026-12-20 15:31:56.229"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751902346, "exit_observed_ms": 1797751918754}
+{"at": "2026-12-20T15:31:58.804+08:00", "pid": 47752, "event": "interval", "label": "b-08", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 124}
+{"at": "2026-12-20T15:31:58.898+08:00", "pid": 47752, "event": "logs_available", "files": 19, "wait_s": 0.04700000000593718}
+{"at": "2026-12-20T15:31:58.898+08:00", "pid": 47752, "event": "trial", "label": "b-09", "group": "B", "index": 9, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:31:58.946+08:00", "pid": 47752, "event": "start", "label": "b-09", "worker": 29948, "stderr": "stderr-b-09.txt", "calls": "calls-b-09.tsv"}
+{"at": "2026-12-20T15:31:59.075+08:00", "pid": 29948, "event": "diagnostics", "file": "stderr-b-09.txt", "faulthandler": true}
+{"at": "2026-12-20T15:31:59.076+08:00", "pid": 29948, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:31:59.081+08:00", "pid": 29948, "event": "end", "method": "import powerfactory", "seconds": 0.004835700005060062}
+{"at": "2026-12-20T15:31:59.081+08:00", "pid": 29948, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:31:59.082+08:00", "pid": 29948, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:31:59.082+08:00", "pid": 29948, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:32:13.972+08:00", "pid": 29948, "event": "end", "method": "GetApplicationExt", "seconds": 14.889829100007773}
+{"at": "2026-12-20T15:32:13.972+08:00", "pid": 29948, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:32:14.459+08:00", "pid": 29948, "event": "end", "method": "release", "seconds": 0.4872322999872267}
+{"at": "2026-12-20T15:32:14.460+08:00", "pid": 29948, "event": "done"}
+{"at": "2026-12-20T15:32:17.025+08:00", "pid": 47752, "event": "worker_exit", "label": "b-09", "worker": 29948, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:32:17.077+08:00", "pid": 47752, "event": "exit", "label": "b-09", "worker": 29948, "phase": "returned", "call_s": 14.889829100007773, "begin_to_exit_s": 17.942423000000417, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:32:03.833", "last": "2026-12-20 15:32:14.450", "timestamps": ["2026-12-20 15:32:03.833", "2026-12-20 15:32:03.834", "2026-12-20 15:32:03.840", "2026-12-20 15:32:03.841", "2026-12-20 15:32:03.841", "2026-12-20 15:32:12.507", "2026-12-20 15:32:12.512", "2026-12-20 15:32:12.520", "2026-12-20 15:32:13.484", "2026-12-20 15:32:13.488", "2026-12-20 15:32:13.491", "2026-12-20 15:32:13.497", "2026-12-20 15:32:13.500", "2026-12-20 15:32:14.450", "2026-12-20 15:32:14.450"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751918900, "exit_observed_ms": 1797751937025}
+{"at": "2026-12-20T15:32:17.079+08:00", "pid": 47752, "event": "interval", "label": "b-09", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 146}
+{"at": "2026-12-20T15:32:17.181+08:00", "pid": 47752, "event": "logs_available", "files": 20, "wait_s": 0.04700000000593718}
+{"at": "2026-12-20T15:32:17.181+08:00", "pid": 47752, "event": "trial", "label": "b-10", "group": "B", "index": 10, "occupancy_checked": true, "launcher": "multiprocessing", "exclusive_check": true}
+{"at": "2026-12-20T15:32:17.233+08:00", "pid": 47752, "event": "start", "label": "b-10", "worker": 46712, "stderr": "stderr-b-10.txt", "calls": "calls-b-10.tsv"}
+{"at": "2026-12-20T15:32:17.360+08:00", "pid": 46712, "event": "diagnostics", "file": "stderr-b-10.txt", "faulthandler": true}
+{"at": "2026-12-20T15:32:17.361+08:00", "pid": 46712, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:32:17.366+08:00", "pid": 46712, "event": "end", "method": "import powerfactory", "seconds": 0.0049919000011868775}
+{"at": "2026-12-20T15:32:17.367+08:00", "pid": 46712, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:32:17.367+08:00", "pid": 46712, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:32:17.367+08:00", "pid": 46712, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:32:35.296+08:00", "pid": 46712, "event": "end", "method": "GetApplicationExt", "seconds": 17.929266200007987}
+{"at": "2026-12-20T15:32:35.296+08:00", "pid": 46712, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:32:35.998+08:00", "pid": 46712, "event": "end", "method": "release", "seconds": 0.7019876999984263}
+{"at": "2026-12-20T15:32:35.998+08:00", "pid": 46712, "event": "done"}
+{"at": "2026-12-20T15:32:40.555+08:00", "pid": 47752, "event": "worker_exit", "label": "b-10", "worker": 46712, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:32:40.612+08:00", "pid": 47752, "event": "exit", "label": "b-10", "worker": 46712, "phase": "returned", "call_s": 17.929266200007987, "begin_to_exit_s": 23.18751770000381, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:32:22.060", "last": "2026-12-20 15:32:35.988", "timestamps": ["2026-12-20 15:32:22.060", "2026-12-20 15:32:22.060", "2026-12-20 15:32:22.066", "2026-12-20 15:32:22.067", "2026-12-20 15:32:22.070", "2026-12-20 15:32:33.820", "2026-12-20 15:32:33.826", "2026-12-20 15:32:33.834", "2026-12-20 15:32:34.778", "2026-12-20 15:32:34.782", "2026-12-20 15:32:34.786", "2026-12-20 15:32:34.794", "2026-12-20 15:32:34.798", "2026-12-20 15:32:35.987", "2026-12-20 15:32:35.988"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751937184, "exit_observed_ms": 1797751960555}
+{"at": "2026-12-20T15:32:40.613+08:00", "pid": 47752, "event": "interval", "label": "b-10", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 159}
+{"at": "2026-12-20T15:32:40.613+08:00", "pid": 47752, "event": "group_summary", "group": "B", "attempts": 10, "starts_returned": 10, "startup_crashes": 0, "normal_exits": 10, "abnormal_exits": 0, "release_timeouts": 0, "mean_start_s": 18.680650740001873, "mean_normal_s": 18.680650740001873, "exit_codes": {"0": 10}}
+{"at": "2026-12-20T15:32:40.641+08:00", "pid": 47752, "event": "trial", "label": "c-01", "group": "C", "index": 1, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:32:40.688+08:00", "pid": 47752, "event": "start", "label": "c-01", "worker": 46160, "stderr": "stderr-c-01.txt", "calls": "calls-c-01.tsv"}
+{"at": "2026-12-20T15:32:40.800+08:00", "pid": 46160, "event": "diagnostics", "file": "stderr-c-01.txt", "faulthandler": true}
+{"at": "2026-12-20T15:32:40.800+08:00", "pid": 46160, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:32:40.804+08:00", "pid": 46160, "event": "end", "method": "import powerfactory", "seconds": 0.004211999999824911}
+{"at": "2026-12-20T15:32:40.805+08:00", "pid": 46160, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:32:40.805+08:00", "pid": 46160, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:32:40.805+08:00", "pid": 46160, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:33:03.264+08:00", "pid": 46160, "event": "end", "method": "GetApplicationExt", "seconds": 22.45971839998674}
+{"at": "2026-12-20T15:33:03.264+08:00", "pid": 46160, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:33:03.981+08:00", "pid": 46160, "event": "end", "method": "release", "seconds": 0.7157007000059821}
+{"at": "2026-12-20T15:33:03.981+08:00", "pid": 46160, "event": "done"}
+{"at": "2026-12-20T15:33:06.470+08:00", "pid": 47752, "event": "worker_exit", "label": "c-01", "worker": 46160, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:33:06.531+08:00", "pid": 47752, "event": "exit", "label": "c-01", "worker": 46160, "phase": "returned", "call_s": 22.45971839998674, "begin_to_exit_s": 25.665673700001207, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:32:44.573", "last": "2026-12-20 15:33:03.969", "timestamps": ["2026-12-20 15:32:44.573", "2026-12-20 15:32:44.573", "2026-12-20 15:32:44.579", "2026-12-20 15:32:44.580", "2026-12-20 15:32:44.582", "2026-12-20 15:33:01.805", "2026-12-20 15:33:01.811", "2026-12-20 15:33:01.817", "2026-12-20 15:33:02.778", "2026-12-20 15:33:02.781", "2026-12-20 15:33:02.782", "2026-12-20 15:33:02.786", "2026-12-20 15:33:02.789", "2026-12-20 15:33:03.969", "2026-12-20 15:33:03.969"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751960645, "exit_observed_ms": 1797751986470}
+{"at": "2026-12-20T15:33:06.532+08:00", "pid": 47752, "event": "interval", "label": "c-01", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 90}
+{"at": "2026-12-20T15:33:06.597+08:00", "pid": 47752, "event": "trial", "label": "c-02", "group": "C", "index": 2, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:33:06.643+08:00", "pid": 47752, "event": "start", "label": "c-02", "worker": 8688, "stderr": "stderr-c-02.txt", "calls": "calls-c-02.tsv"}
+{"at": "2026-12-20T15:33:06.746+08:00", "pid": 8688, "event": "diagnostics", "file": "stderr-c-02.txt", "faulthandler": true}
+{"at": "2026-12-20T15:33:06.746+08:00", "pid": 8688, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:33:06.752+08:00", "pid": 8688, "event": "end", "method": "import powerfactory", "seconds": 0.004594199999701232}
+{"at": "2026-12-20T15:33:06.752+08:00", "pid": 8688, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:33:06.752+08:00", "pid": 8688, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:33:06.752+08:00", "pid": 8688, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:33:24.379+08:00", "pid": 8688, "event": "end", "method": "GetApplicationExt", "seconds": 17.62735260000045}
+{"at": "2026-12-20T15:33:24.380+08:00", "pid": 8688, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:33:24.872+08:00", "pid": 8688, "event": "end", "method": "release", "seconds": 0.4919872000027681}
+{"at": "2026-12-20T15:33:24.872+08:00", "pid": 8688, "event": "done"}
+{"at": "2026-12-20T15:33:27.407+08:00", "pid": 47752, "event": "worker_exit", "label": "c-02", "worker": 8688, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:33:27.475+08:00", "pid": 47752, "event": "exit", "label": "c-02", "worker": 8688, "phase": "returned", "call_s": 17.62735260000045, "begin_to_exit_s": 20.654901900008554, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:33:11.309", "last": "2026-12-20 15:33:24.864", "timestamps": ["2026-12-20 15:33:11.309", "2026-12-20 15:33:11.309", "2026-12-20 15:33:11.315", "2026-12-20 15:33:11.316", "2026-12-20 15:33:11.316", "2026-12-20 15:33:22.936", "2026-12-20 15:33:22.943", "2026-12-20 15:33:22.951", "2026-12-20 15:33:23.898", "2026-12-20 15:33:23.903", "2026-12-20 15:33:23.906", "2026-12-20 15:33:23.912", "2026-12-20 15:33:23.916", "2026-12-20 15:33:24.863", "2026-12-20 15:33:24.864"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797751986599, "exit_observed_ms": 1797752007407}
+{"at": "2026-12-20T15:33:27.476+08:00", "pid": 47752, "event": "interval", "label": "c-02", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 129}
+{"at": "2026-12-20T15:33:27.505+08:00", "pid": 47752, "event": "trial", "label": "c-03", "group": "C", "index": 3, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:33:27.550+08:00", "pid": 47752, "event": "start", "label": "c-03", "worker": 47680, "stderr": "stderr-c-03.txt", "calls": "calls-c-03.tsv"}
+{"at": "2026-12-20T15:33:27.654+08:00", "pid": 47680, "event": "diagnostics", "file": "stderr-c-03.txt", "faulthandler": true}
+{"at": "2026-12-20T15:33:27.655+08:00", "pid": 47680, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:33:27.661+08:00", "pid": 47680, "event": "end", "method": "import powerfactory", "seconds": 0.005367199992178939}
+{"at": "2026-12-20T15:33:27.662+08:00", "pid": 47680, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:33:27.662+08:00", "pid": 47680, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:33:27.662+08:00", "pid": 47680, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:33:50.058+08:00", "pid": 47680, "event": "end", "method": "GetApplicationExt", "seconds": 22.396917000005487}
+{"at": "2026-12-20T15:33:50.058+08:00", "pid": 47680, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:33:50.557+08:00", "pid": 47680, "event": "end", "method": "release", "seconds": 0.4985869999945862}
+{"at": "2026-12-20T15:33:50.557+08:00", "pid": 47680, "event": "done"}
+{"at": "2026-12-20T15:33:53.079+08:00", "pid": 47752, "event": "worker_exit", "label": "c-03", "worker": 47680, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:33:53.152+08:00", "pid": 47752, "event": "exit", "label": "c-03", "worker": 47680, "phase": "returned", "call_s": 22.396917000005487, "begin_to_exit_s": 25.4168909, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:33:31.192", "last": "2026-12-20 15:33:50.548", "timestamps": ["2026-12-20 15:33:31.192", "2026-12-20 15:33:31.192", "2026-12-20 15:33:31.198", "2026-12-20 15:33:31.199", "2026-12-20 15:33:31.200", "2026-12-20 15:33:48.580", "2026-12-20 15:33:48.585", "2026-12-20 15:33:48.593", "2026-12-20 15:33:49.561", "2026-12-20 15:33:49.565", "2026-12-20 15:33:49.568", "2026-12-20 15:33:49.572", "2026-12-20 15:33:49.575", "2026-12-20 15:33:50.548", "2026-12-20 15:33:50.548"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752007507, "exit_observed_ms": 1797752033079}
+{"at": "2026-12-20T15:33:53.152+08:00", "pid": 47752, "event": "interval", "label": "c-03", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 100}
+{"at": "2026-12-20T15:33:53.182+08:00", "pid": 47752, "event": "trial", "label": "c-04", "group": "C", "index": 4, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:33:53.226+08:00", "pid": 47752, "event": "start", "label": "c-04", "worker": 47296, "stderr": "stderr-c-04.txt", "calls": "calls-c-04.tsv"}
+{"at": "2026-12-20T15:33:53.330+08:00", "pid": 47296, "event": "diagnostics", "file": "stderr-c-04.txt", "faulthandler": true}
+{"at": "2026-12-20T15:33:53.330+08:00", "pid": 47296, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:33:53.335+08:00", "pid": 47296, "event": "end", "method": "import powerfactory", "seconds": 0.004440200005774386}
+{"at": "2026-12-20T15:33:53.336+08:00", "pid": 47296, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:33:53.336+08:00", "pid": 47296, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:33:53.336+08:00", "pid": 47296, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:34:08.083+08:00", "pid": 47296, "event": "end", "method": "GetApplicationExt", "seconds": 14.747221300000092}
+{"at": "2026-12-20T15:34:08.083+08:00", "pid": 47296, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:34:08.568+08:00", "pid": 47296, "event": "end", "method": "release", "seconds": 0.4852043999999296}
+{"at": "2026-12-20T15:34:08.569+08:00", "pid": 47296, "event": "done"}
+{"at": "2026-12-20T15:34:11.131+08:00", "pid": 47752, "event": "worker_exit", "label": "c-04", "worker": 47296, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:34:11.196+08:00", "pid": 47752, "event": "exit", "label": "c-04", "worker": 47296, "phase": "returned", "call_s": 14.747221300000092, "begin_to_exit_s": 17.79509530001087, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:33:58.011", "last": "2026-12-20 15:34:08.560", "timestamps": ["2026-12-20 15:33:58.011", "2026-12-20 15:33:58.012", "2026-12-20 15:33:58.017", "2026-12-20 15:33:58.018", "2026-12-20 15:33:58.020", "2026-12-20 15:34:06.598", "2026-12-20 15:34:06.603", "2026-12-20 15:34:06.611", "2026-12-20 15:34:07.564", "2026-12-20 15:34:07.568", "2026-12-20 15:34:07.570", "2026-12-20 15:34:07.575", "2026-12-20 15:34:07.580", "2026-12-20 15:34:08.560", "2026-12-20 15:34:08.560"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752033184, "exit_observed_ms": 1797752051131}
+{"at": "2026-12-20T15:34:11.197+08:00", "pid": 47752, "event": "interval", "label": "c-04", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 105}
+{"at": "2026-12-20T15:34:11.229+08:00", "pid": 47752, "event": "trial", "label": "c-05", "group": "C", "index": 5, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:34:11.272+08:00", "pid": 47752, "event": "start", "label": "c-05", "worker": 43496, "stderr": "stderr-c-05.txt", "calls": "calls-c-05.tsv"}
+{"at": "2026-12-20T15:34:11.382+08:00", "pid": 43496, "event": "diagnostics", "file": "stderr-c-05.txt", "faulthandler": true}
+{"at": "2026-12-20T15:34:11.382+08:00", "pid": 43496, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:34:11.387+08:00", "pid": 43496, "event": "end", "method": "import powerfactory", "seconds": 0.005055300003732555}
+{"at": "2026-12-20T15:34:11.389+08:00", "pid": 43496, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:34:11.389+08:00", "pid": 43496, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:34:11.389+08:00", "pid": 43496, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:34:24.369+08:00", "pid": 43496, "event": "end", "method": "GetApplicationExt", "seconds": 12.980122099994333}
+{"at": "2026-12-20T15:34:24.369+08:00", "pid": 43496, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:34:24.863+08:00", "pid": 43496, "event": "end", "method": "release", "seconds": 0.49395170000207145}
+{"at": "2026-12-20T15:34:24.863+08:00", "pid": 43496, "event": "done"}
+{"at": "2026-12-20T15:34:29.486+08:00", "pid": 47752, "event": "worker_exit", "label": "c-05", "worker": 43496, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:34:29.564+08:00", "pid": 47752, "event": "exit", "label": "c-05", "worker": 43496, "phase": "returned", "call_s": 12.980122099994333, "begin_to_exit_s": 18.096886500003166, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:34:13.661", "last": "2026-12-20 15:34:24.854", "timestamps": ["2026-12-20 15:34:13.661", "2026-12-20 15:34:13.661", "2026-12-20 15:34:13.662", "2026-12-20 15:34:13.663", "2026-12-20 15:34:13.663", "2026-12-20 15:34:22.873", "2026-12-20 15:34:22.878", "2026-12-20 15:34:22.884", "2026-12-20 15:34:23.864", "2026-12-20 15:34:23.868", "2026-12-20 15:34:23.871", "2026-12-20 15:34:23.876", "2026-12-20 15:34:23.879", "2026-12-20 15:34:24.854", "2026-12-20 15:34:24.854"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752051231, "exit_observed_ms": 1797752069486}
+{"at": "2026-12-20T15:34:29.564+08:00", "pid": 47752, "event": "interval", "label": "c-05", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 100}
+{"at": "2026-12-20T15:34:29.598+08:00", "pid": 47752, "event": "trial", "label": "c-06", "group": "C", "index": 6, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:34:29.642+08:00", "pid": 47752, "event": "start", "label": "c-06", "worker": 46476, "stderr": "stderr-c-06.txt", "calls": "calls-c-06.tsv"}
+{"at": "2026-12-20T15:34:29.746+08:00", "pid": 46476, "event": "diagnostics", "file": "stderr-c-06.txt", "faulthandler": true}
+{"at": "2026-12-20T15:34:29.747+08:00", "pid": 46476, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:34:29.751+08:00", "pid": 46476, "event": "end", "method": "import powerfactory", "seconds": 0.004494799999520183}
+{"at": "2026-12-20T15:34:29.752+08:00", "pid": 46476, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:34:29.752+08:00", "pid": 46476, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:34:29.752+08:00", "pid": 46476, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:34:47.446+08:00", "pid": 46476, "event": "end", "method": "GetApplicationExt", "seconds": 17.693365099999937}
+{"at": "2026-12-20T15:34:47.446+08:00", "pid": 46476, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:34:47.929+08:00", "pid": 46476, "event": "end", "method": "release", "seconds": 0.48357329999271315}
+{"at": "2026-12-20T15:34:47.930+08:00", "pid": 46476, "event": "done"}
+{"at": "2026-12-20T15:34:50.511+08:00", "pid": 47752, "event": "worker_exit", "label": "c-06", "worker": 46476, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:34:50.586+08:00", "pid": 47752, "event": "exit", "label": "c-06", "worker": 46476, "phase": "returned", "call_s": 17.693365099999937, "begin_to_exit_s": 20.759307800006354, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:34:34.276", "last": "2026-12-20 15:34:47.921", "timestamps": ["2026-12-20 15:34:34.276", "2026-12-20 15:34:34.276", "2026-12-20 15:34:34.281", "2026-12-20 15:34:34.282", "2026-12-20 15:34:34.283", "2026-12-20 15:34:46.003", "2026-12-20 15:34:46.008", "2026-12-20 15:34:46.015", "2026-12-20 15:34:46.960", "2026-12-20 15:34:46.963", "2026-12-20 15:34:46.965", "2026-12-20 15:34:46.970", "2026-12-20 15:34:46.972", "2026-12-20 15:34:47.920", "2026-12-20 15:34:47.921"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752069601, "exit_observed_ms": 1797752090511}
+{"at": "2026-12-20T15:34:50.586+08:00", "pid": 47752, "event": "interval", "label": "c-06", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 115}
+{"at": "2026-12-20T15:34:50.612+08:00", "pid": 47752, "event": "trial", "label": "c-07", "group": "C", "index": 7, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:34:50.661+08:00", "pid": 47752, "event": "start", "label": "c-07", "worker": 21972, "stderr": "stderr-c-07.txt", "calls": "calls-c-07.tsv"}
+{"at": "2026-12-20T15:34:50.767+08:00", "pid": 21972, "event": "diagnostics", "file": "stderr-c-07.txt", "faulthandler": true}
+{"at": "2026-12-20T15:34:50.767+08:00", "pid": 21972, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:34:50.771+08:00", "pid": 21972, "event": "end", "method": "import powerfactory", "seconds": 0.004743800003780052}
+{"at": "2026-12-20T15:34:50.772+08:00", "pid": 21972, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:34:50.772+08:00", "pid": 21972, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:34:50.772+08:00", "pid": 21972, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:35:03.321+08:00", "pid": 21972, "event": "end", "method": "GetApplicationExt", "seconds": 12.547738900000695}
+{"at": "2026-12-20T15:35:03.321+08:00", "pid": 21972, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:35:03.811+08:00", "pid": 21972, "event": "end", "method": "release", "seconds": 0.49040869998862036}
+{"at": "2026-12-20T15:35:03.811+08:00", "pid": 21972, "event": "done"}
+{"at": "2026-12-20T15:35:08.370+08:00", "pid": 47752, "event": "worker_exit", "label": "c-07", "worker": 21972, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:35:08.440+08:00", "pid": 47752, "event": "exit", "label": "c-07", "worker": 21972, "phase": "returned", "call_s": 12.547738900000695, "begin_to_exit_s": 17.597349999996368, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:34:53.011", "last": "2026-12-20 15:35:03.804", "timestamps": ["2026-12-20 15:34:53.011", "2026-12-20 15:34:53.011", "2026-12-20 15:34:53.013", "2026-12-20 15:34:53.013", "2026-12-20 15:34:53.014", "2026-12-20 15:35:01.861", "2026-12-20 15:35:01.866", "2026-12-20 15:35:01.872", "2026-12-20 15:35:02.838", "2026-12-20 15:35:02.843", "2026-12-20 15:35:02.845", "2026-12-20 15:35:02.851", "2026-12-20 15:35:02.854", "2026-12-20 15:35:03.804", "2026-12-20 15:35:03.804"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752090615, "exit_observed_ms": 1797752108370}
+{"at": "2026-12-20T15:35:08.441+08:00", "pid": 47752, "event": "interval", "label": "c-07", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 104}
+{"at": "2026-12-20T15:35:08.499+08:00", "pid": 47752, "event": "trial", "label": "c-08", "group": "C", "index": 8, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:35:08.544+08:00", "pid": 47752, "event": "start", "label": "c-08", "worker": 47932, "stderr": "stderr-c-08.txt", "calls": "calls-c-08.tsv"}
+{"at": "2026-12-20T15:35:08.648+08:00", "pid": 47932, "event": "diagnostics", "file": "stderr-c-08.txt", "faulthandler": true}
+{"at": "2026-12-20T15:35:08.649+08:00", "pid": 47932, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:35:08.653+08:00", "pid": 47932, "event": "end", "method": "import powerfactory", "seconds": 0.004483199998503551}
+{"at": "2026-12-20T15:35:08.654+08:00", "pid": 47932, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:35:08.654+08:00", "pid": 47932, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:35:08.654+08:00", "pid": 47932, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:35:21.296+08:00", "pid": 47932, "event": "end", "method": "GetApplicationExt", "seconds": 12.641582999989623}
+{"at": "2026-12-20T15:35:21.296+08:00", "pid": 47932, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:35:21.791+08:00", "pid": 47932, "event": "end", "method": "release", "seconds": 0.49542079999810085}
+{"at": "2026-12-20T15:35:21.791+08:00", "pid": 47932, "event": "done"}
+{"at": "2026-12-20T15:35:26.239+08:00", "pid": 47752, "event": "worker_exit", "label": "c-08", "worker": 47932, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:35:26.312+08:00", "pid": 47752, "event": "exit", "label": "c-08", "worker": 47932, "phase": "returned", "call_s": 12.641582999989623, "begin_to_exit_s": 17.584361299988814, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:35:10.880", "last": "2026-12-20 15:35:21.782", "timestamps": ["2026-12-20 15:35:10.880", "2026-12-20 15:35:10.880", "2026-12-20 15:35:10.881", "2026-12-20 15:35:10.882", "2026-12-20 15:35:10.884", "2026-12-20 15:35:19.832", "2026-12-20 15:35:19.838", "2026-12-20 15:35:19.845", "2026-12-20 15:35:20.814", "2026-12-20 15:35:20.818", "2026-12-20 15:35:20.820", "2026-12-20 15:35:20.825", "2026-12-20 15:35:20.828", "2026-12-20 15:35:21.782", "2026-12-20 15:35:21.782"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752108501, "exit_observed_ms": 1797752126239}
+{"at": "2026-12-20T15:35:26.312+08:00", "pid": 47752, "event": "interval", "label": "c-08", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 131}
+{"at": "2026-12-20T15:35:26.351+08:00", "pid": 47752, "event": "trial", "label": "c-09", "group": "C", "index": 9, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:35:26.400+08:00", "pid": 47752, "event": "start", "label": "c-09", "worker": 28400, "stderr": "stderr-c-09.txt", "calls": "calls-c-09.tsv"}
+{"at": "2026-12-20T15:35:26.503+08:00", "pid": 28400, "event": "diagnostics", "file": "stderr-c-09.txt", "faulthandler": true}
+{"at": "2026-12-20T15:35:26.503+08:00", "pid": 28400, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:35:26.508+08:00", "pid": 28400, "event": "end", "method": "import powerfactory", "seconds": 0.0048611999955028296}
+{"at": "2026-12-20T15:35:26.509+08:00", "pid": 28400, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:35:26.509+08:00", "pid": 28400, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:35:26.509+08:00", "pid": 28400, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:35:39.224+08:00", "pid": 28400, "event": "end", "method": "GetApplicationExt", "seconds": 12.714331900002435}
+{"at": "2026-12-20T15:35:39.224+08:00", "pid": 28400, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:35:39.707+08:00", "pid": 28400, "event": "end", "method": "release", "seconds": 0.48309410001093056}
+{"at": "2026-12-20T15:35:39.707+08:00", "pid": 28400, "event": "done"}
+{"at": "2026-12-20T15:35:44.096+08:00", "pid": 47752, "event": "worker_exit", "label": "c-09", "worker": 28400, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:35:44.168+08:00", "pid": 47752, "event": "exit", "label": "c-09", "worker": 28400, "phase": "returned", "call_s": 12.714331900002435, "begin_to_exit_s": 17.586890599995968, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:35:28.764", "last": "2026-12-20 15:35:39.696", "timestamps": ["2026-12-20 15:35:28.764", "2026-12-20 15:35:28.764", "2026-12-20 15:35:28.765", "2026-12-20 15:35:28.766", "2026-12-20 15:35:28.766", "2026-12-20 15:35:37.828", "2026-12-20 15:35:37.833", "2026-12-20 15:35:37.841", "2026-12-20 15:35:38.764", "2026-12-20 15:35:38.767", "2026-12-20 15:35:38.770", "2026-12-20 15:35:38.775", "2026-12-20 15:35:38.778", "2026-12-20 15:35:39.696", "2026-12-20 15:35:39.696"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752126353, "exit_observed_ms": 1797752144096}
+{"at": "2026-12-20T15:35:44.169+08:00", "pid": 47752, "event": "interval", "label": "c-09", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 114}
+{"at": "2026-12-20T15:35:44.216+08:00", "pid": 47752, "event": "trial", "label": "c-10", "group": "C", "index": 10, "occupancy_checked": true, "launcher": "subprocess", "exclusive_check": false}
+{"at": "2026-12-20T15:35:44.255+08:00", "pid": 47752, "event": "start", "label": "c-10", "worker": 4824, "stderr": "stderr-c-10.txt", "calls": "calls-c-10.tsv"}
+{"at": "2026-12-20T15:35:44.361+08:00", "pid": 4824, "event": "diagnostics", "file": "stderr-c-10.txt", "faulthandler": true}
+{"at": "2026-12-20T15:35:44.362+08:00", "pid": 4824, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T15:35:44.366+08:00", "pid": 4824, "event": "end", "method": "import powerfactory", "seconds": 0.004417699994519353}
+{"at": "2026-12-20T15:35:44.366+08:00", "pid": 4824, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T15:35:44.366+08:00", "pid": 4824, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T15:35:44.366+08:00", "pid": 4824, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T15:35:59.219+08:00", "pid": 4824, "event": "end", "method": "GetApplicationExt", "seconds": 14.851619100008975}
+{"at": "2026-12-20T15:35:59.220+08:00", "pid": 4824, "event": "begin", "method": "release"}
+{"at": "2026-12-20T15:35:59.729+08:00", "pid": 4824, "event": "end", "method": "release", "seconds": 0.5103845999983605}
+{"at": "2026-12-20T15:35:59.730+08:00", "pid": 4824, "event": "done"}
+{"at": "2026-12-20T15:36:02.359+08:00", "pid": 47752, "event": "worker_exit", "label": "c-10", "worker": 4824, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T15:36:02.442+08:00", "pid": 47752, "event": "exit", "label": "c-10", "worker": 4824, "phase": "returned", "call_s": 14.851619100008975, "begin_to_exit_s": 17.99142859999847, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 730, "faulthandler_counts": {"0x80000004": 2}, "calls": 3, "workspace_log": {"lines": 15, "first": "2026-12-20 15:35:49.007", "last": "2026-12-20 15:35:59.721", "timestamps": ["2026-12-20 15:35:49.007", "2026-12-20 15:35:49.007", "2026-12-20 15:35:49.012", "2026-12-20 15:35:49.014", "2026-12-20 15:35:49.015", "2026-12-20 15:35:57.764", "2026-12-20 15:35:57.768", "2026-12-20 15:35:57.776", "2026-12-20 15:35:58.733", "2026-12-20 15:35:58.737", "2026-12-20 15:35:58.740", "2026-12-20 15:35:58.746", "2026-12-20 15:35:58.750", "2026-12-20 15:35:59.720", "2026-12-20 15:35:59.721"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}, "spawn_ms": 1797752144217, "exit_observed_ms": 1797752162359}
+{"at": "2026-12-20T15:36:02.442+08:00", "pid": 47752, "event": "interval", "label": "c-10", "consecutive_abnormal": 0, "after_pause": false, "previous_exit_to_spawn_ms": 121}
+{"at": "2026-12-20T15:36:02.443+08:00", "pid": 47752, "event": "group_summary", "group": "C", "attempts": 10, "starts_returned": 10, "startup_crashes": 0, "normal_exits": 10, "abnormal_exits": 0, "release_timeouts": 0, "mean_start_s": 16.065996939998875, "mean_normal_s": 16.065996939998875, "exit_codes": {"0": 10}}
+{"at": "2026-12-20T15:36:03.899+08:00", "pid": 47752, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T15:36:03.900+08:00", "pid": 47752, "event": "summary", "group": "ABC", "attempts": 30, "starts_returned": 30, "startup_crashes": 0, "normal_exits": 29, "abnormal_exits": 1, "release_timeouts": 1, "mean_start_s": 18.377380143333962, "mean_normal_s": 18.500941006897282, "exit_codes": {"0": 29, "-15": 1}}
+{"at": "2026-12-20T15:36:03.967+08:00", "pid": 47752, "event": "logs_available", "files": 31, "wait_s": 0.07799999999406282}
+{"at": "2026-12-20T15:36:05.591+08:00", "pid": 47752, "event": "cleanup", "removed": true}
