@@ -1,0 +1,22 @@
+{"at": "2026-12-20T13:53:21.500+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:21.502+08:00", "pid": 41656, "event": "logs_available", "files": 2, "wait_s": 0.0}
+{"at": "2026-12-20T13:53:21.521+08:00", "pid": 41656, "event": "run", "experiment": "E-10", "command": "python -I -B experiments/E-10/verify.py", "workspace": "E-10-folders", "previous_log_matches": true, "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0"}
+{"at": "2026-12-20T13:53:22.880+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:22.904+08:00", "pid": 41656, "event": "start", "label": "verify-1", "worker": 14784, "stderr": "stderr-verify-1.txt", "calls": "calls-verify-1.tsv"}
+{"at": "2026-12-20T13:53:23.056+08:00", "pid": 14784, "event": "diagnostics", "file": "stderr-verify-1.txt", "faulthandler": true}
+{"at": "2026-12-20T13:53:23.057+08:00", "pid": 14784, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-20T13:53:23.062+08:00", "pid": 14784, "event": "end", "method": "import powerfactory", "seconds": 0.004964499996276572}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-20T13:53:23.063+08:00", "pid": 14784, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-20T13:53:35.985+08:00", "pid": 14784, "event": "end", "method": "GetApplicationExt", "seconds": 12.921741300000576}
+{"at": "2026-12-20T13:53:36.404+08:00", "pid": 14784, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-20T13:53:37.129+08:00", "pid": 14784, "event": "inventory", "phase": "reopened", "folders_including_user": 22, "count": 0, "sorted_names_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "listing_s": 0.6916804000065895, "with_hash_s": 0.6917666000081226}
+{"at": "2026-12-20T13:53:39.140+08:00", "pid": 14784, "event": "recheck", "projects": 0, "same_hash": true, "containers": 0, "entries": 0, "hidden": 0, "no_active_project": true}
+{"at": "2026-12-20T13:53:39.140+08:00", "pid": 14784, "event": "begin", "method": "release"}
+{"at": "2026-12-20T13:53:39.296+08:00", "pid": 14784, "event": "end", "method": "release", "seconds": 0.15578719999757595}
+{"at": "2026-12-20T13:53:39.296+08:00", "pid": 14784, "event": "done"}
+{"at": "2026-12-20T13:53:41.707+08:00", "pid": 41656, "event": "worker_exit", "label": "verify-1", "worker": 14784, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-20T13:53:41.728+08:00", "pid": 41656, "event": "exit", "label": "verify-1", "worker": 14784, "phase": "returned", "call_s": 12.921741300000576, "begin_to_exit_s": 18.645015500005684, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 185, "workspace_log": {"lines": 15, "first": "2026-12-20 13:53:25.407", "last": "2026-12-20 13:53:39.288", "timestamps": ["2026-12-20 13:53:25.407", "2026-12-20 13:53:25.407", "2026-12-20 13:53:25.409", "2026-12-20 13:53:25.409", "2026-12-20 13:53:25.411", "2026-12-20 13:53:34.521", "2026-12-20 13:53:34.525", "2026-12-20 13:53:34.533", "2026-12-20 13:53:35.483", "2026-12-20 13:53:35.486", "2026-12-20 13:53:35.489", "2026-12-20 13:53:35.495", "2026-12-20 13:53:35.499", "2026-12-20 13:53:39.288", "2026-12-20 13:53:39.288"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}}
+{"at": "2026-12-20T13:53:43.125+08:00", "pid": 41656, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T13:53:43.126+08:00", "pid": 41656, "event": "inspection_complete", "workspace_retained": true}
