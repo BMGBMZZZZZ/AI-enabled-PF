@@ -283,3 +283,7 @@ if __name__ == "__main__":
         sys.exit("请启用 Python 断言")
     archive(5, [("inspect", "02613ba"), ("grid", "d2c0951"), ("retire", "1c28c67"),
                 ("fields", "1c28c67"), ("", "f940097")])
+    archive(6, [("defaults", "261a526"), ("lf", "261a526"), ("pair", "7e75d2d"),
+                ("repeat", "a454d38"), ("recover", "a454d38"), ("modes", "a454d38"),
+                ("currents", "c7e5b74"), ("options", "41564fd"), ("complete", "61307bf"),
+                ("retire", "f342d78"), ("", "45d9ab4"), ("method", "d2227d5"), ("close", "836b203")])

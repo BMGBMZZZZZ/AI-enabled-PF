@@ -1,0 +1,906 @@
+[
+  {
+    "file": "output-defaults.txt",
+    "revision": "261a526",
+    "lines": [
+      1,
+      90
+    ],
+    "sha256_lf": "7341532b9da4d1db912a450ca753eb2fea504c2fba4a20cacd9ec4c5f48f0b82",
+    "workers": [
+      {
+        "label": "defaults-1",
+        "worker": 43060,
+        "exit_code": 0,
+        "calls": 783,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "df852eca012936ed0e708edc7e6fff35b13b411ba24af1d6bc381f3581a02f98",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "3dfb4912edbe7a67550f34fda44b762eff473409bf161336e017b373fda3b0e1",
+      "network.py": "90d1103916b3c603bf4a0b096874b66b738aae6a97dc37cd72df9654022649f8"
+    }
+  },
+  {
+    "file": "output-lf.txt",
+    "revision": "261a526",
+    "lines": [
+      91,
+      172
+    ],
+    "sha256_lf": "bb2a515ccbad28566f336d7dc10e05806fb20b82298e58bd30b1ebea3a37f3ed",
+    "halt": 82,
+    "workers": [
+      {
+        "label": "lf-1",
+        "worker": 41260,
+        "exit_code": 1,
+        "calls": 620,
+        "warnings": 1,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "df852eca012936ed0e708edc7e6fff35b13b411ba24af1d6bc381f3581a02f98",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "3dfb4912edbe7a67550f34fda44b762eff473409bf161336e017b373fda3b0e1",
+      "network.py": "90d1103916b3c603bf4a0b096874b66b738aae6a97dc37cd72df9654022649f8"
+    }
+  },
+  {
+    "file": "output-pair.txt",
+    "revision": "7e75d2d",
+    "lines": [
+      173,
+      309
+    ],
+    "sha256_lf": "42159db4bbc8be920d425d8cc50dc583da4b30a8cc3855d51f54e0ad8677f3c4",
+    "halt": 137,
+    "exit_code_missing": true,
+    "source_sha256": {
+      "E-06/script.py": "570f9c6b1e2110b21b8fcc47cd6144e478ef5603709f6cdcea55a6e43e11e338",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "5300cbd932838dc9b714d3610d63cdf6ab872d2172dd3fe0aa3c59ee028ace01",
+      "network.py": "216ed12d4c7216681ccdc7cb5f6e896e534e012eb4b615a4d1f7d221a5dca966"
+    }
+  },
+  {
+    "file": "output-repeat.txt",
+    "revision": "a454d38",
+    "lines": [
+      310,
+      450
+    ],
+    "sha256_lf": "8c245cda42a0f157add9beba3fe10c3967983cf6ceab456a34778ea948074dff",
+    "workers": [
+      {
+        "label": "repeat-1",
+        "worker": 44972,
+        "exit_code": 0,
+        "calls": 1204,
+        "warnings": 4,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "1b4d83d9c478f1fba7b8ba05b25e1db6d512a90115e8109e8c3e9bb29f483ac1",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "cdde298943eb06059980746ae91ca73758bfb1f35e8059186efb68bcff24cf39",
+      "network.py": "216ed12d4c7216681ccdc7cb5f6e896e534e012eb4b615a4d1f7d221a5dca966"
+    }
+  },
+  {
+    "file": "output-recover.txt",
+    "revision": "a454d38",
+    "lines": [
+      451,
+      461
+    ],
+    "sha256_lf": "637188ed0b96ba4e70a206faf51f7045981a9d8f8b1879daa803bf1398d1a806",
+    "diagnostic": [
+      {
+        "at": "2026-12-20T10:27:52.821+08:00",
+        "pid": 38660,
+        "event": "previous_diagnostics",
+        "workspace": "E-06-pair",
+        "worker": 27196,
+        "calls": 1204,
+        "windows_event": {
+          "TimeCreated": null,
+          "ExceptionCode": null,
+          "ModuleName": null,
+          "FaultingOffset": null
+        },
+        "stderr_counts": {
+          "0x80000004": 2
+        },
+        "exit_code": null,
+        "workspace_log": {
+          "lines": 19,
+          "first": "2026-12-20 09:54:50.094",
+          "last": "2026-12-20 09:55:02.052",
+          "timestamps": [
+            "2026-12-20 09:54:50.094",
+            "2026-12-20 09:54:50.094",
+            "2026-12-20 09:54:50.095",
+            "2026-12-20 09:54:50.096",
+            "2026-12-20 09:54:50.097",
+            "2026-12-20 09:54:55.901",
+            "2026-12-20 09:54:55.903",
+            "2026-12-20 09:54:55.906",
+            "2026-12-20 09:54:56.725",
+            "2026-12-20 09:54:56.726",
+            "2026-12-20 09:54:56.726",
+            "2026-12-20 09:54:56.728",
+            "2026-12-20 09:54:56.730",
+            "2026-12-20 09:54:59.335",
+            "2026-12-20 09:54:59.966",
+            "2026-12-20 09:55:00.007",
+            "2026-12-20 09:55:00.017",
+            "2026-12-20 09:55:02.052",
+            "2026-12-20 09:55:02.052"
+          ],
+          "warning_count": 4,
+          "warnings": [
+            {
+              "at": "2026-12-20 09:54:59.335",
+              "level": "WARN",
+              "category": "线路零序阻抗采用正序值",
+              "calls": [
+                [
+                  567,
+                  "Execute"
+                ]
+              ],
+              "stop": false
+            },
+            {
+              "at": "2026-12-20 09:54:59.966",
+              "level": "WARN",
+              "category": "线路零序阻抗采用正序值",
+              "calls": [
+                [
+                  723,
+                  "Execute"
+                ]
+              ],
+              "stop": false
+            },
+            {
+              "at": "2026-12-20 09:55:00.007",
+              "level": "WARN",
+              "category": "压缩包内文件定位",
+              "calls": [
+                [
+                  723,
+                  "Execute"
+                ]
+              ],
+              "stop": false
+            },
+            {
+              "at": "2026-12-20 09:55:00.017",
+              "level": "WARN",
+              "category": "压缩包内文件定位",
+              "calls": [
+                [
+                  723,
+                  "Execute"
+                ]
+              ],
+              "stop": false
+            }
+          ],
+          "warning_first": "2026-12-20 09:54:59.335",
+          "warning_last": "2026-12-20 09:55:00.017"
+        },
+        "exit_code_recorded": false,
+        "line": 3
+      },
+      {
+        "at": "2026-12-20T10:27:53.248+08:00",
+        "pid": 38660,
+        "event": "previous_diagnostics",
+        "workspace": "E-06-lf",
+        "worker": 41260,
+        "calls": 620,
+        "windows_event": {
+          "TimeCreated": null,
+          "ExceptionCode": null,
+          "ModuleName": null,
+          "FaultingOffset": null
+        },
+        "stderr_counts": {
+          "0x80000004": 2
+        },
+        "exit_code": 1,
+        "workspace_log": {
+          "lines": 16,
+          "first": "2026-12-20 00:17:25.047",
+          "last": "2026-12-20 00:17:32.566",
+          "timestamps": [
+            "2026-12-20 00:17:25.047",
+            "2026-12-20 00:17:25.047",
+            "2026-12-20 00:17:25.050",
+            "2026-12-20 00:17:25.050",
+            "2026-12-20 00:17:25.052",
+            "2026-12-20 00:17:27.717",
+            "2026-12-20 00:17:27.721",
+            "2026-12-20 00:17:27.722",
+            "2026-12-20 00:17:28.569",
+            "2026-12-20 00:17:28.570",
+            "2026-12-20 00:17:28.570",
+            "2026-12-20 00:17:28.573",
+            "2026-12-20 00:17:28.574",
+            "2026-12-20 00:17:32.401",
+            "2026-12-20 00:17:32.566",
+            "2026-12-20 00:17:32.566"
+          ],
+          "warning_count": 1,
+          "warnings": [
+            {
+              "at": "2026-12-20 00:17:32.401",
+              "level": "WARN",
+              "category": "线路零序阻抗采用正序值",
+              "calls": [
+                [
+                  615,
+                  "Execute"
+                ]
+              ],
+              "stop": false
+            }
+          ],
+          "warning_first": "2026-12-20 00:17:32.401",
+          "warning_last": "2026-12-20 00:17:32.401"
+        },
+        "exit_code_recorded": true,
+        "line": 5
+      }
+    ],
+    "source_sha256": {
+      "E-06/recover.py": "a4602606d7800bc584213ef66b2c630320b9d88a86a197084049dd4ca35b0ed8",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "cdde298943eb06059980746ae91ca73758bfb1f35e8059186efb68bcff24cf39",
+      "network.py": "216ed12d4c7216681ccdc7cb5f6e896e534e012eb4b615a4d1f7d221a5dca966"
+    }
+  },
+  {
+    "file": "output-modes.txt",
+    "revision": "a454d38",
+    "lines": [
+      462,
+      681
+    ],
+    "sha256_lf": "5df3fa1fad6ad33276236b22c7a9bbb9839cf122460a0b8e0ddeee1200d74ef8",
+    "workers": [
+      {
+        "label": "modes-1",
+        "worker": 35864,
+        "exit_code": 0,
+        "calls": 2692,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "1b4d83d9c478f1fba7b8ba05b25e1db6d512a90115e8109e8c3e9bb29f483ac1",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "cdde298943eb06059980746ae91ca73758bfb1f35e8059186efb68bcff24cf39",
+      "network.py": "216ed12d4c7216681ccdc7cb5f6e896e534e012eb4b615a4d1f7d221a5dca966"
+    }
+  },
+  {
+    "file": "output-currents.txt",
+    "revision": "c7e5b74",
+    "lines": [
+      682,
+      968
+    ],
+    "sha256_lf": "81acb96a32fec599ffead69a8a993d5a09839efa3e05f43b8722aa0ab72f99b4",
+    "workers": [
+      {
+        "label": "currents-1",
+        "worker": 46436,
+        "exit_code": 0,
+        "calls": 2759,
+        "warnings": 2,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "currents": {
+      "cases": 16,
+      "default_equals_80": true,
+      "comparisons": 44,
+      "differences_at_least_one_pct": [
+        {
+          "at": "2026-12-20T10:31:01.962+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min-3psc",
+          "type_id": 0,
+          "reference_row": "min_b_20",
+          "reference_ka": 10.1779,
+          "actual_ka": 9.447041843485975,
+          "delta_ka": -0.7308581565140244,
+          "relative_pct": -7.1808345190464085,
+          "analyze": true,
+          "line": 154
+        },
+        {
+          "at": "2026-12-20T10:31:02.386+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min-spgf",
+          "type_id": 1,
+          "reference_row": "min_b_20",
+          "reference_ka": 7.302,
+          "actual_ka": 6.603245365894605,
+          "delta_ka": -0.698754634105395,
+          "relative_pct": -9.569359546773418,
+          "analyze": true,
+          "line": 164
+        },
+        {
+          "at": "2026-12-20T10:31:02.807+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min-2psc",
+          "type_id": 2,
+          "reference_row": "min_b_20",
+          "reference_ka": 8.8143,
+          "actual_ka": 8.181378227157806,
+          "delta_ka": -0.6329217728421934,
+          "relative_pct": -7.18062435862398,
+          "analyze": true,
+          "line": 174
+        },
+        {
+          "at": "2026-12-20T10:31:03.271+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min-2pgf",
+          "type_id": 3,
+          "reference_row": "min_b_20",
+          "reference_ka": 5.6614,
+          "actual_ka": 5.04553970688955,
+          "delta_ka": -0.6158602931104502,
+          "relative_pct": -10.878233177490552,
+          "analyze": true,
+          "line": 186
+        },
+        {
+          "at": "2026-12-20T10:31:03.746+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min20-3psc",
+          "type_id": 0,
+          "reference_row": "min_b_80",
+          "reference_ka": 9.447,
+          "actual_ka": 10.17792041385315,
+          "delta_ka": 0.7309204138531502,
+          "relative_pct": 7.737063764720549,
+          "analyze": true,
+          "line": 200
+        },
+        {
+          "at": "2026-12-20T10:31:04.179+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min20-spgf",
+          "type_id": 1,
+          "reference_row": "min_b_80",
+          "reference_ka": 6.6032,
+          "actual_ka": 7.301958451066043,
+          "delta_ka": 0.698758451066043,
+          "relative_pct": 10.582118534438498,
+          "analyze": true,
+          "line": 210
+        },
+        {
+          "at": "2026-12-20T10:31:04.606+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min20-2psc",
+          "type_id": 2,
+          "reference_row": "min_b_80",
+          "reference_ka": 8.1814,
+          "actual_ka": 8.814337636200701,
+          "delta_ka": 0.6329376362007011,
+          "relative_pct": 7.7362998533344065,
+          "analyze": true,
+          "line": 220
+        },
+        {
+          "at": "2026-12-20T10:31:05.079+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min20-2pgf",
+          "type_id": 3,
+          "reference_row": "min_b_80",
+          "reference_ka": 5.0455,
+          "actual_ka": 5.661400874836381,
+          "delta_ka": 0.615900874836381,
+          "relative_pct": 12.206934393744545,
+          "analyze": true,
+          "line": 232
+        },
+        {
+          "at": "2026-12-20T10:31:05.550+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min80-3psc",
+          "type_id": 0,
+          "reference_row": "min_b_20",
+          "reference_ka": 10.1779,
+          "actual_ka": 9.447041843485975,
+          "delta_ka": -0.7308581565140244,
+          "relative_pct": -7.1808345190464085,
+          "analyze": true,
+          "line": 244
+        },
+        {
+          "at": "2026-12-20T10:31:05.967+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min80-spgf",
+          "type_id": 1,
+          "reference_row": "min_b_20",
+          "reference_ka": 7.302,
+          "actual_ka": 6.603245365894605,
+          "delta_ka": -0.698754634105395,
+          "relative_pct": -9.569359546773418,
+          "analyze": true,
+          "line": 254
+        },
+        {
+          "at": "2026-12-20T10:31:06.389+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min80-2psc",
+          "type_id": 2,
+          "reference_row": "min_b_20",
+          "reference_ka": 8.8143,
+          "actual_ka": 8.181378227157806,
+          "delta_ka": -0.6329217728421934,
+          "relative_pct": -7.18062435862398,
+          "analyze": true,
+          "line": 264
+        },
+        {
+          "at": "2026-12-20T10:31:06.865+08:00",
+          "pid": 46436,
+          "event": "reference",
+          "label": "min80-2pgf",
+          "type_id": 3,
+          "reference_row": "min_b_20",
+          "reference_ka": 5.6614,
+          "actual_ka": 5.04553970688955,
+          "delta_ka": -0.6158602931104502,
+          "relative_pct": -10.878233177490552,
+          "analyze": true,
+          "line": 276
+        }
+      ]
+    },
+    "source_sha256": {
+      "E-06/script.py": "348929dec58256a3f5a280ff941ce1b811b113c5623a9deb05c5311f81fdefa7",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "cdde298943eb06059980746ae91ca73758bfb1f35e8059186efb68bcff24cf39",
+      "network.py": "216ed12d4c7216681ccdc7cb5f6e896e534e012eb4b615a4d1f7d221a5dca966"
+    }
+  },
+  {
+    "file": "output-options.txt",
+    "revision": "41564fd",
+    "lines": [
+      969,
+      1228
+    ],
+    "sha256_lf": "ff9b5312a75c44ab724ef7aa70e61b49637bb5914f0c7aec827a17b1ffb3714f",
+    "halt": 260,
+    "workers": [
+      {
+        "label": "options-1",
+        "worker": 45468,
+        "exit_code": 1,
+        "calls": 3239,
+        "warnings": 5,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "f63634ebf161dca05bb1ea9e52df069c70d43174fd2c2693c68a30efe090b545",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "cdde298943eb06059980746ae91ca73758bfb1f35e8059186efb68bcff24cf39",
+      "network.py": "21d981f3f5cdbbec5fd5339a261bd34d151eecf605a837e9e7c3e70e066230da"
+    }
+  },
+  {
+    "file": "output-complete.txt",
+    "revision": "61307bf",
+    "lines": [
+      1229,
+      1503
+    ],
+    "sha256_lf": "9ef38750f4bc9f1d647971a09941044c1c26f26afd5a6c36695a679ea8bbeefe",
+    "workers": [
+      {
+        "label": "complete-1",
+        "worker": 39272,
+        "exit_code": 0,
+        "calls": 3372,
+        "warnings": 5,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "complete": {
+      "prefault_kv": {
+        "AIPF_A": 11.0,
+        "AIPF_B": 10.890326581518192
+      },
+      "pf_ka": {
+        "AIPF_A": 23.92690191261804,
+        "AIPF_B": 10.74817633250665
+      },
+      "interval_ka": [
+        23.86,
+        26.24
+      ],
+      "within": true,
+      "load_ohm": [
+        35.579763915636505,
+        11.85992130521217
+      ],
+      "line_ohm": [
+        0.328000009059906,
+        0.20999999344348907
+      ],
+      "hypotheses": {
+        "c_Un2_S": {
+          "source_ohm": 0.2662000057697296,
+          "predicted_ka": {
+            "AIPF_A": 23.926899436493393,
+            "AIPF_B": 10.748176059097977
+          },
+          "pf_minus_predicted_ka": {
+            "AIPF_A": 2.476124645767186e-06,
+            "AIPF_B": 2.734086734790253e-07
+          }
+        },
+        "Un2_S": {
+          "source_ohm": 0.24199999999999997,
+          "predicted_ka": {
+            "AIPF_A": 26.312600625611317,
+            "AIPF_B": 11.13232236895829
+          },
+          "pf_minus_predicted_ka": {
+            "AIPF_A": -2.3856987129932783,
+            "AIPF_B": -0.38414603645163936
+          }
+        }
+      },
+      "closer_by_bus": {
+        "AIPF_A": "c_Un2_S",
+        "AIPF_B": "c_Un2_S"
+      }
+    },
+    "source_sha256": {
+      "E-06/script.py": "a65e236fb5c15caf7a402dcf377147662bdff16b592cdebe79f0b5117df6d8ca",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "723aa60e05b35388d9169b303dff890ded5f73c9d6891b3629340fffac3ca22f",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  },
+  {
+    "file": "output-retire.txt",
+    "revision": "f342d78",
+    "lines": [
+      1504,
+      1511
+    ],
+    "sha256_lf": "459d62f54c6374dd0e2af284c1e2a3adb0efc1eec3fcd07b573145b68a965c41",
+    "diagnostic": {
+      "at": "2026-12-20T11:06:43.543+08:00",
+      "pid": 37704,
+      "event": "previous_diagnostics",
+      "workspace": "E-06-options",
+      "worker": 45468,
+      "calls": 3239,
+      "workspace_log": {
+        "lines": 20,
+        "first": "2026-12-20 10:33:13.903",
+        "last": "2026-12-20 10:33:32.174",
+        "timestamps": [
+          "2026-12-20 10:33:13.903",
+          "2026-12-20 10:33:13.903",
+          "2026-12-20 10:33:13.904",
+          "2026-12-20 10:33:13.904",
+          "2026-12-20 10:33:13.905",
+          "2026-12-20 10:33:18.078",
+          "2026-12-20 10:33:18.080",
+          "2026-12-20 10:33:18.084",
+          "2026-12-20 10:33:18.880",
+          "2026-12-20 10:33:18.881",
+          "2026-12-20 10:33:18.881",
+          "2026-12-20 10:33:18.883",
+          "2026-12-20 10:33:18.884",
+          "2026-12-20 10:33:23.249",
+          "2026-12-20 10:33:23.261",
+          "2026-12-20 10:33:31.996",
+          "2026-12-20 10:33:32.006",
+          "2026-12-20 10:33:32.019",
+          "2026-12-20 10:33:32.174",
+          "2026-12-20 10:33:32.174"
+        ],
+        "warning_count": 5,
+        "warnings": [
+          {
+            "at": "2026-12-20 10:33:23.249",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                975,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 10:33:23.261",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                975,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 10:33:31.996",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                3234,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 10:33:32.006",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                3234,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 10:33:32.019",
+            "level": "WARN",
+            "category": "输出格式占位符不足",
+            "calls": [
+              [
+                3234,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          }
+        ],
+        "warning_first": "2026-12-20 10:33:23.249",
+        "warning_last": "2026-12-20 10:33:32.019"
+      },
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "exit_code": 1,
+      "faulthandler_counts": {
+        "0x80000004": 2
+      },
+      "line": 3
+    },
+    "source_sha256": {
+      "E-06/retire.py": "07d2d1004857b62c555b9d3fbff77ccacc7e04bbed59d2cdd35d7e05436d3c96",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "723aa60e05b35388d9169b303dff890ded5f73c9d6891b3629340fffac3ca22f",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6",
+      "E-06/recover.py": "a4602606d7800bc584213ef66b2c630320b9d88a86a197084049dd4ca35b0ed8"
+    }
+  },
+  {
+    "file": "output.txt",
+    "revision": "45d9ab4",
+    "lines": [
+      1512,
+      1652
+    ],
+    "sha256_lf": "998a6aed4e59f30838bf4f60c4f101daf585b22777e434527d6ce5641445d56a",
+    "halt": 141,
+    "workers": [
+      {
+        "label": "invalid-1",
+        "worker": 33248,
+        "exit_code": 1,
+        "calls": 1354,
+        "warnings": 3,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-06/script.py": "49181194484037f3632cd91287496dd24bc62f1f1726c1066e96bf52d003a597",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "723aa60e05b35388d9169b303dff890ded5f73c9d6891b3629340fffac3ca22f",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  },
+  {
+    "file": "output-method.txt",
+    "revision": "d2227d5",
+    "lines": [
+      1653,
+      1796
+    ],
+    "sha256_lf": "bf4a3dcdf0b642a7893e000aabbf2253e5c6bbd904598dc2ea6533da6ecb0e03",
+    "workers": [
+      {
+        "label": "method-1",
+        "worker": 46704,
+        "exit_code": 0,
+        "calls": 1236,
+        "warnings": 3,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "method": {
+      "write_exception": "AttributeError",
+      "readback": 1,
+      "current_ka": {
+        "AIPF_A": 26.2431955423696,
+        "AIPF_B": 11.788676330039578
+      },
+      "restored": 1,
+      "restored_ka": {
+        "AIPF_A": 26.2431955423696,
+        "AIPF_B": 11.788676330039578
+      },
+      "relative_pct": {
+        "AIPF_A": -1.698584928633781e-05,
+        "AIPF_B": -0.00020078516224785264
+      },
+      "within_one_pct": true
+    },
+    "source_sha256": {
+      "E-06/script.py": "4a25770fed5198806363f828a4da831481d72556ef8f7fda761b3bcfc78e11fc",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  },
+  {
+    "file": "output-close.txt",
+    "revision": "836b203",
+    "lines": [
+      1797,
+      1802
+    ],
+    "sha256_lf": "0f2d63ab1a33c5bd9eb471d7a76e15fdd56a6692c11ef0f58e5ca8ea563adf89",
+    "diagnostic": {
+      "at": "2026-12-20T13:33:53.154+08:00",
+      "pid": 36588,
+      "event": "previous_diagnostics",
+      "workspace": "E-06",
+      "worker": 33248,
+      "workspace_log": {
+        "lines": 18,
+        "first": "2026-12-20 11:08:30.435",
+        "last": "2026-12-20 11:09:07.780",
+        "timestamps": [
+          "2026-12-20 11:08:30.435",
+          "2026-12-20 11:08:30.435",
+          "2026-12-20 11:08:30.440",
+          "2026-12-20 11:08:30.441",
+          "2026-12-20 11:08:30.443",
+          "2026-12-20 11:08:47.843",
+          "2026-12-20 11:08:47.849",
+          "2026-12-20 11:08:47.857",
+          "2026-12-20 11:08:48.948",
+          "2026-12-20 11:08:48.952",
+          "2026-12-20 11:08:48.952",
+          "2026-12-20 11:08:48.957",
+          "2026-12-20 11:08:48.960",
+          "2026-12-20 11:09:02.772",
+          "2026-12-20 11:09:02.810",
+          "2026-12-20 11:09:07.596",
+          "2026-12-20 11:09:07.780",
+          "2026-12-20 11:09:07.780"
+        ],
+        "warning_count": 3,
+        "warnings": [
+          {
+            "at": "2026-12-20 11:09:02.772",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                975,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 11:09:02.810",
+            "level": "WARN",
+            "category": "压缩包内文件定位",
+            "calls": [
+              [
+                975,
+                "Execute"
+              ]
+            ],
+            "stop": false
+          },
+          {
+            "at": "2026-12-20 11:09:07.596",
+            "level": "ERROR",
+            "category": "原生模块-5101be85ce07",
+            "calls": [],
+            "stop": true
+          }
+        ],
+        "warning_first": "2026-12-20 11:09:02.772",
+        "warning_last": "2026-12-20 11:09:07.596"
+      },
+      "calls": 1354,
+      "exit_code": 1,
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "line": 3
+    },
+    "source_sha256": {
+      "E-06/close.py": "efa89beb982bc43e75bf4869b96f5e7fc1b93dc5384d02e023a60a67ad6a5f40",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6",
+      "archive.py": "54f1602e273585e5ba88d910df7755a0538f77bb16d98472eeb9efd8676a1dac",
+      "collect.py": "c5791a41ac7698a691ce85e93350d877e85e623f46a19f5badeba632c2041fa1"
+    }
+  }
+]

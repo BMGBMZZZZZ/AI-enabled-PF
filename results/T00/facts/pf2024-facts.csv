@@ -54,3 +54,5 @@ F-052,result,不对称故障点分相初始电流,ElmTerm,m:Ikss:A,A/B/C 各相 
 F-053,result,两相接地故障点入地电流,ElmTerm,m:I0x3,3I0 幅值 kA,,实测,E-06/output-currents.txt:135-143及178-187,两相接地另保留相电流；入地电流不能用最大相代替
 F-054,result,完整法三相最大短路量的可用范围,ElmTerm,m:Ikss,初始电流 kA；m:ip 和 m:Ib 及 m:Ith 为 kA；m:Skss 为 MVA,,实测,E-06/output-complete.txt:259-265,本次完整法未提供 m:Ik 和母线 A 的 m:Z1；不填零或沿用 IEC 结果
 F-055,shortcircuit,完整法三相最大短路的外网阻抗口径,ElmXnet,cmax,本例与 cmax·Un²/S″k 一致；故障前电压取潮流值,,实测,E-06/output-complete.txt:250-265；E-06/script.py 的 complete 及 experiments/archive.py 的 check_complete,由两处电流反推并计入负荷并联支路；不是直接读取内部阻抗
+F-056,shortcircuit,非法故障类型可能被静默截断并按三相计算,ComShc,iopt_shc,AIPF_T00_BAD_FAULT 回读 AIPF_T00；GetFaultType 为 0,3psc,实测,E-06/output.txt:108-135,从两相切换；输出窗口无警错；B 电流与三相一致；写前限制枚举并核对回读和实际类型
+F-057,shortcircuit,越界方法编号被拒绝,ComShc,iopt_mde,从 1 写 99 抛 AttributeError；回读 1；当前值执行为 IEC 三相最大,0,实测,E-06/output-method.txt:115-141；output-close.txt:4,拒绝时输出窗口和工作库各有 1 条错误；恢复 1 后两处电流均在 1% 内；不可将按原值算出的电流归于 99
