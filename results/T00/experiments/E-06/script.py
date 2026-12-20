@@ -145,7 +145,7 @@ def lf_options(app, pf):
 
 
 if __name__ == "__main__":
-    stages = {"defaults": defaults, "pair": pair, "modes": lf_options}
+    stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]

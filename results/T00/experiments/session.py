@@ -87,9 +87,18 @@ def worker(sender, fn, db, params, stderr, fast):
 
 
 def scrub(path):
-    raw = path.read_bytes()
-    if not raw:
-        return 0
+    # 文件只打开一次；计数取自同一份已脱敏的内容。
+    with path.open("r+b") as stream:
+        raw = stream.read()
+        cleaned = clean_bytes(raw)
+        if raw != cleaned:
+            stream.seek(0)
+            stream.write(cleaned)
+            stream.truncate()
+    return len(raw), count_signals(cleaned)
+
+
+def clean_bytes(raw):
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
@@ -101,8 +110,7 @@ def scrub(path):
             text = re.sub(re.escape(value), sub, text, flags=re.I)
     text = re.sub(r"(?im)^.*(?:licen[cs]e|许可|password|token|[a-z]:[\\/]|\\\\|[\w.-]+@[\w.-]+).*$",
                   "<REDACTED>", text)
-    path.write_bytes(text.encode("utf-8"))
-    return len(raw)
+    return text.encode("utf-8")
 
 
 HEADER = re.compile(rb"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d[,.]\d{3})\s+(\d+):\d+\s+(\w+)\s+(.*)$")
@@ -135,6 +143,8 @@ def classify(line, pid):
     risk = any(RISK.search(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030"))
     if any(zero_warning(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030")):
         source = "线路零序阻抗采用正序值"
+    elif b"unzLocateFile" in body:
+        source = "压缩包内文件定位"
     return stamp, level, source, risk or level not in {"WARN", "WARNING"}
 
 
@@ -181,7 +191,11 @@ def logs(db, pid, calls=(), started=None):
 
 
 def fault_counts(stderr):
-    codes = re.findall(rb"Windows fatal exception:\s*(?:code )?([^\r\n]+)", stderr.read_bytes())
+    return count_signals(stderr.read_bytes())
+
+
+def count_signals(raw):
+    codes = re.findall(rb"Windows fatal exception:\s*(?:code )?([^\r\n]+)", raw)
     return dict(Counter(c.decode("utf-8", "replace") for c in codes))
 
 
@@ -296,6 +310,7 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
     check(not proc.is_alive(), "工作进程未退出")
     observed = time.perf_counter() - begin if begin is not None else None
     code = proc.exitcode
+    emit("worker_exit", label=label, worker=proc.pid, exit_code=code, phase=phase, done=done)
     with trace.open("x", encoding="utf-8", newline="\n") as out:
         print("id\tmethod\tstart_unix_ms\tend_unix_ms\tend_source", file=out)
         for i, record in enumerate(calls, 1):
@@ -303,9 +318,10 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None):
             if interrupted:
                 record[2] = now_ms()
             print(i, *record, "exit_observed" if interrupted else "worker", sep="\t", file=out)
+    size, signals = scrub(stderr)
     evidence = dict(label=label, worker=proc.pid, phase=phase, call_s=elapsed,
                     begin_to_exit_s=observed, exit_code=code, done=done, interrupted=killing is not None,
-                    stderr_bytes=scrub(stderr), faulthandler_counts=fault_counts(stderr),
+                    stderr_bytes=size, faulthandler_counts=signals,
                     calls=len(calls), workspace_log=logs(db, proc.pid, calls, start))
     if code:
         try:
