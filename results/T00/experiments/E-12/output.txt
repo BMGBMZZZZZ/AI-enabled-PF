@@ -1,0 +1,4 @@
+{"at": "2026-12-20T15:40:24.311+08:00", "pid": 28168, "event": "run", "experiment": "E-12", "phase": "prepare", "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "command": "python -I -B experiments/E-12/script.py prepare"}
+{"at": "2026-12-20T15:40:25.673+08:00", "pid": 28168, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-20T15:40:25.678+08:00", "pid": 28168, "event": "prepared", "gui": "E-12-gui", "script": "E-12-engine", "both_empty": true, "distinct": true}
+{"at": "2026-12-20T15:40:25.679+08:00", "pid": 28168, "event": "phase_complete", "phase": "prepare"}
