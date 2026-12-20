@@ -110,8 +110,16 @@ def worker(sender, fn, db, params, stderr, fast):
         pf = p.load()
         args = f'/general.workspacedirectory "{db}"'
         emit("launch", arguments=[None, None, '/general.workspacedirectory "<WORKSPACE>"'])
-        with p.timing("GetApplicationExt"):
-            app = pf.GetApplicationExt(None, None, args)
+        try:
+            with p.timing("GetApplicationExt"):
+                app = pf.GetApplicationExt(None, None, args)
+        except pf.ExitError as exc:
+            if db != p.ROOT / "workspace" / "E-12-engine" or exc.code != 4002:
+                raise
+            # 仅在异库界面对照中记录已明确允许的占用拒绝；保留原始异常和父进程日志检查。
+            emit("connection", trial=params[0], success=False, mode="normal", workspace=db.name, **p.error(exc))
+            emit("done")
+            return
         check(app is not None, "未取得应用对象")
         if not fast:
             _guard()
@@ -332,6 +340,8 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=Non
     stress = fast and db.name == "E-11"
     check(not fast or stress, "快速释放仅用于启动压力测试")
     check(launcher is None or stress, "替代启动器仅用于启动压力测试")
+    check(interrupt is None or (db == p.ROOT / "workspace" / "E-13" and not fast),
+          "计划中断仅用于 E-13 的实验进程")
     proc = (launcher(write, db, stderr) if launcher else
             mp.Process(target=worker, args=(write, fn, db, params, stderr, fast)))
     start = datetime.now().astimezone()
@@ -353,6 +363,8 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=Non
                 kind, last, at = row
                 if kind == "begin":
                     calls.append([last, at, None])
+                    if interrupt is not None and killing is None:
+                        killing = interrupt.begin(proc, read, last, len(calls))
                 else:
                     calls[-1][2] = at
                 continue
@@ -375,7 +387,7 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=Non
             if row["event"] in ("end", "exception") and row.get("method") == "GetApplicationExt":
                 phase, elapsed = "returned", row["seconds"]
             if row["event"] == "interrupt_ready" and interrupt:
-                killing = interrupt(proc, row)
+                interrupt.arm(proc, row)
             if row["event"] == "done":
                 done = True
                 break
@@ -391,6 +403,8 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=Non
             timeout = True
     check(not proc.is_alive(), "工作进程未退出")
     observed = time.perf_counter() - begin if begin is not None else None
+    kill_to_exit = time.perf_counter() - killing if killing else None
+    pending_call = calls[-1][0] if calls and calls[-1][2] is None else None
     code = proc.exitcode
     exit_ms = now_ms()
     emit("worker_exit", label=label, worker=proc.pid, exit_code=code, phase=phase, done=done)
@@ -421,7 +435,11 @@ def supervise(db, label, fn, params=(), fast=False, interrupt=None, launcher=Non
     check(all(len(w["calls"]) == 1 or (w.get("expected_rejection") and not w["calls"])
               for w in warnings), "告警无法唯一对应调用")
     if killing:
-        check(code == -15 and pipe_error and phase == "returned", "未确认计划中断")
+        check(code == -15 and pipe_error and phase == "returned" and not done, "未确认计划中断")
+        emit("interrupted", worker=proc.pid, method=interrupt.method, pipe=pipe_error,
+             final_call=calls[-1][0], pending_call=pending_call, exit_code=code,
+             kill_to_observed_exit_s=kill_to_exit)
+        check(pending_call == interrupt.method, "未确认目标调用在中断时仍未返回")
         return evidence
     if stress and code and phase == "starting":
         # E-11 中仅原生启动调用尚未返回就退出时计入崩溃序列，组内不重试。
