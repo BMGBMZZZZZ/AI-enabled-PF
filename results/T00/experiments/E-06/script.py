@@ -200,9 +200,48 @@ def currents(app, pf):
     net.delete(app, m.project)
 
 
+def options(app, pf):
+    m = prepared(app)
+    net.loadflow(m, pf)
+    net.configure(m.sc, **SC_BASE)
+    sc_trial(m, pf, "standard", 0)
+    for key, candidates in [("Ta", [0.05, 0.1]), ("Tk", [0.5, 1.0]),
+                            ("Rf", [0.1, 0.0]), ("Xf", [0.1, 0.0]),
+                            ("iopt_peak", ["B", "C(012)", "-", "C(1)"])]:
+        for request in candidates:
+            net.write(m.sc, key, request)
+            sc_trial(m, pf, f"{key}={request}", 0)
+    net.configure(m.sc, iopt_cdef=1, cfac=1.05)
+    sc_trial(m, pf, "c=1.05", 0)
+    net.configure(m.sc, cfac=1.10)
+    sc_trial(m, pf, "c=1.10", 0)
+    net.configure(m.sc, iopt_cur=1, cfac_min=1.0)
+    sc_trial(m, pf, "cmin=1.00", 0)
+    net.configure(m.sc, cfac_min=0.95)
+    sc_trial(m, pf, "cmin=0.95", 0)
+    net.configure(m.sc, iopt_cur=0, iopt_cdef=0, iopt_allbus=1)
+    sc_trial(m, pf, "buses-and-junctions", 0)
+    net.configure(m.sc, iopt_allbus=0, shcobj=m.b)
+    sc_trial(m, pf, "single-b", 0, [m.b])
+    selected = net.create(m.case, "SetSelect", "AIPF_T00_BOTH")
+    call(selected, "AddRef", [m.a, m.b])
+    contents = call(selected, "All")
+    emit("selection", selected=net.path(m.project, selected),
+         members=[net.path(m.project, obj) for obj in contents])
+    check(len(contents) == 2 and m.a in contents and m.b in contents, "故障母线集合回读异常")
+    net.write(m.sc, "shcobj", selected)
+    sc_trial(m, pf, "multiple-a-b", 0)
+    net.configure(m.sc, iopt_allbus=2, shcobj=None)
+    sc_trial(m, pf, "all", 0)
+    net.loadflow(m, pf)
+    net.configure(m.sc, iopt_mde=3, iopt_peak_full="C(1)")
+    sc_trial(m, pf, "complete", 0)
+    net.delete(app, m.project)
+
+
 if __name__ == "__main__":
     stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options,
-              "currents": currents}
+              "currents": currents, "options": options}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]

@@ -264,7 +264,7 @@ def solve(m, pf, kind, label, *, zero_control=False):
     errors = call(window, "GetContent", mode.Error)
     lines = call(window, "GetContent")
     # 仅保留标识和计数，避免把输出窗口原文或用户路径写入证据。
-    markers = ("IEC", "60909", "VDE", "0102", "2016", "Complete", "完整法", "完全法",
+    markers = ("IEC", "60909", "VDE", "0102", "2016", "Complete", "完整", "完全法",
                "三相", "两相", "单相", "接地", "最大", "最小", "直流", "不平衡", "平衡")
     text = " ".join(lines)
     flags = [marker for marker in markers if marker.casefold() in text.casefold()]
