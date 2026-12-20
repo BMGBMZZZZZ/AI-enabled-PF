@@ -110,6 +110,13 @@ RISK = re.compile(r"(?i)\b(?:lock\w*|unlock\w*|deadlock\w*|repair\w*|damag\w*|co
                   r"licen[cs]\w*|recover\w*)\b|锁定|锁住|加锁|解锁|修复|损坏|破损|许可|授权")
 
 
+def zero_warning(message):
+    # 本机 ElmLne.w_R0X0Low 的中英文分类。仅匹配本次线路和两项明确的代用关系。
+    text = re.sub(r"\s+", "", message).casefold()
+    return ("aipf_ab" in text and ("toolow" in text or "太低" in text)
+            and "r0=r1" in text and "x0=x1" in text and not RISK.search(message))
+
+
 def classify(line, pid):
     match = HEADER.match(line)
     if not match or int(match[2]) != pid:
@@ -126,6 +133,8 @@ def classify(line, pid):
               else ("内部断言" if b"DigAssert" in component else "原生模块") +
               "-" + hashlib.sha256(location).hexdigest()[:12])
     risk = any(RISK.search(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030"))
+    if any(zero_warning(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030")):
+        source = "线路零序阻抗采用正序值"
     return stamp, level, source, risk or level not in {"WARN", "WARNING"}
 
 

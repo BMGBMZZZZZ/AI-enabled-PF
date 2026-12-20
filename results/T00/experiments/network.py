@@ -4,7 +4,7 @@ import re
 import time
 from collections import Counter
 from types import SimpleNamespace
-from session import call, check, emit
+from session import call, check, emit, zero_warning
 
 PROJECT = "AIPF_T00_MIN"
 GRID = "AIPF_T00_GRID"
@@ -247,7 +247,7 @@ def build(app):
     return m
 
 
-def solve(m, pf, kind, label):
+def solve(m, pf, kind, label, *, zero_control=False):
     command = {"lf": m.lf, "sc": m.sc}[kind]
     mode = pf.OutputWindow.MessageType
     window = call(m.app, "GetOutputWindow")
@@ -271,10 +271,15 @@ def solve(m, pf, kind, label):
     categories = [key for key in ("收敛", "参数", "参考", "限值", "零序", "阻抗", "电压", "电流",
                                   "converg", "reference", "impedance", "limit", "voltage", "current")
                   if re.search(key, " ".join(warnings + errors), re.I)]
+    known = sum(zero_warning(line) for line in warnings)
+    if known:
+        categories.append("线路零序阻抗采用正序值")
     emit("solve", label=label, kind=kind, rc=rc, valid=valid, elapsed_s=elapsed,
+         zero_control=zero_control, zero_warning_count=known,
          warning_count=len(warnings), error_count=len(errors), categories=categories,
          message_count=len(lines), markers=flags)
-    check(rc == 0 and valid and not errors and not warnings, "求解状态或原生消息需审查")
+    check(rc == 0 and valid and not errors and (not warnings or (zero_control and known == len(warnings))),
+          "求解状态或原生消息需审查")
     return elapsed
 
 

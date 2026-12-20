@@ -1,4 +1,5 @@
 """E-06 独立空库分步试验。每个模式先核对网络，试完删除实验工程。"""
+import math
 from pathlib import Path
 import sys
 
@@ -6,6 +7,98 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import network as net
 import session as s
 from session import call, check, emit
+
+
+LINE = dict(rline0=0.492, xline0=0.315, cline0=0.0)
+SOURCE = dict(x0tx1=1.0, r0tx0=0.1, x0tx1min=1.0, r0tx0min=0.1,
+              snssmin=400.0, rntxnmin=0.1, cmax=1.10, cmin=1.00)
+RATIOS = {"x0tx1": "X0/X1", "r0tx0": "R0/X0", "x0tx1min": "X0/X1", "r0tx0min": "R0/X0"}
+SC_BASE = dict(iopt_mde=1, iec_pub=2016, iopt_cur=0, iopt_shc="3psc", iopt_allbus=2,
+               iopt_cdef=0, iopt_tdef=0, Rf=0.0, Xf=0.0, Ta=0.1, Tk=1.0, iopt_peak="C(1)")
+
+
+def verify_inputs(m, amended):
+    source = net.inspect(m.source, " ".join(SOURCE) + " snss rntxn z2tz1 z2tz1min", "source_inputs")
+    line = net.inspect(m.typ, "rline xline cline rline0 xline0 cline0 tmax rtemp", "line_inputs")
+    for key, ratio in RATIOS.items():
+        item = source[key]
+        check(item and not item["unit"].strip(), "零序参数缺失或单位不符：" + key)
+        desc = item["description"].replace(" ", "").lower()
+        limits = ("最小", "min") if key.endswith("min") else ("最大", "max")
+        check(ratio.lower() in desc and any(x in desc for x in limits), "未核实阻抗比含义：" + key)
+    for key, unit in [("rline0", "Ohm/km"), ("xline0", "Ohm/km"), ("cline0", "uF/km")]:
+        check(line[key] and line[key]["unit"] == unit, "线路零序单位不符：" + key)
+        check(math.isclose(line[key]["value"], LINE[key] if amended else 0.0, rel_tol=1e-6),
+              "线路零序回读不符：" + key)
+    check(source["snssmin"]["unit"] == "MVA" and source["snss"]["value"] == 500.0,
+          "短路容量或单位不符")
+    if amended:
+        for key, requested in SOURCE.items():
+            check(math.isclose(source[key]["value"], requested, rel_tol=1e-6), "补参回读不符：" + key)
+        check(source["snssmin"]["value"] < source["snss"]["value"], "最小短路容量未核实")
+    emit("inputs_verified", amended=amended, ratios=RATIOS, min_mva=source["snssmin"]["value"])
+
+
+def supplement(m):
+    net.configure(m.typ, **LINE)
+    net.configure(m.source, **SOURCE)
+    verify_inputs(m, True)
+
+
+def prepared(app):
+    m = net.build(app)
+    verify_inputs(m, False)
+    supplement(m)
+    return m
+
+
+def phase_results(m, label):
+    results = {}
+    for bus in (m.a, m.b):
+        data = net.read_measurements(bus, "m:u:A m:u:B m:u:C m:phiu:A m:phiu:B m:phiu:C",
+                                     {"m:u:" + ph: "p.u." for ph in "ABC"})
+        results[net.name(bus)] = data
+    emit("unbalanced_results", label=label, buses=results)
+
+
+def fault_results(m, label, fault, buses=None):
+    results = {}
+    for bus in (buses or [m.a, m.b]):
+        if fault == 0:
+            row = net.read_measurements(bus, "m:Ikss m:ip m:Ib m:Ik m:Ith m:Skss", {"m:Ikss": "kA"})
+            current = row["m:Ikss"]
+        else:
+            row = net.read_measurements(bus, "m:Ikss:A m:Ikss:B m:Ikss:C m:I0x3 m:phii:A m:phii:B m:phii:C",
+                                        {"m:Ikss:" + ph: "kA" for ph in "ABC"})
+            phases = [row["m:Ikss:" + ph] for ph in "ABC"]
+            current = max(phases)
+            if fault == 3:
+                earth = net.read_measurements(bus, "m:I0x3", {"m:I0x3": "kA"})
+                current = earth["m:I0x3"]
+        results[net.name(bus)] = current
+    emit("fault_results", label=label, type_id=fault, current_ka=results,
+         quantity="3I0" if fault == 3 else "Ikss" if fault == 0 else "max_phase_Ikss")
+    return results
+
+
+def pair(app, pf):
+    m = net.build(app)
+    verify_inputs(m, False)
+    for amended in (False, True):
+        label = "specified" if amended else "zero"
+        if amended:
+            supplement(m)
+        net.configure(m.lf, iopt_net=1, iopt_pq=0)
+        net.solve(m, pf, "lf", label, zero_control=not amended)
+        phase_results(m, label)
+        net.configure(m.sc, **dict(SC_BASE, iopt_shc="spgf"))
+        fault = call(m.sc, "GetFaultType")
+        emit("fault", label=label, type_id=fault, locations=[net.path(m.project, x) for x in (m.a, m.b)])
+        check(fault == 1 and net.get(m.sc, "iopt_cur") == 0 and net.get(m.sc, "iopt_allbus") == 2,
+              "单相接地最大方式未核实")
+        net.solve(m, pf, "sc", label, zero_control=not amended)
+        fault_results(m, label, fault)
+    net.delete(app, m.project)
 
 
 def defaults(app, pf):
@@ -27,7 +120,7 @@ def defaults(app, pf):
 
 
 def lf_options(app, pf):
-    m = net.build(app)
+    m = prepared(app)
     net.inspect(m.lf, net.LF_KEYS, "before")
     cases = [("iopt_net", [0, 1, 2]), ("iopt_lim", [0, 1]), ("iopt_at", [0, 1]),
              ("iopt_asht", [0, 1]), ("iopt_pq", [0, 1]), ("itrlx", [25, 30]),
@@ -52,7 +145,7 @@ def lf_options(app, pf):
 
 
 if __name__ == "__main__":
-    stages = {"defaults": defaults, "lf": lf_options}
+    stages = {"defaults": defaults, "pair": pair, "modes": lf_options}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]
