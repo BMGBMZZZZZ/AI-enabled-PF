@@ -4,7 +4,7 @@ import re
 import time
 from collections import Counter
 from types import SimpleNamespace
-from session import call, check, emit, zero_warning
+from session import call, check, emit, warning_category, RISK
 
 PROJECT = "AIPF_T00_MIN"
 GRID = "AIPF_T00_GRID"
@@ -271,15 +271,15 @@ def solve(m, pf, kind, label, *, zero_control=False):
     categories = [key for key in ("收敛", "参数", "参考", "限值", "零序", "阻抗", "电压", "电流",
                                   "converg", "reference", "impedance", "limit", "voltage", "current")
                   if re.search(key, " ".join(warnings + errors), re.I)]
-    known = sum(zero_warning(line) for line in warnings)
-    if known:
-        categories.append("线路零序阻抗采用正序值")
+    counts = Counter(warning_category(line) for line in warnings)
+    risk = any(RISK.search(line) for line in warnings)
+    categories.extend(counts)
     emit("solve", label=label, kind=kind, rc=rc, valid=valid, elapsed_s=elapsed,
-         zero_control=zero_control, zero_warning_count=known,
+         zero_control=zero_control, zero_warning_count=counts["线路零序阻抗采用正序值"],
+         warning_categories=counts, risk=risk,
          warning_count=len(warnings), error_count=len(errors), categories=categories,
          message_count=len(lines), markers=flags)
-    check(rc == 0 and valid and not errors and (not warnings or (zero_control and known == len(warnings))),
-          "求解状态或原生消息需审查")
+    check(rc == 0 and valid == 1 and not errors and not risk, "求解状态或原生消息触发停止条件")
     return elapsed
 
 
@@ -287,8 +287,15 @@ def read_measurements(obj, keys, required):
     fields = inspect(obj, keys, "measurement")
     for attr, unit in required.items():
         item = fields[attr]
-        check(item is not None and item["unit"].strip() == unit and math.isfinite(item["value"]),
-              "必需结果缺失、单位异常或非有限值：" + attr)
+        check(item is not None and item["unit"].strip() == unit, "必需结果缺失或单位异常：" + attr)
+    for attr, item in fields.items():
+        if item is None:
+            continue
+        v = item["value"]
+        check(isinstance(v, (float, int)) and math.isfinite(v), "结果缺失或非有限值：" + attr)
+        # 相角与端口有功、无功带符号；电流、电压幅值、短路容量等不能为负。
+        if not attr.startswith(("m:phi", "m:P:", "m:Q:")):
+            check(v >= 0, "非负量出现负值：" + attr)
     return {key: row["value"] for key, row in fields.items() if row is not None}
 
 

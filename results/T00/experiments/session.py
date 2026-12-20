@@ -125,6 +125,19 @@ def zero_warning(message):
             and "r0=r1" in text and "x0=x1" in text and not RISK.search(message))
 
 
+def warning_category(message):
+    if zero_warning(message):
+        return "线路零序阻抗采用正序值"
+    folded = message.casefold()
+    if "占位符太少" in folded or "too few placeholders" in folded:
+        return "输出格式占位符不足"
+    if "unzlocatefile" in folded:
+        return "压缩包内文件定位"
+    if RISK.search(message):
+        return "涉及工作库安全或许可"
+    return "未分类"
+
+
 def classify(line, pid):
     match = HEADER.match(line)
     if not match or int(match[2]) != pid:
@@ -141,10 +154,11 @@ def classify(line, pid):
               else ("内部断言" if b"DigAssert" in component else "原生模块") +
               "-" + hashlib.sha256(location).hexdigest()[:12])
     risk = any(RISK.search(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030"))
-    if any(zero_warning(body.decode(enc, "replace")) for enc in ("utf-8", "gb18030")):
-        source = "线路零序阻抗采用正序值"
-    elif b"unzLocateFile" in body:
-        source = "压缩包内文件定位"
+    for enc in ("utf-8", "gb18030"):
+        category = warning_category(body.decode(enc, "replace"))
+        if category != "未分类":
+            source = category
+            break
     return stamp, level, source, risk or level not in {"WARN", "WARNING"}
 
 

@@ -56,7 +56,8 @@ def phase_results(m, label):
     results = {}
     for bus in (m.a, m.b):
         data = net.read_measurements(bus, "m:u:A m:u:B m:u:C m:phiu:A m:phiu:B m:phiu:C",
-                                     {"m:u:" + ph: "p.u." for ph in "ABC"})
+                                     {key + ph: unit for key, unit in (("m:u:", "p.u."), ("m:phiu:", "deg"))
+                                      for ph in "ABC"})
         results[net.name(bus)] = data
     emit("unbalanced_results", label=label, buses=results)
 
@@ -65,7 +66,10 @@ def fault_results(m, label, fault, buses=None):
     results = {}
     for bus in (buses or [m.a, m.b]):
         if fault == 0:
-            row = net.read_measurements(bus, "m:Ikss m:ip m:Ib m:Ik m:Ith m:Skss", {"m:Ikss": "kA"})
+            required = {"m:Ikss": "kA"}
+            if net.get(m.sc, "iopt_mde") == 1:
+                required.update({"m:ip": "kA", "m:Ib": "kA", "m:Ik": "kA", "m:Ith": "kA", "m:Skss": "MVA"})
+            row = net.read_measurements(bus, "m:Ikss m:ip m:Ib m:Ik m:Ith m:Skss", required)
             current = row["m:Ikss"]
         else:
             row = net.read_measurements(bus, "m:Ikss:A m:Ikss:B m:Ikss:C m:I0x3 m:phii:A m:phii:B m:phii:C",
@@ -75,6 +79,7 @@ def fault_results(m, label, fault, buses=None):
             if fault == 3:
                 earth = net.read_measurements(bus, "m:I0x3", {"m:I0x3": "kA"})
                 current = earth["m:I0x3"]
+        check(current > 0, "带电母线故障电流为零")
         results[net.name(bus)] = current
     emit("fault_results", label=label, type_id=fault, current_ka=results,
          quantity="3I0" if fault == 3 else "Ikss" if fault == 0 else "max_phase_Ikss")
@@ -186,6 +191,7 @@ def currents(app, pf):
     m = prepared(app)
     net.loadflow(m, pf)
     net.configure(m.sc, **SC_BASE)
+    maximum = {}
     for series, minimum, user_temp, temp in [
             ("max", 0, 0, None), ("min", 1, 0, None),
             ("min20", 1, 1, 20.0), ("min80", 1, 1, 80.0)]:
@@ -196,15 +202,54 @@ def currents(app, pf):
             label = series + "-" + token
             net.write(m.sc, "iopt_shc", token)
             results = sc_trial(m, pf, label, fault)
+            if not minimum:
+                maximum[fault] = results
+            else:
+                check_minimum(label, results, maximum[fault])
             compare(label, fault, results, minimum)
     net.delete(app, m.project)
+
+
+def check_minimum(label, values, maximum):
+    ok = values.keys() == maximum.keys() and all(x <= maximum[k] for k, x in values.items())
+    emit("min_max_check", label=label, minimum_ka=values, maximum_ka=maximum, consistent=ok)
+    check(ok, "最小短路电流大于最大短路电流或母线不一致")
+
+
+def complete(m, pf):
+    # 重新求潮流，在切换短路命令前独立记录故障前的电压。
+    net.loadflow(m, pf)
+    u = {net.name(bus): net.read_measurements(bus, "m:u m:phiu", {"m:u": "p.u.", "m:phiu": "deg"})
+         for bus in (m.a, m.b)}
+    un, sn, c = net.get(m.a, "uknom"), net.get(m.source, "snss"), net.get(m.source, "cmax")
+    emit("prefault", voltage=u, un_kv=un, snss_mva=sn, source_cmax=c, valid=call(m.app, "IsLdfValid"))
+    check(call(m.app, "IsLdfValid") == 1 and un == 11 and sn == 500, "完整法故障前条件不符")
+    net.configure(m.sc, iopt_mde=3, iopt_peak_full="C(1)")
+    check(net.get(m.sc, "iopt_cur") == 0 and net.get(m.sc, "iopt_allbus") == 2, "完整法方式不符")
+    results = sc_trial(m, pf, "complete", 0)
+    ia, ib = results["AIPF_A"], results["AIPF_B"]
+    check(ib < ia, "完整法母线电流次序矛盾")
+    phase_kv = u["AIPF_A"]["m:u"] * un / math.sqrt(3)
+    estimates = {"c_Un2_S": c*un**2/sn, "Un2_S": un**2/sn}
+    # m:Z1 为附加探针；另由故障前电压和本次 I″k 计算等值，不将负荷支路等同于外网。
+    probe = net.inspect(m.a, "m:Z1", "impedance_probe")["m:Z1"]
+    if probe is not None:
+        check(probe["unit"].strip() == "Ohm" and math.isfinite(probe["value"]) and probe["value"] > 0,
+              "正序阻抗测量异常")
+    implied = phase_kv / ia
+    emit("complete_check", current_ka=results, interval_ka=[23.86, 26.24], within=23.86 <= ia <= 26.24,
+         b_less_than_a=ib < ia, implied_ohm=implied, candidates_ohm=estimates,
+         expected_ka={k: phase_kv/z for k, z in estimates.items()},
+         delta_ka={k: ia-phase_kv/z for k, z in estimates.items()},
+         closer=min(estimates, key=lambda k: abs(estimates[k]-implied)))
+    return results
 
 
 def options(app, pf):
     m = prepared(app)
     net.loadflow(m, pf)
     net.configure(m.sc, **SC_BASE)
-    sc_trial(m, pf, "standard", 0)
+    standard = sc_trial(m, pf, "standard", 0)
     for key, candidates in [("Ta", [0.05, 0.1]), ("Tk", [0.5, 1.0]),
                             ("Rf", [0.1, 0.0]), ("Xf", [0.1, 0.0]),
                             ("iopt_peak", ["B", "C(012)", "-", "C(1)"])]:
@@ -216,9 +261,9 @@ def options(app, pf):
     net.configure(m.sc, cfac=1.10)
     sc_trial(m, pf, "c=1.10", 0)
     net.configure(m.sc, iopt_cur=1, cfac_min=1.0)
-    sc_trial(m, pf, "cmin=1.00", 0)
+    check_minimum("cmin=1.00", sc_trial(m, pf, "cmin=1.00", 0), standard)
     net.configure(m.sc, cfac_min=0.95)
-    sc_trial(m, pf, "cmin=0.95", 0)
+    check_minimum("cmin=0.95", sc_trial(m, pf, "cmin=0.95", 0), standard)
     net.configure(m.sc, iopt_cur=0, iopt_cdef=0, iopt_allbus=1)
     sc_trial(m, pf, "buses-and-junctions", 0)
     net.configure(m.sc, iopt_allbus=0, shcobj=m.b)
@@ -233,15 +278,13 @@ def options(app, pf):
     sc_trial(m, pf, "multiple-a-b", 0)
     net.configure(m.sc, iopt_allbus=2, shcobj=None)
     sc_trial(m, pf, "all", 0)
-    net.loadflow(m, pf)
-    net.configure(m.sc, iopt_mde=3, iopt_peak_full="C(1)")
-    sc_trial(m, pf, "complete", 0)
+    complete(m, pf)
     net.delete(app, m.project)
 
 
 if __name__ == "__main__":
     stages = {"defaults": defaults, "pair": pair, "repeat": pair, "modes": lf_options,
-              "currents": currents, "options": options}
+              "currents": currents, "options": options, "complete": options}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         sys.exit("指定阶段：" + ", ".join(stages))
     stage = sys.argv[1]
