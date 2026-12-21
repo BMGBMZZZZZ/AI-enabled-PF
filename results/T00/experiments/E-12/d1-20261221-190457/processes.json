@@ -1,0 +1,20 @@
+[
+  {
+    "ProcessId": 21064,
+    "Name": "PowerFactory.exe",
+    "SessionId": 1,
+    "Created": "2026-12-21T18:44:00.4731170+08:00",
+    "GetOwnerStatus": 0,
+    "SameOwner": true,
+    "OriginalMatch": false,
+    "ExecutablePath": null,
+    "CommandLine": null,
+    "Owner": "<USER>",
+    "path_same_file": null,
+    "queried_image_same_file": true,
+    "workspace_argument_matches": null,
+    "gui_log_lines": 0,
+    "elevated": true,
+    "integrity_sid": "S-1-16-12288"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "source": "D1",
+  "process": 21064,
+  "session_equal": true,
+  "owner_equal": true,
+  "runner_integrity": "S-1-16-8192",
+  "runner_elevated": false,
+  "gui_integrity": "S-1-16-12288",
+  "gui_elevated": true,
+  "cim_path_is_null": true,
+  "cim_arguments_are_null": true,
+  "original_match": false,
+  "queried_image_is_expected": true,
+  "query_image_file_version": "24.0.2.0",
+  "expected_file_version": "24.0.2.0",
+  "gui_log_lines": 0,
+  "command_line_visible_in_format_list": false
+}

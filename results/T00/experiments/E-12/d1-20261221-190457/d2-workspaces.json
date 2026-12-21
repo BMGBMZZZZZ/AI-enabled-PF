@@ -1,0 +1,13 @@
+{
+  "gui": "E-12-gui",
+  "engine": "E-12-engine",
+  "gui_directory_unchanged": true,
+  "engine_directory_unchanged": true,
+  "engine_empty": true,
+  "next_phase": "open",
+  "gui_log_records": 1132,
+  "unparsed": 0,
+  "by_pid": {
+    "50644": 1132
+  }
+}
