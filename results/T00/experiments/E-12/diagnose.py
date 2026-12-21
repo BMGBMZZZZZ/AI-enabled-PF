@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import re
 import stat
 import subprocess
 import sys
@@ -224,7 +223,7 @@ def snapshot(raw, public):
     data.pop("formatted")
     write(raw / "processes.json", data)
     write(public / "processes.json", sanitized)
-    write(public / "processes.txt", "\n\n".join("\n".join(f"{key:27} : {val if val is not None else ''}"
+    write(public / "processes.txt", "\n\n".join("\n".join(f"{key:27} : {val if val is not None else ''}".rstrip()
           for key, val in row.items()) for row in sanitized) + "\n")
     products = installs()
     write(raw / "installs.json", products)
