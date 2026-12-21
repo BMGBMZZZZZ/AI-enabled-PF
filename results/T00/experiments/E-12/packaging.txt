@@ -1,0 +1,32 @@
+E-12: offline stderr check, independent of script.py close
+stderr-normal-1-1.txt raw size 1498 cleaned 1182 orig count {'0x80000004': 2} clean count {'0x80000004': 2} changed True local path True
+stderr-normal-2-1.txt raw size 1182 cleaned 1182 orig count {'0x80000004': 2} clean count {'0x80000004': 2} changed False local path False
+E-12-gui pids {50644: 1132, 42248: 24} files {50644: 2, 42248: 2}
+E-12-engine pids {15368: 15, 49600: 15} files {15368: 2, 49600: 2}
+
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "<REDACTED>/Lib/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+  File "<REDACTED>/Lib/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+PermissionError: [Errno 13] Permission denied: '<WORKSPACE>/experiments/E-12/stderr-normal-1-1.txt'
+Exit code: 1
+
+scope         : E-12
+Name          : stderr-normal-1-1.txt
+Length        : 1182
+Attributes    : Archive
+LastWriteTime : 2026-12-21 19:48:36
+
+scope         : E-12
+Name          : stderr-normal-2-1.txt
+Length        : 1182
+Attributes    : Archive
+LastWriteTime : 2026-12-21 19:41:39
+
+scope         : relogin-20261221-194004
+Name          : stderr-normal-1-1.txt
+Length        : 1498
+Attributes    : Archive
+LastWriteTime : 2026-12-21 19:48:36

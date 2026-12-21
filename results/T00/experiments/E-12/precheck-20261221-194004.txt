@@ -1,0 +1,10 @@
+whoami /groups | findstr "Mandatory"
+Mandatory Label\Medium Mandatory Level ??   S-1-16-8192
+
+relogin-20261221-194004
+executor S-1-16-8192 False
+stage open engine_empty True log_events ['run', 'preflight', 'prepared', 'phase_complete']
+gui_log_files 3 file_count_by_pid {50644: 2, 42248: 2} line_count_by_pid {50644: 1132, 42248: 14}
+process_count 1
+{"pid": 42248, "created": "2026-12-21T19:36:46.5822160+08:00", "session": 1, "same_owner": true, "elevated": false, "integrity": "S-1-16-8192", "image_match": true, "path_readable": true, "path_match": true, "path": "<PF_HOME>/PowerFactory.exe", "db_arg_match": true, "exact_gui_argument": true, "workspace": "E-12-gui", "log_lines": 14}
+interface_imported False

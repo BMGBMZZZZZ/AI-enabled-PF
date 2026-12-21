@@ -1,0 +1,40 @@
+{
+  "registry": {
+    "HKLM64": {
+      "keys": 0,
+      "errors": [
+        2
+      ]
+    },
+    "HKLM32": {
+      "keys": 0,
+      "errors": [
+        2
+      ]
+    }
+  },
+  "directories": 442557,
+  "skipped_reparse": 291,
+  "scan_errors": {
+    "5": 563
+  },
+  "installations": [
+    {
+      "exe": "<REDACTED-1>/PowerFactory.exe",
+      "file_version": "24.0.2.0",
+      "sources": [
+        "directory"
+      ],
+      "same_file": false
+    },
+    {
+      "exe": "<PF_HOME>/PowerFactory.exe",
+      "file_version": "24.0.2.0",
+      "sources": [
+        "directory"
+      ],
+      "same_file": true
+    }
+  ],
+  "fixed_drive_count": 2
+}

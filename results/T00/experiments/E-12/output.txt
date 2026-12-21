@@ -2,3 +2,57 @@
 {"at": "2026-12-20T15:40:25.673+08:00", "pid": 28168, "event": "preflight", "engines": [], "other_python_engines": 0}
 {"at": "2026-12-20T15:40:25.678+08:00", "pid": 28168, "event": "prepared", "gui": "E-12-gui", "script": "E-12-engine", "both_empty": true, "distinct": true}
 {"at": "2026-12-20T15:40:25.679+08:00", "pid": 28168, "event": "phase_complete", "phase": "prepare"}
+{"at": "2026-12-21T19:40:37.287+08:00", "pid": 36280, "event": "run", "experiment": "E-12", "phase": "open", "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "command": "python -I -B experiments/E-12/script.py open"}
+{"at": "2026-12-21T19:40:39.517+08:00", "pid": 36280, "event": "gui_verified", "ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true, "workspace": "E-12-gui", "log_lines": 14, "warnings": []}
+{"at": "2026-12-21T19:40:39.517+08:00", "pid": 36280, "event": "trial", "trial": 1, "gui_pid": 42248, "mode": "normal"}
+{"at": "2026-12-21T19:40:41.327+08:00", "pid": 36280, "event": "preflight", "engines": [{"ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "other_python_engines": 0}
+{"at": "2026-12-21T19:40:41.475+08:00", "pid": 36280, "event": "start", "label": "normal-1-1", "worker": 15368, "stderr": "stderr-normal-1-1.txt", "calls": "calls-normal-1-1.tsv"}
+{"at": "2026-12-21T19:40:41.674+08:00", "pid": 15368, "event": "diagnostics", "file": "stderr-normal-1-1.txt", "faulthandler": true}
+{"at": "2026-12-21T19:40:41.675+08:00", "pid": 15368, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-21T19:40:41.687+08:00", "pid": 15368, "event": "end", "method": "import powerfactory", "seconds": 0.01281590000144206}
+{"at": "2026-12-21T19:40:41.689+08:00", "pid": 15368, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-21T19:40:41.689+08:00", "pid": 15368, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-21T19:40:41.689+08:00", "pid": 15368, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-21T19:41:03.287+08:00", "pid": 15368, "event": "end", "method": "GetApplicationExt", "seconds": 21.598113499989267}
+{"at": "2026-12-21T19:41:03.830+08:00", "pid": 15368, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-21T19:41:03.830+08:00", "pid": 15368, "event": "connection", "trial": 1, "success": true, "mode": "normal", "workspace": "E-12-engine"}
+{"at": "2026-12-21T19:41:03.830+08:00", "pid": 15368, "event": "begin", "method": "release"}
+{"at": "2026-12-21T19:41:03.992+08:00", "pid": 15368, "event": "end", "method": "release", "seconds": 0.1621467999939341}
+{"at": "2026-12-21T19:41:03.992+08:00", "pid": 15368, "event": "done"}
+{"at": "2026-12-21T19:41:06.626+08:00", "pid": 36280, "event": "worker_exit", "label": "normal-1-1", "worker": 15368, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-21T19:41:06.659+08:00", "pid": 36280, "event": "exit", "label": "normal-1-1", "worker": 15368, "phase": "returned", "call_s": 21.598113499989267, "begin_to_exit_s": 24.936662099993555, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 6, "workspace_log": {"lines": 15, "first": "2026-12-21 19:40:50.569", "last": "2026-12-21 19:41:03.984", "timestamps": ["2026-12-21 19:40:50.569", "2026-12-21 19:40:50.569", "2026-12-21 19:40:50.578", "2026-12-21 19:40:50.579", "2026-12-21 19:40:50.580", "2026-12-21 19:41:00.689", "2026-12-21 19:41:00.695", "2026-12-21 19:41:00.705", "2026-12-21 19:41:02.805", "2026-12-21 19:41:02.810", "2026-12-21 19:41:02.810", "2026-12-21 19:41:02.817", "2026-12-21 19:41:02.820", "2026-12-21 19:41:03.983", "2026-12-21 19:41:03.984"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}}
+{"at": "2026-12-21T19:41:08.570+08:00", "pid": 36280, "event": "preflight", "engines": [{"ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "other_python_engines": 0}
+{"at": "2026-12-21T19:41:10.987+08:00", "pid": 36280, "event": "gui_verified", "ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true, "workspace": "E-12-gui", "log_lines": 15, "warnings": []}
+{"at": "2026-12-21T19:41:11.234+08:00", "pid": 36280, "event": "trial_complete", "trial": 1, "worker": 15368, "call_s": 21.598113499989267, "exit_code": 0, "gui_unchanged": true}
+{"at": "2026-12-21T19:41:11.234+08:00", "pid": 36280, "event": "trial", "trial": 2, "gui_pid": 42248, "mode": "normal"}
+{"at": "2026-12-21T19:41:13.158+08:00", "pid": 36280, "event": "preflight", "engines": [{"ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "other_python_engines": 0}
+{"at": "2026-12-21T19:41:13.217+08:00", "pid": 36280, "event": "start", "label": "normal-2-1", "worker": 49600, "stderr": "stderr-normal-2-1.txt", "calls": "calls-normal-2-1.tsv"}
+{"at": "2026-12-21T19:41:13.399+08:00", "pid": 49600, "event": "diagnostics", "file": "stderr-normal-2-1.txt", "faulthandler": true}
+{"at": "2026-12-21T19:41:13.400+08:00", "pid": 49600, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-21T19:41:13.406+08:00", "pid": 49600, "event": "end", "method": "import powerfactory", "seconds": 0.007563200022559613}
+{"at": "2026-12-21T19:41:13.408+08:00", "pid": 49600, "event": "interface", "path": "<PF_HOME>/Python/3.12/powerfactory.pyd"}
+{"at": "2026-12-21T19:41:13.408+08:00", "pid": 49600, "event": "launch", "arguments": [null, null, "/general.workspacedirectory \"<WORKSPACE>\""]}
+{"at": "2026-12-21T19:41:13.408+08:00", "pid": 49600, "event": "begin", "method": "GetApplicationExt"}
+{"at": "2026-12-21T19:41:36.006+08:00", "pid": 49600, "event": "end", "method": "GetApplicationExt", "seconds": 22.597285099996952}
+{"at": "2026-12-21T19:41:36.541+08:00", "pid": 49600, "event": "connected", "workspace_matches": true, "installation_matches": true, "no_project": true, "modules": ["digadm.dll", "digapi.dll", "digapicore.dll", "digapl.dll", "digbase.dll", "digcal.dll", "digcimdb.dll", "digmath.dll", "digmetadata.dll", "digmod.dll", "dignet.dll", "digopc.dll", "digpersistence.dll", "digprot.dll", "digsimlang.dll", "diguc.dll", "powerfactory.pyd"]}
+{"at": "2026-12-21T19:41:36.542+08:00", "pid": 49600, "event": "connection", "trial": 2, "success": true, "mode": "normal", "workspace": "E-12-engine"}
+{"at": "2026-12-21T19:41:36.542+08:00", "pid": 49600, "event": "begin", "method": "release"}
+{"at": "2026-12-21T19:41:36.704+08:00", "pid": 49600, "event": "end", "method": "release", "seconds": 0.16227359999902546}
+{"at": "2026-12-21T19:41:36.704+08:00", "pid": 49600, "event": "done"}
+{"at": "2026-12-21T19:41:39.318+08:00", "pid": 36280, "event": "worker_exit", "label": "normal-2-1", "worker": 49600, "exit_code": 0, "phase": "returned", "done": true}
+{"at": "2026-12-21T19:41:39.350+08:00", "pid": 36280, "event": "exit", "label": "normal-2-1", "worker": 49600, "phase": "returned", "call_s": 22.597285099996952, "begin_to_exit_s": 25.91002420001314, "exit_code": 0, "done": true, "interrupted": false, "stderr_bytes": 1498, "faulthandler_counts": {"0x80000004": 2}, "calls": 6, "workspace_log": {"lines": 15, "first": "2026-12-21 19:41:17.407", "last": "2026-12-21 19:41:36.685", "timestamps": ["2026-12-21 19:41:17.407", "2026-12-21 19:41:17.408", "2026-12-21 19:41:17.415", "2026-12-21 19:41:17.417", "2026-12-21 19:41:17.419", "2026-12-21 19:41:34.561", "2026-12-21 19:41:34.566", "2026-12-21 19:41:34.575", "2026-12-21 19:41:35.534", "2026-12-21 19:41:35.540", "2026-12-21 19:41:35.545", "2026-12-21 19:41:35.553", "2026-12-21 19:41:35.557", "2026-12-21 19:41:36.685", "2026-12-21 19:41:36.685"], "warning_count": 0, "warnings": [], "warning_first": null, "warning_last": null}}
+{"at": "2026-12-21T19:41:41.207+08:00", "pid": 36280, "event": "preflight", "engines": [{"ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true}], "other_python_engines": 0}
+{"at": "2026-12-21T19:41:43.609+08:00", "pid": 36280, "event": "gui_verified", "ProcessId": 42248, "ParentProcessId": 49668, "Name": "PowerFactory.exe", "visible": true, "installation": true, "db_argument_matches": true, "workspace": "E-12-gui", "log_lines": 15, "warnings": []}
+{"at": "2026-12-21T19:41:43.831+08:00", "pid": 36280, "event": "trial_complete", "trial": 2, "worker": 49600, "call_s": 22.597285099996952, "exit_code": 0, "gui_unchanged": true}
+{"at": "2026-12-21T19:41:43.833+08:00", "pid": 36280, "event": "phase_complete", "phase": "open"}
+{"at": "2026-12-21T19:48:37.034+08:00", "pid": 45364, "event": "run", "experiment": "E-12", "phase": "close", "timeout_s": 120, "python": "3.12.10", "python_bits": 64, "pf_version": "24.0.2.0", "command": "python -I -B experiments/E-12/script.py close"}
+{"at": "2026-12-21T19:48:38.597+08:00", "pid": 45364, "event": "preflight", "engines": [], "other_python_engines": 0}
+{"at": "2026-12-21T19:48:38.606+08:00", "pid": 45364, "event": "gui_closed", "verified_pid": 42248, "lines": 24, "warnings": []}
+{"at": "2026-12-21T19:48:38.613+08:00", "pid": 45364, "event": "logs_available", "files": 3, "wait_s": 0.01600000000325963}
+{"at": "2026-12-21T19:48:38.621+08:00", "pid": 45364, "event": "logs_available", "files": 3, "wait_s": 0.0}
+{"at": "2026-12-21T19:48:38.693+08:00", "pid": 45364, "event": "cleanup_target", "workspace": "E-12-engine"}
+{"at": "2026-12-21T19:48:40.411+08:00", "pid": 45364, "event": "cleanup", "removed": true}
+{"at": "2026-12-21T19:48:40.411+08:00", "pid": 45364, "event": "cleanup_target", "workspace": "E-12-gui"}
+{"at": "2026-12-21T19:48:42.078+08:00", "pid": 45364, "event": "cleanup", "removed": true}
+{"at": "2026-12-21T19:48:42.083+08:00", "pid": 45364, "event": "state_removed", "removed": true}
+{"at": "2026-12-21T19:48:42.084+08:00", "pid": 45364, "event": "phase_complete", "phase": "close"}
