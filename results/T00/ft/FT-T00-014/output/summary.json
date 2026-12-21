@@ -1,0 +1,281 @@
+{
+  "revision": "5bbbdfd",
+  "source_sha256": {
+    "E-13/script.py": "135778ba3e91564010c861be0e507ece74b2f50ab003e9d60d81166eb62a9c49",
+    "E-13/model.py": "c7e13954f2c8301497a181669f75b1248b39aa4ad22a2f8a21b9d795744f6644",
+    "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6",
+    "session.py": "6938b27dd613a810bdc8af7598d54086e4ddb550745360c91d82fc797ba11f7f",
+    "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79"
+  },
+  "workers": [
+    {
+      "label": "baseline-1",
+      "worker": 50532,
+      "exit_code": 0,
+      "calls": 834,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "interrupt-1-1",
+      "worker": 24152,
+      "exit_code": -15,
+      "calls": 419,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "recover-1-1",
+      "worker": 47540,
+      "exit_code": 0,
+      "calls": 416,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "interrupt-2-1",
+      "worker": 46844,
+      "exit_code": -15,
+      "calls": 419,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "recover-2-1",
+      "worker": 50972,
+      "exit_code": 0,
+      "calls": 416,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "interrupt-3-1",
+      "worker": 42784,
+      "exit_code": -15,
+      "calls": 414,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    },
+    {
+      "label": "recover-3-1",
+      "worker": 37704,
+      "exit_code": 0,
+      "calls": 423,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      }
+    }
+  ],
+  "e05_flow": {
+    "u_b_pu": 0.9900296892289265,
+    "angle_b_deg": -0.14444296960199107,
+    "p_a_mw": 3.0276532002832948,
+    "q_a_mvar": 1.0177047849195224,
+    "i_a_ka": 0.16764785777358146,
+    "loss_mw": 0.027656112112521836,
+    "loading_pct": 52.389956725251
+  },
+  "baseline_line": 89,
+  "paths": 14,
+  "fields": 30,
+  "trials": [
+    {
+      "trial": 1,
+      "method": "Execute",
+      "last_call": {
+        "id": "419",
+        "method": "Execute",
+        "start_unix_ms": "1797854067816",
+        "end_unix_ms": "1797854067878",
+        "end_source": "exit_observed"
+      },
+      "sent_ms": 1797854067816,
+      "exception": "EOFError",
+      "pipe_s": 0.008125399996060878,
+      "exit_s": 0.061697500001173466,
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "before": {
+        "pid": 24152,
+        "lines": [
+          107,
+          126
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "after": {
+        "pid": 47540,
+        "lines": [
+          146,
+          165
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "reconnect_s": 15.424279200000456
+    },
+    {
+      "trial": 2,
+      "method": "Execute",
+      "last_call": {
+        "id": "419",
+        "method": "Execute",
+        "start_unix_ms": "1797854142675",
+        "end_unix_ms": "1797854142738",
+        "end_source": "exit_observed"
+      },
+      "sent_ms": 1797854142676,
+      "exception": "EOFError",
+      "pipe_s": 0.0037635000189766288,
+      "exit_s": 0.06276520001119934,
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "before": {
+        "pid": 46844,
+        "lines": [
+          185,
+          204
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "after": {
+        "pid": 50972,
+        "lines": [
+          224,
+          243
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "reconnect_s": 13.38583019998623
+    },
+    {
+      "trial": 3,
+      "method": "CreateObject",
+      "last_call": {
+        "id": "414",
+        "method": "CreateObject",
+        "start_unix_ms": "1797854215650",
+        "end_unix_ms": "1797854215711",
+        "end_source": "exit_observed"
+      },
+      "sent_ms": 1797854215650,
+      "exception": "EOFError",
+      "pipe_s": 0.005676499975379556,
+      "exit_s": 0.06176379998214543,
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "before": {
+        "pid": 42784,
+        "lines": [
+          263,
+          282
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "after": {
+        "pid": 37704,
+        "lines": [
+          302,
+          321
+        ],
+        "extra_cases": 0,
+        "difference": {
+          "u_b_pu": 0.0,
+          "angle_b_deg": 0.0,
+          "p_a_mw": 0.0,
+          "q_a_mvar": 0.0,
+          "i_a_ka": 0.0,
+          "loss_mw": 0.0,
+          "loading_pct": 0.0
+        }
+      },
+      "reconnect_s": 13.48397530001239
+    }
+  ],
+  "delete": {
+    "at": "2026-12-21T19:57:32.001+08:00",
+    "pid": 37704,
+    "event": "delete",
+    "name": "AIPF_T00_MIN",
+    "rc": 0,
+    "absent": true,
+    "line": 323
+  },
+  "cleanup": {
+    "at": "2026-12-21T19:57:38.463+08:00",
+    "pid": 15120,
+    "event": "cleanup",
+    "removed": true,
+    "line": 332
+  },
+  "sha256_lf": "0ee9bd63adf74a8e22dc263e24f642cfcc40600e71a8491df8a6f67455b0b0d9"
+}
