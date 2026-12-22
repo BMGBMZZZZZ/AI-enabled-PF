@@ -1,0 +1,13 @@
+2026-12-22，SP-01 fields 父进程 12720。以下为控制台回溯的脱敏摘录。
+  File "<WORKSPACE>\spikes\SP-01\script.py", line 45, in <module>
+    lab.run(__file__, fields, "fields", initialize=True)
+  File "<WORKSPACE>\spikes\lab.py", line 325, in run
+    result = monitor(folder, f"{stage or 'run'}-{attempt}", fn, initialize)
+  File "<WORKSPACE>\spikes\lab.py", line 266, in monitor
+    cleaned = s.clean_bytes(raw.read_bytes())
+  File "<REDACTED>\Lib\pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+  File "<REDACTED>\Lib\pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+PermissionError: [Errno 13] Permission denied: '<WORKSPACE>\workspace\SP-01-stderr-fields-1.txt'
+父进程退出码 1。工作进程退出码见 output-fields.txt:67–68。

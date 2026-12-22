@@ -1,0 +1,84 @@
+[
+  {
+    "spike": "SP-01",
+    "source": "output-fields.txt:68",
+    "at": "2026-12-22T11:53:59.317+08:00",
+    "pid": 12720,
+    "event": "exit",
+    "label": "fields-1",
+    "worker": 49048,
+    "start": "2026-12-22T11:53:11.851466+08:00",
+    "end": "2026-12-22T11:53:59.309186+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-fields-1.txt",
+    "trace": "calls-fields-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-22T11:53:39.182+08:00",
+        "pid": 49048,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-22T11:53:54.330+08:00",
+        "pid": 49048,
+        "event": "delete",
+        "name": "AIPF_T01_FIELDS",
+        "rc": 0,
+        "absent": true
+      },
+      {
+        "at": "2026-12-22T11:53:54.469+08:00",
+        "pid": 49048,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false
+      }
+    ],
+    "calls": 759,
+    "offline_supplement": "audit-fields.json",
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-22 11:53:25.029",
+      "last": "2026-12-22 11:53:54.631",
+      "timestamps": [
+        "2026-12-22 11:53:25.029",
+        "2026-12-22 11:53:25.030",
+        "2026-12-22 11:53:25.038",
+        "2026-12-22 11:53:25.040",
+        "2026-12-22 11:53:25.040",
+        "2026-12-22 11:53:36.654",
+        "2026-12-22 11:53:36.661",
+        "2026-12-22 11:53:36.670",
+        "2026-12-22 11:53:37.861",
+        "2026-12-22 11:53:37.866",
+        "2026-12-22 11:53:37.866",
+        "2026-12-22 11:53:37.873",
+        "2026-12-22 11:53:37.877",
+        "2026-12-22 11:53:54.630",
+        "2026-12-22 11:53:54.631"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "faulthandler_counts": {
+      "0x80000004": 2
+    }
+  }
+]
