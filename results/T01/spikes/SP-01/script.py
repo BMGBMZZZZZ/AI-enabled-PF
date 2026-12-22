@@ -40,6 +40,36 @@ def fields(app, pf):
     net.delete(app, project)
 
 
+def enums(app, pf):
+    """从本机 Dgs/V7.X/Example1.dgs、属性说明和技术参考取候选，先做独立回读。"""
+    import json
+    spec = json.loads(lab.SOURCE.read_text(encoding="utf-8-sig"))
+    net.PROJECT, net.GRID = "AIPF_T01_ENUMS", "AIPF_ENUM_GRID"
+    project, case, grid = net.new_grid(app)
+    equip = call(app, "GetProjectFolder", "equip", 1)
+    tr = net.create(equip, "TypTr2", "AIPF_Dyn")
+    net.configure(tr, tr2cn_h="D", tr2cn_l="YN", nt2ag=11.0, tap_side=0)
+    net.inspect(tr, "vecgrp uktrr uk0tr ur0tr")
+    for code, kind in (("ohl", "overhead"), ("cab", "cable")):
+        row = next(x for x in spec["line_types"].values() if x["kind"] == kind)
+        line = net.create(equip, "TypLne", "AIPF_" + code)
+        net.configure(line, aohl_=code, rline=row["r1"], rtemp=float(row["end_temp_c"]))
+        net.inspect(line, "rline rtemp tmax alpha rline_tmax")
+    t = net.create(equip, "TypAsmo", "AIPF_Motor")
+    motor = spec["motors"][0]
+    net.configure(t, ugn=float(motor["un_kv"]), cosn=motor["cos_phi"], effic=float(motor["eff_pct"]),
+                  pgn=1000*motor["p_mech_mw"], aiaznshc=motor["i_lr_pu"], rtoxshc=motor["rx"])
+    net.inspect(t, "pgn sgn cosn effic aiaznshc rtoxshc i_optpn i_mode")
+    machine = net.create(grid, "ElmAsm", "AIPF_M")
+    net.configure(machine, typ_id=t, i_mot=1, bustp="PQ", pgini=motor["p_el_mw"], qgini=motor["q_mvar"])
+    net.inspect(machine, "pgini qgini mode_inp bustp i_mot")
+    shc = net.command(app, case, "ComShc")
+    net.configure(shc, iopt_mde=1, iec_pub=2016, i_lvtol=10, iMotor4Min=0, iopt_mot=0)
+    net.inspect(shc, "iopt_mot iMotor4Min i_lvtol")
+    lab.window(app, pf, "enum_readback")
+    net.delete(app, project)
+
+
 if __name__ == "__main__":
-    check(sys.argv[1:] == ["fields"], "本阶段只做 fields")
-    lab.run(__file__, fields, "fields", initialize=True)
+    stage, = sys.argv[1:]
+    lab.run(__file__, {"fields": fields, "enums": enums}[stage], stage, initialize=stage == "fields")

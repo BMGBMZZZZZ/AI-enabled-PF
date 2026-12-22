@@ -185,6 +185,36 @@ def worker(pipe, fn, db, stderr, tools):
         sys.exit(1)
 
 
+def archive_read(path):
+    # 仅用于工作进程退出后的标准错误归档。权限不变，其他异常直接上报。
+    deadline = time.monotonic() + 10
+    retries = 0
+    while True:
+        try:
+            return path.read_bytes(), retries
+        except PermissionError as exc:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise
+            retries += 1
+            emit("archive_retry", file=path.name, retry=retries, errno=exc.errno)
+            time.sleep(min(remaining, 0.25))
+
+
+def archive(raw, stderr, data):
+    content, first = archive_read(raw)
+    cleaned = re.sub(rb"\r+\n", b"\n", s.clean_bytes(content))
+    counts = s.count_signals(content)
+    check(counts == s.count_signals(cleaned), "去敏前后异常计数不同")
+    with stderr.open("xb") as stream:
+        stream.write(cleaned)
+    saved, second = archive_read(stderr)
+    digest = hashlib.sha256(cleaned).hexdigest()
+    check(hashlib.sha256(saved).hexdigest() == digest and s.count_signals(saved) == counts,
+          "归档文件摘要或计数不符")
+    data.update(stderr_sha256_lf=digest, faulthandler_counts=counts, archive_retries=[first, second])
+
+
 def monitor(folder, label, fn, tools):
     stderr = folder / f"stderr-{label}.txt"
     raw = DB.parent / (folder.name + "-" + stderr.name)
@@ -263,10 +293,8 @@ def monitor(folder, label, fn, tools):
                 print(i, *record, "exit_observed" if observed else "worker", sep="\t", file=stream)
         if code:
             data["windows_event"] = s.windows_event(child.pid, start)
-        cleaned = s.clean_bytes(raw.read_bytes())
-        data["faulthandler_counts"] = s.count_signals(cleaned)
-        stderr.write_bytes(cleaned)
         data["workspace_log"] = s.logs(DB, child.pid, calls, start)
+        archive(raw, stderr, data)
     finally:
         emit("exit", **data)
     warnings = data["workspace_log"]["warnings"]
@@ -288,6 +316,13 @@ def diagnostics():
         for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             row = json.loads(line)
             if row["event"] == "exit":
+                audit = path.with_name("audit-fields.json")
+                if path.name == "output-fields.txt" and audit.is_file():
+                    extra = json.loads(audit.read_text(encoding="utf8"))
+                    check(row["worker"] == extra["worker"] and sha(path) == extra["log_sha256_lf"],
+                          "盘点补证与原始记录不符")
+                    row.update(offline_supplement=audit.name, **{key: extra[key] for key in
+                               ("workspace_log", "faulthandler_counts", "stderr_sha256_lf")})
                 rows.append(dict(spike=path.parent.name, source=f"{path.name}:{i}", **row))
     rows.sort(key=lambda x: x["start"])
     (ROOT / "diagnostics.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n",
@@ -335,5 +370,6 @@ def run(script, fn, stage="", *, initialize=False):
             emit("complete", stage=stage, workspace_retained=True)
         except Exception as exc:
             emit("halt", **p.error(exc), workspace_retained=DB.exists())
+            diagnostics()
             raise
     diagnostics()
