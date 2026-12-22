@@ -1,0 +1,339 @@
+"""T01 现场实验：独立库，串行工作进程，逐调用计时和退出诊断。"""
+from collections import Counter
+from datetime import datetime
+import gc
+import hashlib
+import importlib.metadata as metadata
+import inspect
+import json
+import multiprocessing as mp
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import traceback
+
+import win32api
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parents[1]
+DB = ROOT / "workspace" / "t01-pf"
+MARKER = DB.with_suffix(".json")
+SOURCE = REPO / "cases/networks/N01_RAD.json"
+sys.path.insert(0, str(ROOT.parent / "T00/experiments"))
+import session as s
+import network as net
+from session import call, check, emit, p
+
+# 只在当前解释器中复用已验收的计时、日志、去敏及电网身份核对函数。
+p.ROOT = ROOT
+net.PROJECT = "AIPF_N01_RAD"
+net.GRID = "AIPF_N01_GRID"
+original_classify = s.classify
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def zero_substitution(text):
+    text = re.sub(r"\s+", "", text.casefold())
+    return ("r0=r1" in text or "x0=x1" in text or
+            (("零序" in text or "zerosequence" in text or "zero-sequence" in text)
+             and any(t in text for t in ("正序", "替代", "代替", "改用", "positivesequence", "positive-sequence"))))
+
+
+def classify(line, pid):
+    record = original_classify(line, pid)
+    if record and record[2] and any(zero_substitution(line.decode(c, "replace")) for c in ("utf8", "gb18030")):
+        return record[0], record[1], "零序参数被替代", True, True
+    return record
+
+
+s.classify = classify
+
+
+def preflight():
+    state = json.loads(p.powershell(r"""
+        $ErrorActionPreference='Stop'
+        $id=[Security.Principal.WindowsIdentity]::GetCurrent()
+        $me=[Security.Principal.WindowsPrincipal]::new($id)
+        $pf=@(Get-CimInstance Win32_Process -Filter "Name='PowerFactory.exe' OR Name='PFEngine.exe'" |
+            Select-Object ProcessId,Name,@{n='readable';e={![string]::IsNullOrEmpty($_.ExecutablePath)}},
+            @{n='installation';e={$_.ExecutablePath -eq (Join-Path $env:PF_HOME $_.Name)}})
+        @{elevated=$me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator);
+          integrity=([regex]::Match((whoami /groups | Out-String),'S-1-16-\d+')).Value;
+          engines=$pf} | ConvertTo-Json -Depth 3 -Compress
+    """))
+    state["other_python_engines"] = p.other_workers()
+    emit("preflight", **state)
+    check(not state["elevated"] and state["integrity"] == "S-1-16-8192", "执行权限不是普通权限")
+    check(all(x["readable"] for x in state["engines"]), "状态不明：无法读取界面进程路径")
+    check(not state["engines"] and not state["other_python_engines"], "已有 PF 进程，未核实异库")
+
+
+def window(app, pf, label, clear=False):
+    out = call(app, "GetOutputWindow")
+    call(out, "Flush")
+    kinds = pf.OutputWindow.MessageType
+    warnings = call(out, "GetContent", kinds.Warn)
+    errors = call(out, "GetContent", kinds.Error)
+    messages = call(out, "GetContent")
+    zero = any(zero_substitution(x) for x in warnings + errors)
+    risks = sum(bool(s.RISK.search(x)) for x in warnings + errors)
+    emit("window", label=label, messages=len(messages), errors=len(errors), warnings=len(warnings),
+         categories=Counter(s.warning_category(x) for x in warnings + errors), zero_substitution=zero, risks=risks)
+    check(not zero and not errors and not risks, "输出窗口出现零序替代、错误或风险")
+    if clear:
+        call(out, "Clear")
+        call(out, "Flush")
+        check(not call(out, "GetContent", kinds.Warn) and not call(out, "GetContent", kinds.Error),
+              "未清空原生消息")
+
+
+def switch(app, mode, reason):
+    call(app, "SetAttributeModeInternal", mode)
+    actual = call(app, "IsAttributeModeInternal")
+    emit("mode", reason=reason, requested=mode, readback=actual)
+    check(actual == mode, "访问模式回读不符")
+
+
+def launch(pf, db):
+    args = f'/general.workspacedirectory "{db}"'
+    emit("launch", arguments=[None, None, '/general.workspacedirectory "<WORKSPACE>/workspace/t01-pf"'])
+    with p.timing("GetApplicationExt"):
+        return pf.GetApplicationExt(None, None, args)
+
+
+def tools_trial(db):
+    """实调包的加载和连接方法；阻止默认库和未经回读的自动项目设置变更。"""
+    from powerfactory_tools.versions.pf2024 import interface as module
+    cls = module.PowerFactoryInterface
+    deps = {}
+    for dist in metadata.distributions():
+        info = dist.metadata
+        license_id = info.get("License-Expression") or info.get("License") or next(
+            (k.rsplit(" :: ", 1)[-1] for k in info.get_all("Classifier", []) if k.startswith("License ::")), "")
+        deps[info["Name"]] = [dist.version, license_id.split("\n")[0].strip()]
+    emit("package", installed=deps, requires_python=metadata.metadata("ieeh-powerfactory-tools")["Requires-Python"],
+         module_versions=[v.value for v in module.ValidPythonVersion], pf=module.POWERFACTORY_VERSION,
+         workspace_argument="workspacedirectory" in inspect.signature(cls).parameters,
+         methods={name: hasattr(cls, name) for name in ("create_project", "create_object", "create_ldf_command",
+                  "create_short_circuit_command", "create_transformer", "terminal", "result", "get_attribute")},
+         constructor_used=False)
+    check(module.POWERFACTORY_VERSION == p.HOME.name and p.PY == "3.12", "包的接口版本不匹配")
+    obj = object.__new__(cls)
+    obj.python_version = module.ValidPythonVersion.VERSION_3_12
+    obj.powerfactory_path = p.HOME.parent
+    obj.powerfactory_ini_name = obj.powerfactory_service_pack = None
+    obj.powerfactory_user_profile = obj.powerfactory_user_password = None
+    p._dll = os.add_dll_directory(str(p.HOME))
+    with p.timing("load_powerfactory_module_from_path"):
+        pf = obj.load_powerfactory_module_from_path()
+    check(Path(pf.__file__).resolve() == p.INTERFACE / "powerfactory.pyd", "包加载的接口路径不匹配")
+    emit("interface", path="<PF_HOME>/Python/3.12/powerfactory.pyd")
+
+    class Isolated:
+        ExitError = pf.ExitError
+
+        def GetApplicationExt(self, user, password, options):
+            check(user is password is options is None, "包的启动参数超出预期")
+            emit("package_connection", method="connect_to_app", original_options=options, workspace_enforced=True)
+            return launch(pf, db)
+
+    return pf, obj.connect_to_app(Isolated())
+
+
+def worker(pipe, fn, db, stderr, tools):
+    s._sender = p._pipe = pipe
+    s._guard = s.guard(db)
+    s.attach(stderr)
+    try:
+        emit("diagnostics", file=stderr.name, faulthandler=s.faulthandler.is_enabled())
+        if tools:
+            pf, app = tools_trial(db)
+        else:
+            pf = p.load()
+            app = launch(pf, db)
+        check(app is not None, "未取得应用对象")
+        s._guard()
+        workspace = Path(call(app, "GetWorkspaceDirectory")).resolve()
+        home = Path(call(app, "GetInstallationDirectory")).resolve()
+        idle = call(app, "GetActiveProject") is None
+        emit("connected", workspace_matches=workspace == db, installation_matches=home == p.HOME,
+             no_project=idle, modules=p.modules())
+        check(workspace == db and home == p.HOME and idle, "工作库、安装或初始工程不符合隔离条件")
+        window(app, pf, "startup", clear=True)
+        mode = call(app, "IsAttributeModeInternal")
+        emit("original_mode", mode=mode)
+        try:
+            switch(app, 1, "internal")
+            fn(app, pf)
+            window(app, pf, "finish")
+        finally:
+            switch(app, mode, "restore")
+        check(call(app, "GetActiveProject") is None, "结束时仍有活动工程")
+        with p.timing("release"):
+            del app
+            gc.collect()
+        emit("done")
+    except BaseException as exc:
+        emit("worker_error", **p.error(exc))
+        traceback.print_exc()
+        sys.exit(1)
+
+
+def monitor(folder, label, fn, tools):
+    stderr = folder / f"stderr-{label}.txt"
+    raw = DB.parent / (folder.name + "-" + stderr.name)
+    trace = folder / f"calls-{label}.tsv"
+    check(not stderr.exists() and not trace.exists(), "诊断文件已存在")
+    raw.touch(exist_ok=False)
+    reader, writer = mp.Pipe(duplex=False)
+    child = mp.Process(target=worker, args=(writer, fn, DB, raw, tools))
+    start = datetime.now().astimezone()
+    child.start()
+    writer.close()
+    emit("start", worker=child.pid, label=label, stderr=stderr.name, calls=trace.name)
+    calls, closed, done = [], None, False
+    phase, deadline, timeout = "spawn", None, False
+    cleanup = []
+    try:
+        while True:
+            remaining = p.LIMIT if deadline is None else max(0, deadline-time.monotonic())
+            if not reader.poll(remaining):
+                timeout = True
+                break
+            item = reader.recv()
+            if isinstance(item, dict):
+                p.save(item)
+                kind = item["event"]
+                if kind in ("delete", "deactivated", "mode", "restore", "retained"):
+                    cleanup.append(item)
+                if kind == "done":
+                    done = True
+                    break
+                if kind not in ("begin", "end", "exception"):
+                    continue
+                stamp = datetime.fromisoformat(item["at"]).timestamp()
+                ms, method = round(stamp*1000), item["method"]
+                if method == "GetApplicationExt":
+                    phase = "starting" if kind == "begin" else "returned"
+                if method == "release" and kind == "begin":
+                    phase = "release"
+                    deadline = time.monotonic()+max(0, p.LIMIT-(time.time()-stamp))
+            else:
+                kind, method, ms = item
+            if kind == "begin":
+                calls.append([method, ms, None])
+            else:
+                check(calls and calls[-1][0] == method and calls[-1][2] is None, "调用记录次序异常")
+                calls[-1][2] = ms
+    except (EOFError, BrokenPipeError) as exc:
+        closed = type(exc).__name__
+        emit("pipe_closed", worker=child.pid, exception=closed)
+    finally:
+        reader.close()
+        if not timeout:
+            child.join(p.LIMIT if deadline is None else max(0, deadline-time.monotonic()))
+        if child.is_alive():
+            timeout = True
+            child.kill()
+            child.join(10)
+        end = datetime.now().astimezone()
+    code = child.exitcode
+    released_late = timeout and phase == "release"
+    emit("worker_exit", worker=child.pid, exit_code=code, done=done, phase=phase,
+         timeout=timeout, release_timeout=released_late, observed=end.isoformat())
+    check(not child.is_alive(), "本次子进程未退出")
+    data = dict(label=label, worker=child.pid, start=start.isoformat(), end=end.isoformat(),
+                exit_code=code, phase=phase, pipe_error=closed, done=done, timeout=timeout,
+                release_timeout=released_late, stderr=stderr.name, trace=trace.name,
+                windows_event=dict.fromkeys(["TimeCreated", "ExceptionCode", "ModuleName", "FaultingOffset"]),
+                cleanup=cleanup, calls=len(calls))
+    try:
+        with trace.open("x", encoding="utf-8", newline="\n") as stream:
+            print("id\tmethod\tstart_unix_ms\tend_unix_ms\tend_source", file=stream)
+            for i, record in enumerate(calls, 1):
+                observed = record[2] is None
+                if observed:
+                    record[2] = round(end.timestamp()*1000)
+                print(i, *record, "exit_observed" if observed else "worker", sep="\t", file=stream)
+        if code:
+            data["windows_event"] = s.windows_event(child.pid, start)
+        cleaned = s.clean_bytes(raw.read_bytes())
+        data["faulthandler_counts"] = s.count_signals(cleaned)
+        stderr.write_bytes(cleaned)
+        data["workspace_log"] = s.logs(DB, child.pid, calls, start)
+    finally:
+        emit("exit", **data)
+    warnings = data["workspace_log"]["warnings"]
+    check(not any(w["stop"] or len(w["calls"]) != 1 for w in warnings), "工作库异常或告警归属不明")
+    check(not warnings or (not code and not timeout), "警告伴随异常退出或超时")
+    check(not timeout or released_late, "工作进程调用超时")
+    if released_late:
+        emit("release_timeout", worker=child.pid, limit_s=p.LIMIT)
+    elif phase == "starting" and code == s.START_CRASH:
+        check(all(data["windows_event"].values()), "启动崩溃事件不完整")
+    else:
+        check(code == 0 and done, "工作进程异常结束")
+    return data
+
+
+def diagnostics():
+    rows = []
+    for path in sorted((ROOT / "spikes").glob("SP-*/output*.txt")):
+        for i, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            row = json.loads(line)
+            if row["event"] == "exit":
+                rows.append(dict(spike=path.parent.name, source=f"{path.name}:{i}", **row))
+    rows.sort(key=lambda x: x["start"])
+    (ROOT / "diagnostics.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2)+"\n",
+                                           encoding="utf-8", newline="\n")
+    return rows
+
+
+def run(script, fn, stage="", *, initialize=False):
+    folder = Path(script).resolve().parent
+    dest = folder / ("output" + ("-"+stage if stage else "") + ".txt")
+    with dest.open("x", encoding="utf-8", newline="\n") as p._log:
+        try:
+            version = win32api.GetFileVersionInfo(str(p.HOME / "PowerFactory.exe"), "\\")
+            a, b = version["FileVersionMS"], version["FileVersionLS"]
+            pf_version = f"{a >> 16}.{a & 65535}.{b >> 16}.{b & 65535}"
+            revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+            emit("run", spike=folder.name, stage=stage, revision=revision, pf_version=pf_version,
+                 python=sys.version.split()[0], bits=64 if sys.maxsize > 2**32 else 32,
+                 timeout_s=p.LIMIT, model_sha256_lf=sha(SOURCE), workspace=DB.name,
+                 command=f"python -I -B spikes/{folder.name}/script.py " + " ".join(sys.argv[1:]))
+            check(pf_version == "24.0.2.0" and p.PY == "3.12" and sys.maxsize > 2**32 and
+                  (p.INTERFACE / "powerfactory.pyd").is_file(), "版本或位数不符")
+            preflight()
+            check(DB.resolve() == DB and not DB.is_junction() and not DB.is_symlink() and
+                  not DB.parent.is_junction() and not MARKER.is_symlink(), "库位置异常")
+            if initialize:
+                check(not MARKER.exists(), "初始化标记已存在")
+                DB.mkdir(parents=True, exist_ok=False)
+                check(not any(DB.iterdir()), "新库不为空")
+                MARKER.write_text(json.dumps([DB.stat().st_ino, sha(SOURCE)]), encoding="utf-8")
+            check(json.loads(MARKER.read_text(encoding="utf8")) == [DB.stat().st_ino, sha(SOURCE)],
+                  "工作库身份或输入变化")
+            emit("workspace", new=initialize, initially_empty=not any(DB.iterdir()), identity_verified=True)
+            for attempt in (1, 2):
+                result = monitor(folder, f"{stage or 'run'}-{attempt}", fn, initialize)
+                preflight()
+                if result["exit_code"] != s.START_CRASH:
+                    break
+                check(attempt == 1, "启动崩溃重试仍失败")
+                emit("retry", reason="0xC0000409", same_workspace=True)
+            records = [r for r in diagnostics() if r["spike"] == folder.name]
+            check(len(records) < 2 or not all(x["release_timeout"] for x in records[-2:]),
+                  "同一子任务连续两次释放超时")
+            s.wait_logs(DB)
+            emit("complete", stage=stage, workspace_retained=True)
+        except Exception as exc:
+            emit("halt", **p.error(exc), workspace_retained=DB.exists())
+            raise
+    diagnostics()

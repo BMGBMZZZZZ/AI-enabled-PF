@@ -1,0 +1,45 @@
+"""SP-01：先在隔离库盘点本机接口，再按 N01 建网。"""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import lab
+from lab import call, check, emit, net
+
+
+def fields(app, pf):
+    # 候选来自本机技术参考与 E-07 的离线索引；仅以本轮对象实测确认。
+    net.PROJECT, net.GRID = "AIPF_T01_FIELDS", "AIPF_FIELD_GRID"
+    project, case, grid = net.new_grid(app)
+    equip = call(app, "GetProjectFolder", "equip", 1)
+    for cls, keys in {
+        "TypTr2": "strn utrn_h utrn_l frnom tr2cn_h tr2cn_l nt2ag vecgrp uktr urtr pcutr pfe curmg "
+                  "uk0tr ur0tr zx0hl_n rtox0_n itapch tap_side ntpmn ntpmx nntap0 dutap",
+        "ElmTr2": "typ_id bushv buslv ignd_l i_ealv re0tr_l xe0tr_l iintgnd nntap ntrcn outserv",
+        "TypAsmo": "ugn frequ sgn pgn cosn effic aiaznshc rtoxshc i_trans i_optpn i_mode nphase",
+        "ElmAsm": "typ_id bus1 i_mot mode_inp mode_pgi i_pset i_qset pgini qgini bustp iShcModel "
+                  "iNoShcContr iopt_slip ngnum outserv",
+        "TypLne": "uline frnom sline InomAir rline xline cline rline0 xline0 cline0 alpha rtemp "
+                  "tmax rline_tmax aohl_ iopt_inpshc iopt_inp",
+        "ElmLne": "typ_id bus1 bus2 nlnum dline outserv inAir Top iopt_tem R1 X1",
+        "ElmLod": "bus1 plini qlini mode_inp outserv",
+        "ElmTerm": "uknom outserv",
+        "ElmXnet": "bus1 bustp usetp phiini snss rntxn snssmin rntxnmin cmax cmin x0tx1 r0tx0 "
+                   "x0tx1min r0tx0min",
+        "ComLdf": "iopt_net iopt_lim iopt_at iopt_asht iopt_pq",
+        "ComShc": "iopt_mde iec_pub iopt_allbus shcobj iopt_shc iopt_cur iopt_tdef temp iopt_cdef "
+                  "cfac cfac_min i_lvtol iopt_peak Rf Xf Ta Tk iopt_mot iMotor4Min",
+    }.items():
+        found = call(app, "GetClassId", cls) > 0
+        emit("class_probe", cls=cls, found=found, description=call(app, "GetClassDescription", cls) if found else None)
+        if found:
+            obj = (net.command(app, case, cls) if cls.startswith("Com") else
+                   net.create(equip if cls.startswith("Typ") else grid, cls, "AIPF_" + cls))
+            net.inspect(obj, keys)
+    lab.window(app, pf, "inventory")
+    net.delete(app, project)
+
+
+if __name__ == "__main__":
+    check(sys.argv[1:] == ["fields"], "本阶段只做 fields")
+    lab.run(__file__, fields, "fields", initialize=True)
