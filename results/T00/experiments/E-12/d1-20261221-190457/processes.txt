@@ -1,0 +1,16 @@
+ProcessId                   : 21064
+Name                        : PowerFactory.exe
+SessionId                   : 1
+Created                     : 2026-12-21T18:44:00.4731170+08:00
+GetOwnerStatus              : 0
+SameOwner                   : True
+OriginalMatch               : False
+ExecutablePath              :
+CommandLine                 :
+Owner                       : <USER>
+path_same_file              :
+queried_image_same_file     : True
+workspace_argument_matches  :
+gui_log_lines               : 0
+elevated                    : True
+integrity_sid               : S-1-16-12288

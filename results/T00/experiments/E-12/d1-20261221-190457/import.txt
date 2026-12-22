@@ -1,0 +1,4 @@
+{"at": "2026-12-21T19:41:31.859+08:00", "pid": 43156, "event": "diagnostics", "faulthandler": true, "application_requested": false}
+{"at": "2026-12-21T19:41:31.861+08:00", "pid": 43156, "event": "begin", "method": "import powerfactory"}
+{"at": "2026-12-21T19:41:31.878+08:00", "pid": 43156, "event": "end", "method": "import powerfactory", "seconds": 0.01739990001078695}
+{"at": "2026-12-21T19:41:31.884+08:00", "pid": 43156, "event": "module", "__file__": "<PF_HOME>/Python/3.12/powerfactory.pyd", "same_file": true, "file_version": null}

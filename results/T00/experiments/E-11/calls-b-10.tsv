@@ -1,0 +1,4 @@
+id	method	start_unix_ms	end_unix_ms	end_source
+1	import powerfactory	1797751937361	1797751937366	worker
+2	GetApplicationExt	1797751937367	1797751955296	worker
+3	release	1797751955296	1797751955998	worker

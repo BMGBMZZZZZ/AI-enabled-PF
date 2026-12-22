@@ -1,0 +1,7 @@
+id	method	start_unix_ms	end_unix_ms	end_source
+1	import powerfactory	1797853241675	1797853241687	worker
+2	GetApplicationExt	1797853241689	1797853263287	worker
+3	GetWorkspaceDirectory	1797853263307	1797853263750	worker
+4	GetInstallationDirectory	1797853263774	1797853263774	worker
+5	GetActiveProject	1797853263796	1797853263797	worker
+6	release	1797853263830	1797853263992	worker

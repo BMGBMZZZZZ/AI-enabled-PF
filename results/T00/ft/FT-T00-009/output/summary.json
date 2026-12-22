@@ -1,0 +1,166 @@
+[
+  {
+    "file": "output-inspect.txt",
+    "revision": "9f4567f",
+    "lines": [
+      1,
+      84
+    ],
+    "sha256_lf": "6a9f42dc7225099cd36bb4db200c5c490fba41ba0af28e506362e583e5f57da1",
+    "workers": [
+      {
+        "label": "inspect-1",
+        "worker": 36216,
+        "exit_code": 0,
+        "calls": 537,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-08/script.py": "596b2c906db403faf563efed7fe664396da8d8320aa1dd132199b466d28161a0",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  },
+  {
+    "file": "output.txt",
+    "revision": "7c12ae0",
+    "lines": [
+      85,
+      209
+    ],
+    "sha256_lf": "e3a4e9a0b11534cd690c50cd04a293966184cfd8adc9690a48a91874ee1a5145",
+    "workers": [
+      {
+        "label": "units-1",
+        "worker": 7304,
+        "exit_code": 0,
+        "calls": 835,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "snapshots": [
+      {
+        "at": "2026-12-20T13:40:47.177+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "display-M",
+        "internal": false,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "MW",
+          "value": 3.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 74
+      },
+      {
+        "at": "2026-12-20T13:40:47.416+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "internal-M",
+        "internal": true,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "MW",
+          "value": 3.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 79
+      },
+      {
+        "at": "2026-12-20T13:40:47.891+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "display-k",
+        "internal": false,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "kW",
+          "value": 3000.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 85
+      },
+      {
+        "at": "2026-12-20T13:40:48.230+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "internal-k",
+        "internal": true,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "MW",
+          "value": 3.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 91
+      },
+      {
+        "at": "2026-12-20T13:40:48.540+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "after-internal-write",
+        "internal": false,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "kW",
+          "value": 3000.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 97
+      },
+      {
+        "at": "2026-12-20T13:40:49.024+08:00",
+        "pid": 7304,
+        "event": "snapshot",
+        "label": "restored",
+        "internal": false,
+        "power": {
+          "description": "运行点: 有功功率r",
+          "unit": "MW",
+          "value": 3.0
+        },
+        "length": {
+          "description": "参数: 线路长度",
+          "unit": "km",
+          "value": 2.0
+        },
+        "line": 104
+      }
+    ],
+    "source_sha256": {
+      "E-08/script.py": "2509c871eb4e65db6db272a56590e88e2e8858436ae0138ef8c30e500eddf959",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "44b8015a9e307fad7be33d3cb8c65513d93d693b61b1d71d4f35af0700da0056",
+      "network.py": "e5d3b5fe4411617d65a052e9776832774cb42b385a3246a24f6620aded144da6"
+    }
+  }
+]

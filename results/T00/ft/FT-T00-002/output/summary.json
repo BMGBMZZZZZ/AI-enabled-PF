@@ -1,0 +1,93 @@
+{
+  "attempts": 5,
+  "successes": 4,
+  "mean_success_s": 11.866260024999974,
+  "samples": [
+    {
+      "lines": [
+        2,
+        21
+      ],
+      "worker": 32784,
+      "params": [
+        1
+      ],
+      "exit_code": 0,
+      "call_s": 12.682602400000178,
+      "status": "connected",
+      "working_set_bytes": 259162112
+    },
+    {
+      "lines": [
+        22,
+        41
+      ],
+      "worker": 42624,
+      "params": [
+        2
+      ],
+      "exit_code": 0,
+      "call_s": 7.674034600000596,
+      "status": "connected",
+      "working_set_bytes": 258936832
+    },
+    {
+      "lines": [
+        42,
+        61
+      ],
+      "worker": 16700,
+      "params": [
+        3
+      ],
+      "exit_code": 0,
+      "call_s": 10.149892999997974,
+      "status": "connected",
+      "working_set_bytes": 259813376
+    },
+    {
+      "lines": [
+        62,
+        81
+      ],
+      "worker": 41000,
+      "params": [
+        4
+      ],
+      "exit_code": 0,
+      "call_s": 16.95851010000115,
+      "status": "connected",
+      "working_set_bytes": 258957312
+    },
+    {
+      "lines": [
+        82,
+        88
+      ],
+      "worker": 37780,
+      "params": [
+        5
+      ],
+      "exit_code": 3221226505,
+      "call_s": null,
+      "status": "abnormal_exit",
+      "hex_exit": "0xc0000409"
+    }
+  ],
+  "independent_recovery": [
+    {
+      "lines": [
+        4,
+        23
+      ],
+      "worker": 43552,
+      "params": [
+        "recovery"
+      ],
+      "exit_code": 0,
+      "call_s": 10.22654329999932,
+      "status": "connected",
+      "working_set_bytes": 260116480
+    }
+  ]
+}

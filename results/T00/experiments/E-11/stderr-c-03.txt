@@ -1,0 +1,10 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000a344 (most recent call first):
+<REDACTED>
+<REDACTED>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000a344 (most recent call first):
+<REDACTED>
+<REDACTED>

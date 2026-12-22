@@ -1,0 +1,47 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x000030b8 (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x000030b8 (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "<WORKSPACE>\experiments\E-06\script.py", line 303, in invalid
+    after = net.write(m.sc, key, bad, exact=False)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\experiments\network.py", line 45, in write
+    call(obj, "SetAttribute", key, target)
+  File "<WORKSPACE>\experiments\session.py", line 41, in call
+    result = getattr(obj, method)(*args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: setting attribute 'iopt_mde' of 'DataObject' object failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKSPACE>\experiments\session.py", line 78, in worker
+    fn(app, pf, *params)
+  File "<WORKSPACE>\experiments\E-06\script.py", line 305, in invalid
+    emit("invalid_rejected", key=key, readback=net.get(m.sc, key), **s.p.error(exc))
+                                               ^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\experiments\network.py", line 14, in get
+    return call(obj, "GetAttribute", key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\experiments\session.py", line 45, in call
+    _guard()
+  File "<WORKSPACE>\experiments\session.py", line 179, in scan
+    check(not record[3], "工作库日志达到停止条件")
+  File "<WORKSPACE>\experiments\probe.py", line 131, in check
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件

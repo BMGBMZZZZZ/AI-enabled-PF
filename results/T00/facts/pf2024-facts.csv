@@ -1,0 +1,141 @@
+﻿fact_id,topic,subject,pf_class,pf_name,values,pf_default,evidence,evidence_ref,note
+F-001,project,建工程时省略电网参数再单独建网,Application,CreateProject,返回 IntPrj；用 GetActiveProject 核对,,实测;手册,E-05/output-grid.txt:12-16；Python Reference Application.CreateProject,工程名 AIPF_T00_MIN；省略电网参数与传空字符串不同
+F-002,project,自建电网在网络数据目录下唯一,ElmNet,CreateObject,父级 IntPrjfolder；<REDACTED>\AIPF_T00_MIN.IntPrj\电网模型.IntPrjfolder\电网数据.IntPrjfolder\AIPF_T00_GRID.ElmNet；建元件前直接和递归内容均为 0,,实测,E-05/output-grid.txt:14-19,在 GetProjectFolder(netdat) 返回对象上创建；按返回对象与三份清单交叉核对
+F-003,project,单独创建电网后激活并回读,ElmNet,Activate,返回 0；IsCalcRelevant 从 0 变为 1,,实测,E-05/output-grid.txt:15-17,已核实活动算例
+F-004,project,汇总电网属于活动算例,ElmNet,GetSummaryGrid,父级 IntCase；<REDACTED>\AIPF_T00_MIN.IntPrj\研究工况.IntPrjfolder\研究工况.IntCase\摘要的电网.ElmNet；直接及递归均 1 个 IntRef；无元件,,实测;手册,E-05/output-grid.txt:18；User Manual 12.3,由 Application.GetSummaryGrid 返回对象识别；显示名不参与选择
+F-005,project,汇总电网被列出但自身计算相关标志为否,ElmNet,IsCalcRelevant,汇总对象返回 0；自建网返回 1；GetCalcRelevantObjects 同时列出二者,,实测,E-05/output-grid.txt:16-19,不得用返回总数判定实际电网数
+F-006,project,汇总电网引用自建电网,IntRef,obj_id,回读对象等于创建返回的 ElmNet,,实测,E-05/output-grid.txt:18,引用不作为第二套网络元件
+F-007,element,在电网创建母线,ElmTerm,CreateObject,uknom 为线电压 kV；电网 frnom 为 Hz,6 kV；50 Hz,实测,E-05/output-fields.txt:28-29；output.txt:20-30,两母线均写入 11 kV
+F-008,element,在电网创建外部电网并指定参考节点,ElmXnet,CreateObject,bustp=SL；usetp 为 p.u.；phiini 为 deg；snss 为 MVA；rntxn 为 R/X,PV,实测,E-05/output-fields.txt:32；output.txt:41-46及76,本次按给定电压与相角核实
+F-009,element,在电网创建线路,ElmLne,CreateObject,typ_id 指向 TypLne；dline 单位 km；nlnum 并联数,1 km；1 回,实测,E-05/output-fields.txt:30；output.txt:38-40,线路没有独立复制类型参数
+F-010,element,设备目录中创建线路类型,TypLne,CreateObject,rline 和 xline 为 Ohm/km；cline 为 uF/km；sline 和 InomAir 为 kA,,实测,E-05/output.txt:31-37,额定电流两项均写入 0.32 kA
+F-011,element,在电网创建负荷,ElmLod,CreateObject,plini 为 MW；qlini 为 Mvar,输入方式 DEF,实测,E-05/output-fields.txt:33；output.txt:47-48及78,恒功率工况关闭电压依赖
+F-012,element,元件通过母线下的间隔连接,StaCubic,CreateObject,元件 bus1 或 bus2 引用间隔；obj_id 指回该元件,,实测,E-05/output.txt:49-60,母线由间隔的 GetParent 确定
+F-013,result,母线电压标幺值和相角,ElmTerm,m:u,幅值 p.u.；m:phiu 为 deg；uknom 为 kV,,实测,E-05/output.txt:29-30及76-77,平衡潮流
+F-014,result,有名值电压的测量基准,ElmTerm,m:U,对地电压 kV,,实测,E-05/output.txt:29-30及76-77,本次线电压可由 uknom 乘 m:u 得到
+F-015,result,线路两端有功和无功,ElmLne,m:P:bus1,MW；m:Q:bus1 为 Mvar；另一端使用 bus2,,实测,E-05/output.txt:54-57及78,正方向为从端口流入线路
+F-016,result,线路端电流和负载率,ElmLne,m:I:bus1,kA；另一端 m:I:bus2；c:loading 为 %,,实测,E-05/output.txt:78,本例两端幅值相等
+F-017,result,线路有功损耗,ElmLne,c:Ploss,MW,,实测,E-05/output.txt:78及99,与两端有功代数和互校；本机该线路未发现 c:LossP
+F-018,result,三相短路故障点初始电流和容量,ElmTerm,m:Ikss,kA；m:Skss 为 MVA,,实测,E-05/output.txt:90-93,故障点总量
+F-019,result,三相短路峰值开断稳态和热等效电流,ElmTerm,m:ip,峰值；m:Ib 开断；m:Ik 稳态；m:Ith 热等效；单位均 kA,,实测,E-05/output.txt:92-93,本次为 IEC 60909 三相最大
+F-020,loadflow,本机平衡潮流执行有效,ComLdf,Execute,本次返回 0 且 Application.IsLdfValid 为 1,,实测;手册,E-05/output.txt:74-78；Python Reference IsLdfValid,另核对当次输出窗口
+F-021,shortcircuit,本机短路执行有效,ComShc,Execute,本次返回 0 且 Application.IsShcValid 为 1,,实测;手册,E-05/output.txt:89-93；Python Reference IsShcValid,原生消息和工作库日志分别检查
+F-022,element,最大方式外部电网零序电抗比,ElmXnet,x0tx1,X0/X1 无量纲；设为 1,1,实测,E-06/output-repeat.txt:69及98-106,按属性描述区分最大与最小
+F-023,element,最大方式外部电网零序电阻电抗比,ElmXnet,r0tx0,R0/X0 无量纲；设为 0.1,约 0.1,实测,E-06/output-repeat.txt:69及98-106,读数含浮点舍入
+F-024,element,最小方式外部电网零序电抗比,ElmXnet,x0tx1min,X0/X1 无量纲；设为 1,1,实测,E-06/output-repeat.txt:69及98-106,在 ElmXnet 实例核实描述和单位
+F-025,element,最小方式外部电网零序电阻电抗比,ElmXnet,r0tx0min,R0/X0 无量纲；设为 0.1,约 0.1,实测,E-06/output-repeat.txt:69及98-106,与正序 rntxnmin 分开
+F-026,element,最小短路容量独立于最大值设置,ElmXnet,snssmin,400 MVA；rntxnmin=0.1；cmin=1,8000 MVA,实测,E-06/output-defaults.txt:81；output-repeat.txt:102-108,只写最大值后最小容量可高于最大容量；必须显式设定
+F-027,element,线路零序参数为零时采用正序阻抗并警告,TypLne,rline0,零值组 R0 和 X0 为零；补参组 0.492 和 0.315 Ohm/km；cline0=0 uF/km,0,实测,E-06/output-repeat.txt:69-131,不平衡潮流和单相接地各一条代用警告；补参后均消失；B 单相接地电流从 11.78868 降至 8.31081 kA
+F-028,loadflow,网络表示,ComLdf,iopt_net,0 平衡交流；1 不平衡交流；2 直流,0,实测,E-06/output-defaults.txt:72；output-modes.txt:87-104,1 的三相角间隔约 120 度且线路功率分相；2 的无功及损耗为零且未取得线路电流
+F-029,loadflow,考虑无功限值,ComLdf,iopt_lim,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:106-117,两值可回读并求解；未触发限值
+F-030,loadflow,变压器分接头自动调节,ComLdf,iopt_at,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:119-130,两值可回读并求解；本网络无变压器
+F-031,loadflow,并联补偿自动调节,ComLdf,iopt_asht,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:132-143,两值可回读并求解；本网络无并联补偿
+F-032,loadflow,负荷电压依赖,ComLdf,iopt_pq,0 关；1 开,0,实测,E-06/output-defaults.txt:72；output-modes.txt:145-156,两值可回读并求解；未引入电压相关负荷
+F-033,loadflow,牛顿与外环最大迭代次数,ComLdf,itrlx,内环 25 和 30；外环 ictrlx 为 20 和 25,内环 25；外环 20,实测,E-06/output-defaults.txt:72；output-modes.txt:158-182,均收敛；没有实测触及上限
+F-034,loadflow,允许误差,ComLdf,errlf,高压母线 1 或 0.5 kVA；模型方程 erreq 为 0.1 或 0.05 %,1 kVA；约 0.1 %,实测,E-06/output-defaults.txt:72；output-modes.txt:184-208,记录命令回读及各次结果
+F-035,shortcircuit,计算方法,ComShc,iopt_mde,1 为 IEC 60909；3 为带故障前潮流的完整法,0,实测,E-06/output-defaults.txt:74；output-complete.txt:96-112及244-265,用输出标识和电流区分；不把新命令默认值当成 IEC
+F-036,shortcircuit,IEC 版本,ComShc,iec_pub,实测写入 2016,2016,实测,E-06/output-defaults.txt:74；output-complete.txt:97-112,仅核对 2016
+F-037,shortcircuit,短路电流方式,ComShc,iopt_cur,0 最大；1 最小,0,实测,E-06/output-defaults.txt:74；output-currents.txt:108-187,每种故障和两母线分别比较；最小前核实 snssmin
+F-038,shortcircuit,故障类型字符串与编号,ComShc,iopt_shc,3psc 三相 0；spgf 单相接地 1；2psc 两相 2；2pgf 两相接地 3,3psc,实测;手册,E-06/output-defaults.txt:74；output-currents.txt:110-143；Python Reference ComShc.GetFaultType,编号为 GetFaultType 返回值；与 B 母线分相及入地电流互证
+F-039,shortcircuit,故障点范围,ComShc,iopt_allbus,0 指定对象；1 母线和连接节点；2 全部母线,2,实测,E-06/output-defaults.txt:74；output-complete.txt:215-243,本例无额外连接节点；1 和 2 的覆盖差异未实测
+F-040,shortcircuit,指定单个或多个故障点,ComShc,shcobj,单个 ElmTerm 或含两个 ElmTerm 的 SetSelect,空,实测;手册,E-06/output-defaults.txt:74；output-complete.txt:223-243；User Manual 25.3,SetSelect.AddRef 后用 All 核实；逐点短路与同时多点故障不同
+F-041,shortcircuit,IEC 电压系数选择,ComShc,iopt_cdef,0 由标准确定；1 自定义,0,实测,E-06/output-defaults.txt:74；output-complete.txt:101-112及185-216,11 kV 最大最小分别试验；不在完整法故障前电压上再乘 c
+F-042,shortcircuit,自定义最大电压系数,ComShc,cfac,1.05 和 1.10,约 1.10,实测,E-06/output-defaults.txt:74；output-complete.txt:185-197,最大方式 B 母线电流随系数变化
+F-043,shortcircuit,自定义最小电压系数,ComShc,cfac_min,1.00 和 0.95,约 0.95,实测,E-06/output-defaults.txt:74；output-complete.txt:198-214,与外网 cmin 及标准计算值分开
+F-044,shortcircuit,最小分闸时间,ComShc,Ta,0.05 和 0.1 s,约 0.1 s,实测,E-06/output-defaults.txt:74；output-complete.txt:113-124,无旋转电机的本例开断电流未见变化
+F-045,shortcircuit,短路持续时间,ComShc,Tk,0.5 和 1 s,1 s,实测,E-06/output-defaults.txt:74；output-complete.txt:125-136,热等效电流发生变化
+F-046,shortcircuit,故障电阻,ComShc,Rf,0.1 和 0 Ohm,0 Ohm,实测,E-06/output-defaults.txt:74；output-complete.txt:137-148,单独增加电阻后三相电流降低
+F-047,shortcircuit,故障电抗,ComShc,Xf,0.1 和 0 Ohm,0 Ohm,实测,E-06/output-defaults.txt:74；output-complete.txt:149-160,单独增加电抗后三相电流降低
+F-048,shortcircuit,最小短路导体温度选择,ComShc,iopt_tdef,0 默认；1 采用 temp,0,实测,E-06/output-defaults.txt:74；output-currents.txt:83-85及144-277,本例默认等效于 80 °C；线路 tmax 和 rtemp 均为 80 °C 无法区分取值来源
+F-049,shortcircuit,自定义导体温度,ComShc,temp,20 和 80 degC,20 degC,实测,E-06/output-defaults.txt:74；output-currents.txt:188-277,默认关闭自定义；不能仅由 temp 读数判断计算温度
+F-050,shortcircuit,IEC 峰值方法,ComShc,iopt_peak,B；C(1)；C(012)；-,C(1),实测,E-06/output-defaults.txt:74；output-complete.txt:161-184,均回读并执行；本网络峰值近同；不能将短横线解释为无峰值结果
+F-051,shortcircuit,完整法峰值方法,ComShc,iopt_peak_full,C(1) 已写入回读并执行,C(1),实测,E-06/output-defaults.txt:74；output-complete.txt:258-263,与 IEC 方法字段分开
+F-052,result,不对称故障点分相初始电流,ElmTerm,m:Ikss:A,A/B/C 各相 kA,,实测,E-06/output-currents.txt:119-143,单相接地和两相取最大相；保留各相
+F-053,result,两相接地故障点入地电流,ElmTerm,m:I0x3,3I0 幅值 kA,,实测,E-06/output-currents.txt:135-143及178-187,两相接地另保留相电流；入地电流不能用最大相代替
+F-054,result,完整法三相最大短路量的可用范围,ElmTerm,m:Ikss,初始电流 kA；m:ip 和 m:Ib 及 m:Ith 为 kA；m:Skss 为 MVA,,实测,E-06/output-complete.txt:259-265,本次完整法未提供 m:Ik 和母线 A 的 m:Z1；不填零或沿用 IEC 结果
+F-055,shortcircuit,完整法三相最大短路的外网阻抗口径,ElmXnet,cmax,本例与 cmax·Un²/S″k 一致；故障前电压取潮流值,,实测,E-06/output-complete.txt:250-265；E-06/script.py 的 complete 及 experiments/archive.py 的 check_complete,由两处电流反推并计入负荷并联支路；不是直接读取内部阻抗
+F-056,shortcircuit,非法故障类型可能被静默截断并按三相计算,ComShc,iopt_shc,AIPF_T00_BAD_FAULT 回读 AIPF_T00；GetFaultType 为 0,3psc,实测,E-06/output.txt:108-135,从两相切换；输出窗口无警错；B 电流与三相一致；写前限制枚举并核对回读和实际类型
+F-057,shortcircuit,越界方法编号被拒绝,ComShc,iopt_mde,从 1 写 99 抛 AttributeError；回读 1；当前值执行为 IEC 三相最大,0,实测,E-06/output-method.txt:115-141；output-close.txt:4,拒绝时输出窗口和工作库各有 1 条错误；恢复 1 后两处电流均在 1% 内；不可将按原值算出的电流归于 99
+F-058,unit,负荷功率显示前缀,SetPrj,cspqexp,M 为 MW；k 为 kW,M,实测,E-08/output.txt:69-87,通过 IntPrj.pPrjSettings 定位；工程自身同名字段未随之变化
+F-059,unit,脚本访问内部值,Application,SetAttributeModeInternal,0 按显示；1 按内部单位,本次初始 0,实测;手册,E-08/output.txt:74-105；Python Reference SetAttributeModeInternal,以 IsAttributeModeInternal 回读并在结束时恢复原模式
+F-060,unit,负荷有功单位与模式,ElmLod,plini,显示 3000 kW 时内部 3 MW,本例初始 MW,实测,E-08/output.txt:74-105,内部值写 3 后显示模式回读 3000；用 GetAttributeUnit 核实
+F-061,unit,仅改变负荷功率显示时线路长度不变,ElmLne,dline,两种模式均为 km,km,实测,E-08/output.txt:74-105,本次未改变长度前缀
+F-062,connect,外部进程取得应用对象,powerfactory,GetApplicationExt,前两参传 None；第三参用 /general.workspacedirectory 指定带引号的独立库,三参默认均为 None,实测;手册,E-01/output.txt:6-17；Python Reference GetApplicationExt,连接后核对 GetWorkspaceDirectory 和 GetInstallationDirectory；例外是 E-11 只测启动并立即释放
+F-063,connect,同一用户和库的常规会话冲突,powerfactory,GetApplicationExt,界面已登录时两次均报 ExitError 4002,,实测,E-02/output.txt:291-305,仅适用于同库实测条件
+F-064,connect,内存副本参数及写入效果,powerfactory,GetApplicationExt,/inMemory /instance AIPF_T00；成功连接后创建的工程在常规重连时不可见,,实测,E-02/output.txt:156-279及313-396,未验证 instance 是否必需；界面打开组有一次启动崩溃
+F-065,connect,释放后在同一进程再次启动,powerfactory,GetApplicationExt,三次均抛 ExitError 7000；改用新进程可启动,,实测;手册,E-03/output.txt:18-41及67-85及111-129；Python Reference GetApplicationExt,保留进程退出和独立重连证据
+F-066,connect,显示应用主窗口,Application,Show,无参数,,手册,Python Reference Application.Show,受部署方式限制；未在实验中调用
+F-067,connect,隐藏应用主窗口,Application,Hide,无参数,,手册,Python Reference Application.Hide,未在实验中调用
+F-068,connect,取得输出窗口,Application,GetOutputWindow,返回 OutputWindow,,实测;手册,E-05/calls-calculate-1.tsv:542及799；Python Reference Application.GetOutputWindow,各次命令独立采集
+F-069,connect,清空输出窗口,OutputWindow,Clear,清空后用 Flush 刷新并确认无警错,,实测;手册,E-05/calls-calculate-1.tsv:542-546；Python Reference OutputWindow.Clear,与工作库日志分别核查
+F-070,connect,读取当次输出窗口,OutputWindow,GetContent,无参读全部；MessageType.Warn 和 MessageType.Error 分别读警告与错误,,实测;手册,E-05/calls-calculate-1.tsv:547-552及804-809；E-06/output-method.txt:118；Python Reference OutputWindow.GetContent,先 Flush；只归档计数和脱敏分类
+F-071,project,用户下创建未激活的空工程,IntUser,CreateObject,类 IntPrj；核对返回对象与用户目录中的对象,,实测,E-10/output-folders.txt:12-15；E-10/calls-folders-1.tsv:98；E-10/script.py,适用于专用空库；不同于 Application.CreateProject
+F-072,project,激活工程,IntPrj,Activate,0 成功；1 错误,,实测;手册,E-02/output.txt:29-34；Python Reference IntPrj.Activate,用 GetActiveProject 核对身份
+F-073,project,停用工程,IntPrj,Deactivate,0 成功；1 错误,,实测;手册,E-02/output.txt:35-39；Python Reference IntPrj.Deactivate,回读 GetActiveProject 为 None
+F-074,project,仅沿文件夹层列出工程,DataObject,GetContents,对 IntUser 和 IntFolder 分别只查 *.IntPrj 与 *.IntFolder；递归参数 0,0,实测;手册,E-10/output.txt:12-21；E-10/calls-inventory-1.tsv:9-52；Python Reference DataObject.GetContents,不展开工程；含用户的 22 个节点初次约 0.564 s；含计时和诊断开销
+F-075,project,删除工程,IntPrj,Delete,0 成功；非零失败；删除后进入回收站,,实测;手册,E-10/output-folders.txt:16-18；E-10/calls-folders-1.tsv:149；Python Reference DataObject.Delete,回收项按原工程句柄核对且 IsDeleted 为 1；工程列表中已不可见
+F-076,project,清空当前用户的回收站,Application,ClearRecycleBin,作用于整个用户回收站,,实测;手册,E-10/output-folders.txt:18-24；E-10/calls-folders-1.tsv:243；E-10/output-verify.txt:13-22；Python Reference Application.ClearRecycleBin,仅在专用空库执行一次；即时检查有深层条目；重连后无残留；不用于共享库
+F-077,project,恢复回收站工程的脚本接口,IntRecycle,未查到,界面有恢复操作；未实测恢复,,手册;属性目录,E-07/output.txt:2-3；Python Reference IntPrj.Restore；E-10/notes.md,已查本机 Python 索引与回收对象目录；IntPrj.Restore 用于归档工程
+F-078,project,工程导出到 PFD 的命令类,ComPfdexport,g_file,文件参数；g_objects 为对象集合,,实测;属性目录,E-10/output.txt:31；E-07/output.txt:2 的属性目录 ComPfdexport,实测只核实类；参数来自随附旧版目录和本机属性描述；未执行导出
+F-079,project,PFD 工程导入命令类,ComPfdimport,g_file,文件参数；activatePrj 控制导入后激活,,实测;属性目录,E-10/output.txt:32；E-07/output.txt:2 的属性目录 ComPfdimport,实测只核实类；未执行导入；文件名不能代替内部工程名
+F-080,project,查询导入命令的对象集合,ComPfdimport,GetImportedObjects,返回该命令上一次导入的对象列表,,手册,Python Reference ComPfdimport.GetImportedObjects,未实测；只在本次导入成功后核对
+F-081,project,新建算例,IntPrjfolder,CreateObject,GetProjectFolder 取 study 目录；创建 IntCase,,实测;手册,E-06/output-defaults.txt:69-70；E-06/calls-defaults-1.tsv:465-471；Python Reference Application.GetProjectFolder,核实类名和父目录
+F-082,project,激活算例,IntCase,Activate,0 成功；1 错误,,实测;手册,E-06/output-defaults.txt:69-79；E-06/calls-defaults-1.tsv:472-473及636-637；Python Reference IntCase.Activate,GetActiveStudyCase 回读；默认值测试后切回原算例并核对电网
+F-083,project,按类查找或创建算例命令,Application,GetFromStudyCase,返回找到的对象或新建的对象,,实测;手册,E-06/output-defaults.txt:69-74；E-06/calls-defaults-1.tsv:477及525；Python Reference Application.GetFromStudyCase,纯盘点用 GetContents；两条命令此前均不存在
+F-084,loadflow,潮流命令返回值,ComLdf,Execute,0 成功；1 内环发散；2 外环发散,,手册;实测,Python Reference ComLdf.Execute；E-05/calls-calculate-1.tsv:547-548；E-05/output.txt:75；E-09/output.txt:75-276,实测只有成功；还要检查 IsLdfValid 和本次原生输出
+F-085,loadflow,本次潮流结果有效性,Application,IsLdfValid,无结果为 0；实测有效为 1,,手册;实测,Python Reference Application.IsLdfValid；E-05/output.txt:75；E-05/calls-calculate-1.tsv:547-548,每次执行后检查
+F-086,shortcircuit,本次短路结果有效性,Application,IsShcValid,无结果为 0；实测有效为 1,,手册;实测,Python Reference Application.IsShcValid；E-05/output.txt:91；E-05/calls-calculate-1.tsv:804-805,还需 Execute 返回 0；未查明各非零返回值细分；不可套用 ExecuteRXSweep
+F-087,element,双绕组变压器,ElmTr2,ElmTr2,类名,,实测,E-10/output.txt:22,只查类
+F-088,element,三绕组变压器,ElmTr3,ElmTr3,类名,,实测,E-10/output.txt:23,只查类
+F-089,element,异步电动机,ElmAsm,ElmAsm,异步电机类,,实测,E-10/output.txt:24,未设置运行模式
+F-090,element,同步发电机,ElmSym,ElmSym,同步电机类,,实测,E-10/output.txt:25,未设置运行模式
+F-091,element,静止发电机或变流器的静态发电机类,ElmGenstat,ElmGenstat,类名,,实测,E-10/output.txt:26,未验证变流器参数或短路模型
+F-092,element,并联电容器,ElmShnt,ElmShnt,并联补偿及滤波器类,,实测;手册,E-10/output.txt:27；Technical Reference TechRef_Shunt 的 ElmShnt,未设置具体补偿类型
+F-093,element,断路器或开关,ElmCoup,ElmCoup,类名,,实测,E-10/output.txt:28,另有 StaSwitch
+F-094,element,开关,StaSwitch,StaSwitch,类名,,实测,E-10/output.txt:29,未验证与 ElmCoup 的建模选择
+F-095,element,通用负荷,ElmLod,ElmLod,类名,,实测,E-10/output.txt:30；E-05/output.txt:25及47-48,实测平衡恒功率
+F-096,other,两条计算命令参数及三个结果表的 case_id,,不适用,工况标识由调用方传递；无电气单位,不适用,实测,E-06/output-currents.txt:110-143；设计规范 4.1 和 8.4,标签由脚本记录；潮流默认 adhoc 是工具约定；短路必填
+F-097,loadflow,balanced,ComLdf,iopt_net,是 0；否 1；另有直流 2,0,实测,E-06/output-defaults.txt:72；E-06/output-modes.txt:87-104,参见 F-028
+F-098,loadflow,consider_q_limits,ComLdf,iopt_lim,是 1；否 0,0,实测,E-06/output-defaults.txt:72；E-06/output-modes.txt:106-117,工具默认是；需显式设置
+F-099,loadflow,auto_tap,ComLdf,iopt_at,是 1；否 0,0,实测,E-06/output-defaults.txt:72；E-06/output-modes.txt:119-130,工具默认是；需显式设置
+F-100,loadflow,auto_shunt,ComLdf,iopt_asht,是 1；否 0,0,实测,E-06/output-defaults.txt:72；E-06/output-modes.txt:132-143,未触发实际调节
+F-101,loadflow,load_voltage_dependency,ComLdf,iopt_pq,是 1；否 0,0,实测,E-06/output-defaults.txt:72；E-06/output-modes.txt:145-156,本例负荷无电压特性曲线
+F-102,loadflow,reference_source 本例的外网参考电源,ElmXnet,bustp,SL 参考节点；电压 usetp 及相角 phiini,PV,实测,E-05/output-fields.txt:32；E-05/output.txt:41-43及76,需要定位电源对象；未验证其他电源类
+F-103,shortcircuit,method 及 sc_results.method,ComShc,iopt_mde,iec60909 为 1；complete 为 3,0,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:96-112及250-265,命令选项；IEC 另核对 iec_pub
+F-104,shortcircuit,locations 及 sc_results.location,ComShc,iopt_allbus,all_buses 为 2；指定为 0 并设置 shcobj,2；shcobj 空,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:223-243,按实际读取的 ElmTerm 标识逐点记录；见 F-040
+F-105,shortcircuit,fault_types 及 sc_results.fault_type,ComShc,iopt_shc,3ph 对应 3psc；1ph_g 对应 spgf；2ph 对应 2psc；2ph_g 对应 2pgf,3psc,实测,E-06/output-defaults.txt:74；E-06/output-currents.txt:110-143,字符串和 GetFaultType 编号均需核实
+F-106,shortcircuit,minmax 及 sc_results.minmax,ComShc,iopt_cur,IEC 最大 0；最小 1,0,实测,E-06/output-defaults.txt:74；E-06/output-currents.txt:108-187,运行点短路的用途另列
+F-107,shortcircuit,c_factor,ComShc,iopt_cdef,0 由标准确定；1 自定义 cfac 或 cfac_min,0；约 1.10 和 0.95,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:185-216,实测 11 kV；按方式选择属性
+F-108,shortcircuit,break_time_s,ComShc,Ta,秒；试验 0.05 和 0.1,约 0.1,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:113-124,最小分闸时间
+F-109,shortcircuit,fault_duration_s,ComShc,Tk,秒；试验 0.5 和 1,1,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:125-136,用于热等效电流
+F-110,shortcircuit,fault_impedance_ohm,ComShc,Rf,电阻 Rf 及电抗 Xf 均为 Ohm,均为 0,实测,E-06/output-defaults.txt:74；E-06/output-complete.txt:137-160,两属性独立；未规定单个非零标量怎样分解
+F-111,shortcircuit,conductor_temp_c,ComShc,iopt_tdef,1 时显式用 temp 单位 degC；0 为默认方式,0；temp 为 20,实测,E-06/output-defaults.txt:74；E-06/output-currents.txt:144-277,本例默认效果见 F-048
+F-112,result,lf_bus.bus,ElmTerm,loc_name,母线标识；无单位,,实测,E-05/output.txt:20-21及76-77；network.py:18-26,同名时结合类和工程内路径
+F-113,result,lf_bus.un_kv,ElmTerm,uknom,线电压 kV,6 kV,实测,E-05/output-fields.txt:29；E-05/output.txt:29-30,本例设为 11 kV
+F-114,result,lf_bus.u_pu,ElmTerm,m:u,p.u.,,实测,E-05/output.txt:76-77,平衡交流
+F-115,result,lf_bus.u_kv,ElmTerm,m:u,线电压按 m:u 乘 uknom 换算为 kV,,实测,E-05/output.txt:29-30及76-77,平衡交流；m:U 直接读到的是对地值
+F-116,result,lf_bus.angle_deg,ElmTerm,m:phiu,deg,,实测,E-05/output.txt:76-77,参考母线相角为 0
+F-117,result,lf_bus.island 直接结果,ElmTerm,未查到,岛标识；无单位,,手册;属性目录,User Manual 24.6.3；E-07/output.txt:2-3,检索 ElmTerm 及 Python Reference；手册给出用电元件侧索引线索；未证实母线变量名
+F-118,result,lf_branch.element,DataObject,loc_name,元件标识；无单位,,实测,E-05/output.txt:22及78；network.py:18-26,重名结合类和路径
+F-119,result,lf_branch.class,DataObject,GetClassName,无单位；ElmLne 映射 line；ElmTr2 对应 transformer；ElmTr3 对应 transformer3w,,实测;手册,E-05/output.txt:22；E-10/output.txt:22-23；network.py:26；Python Reference DataObject.GetClassName,中立名称依据设计规范 8.4
+F-120,result,lf_branch.from_bus,ElmLne,bus1,StaCubic 的 GetParent 指向母线；无单位,,实测,E-05/output.txt:52-54,按已核实连线标识
+F-121,result,lf_branch.to_bus,ElmLne,bus2,StaCubic 的 GetParent 指向母线；无单位,,实测,E-05/output.txt:55-57,本例另一端为 B
+F-122,result,lf_branch.p_from_mw,ElmLne,m:P:bus1,MW,,实测,E-05/output.txt:78,从该端流入支路为正
+F-123,result,lf_branch.q_from_mvar,ElmLne,m:Q:bus1,Mvar,,实测,E-05/output.txt:78,同端口方向
+F-124,result,lf_branch.p_to_mw,ElmLne,m:P:bus2,MW,,实测,E-05/output.txt:78,带符号保留
+F-125,result,lf_branch.q_to_mvar,ElmLne,m:Q:bus2,Mvar,,实测,E-05/output.txt:78,带符号保留
+F-126,result,lf_branch.i_ka,ElmLne,m:I:bus1,kA；另一端 m:I:bus2,,实测,E-05/output.txt:78,两端相等；未据此确定不等时如何取值
+F-127,result,lf_branch.loading_pct,ElmLne,c:loading,%,,实测,E-05/output.txt:78及100,本例额定电流见 F-010
+F-128,result,lf_branch.loss_mw,ElmLne,c:Ploss,MW,,实测,E-05/output.txt:78及99,线路两端有功代数和交叉核对
+F-129,result,lf_branch.third_bus 三绕组端口,ElmTr3,未查到,端口候选为高压侧 bushv、中压侧 busmv、低压侧 buslv；无单位,,手册;属性目录,Technical Reference TechRef_3-W-Transformer_3Phase 第 19 和 35 页；E-07/output.txt:2,已查技术手册和属性索引；未核实第三端的排序和映射
+F-130,result,lf_branch.p_third_mw 三绕组第三端有功,ElmTr3,未查到,MW,,手册;属性目录,Technical Reference TechRef_3-W-Transformer_3Phase 第 27–28 和 35 页；E-07/output.txt:2-3,已查技术手册和本机索引；图中有各绕组有功标识；未核实完整 Python 结果名及第三端顺序
+F-131,result,lf_branch.q_third_mvar 三绕组第三端无功,ElmTr3,未查到,Mvar,,手册;属性目录,Technical Reference TechRef_3-W-Transformer_3Phase 第 27 和 35 页；E-07/output.txt:2-3,已查技术手册和本机索引；未核实完整 Python 结果名及第三端顺序
+F-132,result,sc_results.ikss_ka,ElmTerm,m:Ikss,kA,,实测,E-05/output.txt:92-93；E-06/output-currents.txt:110-143,三相故障点总电流；不对称保留分相；两相接地对照另用入地电流
+F-133,result,sc_results.ip_ka,ElmTerm,m:ip,kA,,实测,E-05/output.txt:92-93,三相 IEC 峰值
+F-134,result,sc_results.ib_ka,ElmTerm,m:Ib,kA,,实测,E-05/output.txt:92-93,三相 IEC 开断电流
+F-135,result,sc_results.ik_ka,ElmTerm,m:Ik,kA,,实测,E-05/output.txt:92-93；E-06/output-complete.txt:259-265,三相 IEC 稳态；本例完整法缺失
+F-136,result,sc_results.ith_ka,ElmTerm,m:Ith,kA,,实测,E-05/output.txt:92-93,三相 IEC 热等效
+F-137,result,sc_results.skss_mva,ElmTerm,m:Skss,MVA,,实测,E-05/output.txt:92-93,三相 IEC 初始短路容量
+F-138,result,sc_results.purpose,,不适用,无单位；按计算方法及最大最小方式派生,,实测,E-06/output-currents.txt:108-187；E-06/output-complete.txt:259-265；设计规范 8.4,选型或保护灵敏度或运行点短路由工具填入
+F-139,result,sc_results.confidence,,不适用,无单位；按工况证据和规范判定,,实测,E-06/output-complete.txt:259-265；设计规范 7 和 8.4,PF 结果可用性只是判定输入；T00 未做工具评级
+F-140,result,sc_results.note,,不适用,无单位；按本次诊断与量缺失情况记录原因,,实测,E-06/output-complete.txt:259-265；设计规范 8.4,由工具填写；缺失量不能补零

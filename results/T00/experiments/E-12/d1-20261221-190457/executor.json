@@ -1,0 +1,15 @@
+{
+  "elevated": false,
+  "integrity_sid": "S-1-16-8192",
+  "pid": 43156,
+  "session": 1,
+  "mandatory": [
+    "\"Mandatory Label\\Medium Mandatory Level\",\"Label\",\"S-1-16-8192\",\"\""
+  ],
+  "version": "3.12.10",
+  "bits": 64,
+  "expected_version": "24.0.2.0",
+  "python": "<WORKSPACE>/experiments/.venv/Scripts/python.exe",
+  "base_python": "<REDACTED>/python.exe",
+  "expected_exe": "<PF_HOME>/PowerFactory.exe"
+}

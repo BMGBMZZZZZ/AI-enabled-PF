@@ -1,0 +1,53 @@
+[
+  {
+    "file": "output.txt",
+    "revision": "836b203",
+    "lines": [
+      1,
+      3
+    ],
+    "sha256_lf": "37d1cfa7a10c46a45812171a8d4307c80451efabe52db152d903bac72639a25a",
+    "index": {
+      "event": "index",
+      "directory": "<WORKSPACE>/_ref/pf2024",
+      "python": "3.12.10",
+      "pypdf": "6.9.2",
+      "outside_repo": true,
+      "line": 1
+    },
+    "catalog": {
+      "event": "catalog",
+      "source": "<PF_HOME>/datascheme.db",
+      "builds": [
+        [
+          22038,
+          "22.0.2 (22038)",
+          1048,
+          32231
+        ],
+        [
+          23033,
+          "23.0.5 (23033)",
+          1076,
+          33380
+        ]
+      ],
+      "rows": 65611,
+      "distinct_classes": 1081,
+      "distinct_pairs": 33512,
+      "sha256": "f71198710dadb1b215cdd3ae079671c33935d6c7b1b05b2c928a8d748865bc68",
+      "line": 2
+    },
+    "manual": {
+      "event": "manual",
+      "source": "<PF_HOME>/Help/PythonReference_en.pdf",
+      "pages": 661,
+      "searchable": true,
+      "sha256": "b933488655e42dd5b1d6f2fce66be78a9c66b74b0d398fb7104a588515791fe8",
+      "line": 3
+    },
+    "source_sha256": {
+      "E-07/script.py": "4f14fadfc5fc5c2d25ca8f085a7cc9a378450751af06cf698155d4f1cd547d62"
+    }
+  }
+]

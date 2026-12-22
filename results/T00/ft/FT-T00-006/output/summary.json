@@ -1,0 +1,355 @@
+[
+  {
+    "file": "output-inspect.txt",
+    "revision": "02613ba",
+    "lines": [
+      1,
+      16
+    ],
+    "sha256_lf": "c040ec58381ba10ff4b8e77bffce501d868323fec5d2a97a2b538960ef9128f4",
+    "halt": 16,
+    "source_sha256": {
+      "E-05/script.py": "7173902d5e10b0f303915ca825039a505566f344312883c126aae4d79d2bde60",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "bada0ffe2ff5c9c8b1ad88c30ade5f53c68e3d9ac40eca792e9468c8c4d326f4",
+      "network.py": "5cc2713da8a00da31d0813c805704b88cdd05acc8bababddd5822db911bb13b6"
+    }
+  },
+  {
+    "file": "output-grid.txt",
+    "revision": "d2c0951",
+    "lines": [
+      17,
+      44
+    ],
+    "sha256_lf": "b3d57df2ddae5fad315a1ad3ce2ac25921204cb7c123534b88f7bb283fd76fbb",
+    "workers": [
+      {
+        "label": "grid-1",
+        "worker": 25976,
+        "exit_code": 0,
+        "calls": 90,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-05/script.py": "1fd0e72bb376d85ef9af4d5cb0f643f098489ee45251a9cc93835026ea7c3166",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "e2df71b0f606a639e4b06cd956f40737c6a9c859cf64840da41e83cb144c72ec",
+      "network.py": "5ef791fe564f2741ce5c67a093efc71e95b943df52f1d9455cc638b6248ce42e"
+    }
+  },
+  {
+    "file": "output-retire.txt",
+    "revision": "1c28c67",
+    "lines": [
+      45,
+      48
+    ],
+    "sha256_lf": "d1d23dfbde3e44309e580c0055e8dbae3f4e186a327c7e6af2f9f00842c5c08e",
+    "diagnostic": {
+      "at": "2026-12-20T00:06:55.018+08:00",
+      "pid": 39328,
+      "event": "previous_diagnostics",
+      "workspace": "E-05-inspect",
+      "worker": 41404,
+      "windows_event": {
+        "TimeCreated": null,
+        "ExceptionCode": null,
+        "ModuleName": null,
+        "FaultingOffset": null
+      },
+      "workspace_log": {
+        "lines": 23,
+        "first": "2026-12-19 20:16:09.495",
+        "last": "2026-12-19 20:16:23.609",
+        "timestamps": [
+          "2026-12-19 20:16:09.495",
+          "2026-12-19 20:16:09.495",
+          "2026-12-19 20:16:09.501",
+          "2026-12-19 20:16:09.503",
+          "2026-12-19 20:16:09.503",
+          "2026-12-19 20:16:22.156",
+          "2026-12-19 20:16:22.159",
+          "2026-12-19 20:16:22.162",
+          "2026-12-19 20:16:22.932",
+          "2026-12-19 20:16:22.933",
+          "2026-12-19 20:16:22.934",
+          "2026-12-19 20:16:22.936",
+          "2026-12-19 20:16:22.938",
+          "2026-12-19 20:16:23.400",
+          "2026-12-19 20:16:23.405",
+          "2026-12-19 20:16:23.405",
+          "2026-12-19 20:16:23.406",
+          "2026-12-19 20:16:23.407",
+          "2026-12-19 20:16:23.408",
+          "2026-12-19 20:16:23.409",
+          "2026-12-19 20:16:23.409",
+          "2026-12-19 20:16:23.609",
+          "2026-12-19 20:16:23.609"
+        ],
+        "warning_count": 8,
+        "warnings": [
+          {
+            "at": "2026-12-19 20:16:23.400",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.405",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.405",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.406",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.407",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.408",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.409",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          },
+          {
+            "at": "2026-12-19 20:16:23.409",
+            "level": "WARN",
+            "category": "图层辅助模块长度断言",
+            "calls": [],
+            "stop": false
+          }
+        ],
+        "warning_first": "2026-12-19 20:16:23.400",
+        "warning_last": "2026-12-19 20:16:23.409"
+      },
+      "faulthandler_counts": {
+        "0x80000004": 2
+      },
+      "attribution": "修订前未采集逐调用时间，无法回溯到唯一调用",
+      "line": 3
+    },
+    "source_sha256": {
+      "E-05/retire.py": "f9c3089579495a8fd6390b24a4e94d1687f8ba96ba1e7625a3d97599e1e75a0a",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "e2df71b0f606a639e4b06cd956f40737c6a9c859cf64840da41e83cb144c72ec",
+      "network.py": "5ef791fe564f2741ce5c67a093efc71e95b943df52f1d9455cc638b6248ce42e"
+    }
+  },
+  {
+    "file": "output-fields.txt",
+    "revision": "1c28c67",
+    "lines": [
+      49,
+      92
+    ],
+    "sha256_lf": "914c9505974013a83d64a6462d051b83179fa4b091fda7ebbddea2f3c55d344b",
+    "workers": [
+      {
+        "label": "fields-1",
+        "worker": 44560,
+        "exit_code": 0,
+        "calls": 451,
+        "warnings": 0,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "source_sha256": {
+      "E-05/script.py": "1fd0e72bb376d85ef9af4d5cb0f643f098489ee45251a9cc93835026ea7c3166",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "e2df71b0f606a639e4b06cd956f40737c6a9c859cf64840da41e83cb144c72ec",
+      "network.py": "5ef791fe564f2741ce5c67a093efc71e95b943df52f1d9455cc638b6248ce42e"
+    }
+  },
+  {
+    "file": "output.txt",
+    "revision": "f940097",
+    "lines": [
+      93,
+      203
+    ],
+    "sha256_lf": "5779317252a64add1722df80579eb0a2b18695a82a1a34b79b35830c5ddd3d46",
+    "workers": [
+      {
+        "label": "calculate-1",
+        "worker": 34792,
+        "exit_code": 0,
+        "calls": 870,
+        "warnings": 2,
+        "stderr": {
+          "0x80000004": 2
+        }
+      }
+    ],
+    "comparisons": [
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "u_b_pu",
+        "pf": 0.9900296892289265,
+        "reference": 0.99003,
+        "difference": -3.1077107343069343e-07,
+        "relative": false,
+        "error": 3.1077107343069343e-07,
+        "tolerance": 0.001,
+        "within": true,
+        "line": 94
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "angle_b_deg",
+        "pf": -0.14444296960199107,
+        "reference": -0.1444,
+        "difference": -4.2969601991071915e-05,
+        "relative": false,
+        "error": 4.2969601991071915e-05,
+        "tolerance": null,
+        "within": null,
+        "line": 95
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "p_a_mw",
+        "pf": 3.0276532002832948,
+        "reference": 3.02766,
+        "difference": -6.799716705252479e-06,
+        "relative": false,
+        "error": 6.799716705252479e-06,
+        "tolerance": 0.005,
+        "within": true,
+        "line": 96
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "q_a_mvar",
+        "pf": 1.0177047849195224,
+        "reference": 1.01771,
+        "difference": -5.215080477460887e-06,
+        "relative": false,
+        "error": 5.215080477460887e-06,
+        "tolerance": 0.005,
+        "within": true,
+        "line": 97
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "i_a_ka",
+        "pf": 0.16764785777358146,
+        "reference": 0.16765,
+        "difference": -2.142226418533344e-06,
+        "relative": true,
+        "error": 1.2777968497067366e-05,
+        "tolerance": 0.01,
+        "within": true,
+        "line": 98
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "loss_mw",
+        "pf": 0.027656112112521836,
+        "reference": 0.02766,
+        "difference": -3.887887478164903e-06,
+        "relative": false,
+        "error": 3.887887478164903e-06,
+        "tolerance": 0.005,
+        "within": true,
+        "line": 99
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "loading_pct",
+        "pf": 52.389956725251,
+        "reference": 52.39,
+        "difference": -4.327474900378547e-05,
+        "relative": false,
+        "error": 4.327474900378547e-05,
+        "tolerance": null,
+        "within": null,
+        "line": 100
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "ikss_a_ka",
+        "pf": 26.243195542369598,
+        "reference": 26.2432,
+        "difference": -4.457630403464918e-06,
+        "relative": true,
+        "error": 1.6985849299875465e-07,
+        "tolerance": 0.01,
+        "within": true,
+        "line": 101
+      },
+      {
+        "at": "2026-12-20T00:11:06.259+08:00",
+        "pid": 34792,
+        "event": "comparison",
+        "quantity": "ikss_b_ka",
+        "pf": 11.788676330039578,
+        "reference": 11.7887,
+        "difference": -2.3669960421912606e-05,
+        "relative": true,
+        "error": 2.0078516224785265e-06,
+        "tolerance": 0.01,
+        "within": true,
+        "line": 102
+      }
+    ],
+    "measured_loss_mw": 0.027656112112521836,
+    "verified_connections": 4,
+    "within_tolerance": 7,
+    "without_tolerance": 2,
+    "source_sha256": {
+      "E-05/script.py": "c070723678796d4f053c8b761337b1aab87facdee453c3209baf56e25f7ad737",
+      "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+      "session.py": "e2df71b0f606a639e4b06cd956f40737c6a9c859cf64840da41e83cb144c72ec",
+      "network.py": "90d1103916b3c603bf4a0b096874b66b738aae6a97dc37cd72df9654022649f8"
+    }
+  }
+]

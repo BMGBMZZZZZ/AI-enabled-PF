@@ -1,0 +1,106 @@
+{
+  "targets": [
+    {
+      "at": "2026-12-19T19:38:00.765+08:00",
+      "pid": 41300,
+      "event": "target",
+      "worker": 43428,
+      "modules": [
+        "digadm.dll",
+        "digapi.dll",
+        "digapicore.dll",
+        "digapl.dll",
+        "digbase.dll",
+        "digcal.dll",
+        "digmath.dll",
+        "digmetadata.dll",
+        "digopc.dll",
+        "digsimlang.dll",
+        "powerfactory.pyd"
+      ],
+      "pf_in_worker": true,
+      "call_pending": true,
+      "elapsed_s": 4.012158499997895,
+      "line": 32
+    },
+    {
+      "at": "2026-12-19T19:39:16.517+08:00",
+      "pid": 10700,
+      "event": "target",
+      "worker": 43640,
+      "modules": [
+        "digadm.dll",
+        "digapi.dll",
+        "digapicore.dll",
+        "digapl.dll",
+        "digbase.dll",
+        "digcal.dll",
+        "digmath.dll",
+        "digmetadata.dll",
+        "digopc.dll",
+        "digsimlang.dll",
+        "powerfactory.pyd"
+      ],
+      "pf_in_worker": true,
+      "call_pending": true,
+      "elapsed_s": 4.013509400003386,
+      "line": 65
+    }
+  ],
+  "disconnects": [
+    {
+      "at": "2026-12-19T19:38:00.779+08:00",
+      "pid": 41300,
+      "event": "halt",
+      "exception": "BrokenPipeError",
+      "code": null,
+      "message": "[WinError 109] 管道已结束。",
+      "line": 33
+    },
+    {
+      "at": "2026-12-19T19:39:16.529+08:00",
+      "pid": 10700,
+      "event": "disconnected",
+      "trial": 2,
+      "observed_s": 0.011977400001342176,
+      "exception": "BrokenPipeError",
+      "code": null,
+      "message": "[WinError 109] 管道已结束。",
+      "line": 66
+    }
+  ],
+  "reconnected": [
+    {
+      "at": "2026-12-19T19:39:07.820+08:00",
+      "pid": 31512,
+      "event": "reconnected",
+      "trial": 1,
+      "output_messages": 0,
+      "lock_repair_messages": 0,
+      "line": 54
+    },
+    {
+      "at": "2026-12-19T19:39:37.973+08:00",
+      "pid": 34824,
+      "event": "reconnected",
+      "trial": 2,
+      "output_messages": 0,
+      "lock_repair_messages": 0,
+      "line": 88
+    }
+  ],
+  "first_target_to_exception_ms": 14.0,
+  "second_disconnect_ms": 11.977400001342176,
+  "second_termination": {
+    "at": "2026-12-19T19:39:16.529+08:00",
+    "pid": 10700,
+    "event": "terminated",
+    "trial": 2,
+    "worker": 43640,
+    "exit_code": -15,
+    "exit_s": 0.01192570000057458,
+    "pipe_eof": true,
+    "observed_s": 0.012546199999633245,
+    "line": 67
+  }
+}

@@ -1,0 +1,6 @@
+P1：按 Application 事件 1000 的时间和工作进程号 37780（0x9394）复核。
+TimeCreated=2026-12-19T19:12:34.5018203+08:00
+ExceptionCode=c0000409
+ModuleName=ucrtbase.dll
+FaultingOffset=0000000000011858
+与 E-02 同模块、同偏移；未确定根因。原始启动记录仍见 output.txt 第 82–89 行。

@@ -1,0 +1,87 @@
+{
+  "file": "output.txt",
+  "sha256_lf": "c83f435c4c3ff6220d06e8bbdd7792b651fac99818fce16c5924a7a88ed36ce3",
+  "revisions": {
+    "prepare": "76b2d3f",
+    "diagnosis": "eb8c9cd",
+    "open": "24ee390",
+    "close": "24ee390"
+  },
+  "source_sha256": {
+    "E-12/script.py": "3fff07fac8f845b30c6f8fc53a32a0321a3124adbaa18aeb8d77230d7e802de0",
+    "probe.py": "520e569d52b72656dec5c5335fb3b384b930dd4469f733c9191c6fa5c66f1a79",
+    "session.py": "6938b27dd613a810bdc8af7598d54086e4ddb550745360c91d82fc797ba11f7f"
+  },
+  "diagnose_sha256": "1da15276059bf8e6ccb43a0973c3cfb0c6d4f0715371ad662b1f514570a79f97",
+  "gui": 42248,
+  "workers": [
+    {
+      "label": "normal-1-1",
+      "worker": 15368,
+      "exit_code": 0,
+      "calls": 6,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      },
+      "trial": 1,
+      "connection_line": 18,
+      "connected": true,
+      "workspace": "E-12-engine",
+      "startup_s": 21.598113499989267,
+      "gui_unchanged": true,
+      "stderr_sha256_lf": "3ba007f9199f950a4ad9c9ed5a88c05d6b11be95662fdd99edc2fd3adfb5fec7"
+    },
+    {
+      "label": "normal-2-1",
+      "worker": 49600,
+      "exit_code": 0,
+      "calls": 6,
+      "warnings": 0,
+      "stderr": {
+        "0x80000004": 2
+      },
+      "trial": 2,
+      "connection_line": 38,
+      "connected": true,
+      "workspace": "E-12-engine",
+      "startup_s": 22.597285099996952,
+      "gui_unchanged": true,
+      "stderr_sha256_lf": "dc5879f3caf24bdfc3fc106b9e183c013882f0e87305fe1f06fae50c950438d4"
+    }
+  ],
+  "successes": 2,
+  "mean_start_s": 22.09769929999311,
+  "gui_closed": {
+    "at": "2026-12-21T19:48:38.606+08:00",
+    "pid": 45364,
+    "event": "gui_closed",
+    "verified_pid": 42248,
+    "lines": 24,
+    "warnings": [],
+    "line": 50
+  },
+  "cleanup": [
+    {
+      "at": "2026-12-21T19:48:40.411+08:00",
+      "pid": 45364,
+      "event": "cleanup",
+      "removed": true,
+      "line": 54
+    },
+    {
+      "at": "2026-12-21T19:48:42.078+08:00",
+      "pid": 45364,
+      "event": "cleanup",
+      "removed": true,
+      "line": 56
+    }
+  ],
+  "state_removed": {
+    "at": "2026-12-21T19:48:42.083+08:00",
+    "pid": 45364,
+    "event": "state_removed",
+    "removed": true,
+    "line": 57
+  }
+}

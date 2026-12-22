@@ -1,0 +1,295 @@
+{
+  "total": {
+    "workers": 59,
+    "stderr_files": 59,
+    "traces": 58,
+    "exit_rows": 57
+  },
+  "experiments": [
+    {
+      "experiment": "E-05",
+      "workers": 4,
+      "stderr_files": 4,
+      "traces": 3,
+      "exit_rows": 3,
+      "exceptions_or_gaps": [
+        {
+          "pid": 41404,
+          "start": "output-inspect.txt:3",
+          "diagnostics": "output-retire.txt:3",
+          "exit_code": null,
+          "has_call_trace": false,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 23,
+          "first": "2026-12-19 20:16:09.495",
+          "last": "2026-12-19 20:16:23.609"
+        }
+      ],
+      "cleanup": [
+        "output-fields.txt:44",
+        "output-grid.txt:28",
+        "output-retire.txt:4",
+        "output.txt:111"
+      ]
+    },
+    {
+      "experiment": "E-06",
+      "workers": 10,
+      "stderr_files": 10,
+      "traces": 10,
+      "exit_rows": 9,
+      "exceptions_or_gaps": [
+        {
+          "pid": 41260,
+          "start": "output-lf.txt:3",
+          "diagnostics": "output-lf.txt:81",
+          "exit_code": 1,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 16,
+          "first": "2026-12-20 00:17:25.047",
+          "last": "2026-12-20 00:17:32.566"
+        },
+        {
+          "pid": 45468,
+          "start": "output-options.txt:3",
+          "diagnostics": "output-options.txt:259",
+          "exit_code": 1,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 20,
+          "first": "2026-12-20 10:33:13.903",
+          "last": "2026-12-20 10:33:32.174"
+        },
+        {
+          "pid": 27196,
+          "start": "output-pair.txt:3",
+          "diagnostics": "output-recover.txt:3",
+          "exit_code": null,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 19,
+          "first": "2026-12-20 09:54:50.094",
+          "last": "2026-12-20 09:55:02.052"
+        },
+        {
+          "pid": 33248,
+          "start": "output.txt:3",
+          "diagnostics": "output.txt:140",
+          "exit_code": 1,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 18,
+          "first": "2026-12-20 11:08:30.435",
+          "last": "2026-12-20 11:09:07.780"
+        }
+      ],
+      "cleanup": [
+        "output-close.txt:6",
+        "output-complete.txt:275",
+        "output-currents.txt:287",
+        "output-defaults.txt:90",
+        "output-method.txt:144",
+        "output-modes.txt:220",
+        "output-recover.txt:9",
+        "output-recover.txt:11",
+        "output-repeat.txt:141",
+        "output-retire.txt:8"
+      ]
+    },
+    {
+      "experiment": "E-07",
+      "workers": 0,
+      "stderr_files": 0,
+      "traces": 0,
+      "exit_rows": 0,
+      "exceptions_or_gaps": [],
+      "cleanup": []
+    },
+    {
+      "experiment": "E-08",
+      "workers": 2,
+      "stderr_files": 2,
+      "traces": 2,
+      "exit_rows": 2,
+      "exceptions_or_gaps": [],
+      "cleanup": [
+        "output-inspect.txt:84",
+        "output.txt:125"
+      ]
+    },
+    {
+      "experiment": "E-09",
+      "workers": 1,
+      "stderr_files": 1,
+      "traces": 1,
+      "exit_rows": 1,
+      "exceptions_or_gaps": [],
+      "cleanup": [
+        "output.txt:286"
+      ]
+    },
+    {
+      "experiment": "E-10",
+      "workers": 3,
+      "stderr_files": 3,
+      "traces": 3,
+      "exit_rows": 3,
+      "exceptions_or_gaps": [
+        {
+          "pid": 47768,
+          "start": "output-folders.txt:3",
+          "diagnostics": "output-folders.txt:23",
+          "exit_code": 1,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 15,
+          "first": "2026-12-20 13:46:28.714",
+          "last": "2026-12-20 13:46:44.639"
+        }
+      ],
+      "cleanup": [
+        "output-close.txt:7",
+        "output.txt:42"
+      ]
+    },
+    {
+      "experiment": "E-11",
+      "workers": 30,
+      "stderr_files": 30,
+      "traces": 30,
+      "exit_rows": 30,
+      "exceptions_or_gaps": [
+        {
+          "pid": 47844,
+          "start": "output.txt:64",
+          "diagnostics": "output.txt:75",
+          "exit_code": -15,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 15,
+          "first": "2026-12-20 13:59:33.847",
+          "last": "2026-12-20 14:01:42.557"
+        }
+      ],
+      "cleanup": [
+        "output-next.txt:377"
+      ]
+    },
+    {
+      "experiment": "E-12",
+      "workers": 2,
+      "stderr_files": 2,
+      "traces": 2,
+      "exit_rows": 2,
+      "exceptions_or_gaps": [],
+      "cleanup": [
+        "output.txt:54",
+        "output.txt:56"
+      ]
+    },
+    {
+      "experiment": "E-13",
+      "workers": 7,
+      "stderr_files": 7,
+      "traces": 7,
+      "exit_rows": 7,
+      "exceptions_or_gaps": [
+        {
+          "pid": 24152,
+          "start": "output.txt:97",
+          "diagnostics": "output.txt:132",
+          "exit_code": -15,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 13,
+          "first": "2026-12-21 19:54:06.564",
+          "last": "2026-12-21 19:54:16.429"
+        },
+        {
+          "pid": 46844,
+          "start": "output.txt:175",
+          "diagnostics": "output.txt:210",
+          "exit_code": -15,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 13,
+          "first": "2026-12-21 19:55:10.240",
+          "last": "2026-12-21 19:55:28.604"
+        },
+        {
+          "pid": 42784,
+          "start": "output.txt:253",
+          "diagnostics": "output.txt:288",
+          "exit_code": -15,
+          "has_call_trace": true,
+          "windows_event": {
+            "TimeCreated": null,
+            "ExceptionCode": null,
+            "ModuleName": null,
+            "FaultingOffset": null
+          },
+          "lines": 13,
+          "first": "2026-12-21 19:56:26.607",
+          "last": "2026-12-21 19:56:39.074"
+        }
+      ],
+      "cleanup": [
+        "output.txt:332"
+      ]
+    }
+  ],
+  "fact_rows": 140,
+  "unresolved": [
+    "F-077",
+    "F-117",
+    "F-129",
+    "F-130",
+    "F-131"
+  ]
+}

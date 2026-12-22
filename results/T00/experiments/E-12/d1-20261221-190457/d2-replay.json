@@ -1,0 +1,11 @@
+﻿{
+    "Source":  "offline replay of probe.py:40 on D1 inputs",
+    "ProcessId":  21064,
+    "Created":  "2026-12-21T18:44:00.4731170+08:00",
+    "CimPathIsNull":  true,
+    "CimPathMatch":  false,
+    "ImagePathMatch":  true,
+    "UserReportedAdminPathMatch":  true,
+    "UserReportedAdminPathMatchesImage":  true,
+    "LivePreflight":  false
+}

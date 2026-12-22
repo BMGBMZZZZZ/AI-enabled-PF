@@ -1,0 +1,33 @@
+whoami /groups | findstr "Mandatory"
+Mandatory Label\Medium Mandatory Level ??   S-1-16-8192
+
+Get-CimInstance Win32_Process
+{
+    "at":  "2026-12-21T19:14:38.1478552+08:00",
+    "count":  1,
+    "processes":  [
+                      {
+                          "ProcessId":  21064,
+                          "Name":  "PowerFactory.exe",
+                          "Created":  "2026-12-21T18:44:00.4731170+08:00",
+                          "path_readable":  false,
+                          "path_match":  false,
+                          "db_arg_match":  null,
+                          "exact_gui_argument":  null
+                      }
+                  ],
+    "admin":  false
+}
+
+E-12/script.py identities(), E-12.json, output.txt, session.HEADER
+{"checked_at": "2026-12-21T19:14:37.587320+08:00", "directory_ids_match": true, "next": "open", "engine_empty": true, "phases": ["prepare"], "events": ["run", "preflight", "prepared", "phase_complete"], "gui_log_files": 2, "log_files_by_pid": {"50644": 2}, "log_records_by_pid": {"50644": 1132}, "unparsed": 0, "imported_PF": false}
+
+diagnose.py process_info(), probe.py engines(), image comparison
+executor S-1-16-8192 False
+current_gui {'ProcessId': 21064, 'ParentProcessId': 6520, 'Name': 'PowerFactory.exe', 'visible': True, 'installation': False} integrity S-1-16-12288 elevated True image_is_target True
+PF imported False
+
+probe.py engines(): de08eb6 vs 49730a8
+engines_identical: True
+old:  @{n='installation';e={($_.ExecutablePath -eq (Join-Path $env:PF_HOME $_.Name))}} |
+new:  @{n='installation';e={($_.ExecutablePath -eq (Join-Path $env:PF_HOME $_.Name))}} |
