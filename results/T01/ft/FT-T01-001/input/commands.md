@@ -17,3 +17,11 @@ py -3.12 -I -B -m venv spikes/.venv
 ```powershell
 & 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/audit_fields.py
 ```
+
+## 归档处理获确认后：独立类型回读
+
+提交 `546affb`，同一隔离库、同一环境；输入 `cases/networks/N01_RAD.json` 的 `line_types`、`motors`，候选来自本机属性说明和随安装提供的 `Dgs/V7.X/Example1.dgs`。以下为此次已执行的命令，因写入回读不符暂停，未重跑。
+
+```powershell
+& 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py enums
+```

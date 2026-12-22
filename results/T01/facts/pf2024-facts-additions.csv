@@ -1,0 +1,148 @@
+﻿fact_id,topic,subject,pf_class,pf_name,values,pf_default,evidence,evidence_ref,note
+F-141,N01,创建并核对类、名称,IntPrj,loc_name,AIPF_T01_FIELDS；AIPF_T01_ENUMS,,实测,spikes/SP-01/output-fields.txt:18；spikes/SP-01/output-enums.txt:16,实测样本；内部模式
+F-142,N01,创建并核对类、名称,ElmNet,loc_name,AIPF_FIELD_GRID；AIPF_ENUM_GRID,,实测,spikes/SP-01/output-fields.txt:20；spikes/SP-01/output-enums.txt:18,实测样本；内部模式
+F-143,N01,创建并核对类、名称,TypTr2,loc_name,AIPF_TypTr2；AIPF_Dyn,,实测,spikes/SP-01/output-fields.txt:27；spikes/SP-01/output-enums.txt:24,实测样本；内部模式
+F-144,N01,Rated Power,TypTr2,strn,1.0,1.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；MVA
+F-145,N01,额定电压: 高压侧,TypTr2,utrn_h,6.0,6.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；kV
+F-146,N01,额定电压: 低压侧,TypTr2,utrn_l,6.0,6.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；kV
+F-147,N01,标称频率,TypTr2,frnom,50.0,50.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；Hz
+F-148,N01,矢量组: 高压侧:Y :YN:Z :ZN:D,TypTr2,tr2cn_h,YN；D,YN,实测,spikes/SP-01/output-fields.txt:28；spikes/SP-01/output-enums.txt:25,实测样本；内部模式
+F-149,N01,矢量组: 低压侧:Y :YN:Z :ZN:D,TypTr2,tr2cn_l,YN,YN,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-150,N01,矢量组: 相位移,TypTr2,nt2ag,0.0；11.0,0.0,实测,spikes/SP-01/output-fields.txt:28；spikes/SP-01/output-enums.txt:27,实测样本；内部模式；*30deg
+F-151,N01,矢量组: 名称,TypTr2,vecgrp,YNyn0；Dyn11,YNyn0,实测,spikes/SP-01/output-fields.txt:28；spikes/SP-01/output-enums.txt:29,实测样本；内部模式
+F-152,N01,正序阻抗: 短路电压 uk,TypTr2,uktr,3.0,3.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；%
+F-153,N01,正序阻抗: 铜损,TypTr2,pcutr,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；kW
+F-154,N01,励磁阻抗: 无负荷损耗,TypTr2,pfe,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；kW
+F-155,N01,励磁阻抗: 空载电流,TypTr2,curmg,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；%
+F-156,N01,零序阻抗: 短路电压uk0,TypTr2,uk0tr,3.0,3.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；%
+F-157,N01,零序阻抗: 短路-电压(Re(uk0))uk0r,TypTr2,ur0tr,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；%
+F-158,N01,零序磁化阻抗: 励磁阻抗/uk0,TypTr2,zx0hl_n,100.0,100.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-159,N01,零序磁化阻抗: 励磁 R/X,TypTr2,rtox0_n,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-160,N01,分接头变换器 1,TypTr2,itapch,1,1,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-161,N01,分接头变换器 1: 侧:HV:LV,TypTr2,tap_side,0,0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-162,N01,分接头变换器 1: 最小位置,TypTr2,ntpmn,0,0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-163,N01,分接头变换器 1: 最大位置,TypTr2,ntpmx,0,0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-164,N01,分接头变换器 1: 中性点位置,TypTr2,nntap0,0,0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式
+F-165,N01,分接头变换器 1: 分接头单步调整电压,TypTr2,dutap,0.0,0.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；%
+F-166,N01,创建并核对类、名称,ElmTr2,loc_name,AIPF_ElmTr2,,实测,spikes/SP-01/output-fields.txt:30,实测样本；内部模式
+F-167,N01,类型,ElmTr2,typ_id,None,None,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式；TypTr2
+F-168,N01,高压侧,ElmTr2,bushv,None,None,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式；StaCubic
+F-169,N01,低压侧,ElmTr2,buslv,None,None,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式；StaCubic
+F-170,N01,中性点:接地:补偿:绝缘,ElmTr2,ignd_l,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-171,N01,"低压侧, 相2内部接地",ElmTr2,i_ealv,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-172,N01,"内部接地阻抗, LV侧: 电阻, Re",ElmTr2,re0tr_l,0.0,0.0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式；Ohm
+F-173,N01,"内部接地阻抗, LV侧: 电抗, Xe",ElmTr2,xe0tr_l,0.0,0.0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式；Ohm
+F-174,N01,中性点连接,ElmTr2,iintgnd,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-175,N01,分接头切换器 1: 分接头位置,ElmTr2,nntap,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-176,N01,分接头自动调整,ElmTr2,ntrcn,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-177,N01,退出运行,ElmTr2,outserv,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
+F-178,N01,创建并核对类、名称,TypAsmo,loc_name,AIPF_TypAsmo；AIPF_Motor,,实测,spikes/SP-01/output-fields.txt:33；spikes/SP-01/output-enums.txt:40,实测样本；内部模式
+F-179,N01,Rated voltage,TypAsmo,ugn,6.0；11.0,6.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-enums.txt:41,实测样本；内部模式；kV
+F-180,N01,Nominal frequency,TypAsmo,frequ,50.0,50.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；Hz
+F-181,N01,额定功率: Rated apparent power,TypAsmo,sgn,500.0,500.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；kVA
+F-182,N01,额定功率: Rated mechanical power,TypAsmo,pgn,400.0,400.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；kW
+F-183,N01,Rated power factor,TypAsmo,cosn,0.800000011920929；写入 0.88 回读 0.937639057636261（不符，暂停）,0.800000011920929,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-enums.txt:42,实测样本；内部模式
+F-184,N01,额定运行时的效率,TypAsmo,effic,100.0,100.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；%
+F-185,N01,阻抗输入: 锁定转子电流 (Ilr/In),TypAsmo,aiaznshc,5.0,5.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；p.u.
+F-186,N01,阻抗输入: R/X 锁定转子,TypAsmo,rtoxshc,0.1,0.1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-187,N01,Consider transient parameter,TypAsmo,i_trans,0,0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-188,N01,额定功率,TypAsmo,i_optpn,1,1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-189,N01,Input mode,TypAsmo,i_mode,1,1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-190,N01,No. of phases:1:3,TypAsmo,nphase,3,3,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-191,N01,创建并核对类、名称,ElmAsm,loc_name,AIPF_ElmAsm,,实测,spikes/SP-01/output-fields.txt:36,实测样本；内部模式
+F-192,N01,类型,ElmAsm,typ_id,None,None,实测,spikes/SP-01/output-fields.txt:37,"实测样本；内部模式；TypAsm*,TypAsmo*,TypAsm1*"
+F-193,N01,节点,ElmAsm,bus1,None,None,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；StaCubic
+F-194,N01,发电机/电动机,ElmAsm,i_mot,1,1,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-195,N01,调度: 输入模式,ElmAsm,mode_inp,DEF,DEF,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-196,N01,型号:有功输入:风速输入,ElmAsm,mode_pgi,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-197,N01,状态估计: 估算有功功率,ElmAsm,i_pset,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-198,N01,状态估计: 估算无功功率,ElmAsm,i_qset,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-199,N01,调度: 有功功率,ElmAsm,pgini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；MW
+F-200,N01,调度: 无功功率,ElmAsm,qgini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；Mvar
+F-201,N01,母线类型:AS:PQ,ElmAsm,bustp,AS,AS,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-202,N01,短路型号:等效同步电机:动态电压支持:双馈异步发电机,ElmAsm,iShcModel,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-203,N01,无短路贡献,ElmAsm,iNoShcContr,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-204,N01,转差率设定,ElmAsm,iopt_slip,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-205,N01,的数量: 并行机,ElmAsm,ngnum,1,1,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-206,N01,退出运行,ElmAsm,outserv,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-207,N01,创建并核对类、名称,TypLne,loc_name,AIPF_TypLne；AIPF_ohl；AIPF_cab,,实测,spikes/SP-01/output-fields.txt:39；spikes/SP-01/output-enums.txt:30；spikes/SP-01/output-enums.txt:35,实测样本；内部模式
+F-208,N01,Rated Voltage,TypLne,uline,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；kV
+F-209,N01,标称频率,TypLne,frnom,50.0,50.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；Hz
+F-210,N01,额定电流,TypLne,sline,1.0,1.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；kA
+F-211,N01,额定电流 (in air),TypLne,InomAir,1.0,1.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；kA
+F-212,N01,单位长度正负序参数: AC-电阻 R'(20°C),TypLne,rline,0.0；0.2529999911785126；0.164000004529953,0.0,实测,spikes/SP-01/output-fields.txt:40；spikes/SP-01/output-enums.txt:32；spikes/SP-01/output-enums.txt:37,实测样本；内部模式；Ohm/km
+F-213,N01,单位长度正负序参数: 电抗 X',TypLne,xline,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；Ohm/km
+F-214,N01,单位长度正负序参数: 电容 C',TypLne,cline,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；uF/km
+F-215,N01,单位长度零序参数: AC-电阻 R0',TypLne,rline0,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；Ohm/km
+F-216,N01,单位长度零序参数: 电抗 X0',TypLne,xline0,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；Ohm/km
+F-217,N01,单位长度零序参数: 电容 C0',TypLne,cline0,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；uF/km
+F-218,N01,单位长度正负序参数: 温度系数,TypLne,alpha,0.004029999952763319,0.004029999952763319,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；1/K
+F-219,N01,最大末端温度,TypLne,rtemp,80.0；200.0；250.0,80.0,实测,spikes/SP-01/output-fields.txt:40；spikes/SP-01/output-enums.txt:33；spikes/SP-01/output-enums.txt:38,实测样本；内部模式；degC
+F-220,N01,单位长度正负序参数: 最大工作温度,TypLne,tmax,80.0,80.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；degC
+F-221,N01,单位长度正负序参数: AC-电阻 R' 最大运行温度,TypLne,rline_tmax,0.0,0.0,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式；Ohm/km
+F-222,N01,电缆 /架空线,TypLne,aohl_,cab；ohl,cab,实测,spikes/SP-01/output-fields.txt:40；spikes/SP-01/output-enums.txt:31,实测样本；内部模式
+F-223,N01,输入温度选项只依赖于完全的SHC,TypLne,iopt_inpshc,mat,mat,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式
+F-224,N01,"输入温度选项依赖于LDF, RMS和EMT计算",TypLne,iopt_inp,mat,mat,实测,spikes/SP-01/output-fields.txt:40,实测样本；内部模式
+F-225,N01,创建并核对类、名称,ElmLne,loc_name,AIPF_ElmLne,,实测,spikes/SP-01/output-fields.txt:42,实测样本；内部模式
+F-226,N01,类型,ElmLne,typ_id,None,None,实测,spikes/SP-01/output-fields.txt:43,"实测样本；内部模式；TypLne,TypTow,TypGeo,TypCabsys"
+F-227,N01,节点i,ElmLne,bus1,None,None,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；StaCubic
+F-228,N01,节点j,ElmLne,bus2,None,None,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；StaCubic
+F-229,N01,的数量: 并联线路,ElmLne,nlnum,1,1,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式
+F-230,N01,参数: 线路长度,ElmLne,dline,1.0,1.0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；km
+F-231,N01,退出运行,ElmLne,outserv,0,0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式
+F-232,N01,参数: 敷设:地中:空中,ElmLne,inAir,0,0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式
+F-233,N01,运行温度,ElmLne,Top,20.0,20.0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；degC
+F-234,N01,线路参数计算: 温度相关性,ElmLne,iopt_tem,0,0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式
+F-235,N01,"生成值: 正序电阻, R1",ElmLne,R1,0.0,0.0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；Ohm
+F-236,N01,"生成值: 正序电抗, X1",ElmLne,X1,0.0,0.0,实测,spikes/SP-01/output-fields.txt:43,实测样本；内部模式；Ohm
+F-237,N01,创建并核对类、名称,ElmLod,loc_name,AIPF_ElmLod,,实测,spikes/SP-01/output-fields.txt:45,实测样本；内部模式
+F-238,N01,节点,ElmLod,bus1,None,None,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式；StaCubic
+F-239,N01,运行点: 有功功率r,ElmLod,plini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式；MW
+F-240,N01,运行点: 无功功率,ElmLod,qlini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式；Mvar
+F-241,N01,Input Mode,ElmLod,mode_inp,DEF,DEF,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式
+F-242,N01,退出运行,ElmLod,outserv,0,0,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式
+F-243,N01,创建并核对类、名称,ElmTerm,loc_name,AIPF_ElmTerm,,实测,spikes/SP-01/output-fields.txt:48,实测样本；内部模式
+F-244,N01,标称电压: 线-线,ElmTerm,uknom,6.0,6.0,实测,spikes/SP-01/output-fields.txt:49,实测样本；内部模式；kV
+F-245,N01,退出运行,ElmTerm,outserv,0,0,实测,spikes/SP-01/output-fields.txt:49,实测样本；内部模式
+F-246,N01,创建并核对类、名称,ElmXnet,loc_name,AIPF_ElmXnet,,实测,spikes/SP-01/output-fields.txt:51,实测样本；内部模式
+F-247,N01,节点,ElmXnet,bus1,None,None,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；StaCubic
+F-248,N01,母线类型:PQ:PV:SL,ElmXnet,bustp,PV,PV,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-249,N01,运行点: 电压设定值,ElmXnet,usetp,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；p.u.
+F-250,N01,运行点: 角度,ElmXnet,phiini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；deg
+F-251,N01,最大值: 短路功率 Sk''max,ElmXnet,snss,10000.0,10000.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；MVA
+F-252,N01,最大值: R/X 比值 (最大值),ElmXnet,rntxn,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-253,N01,最小值: 短路功率 Sk''min,ElmXnet,snssmin,8000.0,8000.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；MVA
+F-254,N01,最小值: R/X 比值 (最小值),ElmXnet,rntxnmin,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-255,N01,最大值: c-因子 (max.),ElmXnet,cmax,1.100000023841858,1.100000023841858,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-256,N01,最小值: c-因数(min.),ElmXnet,cmin,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-257,N01,最大值 阻抗比: X0/X1 最大,ElmXnet,x0tx1,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-258,N01,R0/X0 最大值,ElmXnet,r0tx0,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-259,N01,最小值 阻抗比: X0/X1 最小,ElmXnet,x0tx1min,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-260,N01,R0/X0 最小值,ElmXnet,r0tx0min,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-261,N01,算例命令,ComLdf,loc_name,潮流计算,,实测,spikes/SP-01/output-fields.txt:54,实测样本；内部模式
+F-262,N01,计算方法,ComLdf,iopt_net,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
+F-263,N01,电压及无功功率调节: 考虑无功功率限值,ComLdf,iopt_lim,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
+F-264,N01,电压及无功功率调节: 自动调节变压器分接头,ComLdf,iopt_at,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
+F-265,N01,电压及无功功率调节: 自动调节分流器分接头,ComLdf,iopt_asht,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
+F-266,N01,负荷选项: 考虑负荷的电压特性,ComLdf,iopt_pq,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
+F-267,N01,算例命令,ComShc,loc_name,短路计算,,实测,spikes/SP-01/output-fields.txt:57,实测样本；内部模式
+F-268,N01,方法,ComShc,iopt_mde,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-269,N01,出版:2016:2001:1990,ComShc,iec_pub,2016,2016,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-270,N01,故障定位: 在:用户选择:母线和连接节点:所有母线,ComShc,iopt_allbus,2,2,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-271,N01,故障定位: 用户选择,ComShc,shcobj,None,None,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-272,N01,故障类型,ComShc,iopt_shc,3psc,3psc,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-273,N01,计算,ComShc,iopt_cur,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-274,N01,导体温度: 用户自定义,ComShc,iopt_tdef,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-275,N01,导体温度: 温度,ComShc,temp,20.0,20.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；degC
+F-276,N01,电压因数c,ComShc,iopt_cdef,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-277,N01,电压因数c: 等效电压源因数,ComShc,cfac,1.100000023841858,1.100000023841858,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-278,N01,等效电压源因子,ComShc,cfac_min,0.949999988079071,0.949999988079071,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-279,N01,低压系统最大允许电压偏差:6:10,ComShc,i_lvtol,6,6,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；%
+F-280,N01,短路电流峰值 (ip): 使用方法:B:C(1):C(012):-,ComShc,iopt_peak,C(1),C(1),实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-281,N01,"故障阻抗: 电阻, Rf",ComShc,Rf,0.0,0.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；Ohm
+F-282,N01,"故障阻抗: 电抗, Xf",ComShc,Xf,0.0,0.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；Ohm
+F-283,N01,计算使用: 切断时间,ComShc,Ta,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；s
+F-284,N01,短路电流持续时间: 故障清除时间 (Ith),ComShc,Tk,1.0,1.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；s
+F-285,N01,异步电机,ComShc,iopt_mot,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-286,N01,最小短路电流计算考虑电动机的影响,ComShc,iMotor4Min,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-287,N01,正序阻抗: 短路-电压(Re(uk))ukr,TypTr2,uktrr,0.0,,实测,spikes/SP-01/output-enums.txt:29,实测样本；内部模式；%
