@@ -72,4 +72,12 @@ def enums(app, pf):
 
 if __name__ == "__main__":
     stage, = sys.argv[1:]
-    lab.run(__file__, {"fields": fields, "enums": enums}[stage], stage, initialize=stage == "fields")
+    if stage == "motor":
+        import motor
+        lab.run(__file__, motor.trial, stage)
+        import json
+        lines = Path(__file__).with_name("output-motor.txt").read_text(encoding="utf8").splitlines()
+        if not any(r["passed"] for r in map(json.loads, lines) if r["event"] == "motor_gate"):
+            sys.exit(2)
+    else:
+        lab.run(__file__, {"fields": fields, "enums": enums}[stage], stage, initialize=stage == "fields")
