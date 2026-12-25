@@ -25,3 +25,16 @@ py -3.12 -I -B -m venv spikes/.venv
 ```powershell
 & 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py enums
 ```
+
+## 电动机专项
+
+继续使用上次的专用库。`03dd421` 首次调用在 `script.py:76` 导入同目录模块时发生 `ModuleNotFoundError: No module named 'motor'`，父进程退出 1，尚未进入 `lab.run`，无工作进程或 PF 调用。显式加入本脚本目录后再执行。执行入口只启动一轮，任务级启动崩溃重试规则仍有效。`motor.py` 读取 `cases/networks/N01_RAD.json` 的 `motors`、`ext_grids`、`f_hz`。M1 的电路参数来自新建对象现场读取，M2 的额定功率来自 `p_mech_mw × 1000`。M3 单母线额定电压来自电机 `un_kv`。专项条件见 `../../../questions.md`。
+
+```powershell
+& 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py motor
+```
+
+文件依据：
+
+- `TechRef_InductionMachine.pdf` §1.1.2.1–3：特性方式的额定点输入包括机械功率、功率因数、效率、转速；电气参数方式直接给等值电路；测量曲线方式要有曲线数据。随安装的 `Dgs/V7.X/Example1.dgs` 中电机类型用 `i_mode=0` 和额定点数据。没有查到手册中 `i_mode`、`i_optpn` 各数值的明文对照表。属性说明仅给出两者分别与输入方式、额定功率有关，见 `output-fields.txt:34`。
+- 同一技术参考 §3.1.1.3 式 52–53：短路阻抗使用额定容量、电压、堵转倍数与 R/X；核对 `i_trans`，避免以潮流参数推导的堵转值代替给定值。`UserManual_en.pdf` §25.4.5 为异步机参与选项依据。`TechRef_CommonResultVariables_ShortCircuit.pdf` PDF 第 15–17 页给出支路贡献量，具体端口后缀和单位以现场结果为准。

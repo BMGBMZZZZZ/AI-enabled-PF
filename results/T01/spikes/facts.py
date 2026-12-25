@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def rows():
-    files = ["SP-01/output-fields.txt", "SP-01/output-enums.txt"]
+    files = ["SP-01/output-fields.txt", "SP-01/output-enums.txt", "SP-01/output-motor.txt"]
     files.extend(f"SP-{n:02}/output.txt" for n in range(1, 5))
     for name in files:
         source = ROOT / "spikes" / name
@@ -42,13 +42,14 @@ def collect():
         if event == "port" and row["reciprocal"]:
             add("StaCubic", "obj_id", "端口反向引用", row["element"].split(".")[-1], "", ref)
         if event == "write":
-            value = row["readback"] if row["matches"] else f"写入 {row['requested']} 回读 {row['readback']}（不符，暂停）"
+            action = "专项观察" if "output-motor.txt" in ref else "暂停"
+            value = row["readback"] if row["matches"] else f"写入 {row['requested']} 回读 {row['readback']}（不符，{action}）"
             add(row["obj"][0], row["key"], row["description"], value, row["unit"], ref)
         if "fields" in row and "obj" in row:
             for key, item in row["fields"].items():
                 if item is not None:
                     add(row["obj"][0], key, item["description"], item["value"], item["unit"], ref,
-                        "output-fields.txt" in ref)
+                         "output-fields.txt" in ref or (event == "motor_initial" and row["obj"][1] == "AIPF_default"))
     return seen
 
 
