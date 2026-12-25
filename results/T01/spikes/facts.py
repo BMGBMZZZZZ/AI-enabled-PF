@@ -45,6 +45,9 @@ def collect():
             action = "专项观察" if "output-motor.txt" in ref else "暂停"
             value = row["readback"] if row["matches"] else f"写入 {row['requested']} 回读 {row['readback']}（不符，{action}）"
             add(row["obj"][0], row["key"], row["description"], value, row["unit"], ref)
+        if event == "motor_readback":
+            for key, value in row["values"].items():
+                add("TypAsmo", key, key, value, "", ref)
         if "fields" in row and "obj" in row:
             for key, item in row["fields"].items():
                 if item is not None:

@@ -159,5 +159,92 @@
       1,
       0
     ]
+  },
+  {
+    "spike": "SP-01",
+    "source": "output-motor.txt:54",
+    "at": "2026-12-25T23:51:34.857+08:00",
+    "pid": 6244,
+    "event": "exit",
+    "label": "motor-1",
+    "worker": 51924,
+    "start": "2026-12-25T23:51:04.522287+08:00",
+    "end": "2026-12-25T23:51:34.356664+08:00",
+    "exit_code": 1,
+    "phase": "returned",
+    "pipe_error": "EOFError",
+    "done": false,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-motor-1.txt",
+    "trace": "calls-motor-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-25T23:51:22.518+08:00",
+        "pid": 51924,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-25T23:51:23.088+08:00",
+        "pid": 51924,
+        "event": "delete",
+        "name": "AIPF_T01_ENUMS",
+        "rc": 0,
+        "absent": true
+      }
+    ],
+    "calls": 427,
+    "workspace_log": {
+      "lines": 16,
+      "first": "2026-12-25 23:51:09.413",
+      "last": "2026-12-25 23:51:29.872",
+      "timestamps": [
+        "2026-12-25 23:51:09.413",
+        "2026-12-25 23:51:09.413",
+        "2026-12-25 23:51:09.419",
+        "2026-12-25 23:51:09.420",
+        "2026-12-25 23:51:09.421",
+        "2026-12-25 23:51:20.556",
+        "2026-12-25 23:51:20.560",
+        "2026-12-25 23:51:20.568",
+        "2026-12-25 23:51:21.508",
+        "2026-12-25 23:51:21.511",
+        "2026-12-25 23:51:21.514",
+        "2026-12-25 23:51:21.518",
+        "2026-12-25 23:51:21.521",
+        "2026-12-25 23:51:29.688",
+        "2026-12-25 23:51:29.872",
+        "2026-12-25 23:51:29.872"
+      ],
+      "warning_count": 1,
+      "warnings": [
+        {
+          "at": "2026-12-25 23:51:29.688",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [],
+          "stop": true
+        }
+      ],
+      "warning_first": "2026-12-25 23:51:29.688",
+      "warning_last": "2026-12-25 23:51:29.688"
+    },
+    "stderr_sha256_lf": "b292644b089d2c7846d5f967679ae4b6a833fc781405bb04f4ce82a38369f1cf",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]
