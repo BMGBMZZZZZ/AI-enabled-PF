@@ -1,0 +1,134 @@
+﻿line,section,name,field,cls,attributes,conversion,raw,units,expected,actual,matches
+22,network,N01_RAD,id,IntPrj,loc_name,去掉 AIPF_ 前缀,['AIPF_N01_RAD'],[' '],N01_RAD,N01_RAD,True
+24,network,N01_RAD,f_hz,ElmNet,frnom,原值,[50.0],['Hz'],50.0,50.0,True
+26,buses,B33,name,ElmTerm,loc_name,原值,['B33'],[' '],B33,B33,True
+28,buses,B33,un_kv,ElmTerm,uknom,原值,[33.0],['kV'],33.0,33.0,True
+30,buses,B11,name,ElmTerm,loc_name,原值,['B11'],[' '],B11,B11,True
+32,buses,B11,un_kv,ElmTerm,uknom,原值,[11.0],['kV'],11.0,11.0,True
+34,buses,F1A,name,ElmTerm,loc_name,原值,['F1A'],[' '],F1A,F1A,True
+36,buses,F1A,un_kv,ElmTerm,uknom,原值,[11.0],['kV'],11.0,11.0,True
+38,buses,F1B,name,ElmTerm,loc_name,原值,['F1B'],[' '],F1B,F1B,True
+40,buses,F1B,un_kv,ElmTerm,uknom,原值,[11.0],['kV'],11.0,11.0,True
+42,buses,F2A,name,ElmTerm,loc_name,原值,['F2A'],[' '],F2A,F2A,True
+44,buses,F2A,un_kv,ElmTerm,uknom,原值,[11.0],['kV'],11.0,11.0,True
+46,buses,LV1,name,ElmTerm,loc_name,原值,['LV1'],[' '],LV1,LV1,True
+48,buses,LV1,un_kv,ElmTerm,uknom,原值,[0.4000000059604645],['kV'],0.4,0.4000000059604645,True
+50,ext_grids,GRID,name,ElmXnet,loc_name,原值,['GRID'],[' '],GRID,GRID,True
+52,ext_grids,GRID,u_set_pu,ElmXnet,usetp,原值,[1.0],['p.u.'],1.0,1.0,True
+54,ext_grids,GRID,sk_max_mva,ElmXnet,snss,原值,[1500.0],['MVA'],1500.0,1500.0,True
+56,ext_grids,GRID,sk_min_mva,ElmXnet,snssmin,原值,[900.0],['MVA'],900.0,900.0,True
+58,ext_grids,GRID,rx_max,ElmXnet,rntxn,原值,[0.10000000149011612],[' '],0.1,0.10000000149011612,True
+60,ext_grids,GRID,rx_min,ElmXnet,rntxnmin,原值,[0.10000000149011612],[' '],0.1,0.10000000149011612,True
+62,ext_grids,GRID,x0x1_max,ElmXnet,x0tx1,原值,[1.0],[' '],1.0,1.0,True
+64,ext_grids,GRID,x0x1_min,ElmXnet,x0tx1min,原值,[1.0],[' '],1.0,1.0,True
+66,ext_grids,GRID,r0x0_max,ElmXnet,r0tx0,原值,[0.10000000149011612],[' '],0.1,0.10000000149011612,True
+68,ext_grids,GRID,r0x0_min,ElmXnet,r0tx0min,原值,[0.10000000149011612],[' '],0.1,0.10000000149011612,True
+70,ext_grids,GRID,bus,ElmXnet,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'GRID_bus1']]",['StaCubic'],B33,B33,True
+72,lines,L_F1a,name,ElmLne,loc_name,原值,['L_F1a'],[' '],L_F1a,L_F1a,True
+74,lines,L_F1a,km,ElmLne,dline,原值,[2.0],['km'],2.0,2.0,True
+76,lines,L_F1a,frm,ElmLne,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F1a_bus1']]",['StaCubic'],B11,B11,True
+78,lines,L_F1a,to,ElmLne,bus2,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F1a_bus2']]",['StaCubic'],F1A,F1A,True
+80,lines,L_F1a,type,ElmLne,typ_id,类型对象名,"[['TypLne', 'CAB11_185']]","['TypLne,TypTow,TypGeo,TypCabsys']",CAB11_185,CAB11_185,True
+82,lines,L_F1b,name,ElmLne,loc_name,原值,['L_F1b'],[' '],L_F1b,L_F1b,True
+84,lines,L_F1b,km,ElmLne,dline,原值,[1.5],['km'],1.5,1.5,True
+86,lines,L_F1b,frm,ElmLne,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F1b_bus1']]",['StaCubic'],F1A,F1A,True
+88,lines,L_F1b,to,ElmLne,bus2,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F1b_bus2']]",['StaCubic'],F1B,F1B,True
+90,lines,L_F1b,type,ElmLne,typ_id,类型对象名,"[['TypLne', 'CAB11_95']]","['TypLne,TypTow,TypGeo,TypCabsys']",CAB11_95,CAB11_95,True
+92,lines,L_F2,name,ElmLne,loc_name,原值,['L_F2'],[' '],L_F2,L_F2,True
+94,lines,L_F2,km,ElmLne,dline,原值,[4.0],['km'],4.0,4.0,True
+96,lines,L_F2,frm,ElmLne,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F2_bus1']]",['StaCubic'],B11,B11,True
+98,lines,L_F2,to,ElmLne,bus2,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'L_F2_bus2']]",['StaCubic'],F2A,F2A,True
+100,lines,L_F2,type,ElmLne,typ_id,类型对象名,"[['TypLne', 'OHL11_120']]","['TypLne,TypTow,TypGeo,TypCabsys']",OHL11_120,OHL11_120,True
+102,trafos,T1,name,ElmTr2,loc_name,原值,['T1'],[' '],T1,T1,True
+104,trafos,T1,tap_pos,ElmTr2,nntap,原值,[0],[' '],0,0,True
+106,trafos,T1,hv,ElmTr2,bushv,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'T1_bushv']]",['StaCubic'],B33,B33,True
+108,trafos,T1,lv,ElmTr2,buslv,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'T1_buslv']]",['StaCubic'],B11,B11,True
+110,trafos,T1,type,ElmTr2,typ_id,类型对象名,"[['TypTr2', 'T33_11_20MVA']]",['TypTr2'],T33_11_20MVA,T33_11_20MVA,True
+112,trafos,T_LV,name,ElmTr2,loc_name,原值,['T_LV'],[' '],T_LV,T_LV,True
+114,trafos,T_LV,tap_pos,ElmTr2,nntap,原值,[0],[' '],0,0,True
+116,trafos,T_LV,hv,ElmTr2,bushv,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'T_LV_bushv']]",['StaCubic'],F1A,F1A,True
+118,trafos,T_LV,lv,ElmTr2,buslv,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'T_LV_buslv']]",['StaCubic'],LV1,LV1,True
+120,trafos,T_LV,type,ElmTr2,typ_id,类型对象名,"[['TypTr2', 'T11_04_1MVA']]",['TypTr2'],T11_04_1MVA,T11_04_1MVA,True
+122,loads,LD_F1A,name,ElmLod,loc_name,原值,['LD_F1A'],[' '],LD_F1A,LD_F1A,True
+124,loads,LD_F1A,p_mw,ElmLod,plini,原值,[3.0],['MW'],3.0,3.0,True
+126,loads,LD_F1A,q_mvar,ElmLod,qlini,原值,[1.0],['Mvar'],1.0,1.0,True
+128,loads,LD_F1A,bus,ElmLod,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'LD_F1A_bus1']]",['StaCubic'],F1A,F1A,True
+130,loads,LD_F1B,name,ElmLod,loc_name,原值,['LD_F1B'],[' '],LD_F1B,LD_F1B,True
+132,loads,LD_F1B,p_mw,ElmLod,plini,原值,[1.5],['MW'],1.5,1.5,True
+134,loads,LD_F1B,q_mvar,ElmLod,qlini,原值,[0.5],['Mvar'],0.5,0.5,True
+136,loads,LD_F1B,bus,ElmLod,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'LD_F1B_bus1']]",['StaCubic'],F1B,F1B,True
+138,loads,LD_F2A,name,ElmLod,loc_name,原值,['LD_F2A'],[' '],LD_F2A,LD_F2A,True
+140,loads,LD_F2A,p_mw,ElmLod,plini,原值,[2.5],['MW'],2.5,2.5,True
+142,loads,LD_F2A,q_mvar,ElmLod,qlini,原值,[0.800000011920929],['Mvar'],0.8,0.800000011920929,True
+144,loads,LD_F2A,bus,ElmLod,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'LD_F2A_bus1']]",['StaCubic'],F2A,F2A,True
+146,loads,LD_LV1,name,ElmLod,loc_name,原值,['LD_LV1'],[' '],LD_LV1,LD_LV1,True
+148,loads,LD_LV1,p_mw,ElmLod,plini,原值,[0.6000000238418579],['MW'],0.6,0.6000000238418579,True
+150,loads,LD_LV1,q_mvar,ElmLod,qlini,原值,[0.20000000298023224],['Mvar'],0.2,0.20000000298023224,True
+152,loads,LD_LV1,bus,ElmLod,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'LD_LV1_bus1']]",['StaCubic'],LV1,LV1,True
+154,motors,M_F2A,name,ElmAsm,loc_name,原值,['M_F2A'],[' '],M_F2A,M_F2A,True
+156,motors,M_F2A,p_el_mw,ElmAsm,pgini,原值,[0.842104971408844],['MW'],0.842105,0.842104971408844,True
+158,motors,M_F2A,q_mvar,ElmAsm,qgini,原值,[0.45451998710632324],['Mvar'],0.45452,0.45451998710632324,True
+160,motors,M_F2A,bus,ElmAsm,bus1,StaCubic 的父母线名；核对 obj_id,"[['StaCubic', 'M_F2A_bus1']]",['StaCubic'],F2A,F2A,True
+163,motors,M_F2A,p_mech_mw,TypAsmo,pgn,kW÷1000,[800.0],['kW'],0.8,0.8,True
+165,motors,M_F2A,un_kv,TypAsmo,ugn,原值,[11.0],['kV'],11.0,11.0,True
+167,motors,M_F2A,cos_phi,TypAsmo,cosn,原值,[0.8799999952316284],[' '],0.88,0.8799999952316284,True
+169,motors,M_F2A,eff_pct,TypAsmo,effic,原值,[95.0],['%'],95.0,95.0,True
+171,motors,M_F2A,i_lr_pu,TypAsmo,aiaznshc,原值,[6.0],['p.u.'],6.0,6.0,True
+173,motors,M_F2A,rx,TypAsmo,rtoxshc,原值,[0.1],[' '],0.1,0.1,True
+175,line_types,CAB11_185,r1,TypLne,rline,原值,[0.164000004529953],['Ohm/km'],0.164,0.164000004529953,True
+177,line_types,CAB11_185,x1,TypLne,xline,原值,[0.10499999672174454],['Ohm/km'],0.105,0.10499999672174454,True
+179,line_types,CAB11_185,r0,TypLne,rline0,原值,[0.656000018119812],['Ohm/km'],0.656,0.656000018119812,True
+181,line_types,CAB11_185,x0,TypLne,xline0,原值,[0.41999998688697815],['Ohm/km'],0.42,0.41999998688697815,True
+183,line_types,CAB11_185,end_temp_c,TypLne,rtemp,原值,[250.0],['degC'],250.0,250.0,True
+185,line_types,CAB11_185,c1_nf,TypLne,cline,μF/km×1000 得 nF/km,[0.33000001311302185],['uF/km'],330.0,330.00001311302185,True
+187,line_types,CAB11_185,c0_nf,TypLne,cline0,μF/km×1000 得 nF/km,[0.33000001311302185],['uF/km'],330.0,330.00001311302185,True
+189,line_types,CAB11_185,kind,TypLne,aohl_,cab 电缆；ohl 架空线,['cab'],[' '],cable,cable,True
+191,line_types,CAB11_185,i_rated_ka,TypLne,sline InomAir,两额定值相同,"[0.3199999928474426, 0.3199999928474426]","['kA', 'kA']",0.32,0.3199999928474426,True
+194,line_types,CAB11_95,r1,TypLne,rline,原值,[0.3199999928474426],['Ohm/km'],0.32,0.3199999928474426,True
+196,line_types,CAB11_95,x1,TypLne,xline,原值,[0.11500000208616257],['Ohm/km'],0.115,0.11500000208616257,True
+198,line_types,CAB11_95,r0,TypLne,rline0,原值,[1.2799999713897705],['Ohm/km'],1.28,1.2799999713897705,True
+200,line_types,CAB11_95,x0,TypLne,xline0,原值,[0.46000000834465027],['Ohm/km'],0.46,0.46000000834465027,True
+202,line_types,CAB11_95,end_temp_c,TypLne,rtemp,原值,[250.0],['degC'],250.0,250.0,True
+204,line_types,CAB11_95,c1_nf,TypLne,cline,μF/km×1000 得 nF/km,[0.25],['uF/km'],250.0,250.0,True
+206,line_types,CAB11_95,c0_nf,TypLne,cline0,μF/km×1000 得 nF/km,[0.25],['uF/km'],250.0,250.0,True
+208,line_types,CAB11_95,kind,TypLne,aohl_,cab 电缆；ohl 架空线,['cab'],[' '],cable,cable,True
+210,line_types,CAB11_95,i_rated_ka,TypLne,sline InomAir,两额定值相同,"[0.2199999988079071, 0.2199999988079071]","['kA', 'kA']",0.22,0.2199999988079071,True
+213,line_types,OHL11_120,r1,TypLne,rline,原值,[0.2529999911785126],['Ohm/km'],0.253,0.2529999911785126,True
+215,line_types,OHL11_120,x1,TypLne,xline,原值,[0.3499999940395355],['Ohm/km'],0.35,0.3499999940395355,True
+217,line_types,OHL11_120,r0,TypLne,rline0,原值,[0.4000000059604645],['Ohm/km'],0.4,0.4000000059604645,True
+219,line_types,OHL11_120,x0,TypLne,xline0,原值,[1.399999976158142],['Ohm/km'],1.4,1.399999976158142,True
+221,line_types,OHL11_120,end_temp_c,TypLne,rtemp,原值,[200.0],['degC'],200.0,200.0,True
+223,line_types,OHL11_120,c1_nf,TypLne,cline,μF/km×1000 得 nF/km,[0.009999999776482582],['uF/km'],10.0,9.999999776482582,True
+225,line_types,OHL11_120,c0_nf,TypLne,cline0,μF/km×1000 得 nF/km,[0.004999999888241291],['uF/km'],5.0,4.999999888241291,True
+227,line_types,OHL11_120,kind,TypLne,aohl_,cab 电缆；ohl 架空线,['ohl'],[' '],overhead,overhead,True
+229,line_types,OHL11_120,i_rated_ka,TypLne,sline InomAir,两额定值相同,"[0.3799999952316284, 0.3799999952316284]","['kA', 'kA']",0.38,0.3799999952316284,True
+232,trafo_types,T11_04_1MVA,sn_mva,TypTr2,strn,原值,[1.0],['MVA'],1.0,1.0,True
+234,trafo_types,T11_04_1MVA,hv_kv,TypTr2,utrn_h,原值,[11.0],['kV'],11.0,11.0,True
+236,trafo_types,T11_04_1MVA,lv_kv,TypTr2,utrn_l,原值,[0.4000000059604645],['kV'],0.4,0.4000000059604645,True
+238,trafo_types,T11_04_1MVA,uk_pct,TypTr2,uktr,原值,[6.0],['%'],6.0,6.0,True
+240,trafo_types,T11_04_1MVA,pfe_kw,TypTr2,pfe,原值,[1.2000000476837158],['kW'],1.2,1.2000000476837158,True
+242,trafo_types,T11_04_1MVA,i0_pct,TypTr2,curmg,原值,[0.20000000298023224],['%'],0.2,0.20000000298023224,True
+244,trafo_types,T11_04_1MVA,uk0_pct,TypTr2,uk0tr,原值,[6.0],['%'],6.0,6.0,True
+246,trafo_types,T11_04_1MVA,ukr0_pct,TypTr2,ur0tr,原值,[1.0],['%'],1.0,1.0,True
+248,trafo_types,T11_04_1MVA,tap_min,TypTr2,ntpmn,原值,[-2],[' '],-2,-2,True
+250,trafo_types,T11_04_1MVA,tap_max,TypTr2,ntpmx,原值,[2],[' '],2,2,True
+252,trafo_types,T11_04_1MVA,tap_step_pct,TypTr2,dutap,原值,[2.5],['%'],2.5,2.5,True
+254,trafo_types,T11_04_1MVA,ukr_pct,TypTr2,pcutr strn,铜损 kW÷(10×MVA) 得百分数,"[10.0, 1.0]","['kW', 'MVA']",1.0,1.0,True
+256,trafo_types,T11_04_1MVA,tap_side,TypTr2,tap_side,0 高压侧,[0],[' '],hv,hv,True
+258,trafo_types,T11_04_1MVA,vector,TypTr2,tr2cn_h tr2cn_l nt2ag vecgrp,核对 D、YN、11 和合成名称,"['D', 'YN', 11.0, 'Dyn11']","[' ', ' ', '*30deg', ' ']",Dyn11,Dyn11,True
+260,trafo_types,T11_04_1MVA,lv_neutral,ElmTr2,iintgnd ignd_l re0tr_l xe0tr_l,低压侧星点内部接地且 R=X=0 Ω,"[0, 0, 0.0, 0.0]","[' ', ' ', 'Ohm', 'Ohm']",solid,solid,True
+262,trafo_types,T33_11_20MVA,sn_mva,TypTr2,strn,原值,[20.0],['MVA'],20.0,20.0,True
+264,trafo_types,T33_11_20MVA,hv_kv,TypTr2,utrn_h,原值,[33.0],['kV'],33.0,33.0,True
+266,trafo_types,T33_11_20MVA,lv_kv,TypTr2,utrn_l,原值,[11.0],['kV'],11.0,11.0,True
+268,trafo_types,T33_11_20MVA,uk_pct,TypTr2,uktr,原值,[10.0],['%'],10.0,10.0,True
+270,trafo_types,T33_11_20MVA,pfe_kw,TypTr2,pfe,原值,[14.0],['kW'],14.0,14.0,True
+272,trafo_types,T33_11_20MVA,i0_pct,TypTr2,curmg,原值,[0.10000000149011612],['%'],0.1,0.10000000149011612,True
+274,trafo_types,T33_11_20MVA,uk0_pct,TypTr2,uk0tr,原值,[10.0],['%'],10.0,10.0,True
+276,trafo_types,T33_11_20MVA,ukr0_pct,TypTr2,ur0tr,原值,[0.5],['%'],0.5,0.5,True
+278,trafo_types,T33_11_20MVA,tap_min,TypTr2,ntpmn,原值,[-8],[' '],-8,-8,True
+280,trafo_types,T33_11_20MVA,tap_max,TypTr2,ntpmx,原值,[8],[' '],8,8,True
+282,trafo_types,T33_11_20MVA,tap_step_pct,TypTr2,dutap,原值,[1.25],['%'],1.25,1.25,True
+284,trafo_types,T33_11_20MVA,ukr_pct,TypTr2,pcutr strn,铜损 kW÷(10×MVA) 得百分数,"[100.0, 20.0]","['kW', 'MVA']",0.5,0.5,True
+286,trafo_types,T33_11_20MVA,tap_side,TypTr2,tap_side,0 高压侧,[0],[' '],hv,hv,True
+288,trafo_types,T33_11_20MVA,vector,TypTr2,tr2cn_h tr2cn_l nt2ag vecgrp,核对 D、YN、11 和合成名称,"['D', 'YN', 11.0, 'Dyn11']","[' ', ' ', '*30deg', ' ']",Dyn11,Dyn11,True
+290,trafo_types,T33_11_20MVA,lv_neutral,ElmTr2,iintgnd ignd_l re0tr_l xe0tr_l,低压侧星点内部接地且 R=X=0 Ω,"[0, 0, 0.0, 0.0]","[' ', ' ', 'Ohm', 'Ohm']",solid,solid,True

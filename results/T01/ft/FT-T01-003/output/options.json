@@ -1,0 +1,218 @@
+{
+  "sources": {
+    "calculation": "cases/README.md §7",
+    "case": "cases/suites/core.csv",
+    "rtemp": "cases/networks/N01_RAD.json line_types.end_temp_c",
+    "Ta": "docs/03-design-spec.md §9"
+  },
+  "records": [
+    {
+      "line": 22,
+      "event": "saved",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "values": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      }
+    },
+    {
+      "line": 23,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 24,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 25,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 26,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 27,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 28,
+      "event": "options",
+      "label": "N01-C01-lf",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 30,
+      "event": "solve",
+      "label": "N01-C01-lf",
+      "kind": "lf",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.039112200029194355
+    },
+    {
+      "line": 63,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 64,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 65,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 66,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 67,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 68,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 69,
+      "event": "restore",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "verified": true
+    }
+  ]
+}

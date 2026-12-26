@@ -56,11 +56,29 @@ def collect():
                 add("TypAsmo", key, key, "默认电路占位量；不可用于起动或动态仿真", "", ref)
         if event == "contribution":
             add("ComShc", "iopt_mot", "异步电机", f"0 时电机贡献 {row['motor_a']:.6f} A", "", ref)
+        if event == "energized":
+            add("ElmTerm", "IsEnergized", "拓扑带电状态", row["status"], "", ref)
+        if event == "inventory":
+            for name in ("case", "grid", "lf", "sc"):
+                obj, cls = row["paths"][name].rsplit("\\", 1)[1].rsplit(".", 1)
+                add(cls, "loc_name", "工程内对象名称", obj, "", ref)
+        if event == "fault" and "fault_id" in row:
+            add("ComShc", "GetFaultType", "实际故障编号", row["fault_id"], "", ref)
         if "fields" in row and "obj" in row:
             for key, item in row["fields"].items():
                 if item is not None:
                     add(row["obj"][0], key, item["description"], item["value"], item["unit"], ref,
                          "output-fields.txt" in ref or (event == "motor_initial" and row["obj"][1] == "AIPF_default"))
+    if (ROOT/"ft/FT-T01-004/output/temperature.csv").is_file():
+        temp = "ft/FT-T01-004/output/temperature.csv:2-3"
+        add("TypLne", "rtemp", "", "C02 最小：架空线 200、电缆 250；由故障点电阻差复核", "", temp)
+        add("TypLne", "alpha", "", "保留默认值；本次 IEC 最小实测等效系数约 0.004/K", "", temp)
+        add("ComShc", "iopt_tdef", "", "0 时上述两条路径电阻与类型末温相符", "", temp)
+        add("ComShc", "i_lvtol", "", "10% 且标准模式，LV1 三相反算 cmax≈1.10、cmin≈0.90；与案例文字冲突，暂停",
+            "", "ft/FT-T01-004/output/impedance.csv:5-9")
+        add("ComShc", "iMotor4Min", "", "0 时 C02 F2A 三相电机馈入为零", "", "spikes/SP-04/output.txt:244")
+        add("ElmTerm", "m:Skss:A", "", "单相接地 A 相值；保留 PF 口径，未作三相换算", "",
+            "spikes/SP-04/output.txt:122-124")
     return seen
 
 

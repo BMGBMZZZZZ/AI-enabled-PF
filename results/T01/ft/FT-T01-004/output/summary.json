@@ -1,0 +1,142 @@
+{
+  "run": {
+    "line": 1,
+    "at": "2026-12-26T10:50:53.920+08:00",
+    "pid": 41660,
+    "event": "run",
+    "spike": "SP-04",
+    "stage": "",
+    "revision": "f52677e7f252f40847ddabbde8f06b69f39cd74c",
+    "pf_version": "24.0.2.0",
+    "python": "3.12.10",
+    "bits": 64,
+    "timeout_s": 120,
+    "model_sha256_lf": "563639f7560557e93b9562a537cb3a587a6a53ed022d2cfec299cd52b9c06970",
+    "workspace": "t01-pf",
+    "command": "python -I -B spikes/SP-04/script.py "
+  },
+  "suite_sha256_lf": "cb6dc39ad886be61e8a3a8de269a4e10632299377461ec1db6bfc9076b978c8f",
+  "log_sha256_lf": "183181e26c530da3f8773590f54be4183f0a3114db6a509de404ac020b4677b1",
+  "worker": 55352,
+  "calls": 4330,
+  "counts": {
+    "run": 1,
+    "preflight": 2,
+    "workspace": 1,
+    "start": 1,
+    "diagnostics": 1,
+    "begin": 3,
+    "end": 3,
+    "interface": 1,
+    "launch": 1,
+    "connected": 1,
+    "window": 45,
+    "original_mode": 1,
+    "mode": 2,
+    "grid_identity": 2,
+    "grid_inventory": 4,
+    "grid_verified": 2,
+    "inventory": 2,
+    "plan": 1,
+    "saved": 6,
+    "topology": 3,
+    "write": 112,
+    "options": 27,
+    "solve": 21,
+    "energized": 18,
+    "measurement": 59,
+    "lf_bus": 17,
+    "lf_branch": 14,
+    "fault": 18,
+    "impedance": 10,
+    "sc_results": 18,
+    "thermal_inputs": 3,
+    "minmax": 8,
+    "restore": 6,
+    "dead_bus": 1,
+    "dead_branch": 1,
+    "coverage": 1,
+    "deactivated": 1,
+    "done": 1,
+    "worker_exit": 1,
+    "exit": 1,
+    "logs_available": 1,
+    "complete": 1
+  },
+  "inventory": {
+    "elements": 17,
+    "types": 6,
+    "cubicles": 16,
+    "reciprocal": true
+  },
+  "settings_restored": 6,
+  "solves_by_kind": {
+    "lf": 3,
+    "sc": 18
+  },
+  "mismatches": 0,
+  "window_warnings": 3,
+  "workspace": [
+    {
+      "at": "2026-12-26 10:51:42.866",
+      "level": "WARN",
+      "category": "压缩包内文件定位",
+      "calls": [
+        [
+          1016,
+          "Execute"
+        ]
+      ],
+      "stop": false
+    },
+    {
+      "at": "2026-12-26 10:51:42.902",
+      "level": "WARN",
+      "category": "压缩包内文件定位",
+      "calls": [
+        [
+          1016,
+          "Execute"
+        ]
+      ],
+      "stop": false
+    },
+    {
+      "at": "2026-12-26 10:52:51.632",
+      "level": "WARN",
+      "category": "原生模块-5101be85ce07",
+      "calls": [
+        [
+          3222,
+          "Execute"
+        ]
+      ],
+      "stop": false
+    },
+    {
+      "at": "2026-12-26 10:52:59.045",
+      "level": "WARN",
+      "category": "原生模块-5101be85ce07",
+      "calls": [
+        [
+          3600,
+          "Execute"
+        ]
+      ],
+      "stop": false
+    },
+    {
+      "at": "2026-12-26 10:52:59.953",
+      "level": "WARN",
+      "category": "原生模块-5101be85ce07",
+      "calls": [
+        [
+          3699,
+          "Execute"
+        ]
+      ],
+      "stop": false
+    }
+  ],
+  "zero_substitution": false
+}

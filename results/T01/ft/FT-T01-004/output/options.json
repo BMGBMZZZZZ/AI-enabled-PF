@@ -1,0 +1,3002 @@
+{
+  "sources": {
+    "calculation": "cases/README.md §7",
+    "case": "cases/suites/core.csv",
+    "rtemp": "cases/networks/N01_RAD.json line_types.end_temp_c",
+    "Ta": "docs/03-design-spec.md §9"
+  },
+  "records": [
+    {
+      "line": 22,
+      "event": "saved",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "values": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      }
+    },
+    {
+      "line": 23,
+      "event": "saved",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "values": {
+        "iopt_mde": 0,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 2,
+        "shcobj": null,
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 6,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      }
+    },
+    {
+      "line": 24,
+      "event": "topology",
+      "case_id": "N01-C01",
+      "outserv": {
+        "L_F1a": 0,
+        "L_F1b": 0,
+        "L_F2": 0
+      }
+    },
+    {
+      "line": 25,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 26,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 27,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 28,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 29,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 30,
+      "event": "options",
+      "label": "N01-C01-lf",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 32,
+      "event": "solve",
+      "label": "N01-C01-lf",
+      "kind": "lf",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03902579995337874
+    },
+    {
+      "line": 62,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mde",
+      "description": "方法",
+      "unit": " ",
+      "requested": 1,
+      "readback": 1,
+      "matches": true
+    },
+    {
+      "line": 63,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iec_pub",
+      "description": "出版:2016:2001:1990",
+      "unit": " ",
+      "requested": 2016,
+      "readback": 2016,
+      "matches": true
+    },
+    {
+      "line": 64,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cur",
+      "description": "计算",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 65,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 66,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_allbus",
+      "description": "故障定位: 在:用户选择:母线和连接节点:所有母线",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 67,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mot",
+      "description": "异步电机",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 68,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iMotor4Min",
+      "description": "最小短路电流计算考虑电动机的影响",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 69,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cdef",
+      "description": "电压因数c",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 70,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "i_lvtol",
+      "description": "低压系统最大允许电压偏差:6:10",
+      "unit": "%",
+      "requested": 10,
+      "readback": 10,
+      "matches": true
+    },
+    {
+      "line": 71,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_tdef",
+      "description": "导体温度: 用户自定义",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 72,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Rf",
+      "description": "故障阻抗: 电阻, Rf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 73,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Xf",
+      "description": "故障阻抗: 电抗, Xf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 74,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_peak",
+      "description": "短路电流峰值 (ip): 使用方法:B:C(1):C(012):-",
+      "unit": " ",
+      "requested": "C(1)",
+      "readback": "C(1)",
+      "matches": true
+    },
+    {
+      "line": 75,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Ta",
+      "description": "计算使用: 切断时间",
+      "unit": "s",
+      "requested": 0.1,
+      "readback": 0.10000000149011612,
+      "matches": true
+    },
+    {
+      "line": 76,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Tk",
+      "description": "短路电流持续时间: 故障清除时间 (Ith)",
+      "unit": "s",
+      "requested": 1.0,
+      "readback": 1.0,
+      "matches": true
+    },
+    {
+      "line": 77,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 78,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "B11"
+      ],
+      "readback": [
+        "ElmTerm",
+        "B11"
+      ],
+      "matches": true
+    },
+    {
+      "line": 79,
+      "event": "fault",
+      "label": "N01-C01|B11|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\B11.ElmTerm"
+    },
+    {
+      "line": 80,
+      "event": "options",
+      "label": "N01-C01|B11|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "B11"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 82,
+      "event": "solve",
+      "label": "N01-C01|B11|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.20481799996923655
+    },
+    {
+      "line": 87,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "matches": true
+    },
+    {
+      "line": 88,
+      "event": "fault",
+      "label": "N01-C01|F1B|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F1B.ElmTerm"
+    },
+    {
+      "line": 89,
+      "event": "options",
+      "label": "N01-C01|F1B|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F1B"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 91,
+      "event": "solve",
+      "label": "N01-C01|F1B|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.04642019991297275
+    },
+    {
+      "line": 96,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "matches": true
+    },
+    {
+      "line": 97,
+      "event": "fault",
+      "label": "N01-C01|F2A|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F2A.ElmTerm"
+    },
+    {
+      "line": 98,
+      "event": "options",
+      "label": "N01-C01|F2A|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F2A"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 100,
+      "event": "solve",
+      "label": "N01-C01|F2A|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.036443599965423346
+    },
+    {
+      "line": 106,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "readback": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "matches": true
+    },
+    {
+      "line": 107,
+      "event": "fault",
+      "label": "N01-C01|LV1|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\LV1.ElmTerm"
+    },
+    {
+      "line": 108,
+      "event": "options",
+      "label": "N01-C01|LV1|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "LV1"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 110,
+      "event": "solve",
+      "label": "N01-C01|LV1|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.05354919994715601
+    },
+    {
+      "line": 115,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "spgf",
+      "readback": "spgf",
+      "matches": true
+    },
+    {
+      "line": 116,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "B11"
+      ],
+      "readback": [
+        "ElmTerm",
+        "B11"
+      ],
+      "matches": true
+    },
+    {
+      "line": 117,
+      "event": "fault",
+      "label": "N01-C01|B11|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\B11.ElmTerm"
+    },
+    {
+      "line": 118,
+      "event": "options",
+      "label": "N01-C01|B11|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "B11"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 120,
+      "event": "solve",
+      "label": "N01-C01|B11|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.04355169995687902
+    },
+    {
+      "line": 125,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "matches": true
+    },
+    {
+      "line": 126,
+      "event": "fault",
+      "label": "N01-C01|F1B|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F1B.ElmTerm"
+    },
+    {
+      "line": 127,
+      "event": "options",
+      "label": "N01-C01|F1B|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F1B"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 129,
+      "event": "solve",
+      "label": "N01-C01|F1B|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03999570000451058
+    },
+    {
+      "line": 134,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "matches": true
+    },
+    {
+      "line": 135,
+      "event": "fault",
+      "label": "N01-C01|F2A|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F2A.ElmTerm"
+    },
+    {
+      "line": 136,
+      "event": "options",
+      "label": "N01-C01|F2A|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F2A"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 138,
+      "event": "solve",
+      "label": "N01-C01|F2A|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03672740003094077
+    },
+    {
+      "line": 143,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "readback": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "matches": true
+    },
+    {
+      "line": 144,
+      "event": "fault",
+      "label": "N01-C01|LV1|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\LV1.ElmTerm"
+    },
+    {
+      "line": 145,
+      "event": "options",
+      "label": "N01-C01|LV1|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "LV1"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 147,
+      "event": "solve",
+      "label": "N01-C01|LV1|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.04111280001234263
+    },
+    {
+      "line": 152,
+      "event": "topology",
+      "case_id": "N01-C02",
+      "outserv": {
+        "L_F1a": 0,
+        "L_F1b": 0,
+        "L_F2": 0
+      }
+    },
+    {
+      "line": 153,
+      "event": "saved",
+      "obj": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "values": {
+        "rtemp": 250.0
+      }
+    },
+    {
+      "line": 154,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 250.0,
+      "readback": 250.0,
+      "matches": true
+    },
+    {
+      "line": 155,
+      "event": "thermal_inputs",
+      "obj": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "fields": {
+        "rline": {
+          "description": "单位长度正负序参数: AC-电阻 R'(20°C)",
+          "unit": "Ohm/km",
+          "value": 0.164000004529953
+        },
+        "xline": {
+          "description": "单位长度正负序参数: 电抗 X'",
+          "unit": "Ohm/km",
+          "value": 0.10499999672174454
+        },
+        "alpha": {
+          "description": "单位长度正负序参数: 温度系数",
+          "unit": "1/K",
+          "value": 0.004029999952763319
+        },
+        "rtemp": {
+          "description": "最大末端温度",
+          "unit": "degC",
+          "value": 250.0
+        },
+        "tmax": {
+          "description": "单位长度正负序参数: 最大工作温度",
+          "unit": "degC",
+          "value": 80.0
+        }
+      }
+    },
+    {
+      "line": 156,
+      "event": "saved",
+      "obj": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "values": {
+        "rtemp": 250.0
+      }
+    },
+    {
+      "line": 157,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 250.0,
+      "readback": 250.0,
+      "matches": true
+    },
+    {
+      "line": 158,
+      "event": "thermal_inputs",
+      "obj": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "fields": {
+        "rline": {
+          "description": "单位长度正负序参数: AC-电阻 R'(20°C)",
+          "unit": "Ohm/km",
+          "value": 0.3199999928474426
+        },
+        "xline": {
+          "description": "单位长度正负序参数: 电抗 X'",
+          "unit": "Ohm/km",
+          "value": 0.11500000208616257
+        },
+        "alpha": {
+          "description": "单位长度正负序参数: 温度系数",
+          "unit": "1/K",
+          "value": 0.004029999952763319
+        },
+        "rtemp": {
+          "description": "最大末端温度",
+          "unit": "degC",
+          "value": 250.0
+        },
+        "tmax": {
+          "description": "单位长度正负序参数: 最大工作温度",
+          "unit": "degC",
+          "value": 80.0
+        }
+      }
+    },
+    {
+      "line": 159,
+      "event": "saved",
+      "obj": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "values": {
+        "rtemp": 200.0
+      }
+    },
+    {
+      "line": 160,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 200.0,
+      "readback": 200.0,
+      "matches": true
+    },
+    {
+      "line": 161,
+      "event": "thermal_inputs",
+      "obj": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "fields": {
+        "rline": {
+          "description": "单位长度正负序参数: AC-电阻 R'(20°C)",
+          "unit": "Ohm/km",
+          "value": 0.2529999911785126
+        },
+        "xline": {
+          "description": "单位长度正负序参数: 电抗 X'",
+          "unit": "Ohm/km",
+          "value": 0.3499999940395355
+        },
+        "alpha": {
+          "description": "单位长度正负序参数: 温度系数",
+          "unit": "1/K",
+          "value": 0.004029999952763319
+        },
+        "rtemp": {
+          "description": "最大末端温度",
+          "unit": "degC",
+          "value": 200.0
+        },
+        "tmax": {
+          "description": "单位长度正负序参数: 最大工作温度",
+          "unit": "degC",
+          "value": 80.0
+        }
+      }
+    },
+    {
+      "line": 162,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 163,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 164,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 165,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 166,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 167,
+      "event": "options",
+      "label": "N01-C02-lf",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 169,
+      "event": "solve",
+      "label": "N01-C02-lf",
+      "kind": "lf",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.06130130006931722
+    },
+    {
+      "line": 199,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mde",
+      "description": "方法",
+      "unit": " ",
+      "requested": 1,
+      "readback": 1,
+      "matches": true
+    },
+    {
+      "line": 200,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iec_pub",
+      "description": "出版:2016:2001:1990",
+      "unit": " ",
+      "requested": 2016,
+      "readback": 2016,
+      "matches": true
+    },
+    {
+      "line": 201,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cur",
+      "description": "计算",
+      "unit": " ",
+      "requested": 1,
+      "readback": 1,
+      "matches": true
+    },
+    {
+      "line": 202,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 203,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_allbus",
+      "description": "故障定位: 在:用户选择:母线和连接节点:所有母线",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 204,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mot",
+      "description": "异步电机",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 205,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iMotor4Min",
+      "description": "最小短路电流计算考虑电动机的影响",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 206,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cdef",
+      "description": "电压因数c",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 207,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "i_lvtol",
+      "description": "低压系统最大允许电压偏差:6:10",
+      "unit": "%",
+      "requested": 10,
+      "readback": 10,
+      "matches": true
+    },
+    {
+      "line": 208,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_tdef",
+      "description": "导体温度: 用户自定义",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 209,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Rf",
+      "description": "故障阻抗: 电阻, Rf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 210,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Xf",
+      "description": "故障阻抗: 电抗, Xf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 211,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_peak",
+      "description": "短路电流峰值 (ip): 使用方法:B:C(1):C(012):-",
+      "unit": " ",
+      "requested": "C(1)",
+      "readback": "C(1)",
+      "matches": true
+    },
+    {
+      "line": 212,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Ta",
+      "description": "计算使用: 切断时间",
+      "unit": "s",
+      "requested": 0.1,
+      "readback": 0.10000000149011612,
+      "matches": true
+    },
+    {
+      "line": 213,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Tk",
+      "description": "短路电流持续时间: 故障清除时间 (Ith)",
+      "unit": "s",
+      "requested": 1.0,
+      "readback": 1.0,
+      "matches": true
+    },
+    {
+      "line": 214,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 215,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "B11"
+      ],
+      "readback": [
+        "ElmTerm",
+        "B11"
+      ],
+      "matches": true
+    },
+    {
+      "line": 216,
+      "event": "fault",
+      "label": "N01-C02|B11|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\B11.ElmTerm"
+    },
+    {
+      "line": 217,
+      "event": "options",
+      "label": "N01-C02|B11|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "B11"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 219,
+      "event": "solve",
+      "label": "N01-C02|B11|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03460000001359731
+    },
+    {
+      "line": 225,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "matches": true
+    },
+    {
+      "line": 226,
+      "event": "fault",
+      "label": "N01-C02|F1B|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F1B.ElmTerm"
+    },
+    {
+      "line": 227,
+      "event": "options",
+      "label": "N01-C02|F1B|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F1B"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 229,
+      "event": "solve",
+      "label": "N01-C02|F1B|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03735900006722659
+    },
+    {
+      "line": 235,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "matches": true
+    },
+    {
+      "line": 236,
+      "event": "fault",
+      "label": "N01-C02|F2A|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F2A.ElmTerm"
+    },
+    {
+      "line": 237,
+      "event": "options",
+      "label": "N01-C02|F2A|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F2A"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 239,
+      "event": "solve",
+      "label": "N01-C02|F2A|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.036953300004824996
+    },
+    {
+      "line": 246,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "readback": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "matches": true
+    },
+    {
+      "line": 247,
+      "event": "fault",
+      "label": "N01-C02|LV1|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\LV1.ElmTerm"
+    },
+    {
+      "line": 248,
+      "event": "options",
+      "label": "N01-C02|LV1|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "LV1"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 250,
+      "event": "solve",
+      "label": "N01-C02|LV1|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03816420002840459
+    },
+    {
+      "line": 256,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "spgf",
+      "readback": "spgf",
+      "matches": true
+    },
+    {
+      "line": 257,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "B11"
+      ],
+      "readback": [
+        "ElmTerm",
+        "B11"
+      ],
+      "matches": true
+    },
+    {
+      "line": 258,
+      "event": "fault",
+      "label": "N01-C02|B11|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\B11.ElmTerm"
+    },
+    {
+      "line": 259,
+      "event": "options",
+      "label": "N01-C02|B11|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "B11"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 261,
+      "event": "solve",
+      "label": "N01-C02|B11|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.034909000038169324
+    },
+    {
+      "line": 267,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "matches": true
+    },
+    {
+      "line": 268,
+      "event": "fault",
+      "label": "N01-C02|F1B|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F1B.ElmTerm"
+    },
+    {
+      "line": 269,
+      "event": "options",
+      "label": "N01-C02|F1B|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F1B"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 271,
+      "event": "solve",
+      "label": "N01-C02|F1B|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.04060229996684939
+    },
+    {
+      "line": 277,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F2A"
+      ],
+      "matches": true
+    },
+    {
+      "line": 278,
+      "event": "fault",
+      "label": "N01-C02|F2A|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F2A.ElmTerm"
+    },
+    {
+      "line": 279,
+      "event": "options",
+      "label": "N01-C02|F2A|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F2A"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 281,
+      "event": "solve",
+      "label": "N01-C02|F2A|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03680929995607585
+    },
+    {
+      "line": 287,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "readback": [
+        "ElmTerm",
+        "LV1"
+      ],
+      "matches": true
+    },
+    {
+      "line": 288,
+      "event": "fault",
+      "label": "N01-C02|LV1|1ph_g",
+      "fault_id": 1,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\LV1.ElmTerm"
+    },
+    {
+      "line": 289,
+      "event": "options",
+      "label": "N01-C02|LV1|1ph_g",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 1,
+        "iopt_shc": "spgf",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "LV1"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 291,
+      "event": "solve",
+      "label": "N01-C02|LV1|1ph_g",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.041642699972726405
+    },
+    {
+      "line": 297,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 200.0,
+      "readback": 200.0,
+      "matches": true
+    },
+    {
+      "line": 298,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "current": {
+        "rtemp": 200.0
+      },
+      "differences": []
+    },
+    {
+      "line": 299,
+      "event": "restore",
+      "obj": [
+        "TypLne",
+        "OHL11_120"
+      ],
+      "verified": true
+    },
+    {
+      "line": 300,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 250.0,
+      "readback": 250.0,
+      "matches": true
+    },
+    {
+      "line": 301,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "current": {
+        "rtemp": 250.0
+      },
+      "differences": []
+    },
+    {
+      "line": 302,
+      "event": "restore",
+      "obj": [
+        "TypLne",
+        "CAB11_95"
+      ],
+      "verified": true
+    },
+    {
+      "line": 303,
+      "event": "write",
+      "obj": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "key": "rtemp",
+      "description": "最大末端温度",
+      "unit": "degC",
+      "requested": 250.0,
+      "readback": 250.0,
+      "matches": true
+    },
+    {
+      "line": 304,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "current": {
+        "rtemp": 250.0
+      },
+      "differences": []
+    },
+    {
+      "line": 305,
+      "event": "restore",
+      "obj": [
+        "TypLne",
+        "CAB11_185"
+      ],
+      "verified": true
+    },
+    {
+      "line": 306,
+      "event": "saved",
+      "obj": [
+        "ElmLne",
+        "L_F2"
+      ],
+      "values": {
+        "outserv": 0
+      }
+    },
+    {
+      "line": 307,
+      "event": "write",
+      "obj": [
+        "ElmLne",
+        "L_F2"
+      ],
+      "key": "outserv",
+      "description": "退出运行",
+      "unit": " ",
+      "requested": 1,
+      "readback": 1,
+      "matches": true
+    },
+    {
+      "line": 308,
+      "event": "topology",
+      "case_id": "N01-C04",
+      "outserv": {
+        "L_F1a": 0,
+        "L_F1b": 0,
+        "L_F2": 1
+      }
+    },
+    {
+      "line": 309,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 310,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 311,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 312,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 313,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 314,
+      "event": "options",
+      "label": "N01-C04-lf",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 316,
+      "event": "solve",
+      "label": "N01-C04-lf",
+      "kind": "lf",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.03193479997571558
+    },
+    {
+      "line": 344,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mde",
+      "description": "方法",
+      "unit": " ",
+      "requested": 1,
+      "readback": 1,
+      "matches": true
+    },
+    {
+      "line": 345,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iec_pub",
+      "description": "出版:2016:2001:1990",
+      "unit": " ",
+      "requested": 2016,
+      "readback": 2016,
+      "matches": true
+    },
+    {
+      "line": 346,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cur",
+      "description": "计算",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 347,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 348,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_allbus",
+      "description": "故障定位: 在:用户选择:母线和连接节点:所有母线",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 349,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mot",
+      "description": "异步电机",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 350,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iMotor4Min",
+      "description": "最小短路电流计算考虑电动机的影响",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 351,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cdef",
+      "description": "电压因数c",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 352,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "i_lvtol",
+      "description": "低压系统最大允许电压偏差:6:10",
+      "unit": "%",
+      "requested": 10,
+      "readback": 10,
+      "matches": true
+    },
+    {
+      "line": 353,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_tdef",
+      "description": "导体温度: 用户自定义",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 354,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Rf",
+      "description": "故障阻抗: 电阻, Rf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 355,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Xf",
+      "description": "故障阻抗: 电抗, Xf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 356,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_peak",
+      "description": "短路电流峰值 (ip): 使用方法:B:C(1):C(012):-",
+      "unit": " ",
+      "requested": "C(1)",
+      "readback": "C(1)",
+      "matches": true
+    },
+    {
+      "line": 357,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Ta",
+      "description": "计算使用: 切断时间",
+      "unit": "s",
+      "requested": 0.1,
+      "readback": 0.10000000149011612,
+      "matches": true
+    },
+    {
+      "line": 358,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Tk",
+      "description": "短路电流持续时间: 故障清除时间 (Ith)",
+      "unit": "s",
+      "requested": 1.0,
+      "readback": 1.0,
+      "matches": true
+    },
+    {
+      "line": 359,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 360,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "B11"
+      ],
+      "readback": [
+        "ElmTerm",
+        "B11"
+      ],
+      "matches": true
+    },
+    {
+      "line": 361,
+      "event": "fault",
+      "label": "N01-C04|B11|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\B11.ElmTerm"
+    },
+    {
+      "line": 362,
+      "event": "options",
+      "label": "N01-C04|B11|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "B11"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 364,
+      "event": "solve",
+      "label": "N01-C04|B11|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.012756900046952069
+    },
+    {
+      "line": 369,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "readback": [
+        "ElmTerm",
+        "F1B"
+      ],
+      "matches": true
+    },
+    {
+      "line": 370,
+      "event": "fault",
+      "label": "N01-C04|F1B|3ph",
+      "fault_id": 0,
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\F1B.ElmTerm"
+    },
+    {
+      "line": 371,
+      "event": "options",
+      "label": "N01-C04|F1B|3ph",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 1,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 0,
+        "shcobj": [
+          "ElmTerm",
+          "F1B"
+        ],
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 10,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 373,
+      "event": "solve",
+      "label": "N01-C04|F1B|3ph",
+      "kind": "sc",
+      "rc": 0,
+      "valid": 1,
+      "before": 0,
+      "seconds": 0.012347899959422648
+    },
+    {
+      "line": 378,
+      "event": "write",
+      "obj": [
+        "ElmLne",
+        "L_F2"
+      ],
+      "key": "outserv",
+      "description": "退出运行",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 379,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "ElmLne",
+        "L_F2"
+      ],
+      "current": {
+        "outserv": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 380,
+      "event": "restore",
+      "obj": [
+        "ElmLne",
+        "L_F2"
+      ],
+      "verified": true
+    },
+    {
+      "line": 381,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mde",
+      "description": "方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 382,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iec_pub",
+      "description": "出版:2016:2001:1990",
+      "unit": " ",
+      "requested": 2016,
+      "readback": 2016,
+      "matches": true
+    },
+    {
+      "line": 383,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cur",
+      "description": "计算",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 384,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_shc",
+      "description": "故障类型",
+      "unit": " ",
+      "requested": "3psc",
+      "readback": "3psc",
+      "matches": true
+    },
+    {
+      "line": 385,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_allbus",
+      "description": "故障定位: 在:用户选择:母线和连接节点:所有母线",
+      "unit": " ",
+      "requested": 2,
+      "readback": 2,
+      "matches": true
+    },
+    {
+      "line": 386,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "shcobj",
+      "description": "故障定位: 用户选择",
+      "unit": " ",
+      "requested": null,
+      "readback": null,
+      "matches": true
+    },
+    {
+      "line": 387,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_mot",
+      "description": "异步电机",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 388,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iMotor4Min",
+      "description": "最小短路电流计算考虑电动机的影响",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 389,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_cdef",
+      "description": "电压因数c",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 390,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "i_lvtol",
+      "description": "低压系统最大允许电压偏差:6:10",
+      "unit": "%",
+      "requested": 6,
+      "readback": 6,
+      "matches": true
+    },
+    {
+      "line": 391,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_tdef",
+      "description": "导体温度: 用户自定义",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 392,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Rf",
+      "description": "故障阻抗: 电阻, Rf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 393,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Xf",
+      "description": "故障阻抗: 电抗, Xf",
+      "unit": "Ohm",
+      "requested": 0.0,
+      "readback": 0.0,
+      "matches": true
+    },
+    {
+      "line": 394,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "iopt_peak",
+      "description": "短路电流峰值 (ip): 使用方法:B:C(1):C(012):-",
+      "unit": " ",
+      "requested": "C(1)",
+      "readback": "C(1)",
+      "matches": true
+    },
+    {
+      "line": 395,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Ta",
+      "description": "计算使用: 切断时间",
+      "unit": "s",
+      "requested": 0.10000000149011612,
+      "readback": 0.10000000149011612,
+      "matches": true
+    },
+    {
+      "line": 396,
+      "event": "write",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "key": "Tk",
+      "description": "短路电流持续时间: 故障清除时间 (Ith)",
+      "unit": "s",
+      "requested": 1.0,
+      "readback": 1.0,
+      "matches": true
+    },
+    {
+      "line": 397,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "ComShc",
+        "短路计算"
+      ],
+      "current": {
+        "iopt_mde": 0,
+        "iec_pub": 2016,
+        "iopt_cur": 0,
+        "iopt_shc": "3psc",
+        "iopt_allbus": 2,
+        "shcobj": null,
+        "iopt_mot": 0,
+        "iMotor4Min": 0,
+        "iopt_cdef": 0,
+        "i_lvtol": 6,
+        "iopt_tdef": 0,
+        "Rf": 0.0,
+        "Xf": 0.0,
+        "iopt_peak": "C(1)",
+        "Ta": 0.10000000149011612,
+        "Tk": 1.0
+      },
+      "differences": []
+    },
+    {
+      "line": 398,
+      "event": "restore",
+      "obj": [
+        "ComShc",
+        "短路计算"
+      ],
+      "verified": true
+    },
+    {
+      "line": 399,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_net",
+      "description": "计算方法",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 400,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_lim",
+      "description": "电压及无功功率调节: 考虑无功功率限值",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 401,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_at",
+      "description": "电压及无功功率调节: 自动调节变压器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 402,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_asht",
+      "description": "电压及无功功率调节: 自动调节分流器分接头",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 403,
+      "event": "write",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "key": "iopt_pq",
+      "description": "负荷选项: 考虑负荷的电压特性",
+      "unit": " ",
+      "requested": 0,
+      "readback": 0,
+      "matches": true
+    },
+    {
+      "line": 404,
+      "event": "options",
+      "label": "restored",
+      "command": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "current": {
+        "iopt_net": 0,
+        "iopt_lim": 0,
+        "iopt_at": 0,
+        "iopt_asht": 0,
+        "iopt_pq": 0
+      },
+      "differences": []
+    },
+    {
+      "line": 405,
+      "event": "restore",
+      "obj": [
+        "ComLdf",
+        "潮流计算"
+      ],
+      "verified": true
+    }
+  ]
+}

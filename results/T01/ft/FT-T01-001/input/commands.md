@@ -46,3 +46,11 @@ py -3.12 -I -B -m venv spikes/.venv
 ```powershell
 & 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py motor2
 ```
+
+## 正式建网
+
+`0313efe`，输入 `cases/networks/N01_RAD.json`，库同上。只在确认无同名工程时运行。保留工程供同一工作库内的复核使用。
+
+```powershell
+& 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py build
+```

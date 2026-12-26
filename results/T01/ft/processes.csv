@@ -1,0 +1,9 @@
+﻿spike,label,pid,calls,max_ms,code,timeout,release_timeout,signals,warn,error
+SP-01,fields-1,49048,759,25693,0,False,False,{'0x80000004': 2},0,0
+SP-01,enums-1,7040,265,17983,1,False,False,{'0x80000004': 2},0,0
+SP-01,motor-1,51924,427,17288,1,False,False,{'0x80000004': 2},0,1
+SP-01,motor2-1,51308,1337,17961,0,False,False,{'0x80000004': 2},2,0
+SP-01,run-1,53180,2556,12888,0,False,False,{'0x80000004': 2},0,0
+SP-02,run-1,52176,1787,16497,0,False,False,{'0x80000004': 2},0,0
+SP-03,run-1,53120,905,17914,0,False,False,{'0x80000004': 2},0,0
+SP-04,run-1,55352,4330,15641,0,False,False,{'0x80000004': 2},5,0

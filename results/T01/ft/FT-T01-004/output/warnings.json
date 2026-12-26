@@ -1,0 +1,77 @@
+[
+  {
+    "pid": 55352,
+    "at": "2026-12-26 10:51:42.866",
+    "level": "WARN",
+    "category": "压缩包内文件定位",
+    "calls": [
+      [
+        1016,
+        "Execute"
+      ]
+    ],
+    "stop": false,
+    "storage_or_license_risk": false,
+    "unsupplied_marker": false
+  },
+  {
+    "pid": 55352,
+    "at": "2026-12-26 10:51:42.902",
+    "level": "WARN",
+    "category": "压缩包内文件定位",
+    "calls": [
+      [
+        1016,
+        "Execute"
+      ]
+    ],
+    "stop": false,
+    "storage_or_license_risk": false,
+    "unsupplied_marker": false
+  },
+  {
+    "pid": 55352,
+    "at": "2026-12-26 10:52:51.632",
+    "level": "WARN",
+    "category": "原生模块-5101be85ce07",
+    "calls": [
+      [
+        3222,
+        "Execute"
+      ]
+    ],
+    "stop": false,
+    "storage_or_license_risk": false,
+    "unsupplied_marker": true
+  },
+  {
+    "pid": 55352,
+    "at": "2026-12-26 10:52:59.045",
+    "level": "WARN",
+    "category": "原生模块-5101be85ce07",
+    "calls": [
+      [
+        3600,
+        "Execute"
+      ]
+    ],
+    "stop": false,
+    "storage_or_license_risk": false,
+    "unsupplied_marker": true
+  },
+  {
+    "pid": 55352,
+    "at": "2026-12-26 10:52:59.953",
+    "level": "WARN",
+    "category": "原生模块-5101be85ce07",
+    "calls": [
+      [
+        3699,
+        "Execute"
+      ]
+    ],
+    "stop": false,
+    "storage_or_license_risk": false,
+    "unsupplied_marker": true
+  }
+]
