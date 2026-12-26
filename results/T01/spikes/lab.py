@@ -32,6 +32,8 @@ p.ROOT = ROOT
 net.PROJECT = "AIPF_N01_RAD"
 net.GRID = "AIPF_N01_GRID"
 original_classify = s.classify
+MOTOR_ERROR = "原生模块-5101be85ce07"
+EXTRA_RISK = re.compile(r"(?i)恢复|锁|损毁|破坏|修补|复原|还原|损坏|授权|restor|recover|rebuild|corrupt|licen[cs]|repair|damag|lock")
 
 
 def sha(path):
@@ -49,6 +51,9 @@ def classify(line, pid):
     record = original_classify(line, pid)
     if record and record[2] and any(zero_substitution(line.decode(c, "replace")) for c in ("utf8", "gb18030")):
         return record[0], record[1], "零序参数被替代", True, True
+    if record and record[1] == "ERROR" and any(EXTRA_RISK.search(line.decode(c, "replace"))
+                                               for c in ("utf8", "gb18030")):
+        return record[0], record[1], "工作库风险", True, True
     return record
 
 
@@ -94,6 +99,15 @@ def window(app, pf, label, clear=False):
 
 
 def switch(app, mode, reason):
+    if reason == "restore":
+        # 两次调用均计时。先完成恢复和独立回读，再让旧日志触发停止。
+        write, read = {}, {}
+        s._timed(app, "SetAttributeModeInternal", mode, trial=write)
+        actual = s._timed(app, "IsAttributeModeInternal", trial=read)
+        emit("mode", reason=reason, requested=mode, readback=actual, write=write, read=read)
+        s._guard()
+        check("failure" not in write and "failure" not in read and actual == mode, "访问模式恢复失败")
+        return
     call(app, "SetAttributeModeInternal", mode)
     actual = call(app, "IsAttributeModeInternal")
     emit("mode", reason=reason, requested=mode, readback=actual)
@@ -229,7 +243,7 @@ def monitor(folder, label, fn, tools):
     emit("start", worker=child.pid, label=label, stderr=stderr.name, calls=trace.name)
     calls, closed, done = [], None, False
     phase, deadline, timeout = "spawn", None, False
-    cleanup = []
+    cleanup, observed = [], []
     try:
         while True:
             remaining = p.LIMIT if deadline is None else max(0, deadline-time.monotonic())
@@ -242,6 +256,8 @@ def monitor(folder, label, fn, tools):
                 kind = item["event"]
                 if kind in ("delete", "deactivated", "mode", "restore", "retained"):
                     cleanup.append(item)
+                if kind == "motor_error_observed" and label in ("motor2-1", "motor2-2") and folder.name == "SP-01":
+                    observed.append(item)
                 if kind == "done":
                     done = True
                     break
@@ -294,11 +310,27 @@ def monitor(folder, label, fn, tools):
         if code:
             data["windows_event"] = s.windows_event(child.pid, start)
         data["workspace_log"] = s.logs(DB, child.pid, calls, start)
+        if observed and done and code == 0 and not timeout:
+            # 进程正常退出后，逐条与实际调用起止及原始错误分类核对。保留原级别和原归属。
+            for w in data["workspace_log"]["warnings"]:
+                if (w["level"], w["category"]) != ("ERROR", MOTOR_ERROR):
+                    continue
+                ms = round(datetime.fromisoformat(w["at"]).timestamp()*1000)
+                for entry in observed:
+                    hit = ["SetAttribute", entry["begin_ms"], entry["end_ms"]]
+                    if (entry["pid"] == child.pid and entry["stamp"] == w["at"]
+                            and entry["object"] in ("AIPF_M2_A", "AIPF_M2_B") and calls.count(hit) == 1
+                            and hit[1]-1000 <= ms <= hit[2]+1000):
+                        w.update(stop=False, disqualified=True, linked_write=calls.index(hit)+1,
+                                 observed_type=entry["object"], key=entry["key"])
+                        observed.remove(entry)
+                        break
         archive(raw, stderr, data)
     finally:
         emit("exit", **data)
     warnings = data["workspace_log"]["warnings"]
-    check(not any(w["stop"] or len(w["calls"]) != 1 for w in warnings), "工作库异常或告警归属不明")
+    check(not observed and not any(w["stop"] or (len(w["calls"]) != 1 and not w.get("disqualified"))
+                                   for w in warnings), "工作库异常或告警归属不明")
     check(not warnings or (not code and not timeout), "警告伴随异常退出或超时")
     check(not timeout or released_late, "工作进程调用超时")
     if released_late:
