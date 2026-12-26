@@ -73,7 +73,10 @@ def enums(app, pf):
 
 if __name__ == "__main__":
     stage, = sys.argv[1:]
-    if stage in ("motor", "motor2"):
+    if stage == "build":
+        from build import build
+        lab.run(__file__, build)
+    elif stage in ("motor", "motor2"):
         if stage == "motor2":
             import motor2 as module
             module.previous()
