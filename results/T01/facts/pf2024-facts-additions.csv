@@ -1,6 +1,6 @@
 ﻿fact_id,topic,subject,pf_class,pf_name,values,pf_default,evidence,evidence_ref,note
-F-141,N01,创建并核对类、名称,IntPrj,loc_name,AIPF_T01_FIELDS；AIPF_T01_ENUMS；AIPF_T01_MOTOR,,实测,spikes/SP-01/output-fields.txt:18；spikes/SP-01/output-enums.txt:16；spikes/SP-01/output-motor.txt:21,实测样本；内部模式
-F-142,N01,创建并核对类、名称,ElmNet,loc_name,AIPF_FIELD_GRID；AIPF_ENUM_GRID；AIPF_MOTOR_GRID,,实测,spikes/SP-01/output-fields.txt:20；spikes/SP-01/output-enums.txt:18；spikes/SP-01/output-motor.txt:23,实测样本；内部模式
+F-141,N01,创建并核对类、名称,IntPrj,loc_name,AIPF_T01_FIELDS；AIPF_T01_ENUMS；AIPF_T01_MOTOR；AIPF_T01_MOTOR2,,实测,spikes/SP-01/output-fields.txt:18；spikes/SP-01/output-enums.txt:16；spikes/SP-01/output-motor.txt:21；spikes/SP-01/output-motor2.txt:20,实测样本；内部模式
+F-142,N01,创建并核对类、名称,ElmNet,loc_name,AIPF_FIELD_GRID；AIPF_ENUM_GRID；AIPF_MOTOR_GRID；AIPF_MOTOR2_GRID,,实测,spikes/SP-01/output-fields.txt:20；spikes/SP-01/output-enums.txt:18；spikes/SP-01/output-motor.txt:23；spikes/SP-01/output-motor2.txt:22,实测样本；内部模式
 F-143,N01,创建并核对类、名称,TypTr2,loc_name,AIPF_TypTr2；AIPF_Dyn,,实测,spikes/SP-01/output-fields.txt:27；spikes/SP-01/output-enums.txt:24,实测样本；内部模式
 F-144,N01,Rated Power,TypTr2,strn,1.0,1.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；MVA
 F-145,N01,额定电压: 高压侧,TypTr2,utrn_h,6.0,6.0,实测,spikes/SP-01/output-fields.txt:28,实测样本；内部模式；kV
@@ -36,30 +36,30 @@ F-174,N01,中性点连接,ElmTr2,iintgnd,0,0,实测,spikes/SP-01/output-fields.t
 F-175,N01,分接头切换器 1: 分接头位置,ElmTr2,nntap,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
 F-176,N01,分接头自动调整,ElmTr2,ntrcn,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
 F-177,N01,退出运行,ElmTr2,outserv,0,0,实测,spikes/SP-01/output-fields.txt:31,实测样本；内部模式
-F-178,N01,创建并核对类、名称,TypAsmo,loc_name,AIPF_TypAsmo；AIPF_Motor；AIPF_default；AIPF_mode0,,实测,spikes/SP-01/output-fields.txt:33；spikes/SP-01/output-enums.txt:40；spikes/SP-01/output-motor.txt:29；spikes/SP-01/output-motor.txt:46,实测样本；内部模式
+F-178,N01,创建并核对类、名称,TypAsmo,loc_name,AIPF_TypAsmo；AIPF_Motor；AIPF_default；AIPF_mode0；AIPF_M2_A,,实测,spikes/SP-01/output-fields.txt:33；spikes/SP-01/output-enums.txt:40；spikes/SP-01/output-motor.txt:29；spikes/SP-01/output-motor.txt:46；spikes/SP-01/output-motor2.txt:28,实测样本；内部模式
 F-179,N01,Rated voltage,TypAsmo,ugn,6.0；11.0,6.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-enums.txt:41,实测样本；内部模式；kV
 F-180,N01,Nominal frequency,TypAsmo,frequ,50.0,50.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；Hz
-F-181,N01,额定功率: Rated apparent power,TypAsmo,sgn,500.0；430.70672607421875；419.5146484375,500.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43,实测样本；内部模式；kVA
-F-182,N01,额定功率: Rated mechanical power,TypAsmo,pgn,400.0,400.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；kW
-F-183,N01,Rated power factor,TypAsmo,cosn,0.800000011920929；写入 0.88 回读 0.937639057636261（不符，暂停）；写入 0.88 回读 0.937639057636261（不符，专项观察）；0.937639057636261；写入 0.8 回读 0.937639057636261（不符，专项观察）；0.9628923535346985,0.800000011920929,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-enums.txt:42；spikes/SP-01/output-motor.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:37；spikes/SP-01/output-motor.txt:43,实测样本；内部模式
-F-184,N01,额定运行时的效率,TypAsmo,effic,100.0；99.04729461669922；99.02277374267578,100.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43,实测样本；内部模式；%
-F-185,N01,阻抗输入: 锁定转子电流 (Ilr/In),TypAsmo,aiaznshc,5.0,5.0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式；p.u.
+F-181,N01,额定功率: Rated apparent power,TypAsmo,sgn,500.0；430.70672607421875；419.5146484375；861.4134521484375；917.835205078125；956.9378051757812,500.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43；spikes/SP-01/output-motor2.txt:44；spikes/SP-01/output-motor2.txt:65；spikes/SP-01/output-motor2.txt:70,实测样本；内部模式；kVA
+F-182,N01,额定功率: Rated mechanical power,TypAsmo,pgn,400.0；800.0,400.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor2.txt:43,实测样本；内部模式；kW
+F-183,N01,Rated power factor,TypAsmo,cosn,0.800000011920929；写入 0.88 回读 0.937639057636261（不符，暂停）；写入 0.88 回读 0.937639057636261（不符，专项观察）；0.937639057636261；写入 0.8 回读 0.937639057636261（不符，专项观察）；0.9628923535346985；0.8799999952316284,0.800000011920929,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-enums.txt:42；spikes/SP-01/output-motor.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:37；spikes/SP-01/output-motor.txt:43；spikes/SP-01/output-motor2.txt:64,实测样本；内部模式
+F-184,N01,额定运行时的效率,TypAsmo,effic,100.0；99.04729461669922；99.02277374267578；95.0,100.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43；spikes/SP-01/output-motor2.txt:69,实测样本；内部模式；%
+F-185,N01,阻抗输入: 锁定转子电流 (Ilr/In),TypAsmo,aiaznshc,5.0；6.0,5.0,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor2.txt:48,实测样本；内部模式；p.u.
 F-186,N01,阻抗输入: R/X 锁定转子,TypAsmo,rtoxshc,0.1,0.1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
 F-187,N01,Consider transient parameter,TypAsmo,i_trans,0,0,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
 F-188,N01,额定功率,TypAsmo,i_optpn,1,1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
-F-189,N01,Input mode,TypAsmo,i_mode,1,1,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
+F-189,N01,Input mode,TypAsmo,i_mode,1；0；模式1起写，模式0收尾：ugn→i_optpn→pgn→aiaznshc→rtoxshc→i_mode→cosn→effic,1,实测,spikes/SP-01/output-fields.txt:34；spikes/SP-01/output-motor2.txt:59；spikes/SP-01/output-motor2.txt:75,实测样本；内部模式
 F-190,N01,No. of phases:1:3,TypAsmo,nphase,3,3,实测,spikes/SP-01/output-fields.txt:34,实测样本；内部模式
-F-191,N01,创建并核对类、名称,ElmAsm,loc_name,AIPF_ElmAsm,,实测,spikes/SP-01/output-fields.txt:36,实测样本；内部模式
-F-192,N01,类型,ElmAsm,typ_id,None,None,实测,spikes/SP-01/output-fields.txt:37,"实测样本；内部模式；TypAsm*,TypAsmo*,TypAsm1*"
-F-193,N01,节点,ElmAsm,bus1,None,None,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；StaCubic
+F-191,N01,创建并核对类、名称,ElmAsm,loc_name,AIPF_ElmAsm；AIPF_M,,实测,spikes/SP-01/output-fields.txt:36；spikes/SP-01/output-motor2.txt:78,实测样本；内部模式
+F-192,N01,类型,ElmAsm,typ_id,None；TypAsmo,None,实测,spikes/SP-01/output-fields.txt:37；spikes/SP-01/output-motor2.txt:94,"实测样本；内部模式；TypAsm*,TypAsmo*,TypAsm1*"
+F-193,N01,节点,ElmAsm,bus1,None；StaCubic,None,实测,spikes/SP-01/output-fields.txt:37；spikes/SP-01/output-motor2.txt:104,实测样本；内部模式；StaCubic
 F-194,N01,发电机/电动机,ElmAsm,i_mot,1,1,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-195,N01,调度: 输入模式,ElmAsm,mode_inp,DEF,DEF,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-196,N01,型号:有功输入:风速输入,ElmAsm,mode_pgi,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-197,N01,状态估计: 估算有功功率,ElmAsm,i_pset,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-198,N01,状态估计: 估算无功功率,ElmAsm,i_qset,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
-F-199,N01,调度: 有功功率,ElmAsm,pgini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；MW
-F-200,N01,调度: 无功功率,ElmAsm,qgini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式；Mvar
-F-201,N01,母线类型:AS:PQ,ElmAsm,bustp,AS,AS,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
+F-199,N01,调度: 有功功率,ElmAsm,pgini,0.0；0.842104971408844,0.0,实测,spikes/SP-01/output-fields.txt:37；spikes/SP-01/output-motor2.txt:97,实测样本；内部模式；MW
+F-200,N01,调度: 无功功率,ElmAsm,qgini,0.0；0.45451998710632324,0.0,实测,spikes/SP-01/output-fields.txt:37；spikes/SP-01/output-motor2.txt:98,实测样本；内部模式；Mvar
+F-201,N01,母线类型:AS:PQ,ElmAsm,bustp,AS；PQ,AS,实测,spikes/SP-01/output-fields.txt:37；spikes/SP-01/output-motor2.txt:96,实测样本；内部模式
 F-202,N01,短路型号:等效同步电机:动态电压支持:双馈异步发电机,ElmAsm,iShcModel,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-203,N01,无短路贡献,ElmAsm,iNoShcContr,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
 F-204,N01,转差率设定,ElmAsm,iopt_slip,0,0,实测,spikes/SP-01/output-fields.txt:37,实测样本；内部模式
@@ -101,17 +101,17 @@ F-239,N01,运行点: 有功功率r,ElmLod,plini,0.0,0.0,实测,spikes/SP-01/outp
 F-240,N01,运行点: 无功功率,ElmLod,qlini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式；Mvar
 F-241,N01,Input Mode,ElmLod,mode_inp,DEF,DEF,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式
 F-242,N01,退出运行,ElmLod,outserv,0,0,实测,spikes/SP-01/output-fields.txt:46,实测样本；内部模式
-F-243,N01,创建并核对类、名称,ElmTerm,loc_name,AIPF_ElmTerm,,实测,spikes/SP-01/output-fields.txt:48,实测样本；内部模式
-F-244,N01,标称电压: 线-线,ElmTerm,uknom,6.0,6.0,实测,spikes/SP-01/output-fields.txt:49,实测样本；内部模式；kV
+F-243,N01,创建并核对类、名称,ElmTerm,loc_name,AIPF_ElmTerm；AIPF_B11,,实测,spikes/SP-01/output-fields.txt:48；spikes/SP-01/output-motor2.txt:76,实测样本；内部模式
+F-244,N01,标称电压: 线-线,ElmTerm,uknom,6.0；11.0,6.0,实测,spikes/SP-01/output-fields.txt:49；spikes/SP-01/output-motor2.txt:80,实测样本；内部模式；kV
 F-245,N01,退出运行,ElmTerm,outserv,0,0,实测,spikes/SP-01/output-fields.txt:49,实测样本；内部模式
-F-246,N01,创建并核对类、名称,ElmXnet,loc_name,AIPF_ElmXnet,,实测,spikes/SP-01/output-fields.txt:51,实测样本；内部模式
-F-247,N01,节点,ElmXnet,bus1,None,None,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；StaCubic
-F-248,N01,母线类型:PQ:PV:SL,ElmXnet,bustp,PV,PV,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
+F-246,N01,创建并核对类、名称,ElmXnet,loc_name,AIPF_ElmXnet；AIPF_GRID,,实测,spikes/SP-01/output-fields.txt:51；spikes/SP-01/output-motor2.txt:77,实测样本；内部模式
+F-247,N01,节点,ElmXnet,bus1,None；StaCubic,None,实测,spikes/SP-01/output-fields.txt:52；spikes/SP-01/output-motor2.txt:101,实测样本；内部模式；StaCubic
+F-248,N01,母线类型:PQ:PV:SL,ElmXnet,bustp,PV；SL,PV,实测,spikes/SP-01/output-fields.txt:52；spikes/SP-01/output-motor2.txt:81,实测样本；内部模式
 F-249,N01,运行点: 电压设定值,ElmXnet,usetp,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；p.u.
 F-250,N01,运行点: 角度,ElmXnet,phiini,0.0,0.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；deg
-F-251,N01,最大值: 短路功率 Sk''max,ElmXnet,snss,10000.0,10000.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；MVA
+F-251,N01,最大值: 短路功率 Sk''max,ElmXnet,snss,10000.0；1500.0,10000.0,实测,spikes/SP-01/output-fields.txt:52；spikes/SP-01/output-motor2.txt:84,实测样本；内部模式；MVA
 F-252,N01,最大值: R/X 比值 (最大值),ElmXnet,rntxn,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
-F-253,N01,最小值: 短路功率 Sk''min,ElmXnet,snssmin,8000.0,8000.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式；MVA
+F-253,N01,最小值: 短路功率 Sk''min,ElmXnet,snssmin,8000.0；900.0,8000.0,实测,spikes/SP-01/output-fields.txt:52；spikes/SP-01/output-motor2.txt:85,实测样本；内部模式；MVA
 F-254,N01,最小值: R/X 比值 (最小值),ElmXnet,rntxnmin,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
 F-255,N01,最大值: c-因子 (max.),ElmXnet,cmax,1.100000023841858,1.100000023841858,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
 F-256,N01,最小值: c-因数(min.),ElmXnet,cmin,1.0,1.0,实测,spikes/SP-01/output-fields.txt:52,实测样本；内部模式
@@ -126,10 +126,10 @@ F-264,N01,电压及无功功率调节: 自动调节变压器分接头,ComLdf,iop
 F-265,N01,电压及无功功率调节: 自动调节分流器分接头,ComLdf,iopt_asht,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
 F-266,N01,负荷选项: 考虑负荷的电压特性,ComLdf,iopt_pq,0,0,实测,spikes/SP-01/output-fields.txt:55,实测样本；内部模式
 F-267,N01,算例命令,ComShc,loc_name,短路计算,,实测,spikes/SP-01/output-fields.txt:57,实测样本；内部模式
-F-268,N01,方法,ComShc,iopt_mde,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-268,N01,方法,ComShc,iopt_mde,0；1,0,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-01/output-motor2.txt:110,实测样本；内部模式
 F-269,N01,出版:2016:2001:1990,ComShc,iec_pub,2016,2016,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
-F-270,N01,故障定位: 在:用户选择:母线和连接节点:所有母线,ComShc,iopt_allbus,2,2,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
-F-271,N01,故障定位: 用户选择,ComShc,shcobj,None,None,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-270,N01,故障定位: 在:用户选择:母线和连接节点:所有母线,ComShc,iopt_allbus,2；0,2,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-01/output-motor2.txt:114,实测样本；内部模式
+F-271,N01,故障定位: 用户选择,ComShc,shcobj,None；ElmTerm,None,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-01/output-motor2.txt:115,实测样本；内部模式
 F-272,N01,故障类型,ComShc,iopt_shc,3psc,3psc,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-273,N01,计算,ComShc,iopt_cur,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-274,N01,导体温度: 用户自定义,ComShc,iopt_tdef,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
@@ -143,17 +143,24 @@ F-281,N01,"故障阻抗: 电阻, Rf",ComShc,Rf,0.0,0.0,实测,spikes/SP-01/outpu
 F-282,N01,"故障阻抗: 电抗, Xf",ComShc,Xf,0.0,0.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；Ohm
 F-283,N01,计算使用: 切断时间,ComShc,Ta,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；s
 F-284,N01,短路电流持续时间: 故障清除时间 (Ith),ComShc,Tk,1.0,1.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；s
-F-285,N01,异步电机,ComShc,iopt_mot,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
+F-285,N01,异步电机,ComShc,iopt_mot,0；0 时电机贡献 331.492987 A；0 时电机贡献 276.244156 A,0,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-01/output-motor2.txt:131；spikes/SP-01/output-motor2.txt:139,实测样本；内部模式
 F-286,N01,最小短路电流计算考虑电动机的影响,ComShc,iMotor4Min,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-287,N01,正序阻抗: 短路-电压(Re(uk))ukr,TypTr2,uktrr,0.0,,实测,spikes/SP-01/output-enums.txt:29,实测样本；内部模式；%
 F-288,N01,转子,TypAsmo,i_cage,0,0,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式
 F-289,N01,主磁通饱和:&0&不饱和:&1&二次表达式(SG10/SG12):&2&指数表达式(SG10/SG12):&3&表格输入,TypAsmo,i_sat,0,0,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式
 F-290,N01,保持架/转子运行数据: 考虑电流位移（鼠笼转子）,TypAsmo,i_cdisp,0,0,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式
 F-291,N01,No of pole pairs,TypAsmo,nppol,1,1,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式
-F-292,N01,Rated speed,TypAsmo,anend,0.0；2971.4189453125；2970.68310546875,0.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43,实测样本；内部模式；rpm
-F-293,N01,Consider transient parameter: Locked rotor current (Ilr/In),TypAsmo,aiazn,5.0；9.258881568908691；9.190543174743652,5.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43,实测样本；内部模式；p.u.
-F-294,N01,定子电阻Rs,TypAsmo,rstr,0.0,0.0,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式；p.u.
-F-295,N01,定子电抗Xs,TypAsmo,xstr,0.009999999776482582,0.009999999776482582,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式；p.u.
-F-296,N01,磁电抗 Xm,TypAsmo,xm,4.0；6.0,4.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:42,实测样本；内部模式；p.u.
-F-297,N01,保持架/转子运行数据: 转子电阻RrA,TypAsmo,rrtrA,0.009999999776482582,0.009999999776482582,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式；p.u.
-F-298,N01,保持架/转子运行数据: 转子电抗XrA,TypAsmo,xrtrA,0.10000000149011612,0.10000000149011612,实测,spikes/SP-01/output-motor.txt:31,实测样本；内部模式；p.u.
+F-292,N01,Rated speed,TypAsmo,anend,0.0；2971.4189453125；2970.68310546875；默认电路占位量；不可用于起动或动态仿真,0.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；rpm
+F-293,N01,Consider transient parameter: Locked rotor current (Ilr/In),TypAsmo,aiazn,5.0；9.258881568908691；9.190543174743652；默认电路占位量；不可用于起动或动态仿真,5.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:35；spikes/SP-01/output-motor.txt:43；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-294,N01,定子电阻Rs,TypAsmo,rstr,0.0；默认电路占位量；不可用于起动或动态仿真,0.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-295,N01,定子电抗Xs,TypAsmo,xstr,0.009999999776482582；默认电路占位量；不可用于起动或动态仿真,0.009999999776482582,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-296,N01,磁电抗 Xm,TypAsmo,xm,4.0；6.0；默认电路占位量；不可用于起动或动态仿真,4.0,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor.txt:42；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-297,N01,保持架/转子运行数据: 转子电阻RrA,TypAsmo,rrtrA,0.009999999776482582；默认电路占位量；不可用于起动或动态仿真,0.009999999776482582,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-298,N01,保持架/转子运行数据: 转子电抗XrA,TypAsmo,xrtrA,0.10000000149011612；默认电路占位量；不可用于起动或动态仿真,0.10000000149011612,实测,spikes/SP-01/output-motor.txt:31；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；p.u.
+F-299,N01,最小起动转矩,TypAsmo,amazn,0.0；0.8702239394187927；0.9272226691246033；0.9667252898216248；默认电路占位量；不可用于起动或动态仿真,,实测,spikes/SP-01/output-motor2.txt:30；spikes/SP-01/output-motor2.txt:39；spikes/SP-01/output-motor2.txt:65；spikes/SP-01/output-motor2.txt:70；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；T/Tn
+F-300,N01,Torque at stalling point,TypAsmo,amkzn,0.0；4.824456691741943；默认电路占位量；不可用于起动或动态仿真,,实测,spikes/SP-01/output-motor2.txt:30；spikes/SP-01/output-motor2.txt:39；spikes/SP-01/output-motor2.txt:73,实测样本；内部模式；T/Tn
+F-301,N01,标称频率,ElmNet,frnom,50.0,,实测,spikes/SP-01/output-motor2.txt:79,实测样本；内部模式；Hz
+F-302,N01,创建并核对类、名称,StaCubic,loc_name,AIPF_GRID_port；AIPF_M_port,,实测,spikes/SP-01/output-motor2.txt:100；spikes/SP-01/output-motor2.txt:103,实测样本；内部模式
+F-303,N01,端口反向引用,StaCubic,obj_id,ElmXnet；ElmAsm,,实测,spikes/SP-01/output-motor2.txt:102；spikes/SP-01/output-motor2.txt:105,实测样本；内部模式
+F-304,N01,故障贡献: 初始短路电流,ElmAsm,m:Ikss:bus1,0.33149298682292744；0.2762441556858133,,实测,spikes/SP-01/output-motor2.txt:129；spikes/SP-01/output-motor2.txt:137,实测样本；内部模式；kA
+F-305,N01,初始短路电流,ElmTerm,m:Ikss,79.06107961343231；79.00583078229538,,实测,spikes/SP-01/output-motor2.txt:130；spikes/SP-01/output-motor2.txt:138,实测样本；内部模式；kA

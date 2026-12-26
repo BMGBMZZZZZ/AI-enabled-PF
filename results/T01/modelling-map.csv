@@ -1,0 +1,11 @@
+json_section,json_field,pf_class,pf_attribute,conversion,evidence_ref,note
+motors,name,ElmAsm,loc_name,原名；类型另建,spikes/SP-01/output-motor2.txt:76-78,专项仅验证对象类
+motors,bus,ElmAsm,bus1,母线下建 StaCubic 并核对 obj_id,spikes/SP-01/output-motor2.txt:103-105,单端电动机
+motors,un_kv,TypAsmo,ugn,kV 原值,spikes/SP-01/output-motor2.txt:33-75,默认模式1依次写 ugn→i_optpn=1→pgn→aiaznshc→rtoxshc；转速和功率自洽后写 i_mode=0→cosn→effic 并全读
+motors,p_mech_mw,TypAsmo,pgn,MW×1000 得 kW；i_optpn=1,spikes/SP-01/output-motor2.txt:38-75,保留默认极对数；转速和转矩及等值电路为占位值；不可用于起动或动态仿真
+motors,cos_phi,TypAsmo,cosn,切换到模式0后写入,spikes/SP-01/output-motor2.txt:59-75,模式1会由等值电路推导
+motors,eff_pct,TypAsmo,effic,百分数原值；sgn=pgn/(cosn×effic/100) kVA,spikes/SP-01/output-motor2.txt:69-75,完整回读
+motors,i_lr_pu,TypAsmo,aiaznshc,标幺原值；i_trans=0,spikes/SP-01/output-motor2.txt:123-153,电机自身贡献取 ElmAsm.m:Ikss:bus1；aiazn 仅作占位
+motors,rx,TypAsmo,rtoxshc,比值原值,spikes/SP-01/output-motor2.txt:53-75,堵转 R/X
+motors,p_el_mw,ElmAsm,pgini,MW 原值,spikes/SP-01/output-motor2.txt:94-99,i_mot=1；bustp=PQ
+motors,q_mvar,ElmAsm,qgini,Mvar 原值,spikes/SP-01/output-motor2.txt:94-99,固定 PQ

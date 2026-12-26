@@ -246,5 +246,141 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-01",
+    "source": "output-motor2.txt:163",
+    "at": "2026-12-26T10:37:58.242+08:00",
+    "pid": 49392,
+    "event": "exit",
+    "label": "motor2-1",
+    "worker": 51308,
+    "start": "2026-12-26T10:37:04.324127+08:00",
+    "end": "2026-12-26T10:37:58.209571+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-motor2-1.txt",
+    "trace": "calls-motor2-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-26T10:37:23.107+08:00",
+        "pid": 51308,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-26T10:37:23.744+08:00",
+        "pid": 51308,
+        "event": "delete",
+        "name": "AIPF_T01_MOTOR",
+        "rc": 0,
+        "absent": true
+      },
+      {
+        "at": "2026-12-26T10:37:51.162+08:00",
+        "pid": 51308,
+        "event": "restore",
+        "attribute": "aiaznshc",
+        "readback": 6.0
+      },
+      {
+        "at": "2026-12-26T10:37:53.278+08:00",
+        "pid": 51308,
+        "event": "delete",
+        "name": "AIPF_T01_MOTOR2",
+        "rc": 0,
+        "absent": true
+      },
+      {
+        "at": "2026-12-26T10:37:53.387+08:00",
+        "pid": 51308,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798252673386,
+          "end_ms": 1798252673386
+        },
+        "read": {
+          "start_ms": 1798252673387,
+          "end_ms": 1798252673387
+        }
+      }
+    ],
+    "calls": 1337,
+    "workspace_log": {
+      "lines": 17,
+      "first": "2026-12-26 10:37:09.444",
+      "last": "2026-12-26 10:37:53.577",
+      "timestamps": [
+        "2026-12-26 10:37:09.444",
+        "2026-12-26 10:37:09.445",
+        "2026-12-26 10:37:09.449",
+        "2026-12-26 10:37:09.450",
+        "2026-12-26 10:37:09.452",
+        "2026-12-26 10:37:21.058",
+        "2026-12-26 10:37:21.063",
+        "2026-12-26 10:37:21.073",
+        "2026-12-26 10:37:22.040",
+        "2026-12-26 10:37:22.043",
+        "2026-12-26 10:37:22.046",
+        "2026-12-26 10:37:22.052",
+        "2026-12-26 10:37:22.055",
+        "2026-12-26 10:37:49.053",
+        "2026-12-26 10:37:49.089",
+        "2026-12-26 10:37:53.577",
+        "2026-12-26 10:37:53.577"
+      ],
+      "warning_count": 2,
+      "warnings": [
+        {
+          "at": "2026-12-26 10:37:49.053",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              1129,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        },
+        {
+          "at": "2026-12-26 10:37:49.089",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              1129,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        }
+      ],
+      "warning_first": "2026-12-26 10:37:49.053",
+      "warning_last": "2026-12-26 10:37:49.089"
+    },
+    "stderr_sha256_lf": "5ddfc5ddafee72f5401ccfd07e4589e16e618e330890e9632864d892c133941e",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

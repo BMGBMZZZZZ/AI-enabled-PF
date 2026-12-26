@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def rows():
     files = ["SP-01/output-fields.txt", "SP-01/output-enums.txt", "SP-01/output-motor.txt"]
+    files.append("SP-01/output-motor2.txt")
     files.extend(f"SP-{n:02}/output.txt" for n in range(1, 5))
     for name in files:
         source = ROOT / "spikes" / name
@@ -27,7 +28,7 @@ def collect():
             entry["default"] = str(value)
         if isinstance(value, list):
             value = value[0]
-        if len(entry["values"]) < 6 and str(value) not in entry["values"]:
+        if len(entry["values"]) < 14 and str(value) not in entry["values"]:
             entry["values"].append(str(value))
             entry["refs"].append(ref)
 
@@ -42,12 +43,19 @@ def collect():
         if event == "port" and row["reciprocal"]:
             add("StaCubic", "obj_id", "端口反向引用", row["element"].split(".")[-1], "", ref)
         if event == "write":
-            action = "专项观察" if "output-motor.txt" in ref else "暂停"
+            action = "专项观察" if "output-motor" in ref else "暂停"
             value = row["readback"] if row["matches"] else f"写入 {row['requested']} 回读 {row['readback']}（不符，{action}）"
             add(row["obj"][0], row["key"], row["description"], value, row["unit"], ref)
         if event == "motor_readback":
             for key, value in row["values"].items():
                 add("TypAsmo", key, key, value, "", ref)
+        if event == "candidate" and row["eligible"]:
+            add("TypAsmo", "i_mode", "输入模式", "模式1起写，模式0收尾：" + "→".join(row["order"]), "", ref)
+        if event == "placeholders":
+            for key in row["keys"]:
+                add("TypAsmo", key, key, "默认电路占位量；不可用于起动或动态仿真", "", ref)
+        if event == "contribution":
+            add("ComShc", "iopt_mot", "异步电机", f"0 时电机贡献 {row['motor_a']:.6f} A", "", ref)
         if "fields" in row and "obj" in row:
             for key, item in row["fields"].items():
                 if item is not None:

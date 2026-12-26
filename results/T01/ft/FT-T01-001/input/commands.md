@@ -38,3 +38,11 @@ py -3.12 -I -B -m venv spikes/.venv
 
 - `TechRef_InductionMachine.pdf` §1.1.2.1–3：特性方式的额定点输入包括机械功率、功率因数、效率、转速；电气参数方式直接给等值电路；测量曲线方式要有曲线数据。随安装的 `Dgs/V7.X/Example1.dgs` 中电机类型用 `i_mode=0` 和额定点数据。没有查到手册中 `i_mode`、`i_optpn` 各数值的明文对照表。属性说明仅给出两者分别与输入方式、额定功率有关，见 `output-fields.txt:34`。
 - 同一技术参考 §3.1.1.3 式 52–53：短路阻抗使用额定容量、电压、堵转倍数与 R/X；核对 `i_trans`，避免以潮流参数推导的堵转值代替给定值。`UserManual_en.pdf` §25.4.5 为异步机参与选项依据。`TechRef_CommonResultVariables_ShortCircuit.pdf` PDF 第 15–17 页给出支路贡献量，具体端口后缀和单位以现场结果为准。
+
+## M2 续跑与 M3
+
+`18ffc37`，同环境。`motor2.previous()` 离线核查旧错误（本机原件未提交）；本轮从 `AIPF_T01_MOTOR2` 开始，不重跑 M1。按 v0.2 的方案 A 顺序和 v0.1 的 M3 阈值运行，完整边界在 `../../../questions.md`。
+
+```powershell
+& 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py motor2
+```
