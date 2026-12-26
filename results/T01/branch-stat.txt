@@ -1,3 +1,4 @@
+ results/T01/branch-stat.txt                        |   92 +
  results/T01/compare/compare_detail.csv             |  852 ++++
  results/T01/compare/compare_summary.csv            |   99 +
  results/T01/compare/scope.csv                      |  173 +
@@ -40,8 +41,9 @@
  results/T01/pf-results/lf_branch.csv               |   15 +
  results/T01/pf-results/lf_bus.csv                  |   18 +
  results/T01/pf-results/sc_results.csv              |   19 +
- results/T01/questions.md                           |   72 +
- results/T01/report.md                              |   89 +
+ results/T01/proposals.md                           |    7 +
+ results/T01/questions.md                           |   80 +
+ results/T01/report.md                              |   93 +
  results/T01/spikes/SP-01/audit-fields.json         |   48 +
  results/T01/spikes/SP-01/audit_fields.py           |   69 +
  results/T01/spikes/SP-01/audit_motor.py            |   90 +
@@ -77,14 +79,14 @@
  results/T01/spikes/SP-03/script.py                 |   30 +
  results/T01/spikes/SP-03/stderr-run-1.txt          |   20 +
  results/T01/spikes/SP-04/calls-run-1.tsv           | 4331 ++++++++++++++++++++
- results/T01/spikes/SP-04/crosscheck.py             |  159 +
- results/T01/spikes/SP-04/notes.md                  |   40 +
+ results/T01/spikes/SP-04/crosscheck.py             |  166 +
+ results/T01/spikes/SP-04/notes.md                  |   47 +
  results/T01/spikes/SP-04/output.txt                |  423 ++
  results/T01/spikes/SP-04/script.py                 |  122 +
  results/T01/spikes/SP-04/stderr-run-1.txt          |   20 +
  results/T01/spikes/evidence.py                     |  178 +
- results/T01/spikes/facts.py                        |  100 +
+ results/T01/spikes/facts.py                        |  101 +
  results/T01/spikes/lab.py                          |  407 ++
  results/T01/spikes/n01.py                          |  115 +
  results/T01/spikes/solve.py                        |   92 +
- 89 files changed, 24607 insertions(+)
+ 91 files changed, 24733 insertions(+)
