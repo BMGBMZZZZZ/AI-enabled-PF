@@ -1,17 +1,17 @@
-# T01 能力验证报告：SP-04 离线复核暂停
+# T01 能力验证报告：停止点 1（SP-01 至 SP-04）
 
 | 项目 | 内容 |
 |---|---|
 | 执行代理 / 日期 | OpenCode，GPT-6.3 Astra，2026-12-26 |
 | 分支 / 现场提交 | `task/T01-capability-spikes`；建网 `0313efe`、回读 `7638da6`、基准潮流 `6e2c709`、短路 `f52677e`，各 `spikes/SP-xx/output.txt:1` |
 | 环境 | PF 24.0.2.0，CPython 3.12.10 x64，普通权限，专用库 `t01-pf`；各现场输出第 1–15 行 |
-| 范围 | 以停止点 1 为界；本次提交暂停记录，SP-04 待确认 |
+| 范围 | N01 建网、持久化核对、基准潮流和 IEC 短路；提交至停止点 1，等待 `reviews/T01-review-1.md` |
 
 ## 1 结论
 
-**LV1 最小三相短路反推的电压系数约 0.90，低于案例要求的 0.95。** 现场选用标准表和 10% 低压容差，未显式设定低压最小系数。参考电流吻合掩盖了这一差别，见 `compare/compare_detail.csv:620` 与 `ft/FT-T01-004/output/impedance.csv:9`。两条 LV1 最小结果仅留作诊断，等待 `questions.md:64–72` 的决定。
+**SP-01 至 SP-04 已完成，提交停止点 1 验收。** N01 已建成，跨进程回读 133 项，差异 0；C01 潮流 47 项均在限差内。18 次短路均取得本次有效结果，18 个 I″k 与参考值相符。HC-02 较手算偏差 −0.000217%。C01 两项热等效电流超差，C04 两条失电对象的列示方式不同，见第 3、5 节、`compare/scope.json` 和 `ft/FT-T01-004/output/hand.csv:3`。ADR-007 建议保留原生 API，依据见 `spikes/SP-01/notes.md:24–28`。
 
-N01 已建成，跨进程回读 133 项，差异 0；C01 潮流的母线和支路全部在限差内。18 次短路均有本次有效结果，HC-02 较手算偏差 −0.000217%；C01 两项热等效电流超差，另有 C04 两条失电对象的列示差异。ADR-007 建议保留原生 API。详见下表。
+**低压系数问题已按项目负责人确认的口径处理。** 本轮保留 +10% 容差下 `cmax/cmin=1.10/0.90` 的现场结果。LV1 最小三相短路实测 18.886843 kA，参考 18.88684 kA；同阻抗下按案例文字的 0.95 复算为 19.936112 kA，约高 5.56%。见 `compare/compare_detail.csv:620`、`ft/FT-T01-004/output/impedance.csv:5,9` 和 `questions.md:74–80`。确认后只更新离线证据，未重跑 PF。
 
 ## 2 验收项逐条自查
 
@@ -22,13 +22,13 @@ N01 已建成，跨进程回读 133 项，差异 0；C01 潮流的母线和支�
 | T01-A01 | 未满足 | 仅 N01；`spikes/SP-01/output.txt:257`，`spikes/SP-02/output.txt:291` |
 | T01-A02 | 未满足 | N01 的 81 行映射和 133 次字段核对见 `modelling-map.csv`、`ft/FT-T01-002/output/summary.json` 末尾；其他网络待做 |
 | T01-A03 | 未满足 | 只核查 HC-01、HC-02；`ft/FT-T01-004/output/hand.csv:2–3` |
-| T01-A04 | 未满足 | 只执行 C01、C02、C04；`compare/scope.json`。LV1 口径未确认 |
+| T01-A04 | 未满足 | 只执行 N01-C01、C02、C04，见 `compare/scope.json`；其余正常工况不在本轮范围 |
 | T01-A05 | 未满足 | 本次 4 项均归类，见 `discrepancies.csv:2–5` 和 `spikes/SP-04/notes.md`；每类样本不足 3 项，其他工况未开展 |
 | T01-A06 | 未满足 | 仅第 2 条的 N01 部分，C01 与 C02 潮流相同，见 `ft/FT-T01-004/output/consistency.json`；其余网络未测 |
 | T01-A07 | 未满足 | ADR-007 建议见 `spikes/SP-01/notes.md:24–28`，ADR-008 尚未涉及 |
 | T01-A08 | 未满足 | 未执行 SP-05，见第 6 节 |
 | T01-A09 | 未满足 | 未执行 SP-08 至 SP-10，见第 6 节 |
-| T01-A10 | 满足 | 现场版本与工况、命令见各记录 `input/commands.md` 和 FT-T01-003、004 的 `output/options.json`；没有按参考值调参、改选项或容差。低压实际系数冲突单列 |
+| T01-A10 | 满足 | 现场版本与工况、命令见各记录 `input/commands.md` 和 FT-T01-003、004 的 `output/options.json`；没有按参考值调参、改选项或容差。案例低压系数的配对问题见第 5 节 |
 | T01-A11 | 满足 | 本轮范围、路径及工程清单见第 6、9、10 节 |
 | T01-A12 | 满足 | `diagnostics.json` 和 `ft/processes.csv:2–9` 含历史中止、退出与警告；各 SP 下有标准错误及毫秒时序，首次归档补查单列 |
 | T01-A13 | 未满足 | 正式阶段写后核对齐全；历史 M2 首次切换被 ERROR 打断，见 `questions.md:34–49`。正式样本：SP-01 原文第 60、63、66、77、78、79、129、130 行，SP-04 第 199、201、207、208 行 |
@@ -42,20 +42,22 @@ N01 已建成，跨进程回读 133 项，差异 0；C01 潮流的母线和支�
 | [FT-T01-001](ft/FT-T01-001/record.md) | 电机类型先在模式 1 建立自洽额定点，再切换到模式 0。`spikes/SP-01/output-motor2.txt:131,139,148–153` 电机 I″k 实测 331.492987 A，手算 331.492978 A，5 倍时实测 276.244156 A，复原后参数无变化。正式建网的 153 次写入见该记录 `output/summary.json:43–71` |
 | [FT-T01-002](ft/FT-T01-002/record.md) | 新进程重开核对，`output/readback.csv` 保留原值、单位和换算；最小外网容量 900 MVA 见 `spikes/SP-02/output.txt:56` |
 | [FT-T01-003](ft/FT-T01-003/record.md) | `compare/compare_summary.csv:2–3`，母线 12 项、支路 35 项无超差。命令保存、执行及恢复见 `spikes/SP-03/output.txt:22–31,63–73` |
-| [FT-T01-004](ft/FT-T01-004/record.md) | `spikes/SP-04/output.txt:411`：18 次执行、失败 0、未执行 0。HC-01 最小等效未乘 KT；HC-02 最大实测 10.196677897 kA。`TypLne.rtemp` 200/250 °C，实测换算系数约 0.004/K，保留 `alpha≈0.00403/K`。复算见记录的 `output/hand.csv`、`temperature.csv`；低压系数阻断结论 |
+| [FT-T01-004](ft/FT-T01-004/record.md) | `spikes/SP-04/output.txt:411`：18 次执行、失败 0、未评估 0。HC-01 最小等效未乘 KT；HC-02 最大实测 10.196677897 kA。`TypLne.rtemp` 200/250 °C，实测换算系数约 0.004/K，保留 `alpha≈0.00403/K`。复算见记录的 `output/hand.csv:2–3`、`output/temperature.csv:2–3`，事实增补见 F-218、F-219、F-274、F-279 |
 
 ## 4 单元测试和离线核对
 
-本轮无产品单元测试。历史离线替身检查见 FT-T01-001 的 M2 续跑段，不计入现场次数。离线归档、字段集合核对、对比和公式复算命令见 [FT-T01-004 输入](ft/FT-T01-004/input/commands.md)。`compare/compare_detail.csv` 和 `compare_summary.csv` 保留原程序对完整参考目录的输出；`scope.csv` 保留本轮所有比较行与原行号。`compare/scope.json` 区分本轮 172 项和范围外 679 条缺失记录。对比程序在工况键存在时按字段计数，缺少整行时按键计数。
+本轮无产品单元测试。历史离线替身检查见 FT-T01-001 的 M2 续跑段，不计入现场次数。离线归档、字段集合核对、对比和公式复算命令见 [FT-T01-004 输入](ft/FT-T01-004/input/commands.md)。`compare/compare_detail.csv` 和 `compare/compare_summary.csv` 保留原程序对完整参考目录的输出；`compare/scope.csv` 保留本轮所有比较行与原行号。`compare/scope.json` 区分本轮 172 项和范围外 679 条缺失记录。对比程序在工况键存在时按字段计数，缺少整行时按键计数。
+
+对照暂停版 `a31927c`，`pf-results/sc_results.csv:2–19` 的数值和等级、两张潮流表、`compare/` 的明细和汇总、`discrepancies.csv` 的归类均未改变。`ft/FT-T01-004/output/impedance.csv:2–11` 保留原来的离线复算值（`case_text_*` 列），并列出项目确认口径下的复算值。增补事实及证据位置见 [事实表](facts/pf2024-facts-additions.csv) 第 2–205 行。
 
 ## 5 与规范或预期不符的地方
 
-- `pf-results/sc_results.csv:13,17` 增加暂停说明。原始现场数据未覆盖。B 为当时脚本写的假设等级，不能据此采用这两条结果。`questions.md:64–72` 另列此次设置冲突；比较程序只做数值比较，未将此项报超差。
+- `cases/README.md:247` 与 `docs/03-design-spec.md:271–272` 混用了两组低压容差下的系数。项目负责人提供的依据是 DIgSILENT 说明与 pandapower 源码；本机实测见 `spikes/SP-04/output.txt:246–255,287–296`。保留 C02 LV1 三相和单相接地的结果，`pf-results/sc_results.csv:13,17` 相对暂停版 `a31927c` 仅更新备注，仍为 B 级。此项属于说明问题，未计入数值超差。建议见 [proposals.md](proposals.md)。
 - `compare/compare_detail.csv:597,603` 的 B11、F2A 热等效电流相对偏差为 −2.381%、−7.636%。离线估算显示两侧交流热效应处理有差别；没有核实内部算法分支。第 40、372 行的两项缺失来自 C04 的失电对象。详细依据见 `spikes/SP-04/notes.md`。
 
 ## 6 没做或没验证的内容
 
-未在 PF 上单独设定 0.95 验证 LV1，未从单相故障独立反推系数。未试电机模式 2 或方案 B；默认转速、转矩和电路参数只作占位，不可用于起动或动态仿真。未验证第三方包完整初始化及直接取结果能力。没有进入 SP-05 至 SP-11，没有执行其他网络或未列入本轮的工况。
+未核对 IEC 60909-0:2016 与 GB/T 15544.1-2023 原文。未在 PF 上试算 +6% 组合或单独设定 0.95，未从单相故障独立反推系数（`questions.md:74–80`）。未试电机模式 2 或方案 B；默认转速、转矩和电路参数只作占位，不可用于起动或动态仿真，Ib 仅记录。未验证第三方包完整初始化及直接取结果能力。没有进入 SP-05 至 SP-11，没有执行其他网络或未列入本轮的工况。
 
 ## 7 遇到的问题和依赖
 
@@ -65,13 +67,13 @@ N01 已建成，跨进程回读 133 项，差异 0；C01 潮流的母线和支�
 
 仅隔离试验环境安装 `ieeh-powerfactory-tools` 3.4.1（BSD-3-Clause，用于连接评估）及 `pywin32` 312（PSF，用于环境与进程诊断）。完整版本与许可清单见 `spikes/SP-01/output-fields.txt:6`。未引入产品依赖。离线本机文档定位使用已有 PDF 阅读库；未提交厂家手册、原库或原始库日志。
 
-## 8 待确认
+## 8 停止点与后续建议
 
-请决定 `questions.md:64–72` 的低压最小电压系数口径及补验范围。未改 `cases/`、设计规范或预期结果。
+`questions.md:64–80` 保留 SP-04 暂停原因与解除决定。建议任务方在设计定稿前核对标准原文、统一低压系数表。未改 `cases/`、设计规范或预期结果。停在停止点 1，等待 `reviews/T01-review-1.md`。
 
 ## 9 清理
 
-`AIPF_T01_FIELDS`、`AIPF_T01_ENUMS`、`AIPF_T01_MOTOR`、`AIPF_T01_MOTOR2` 已核对删除，保留在专用库回收站。证据依次见 `spikes/SP-01/` 的 `output-fields.txt:61`、`output-motor.txt:20`、`output-motor2.txt:19,156`。`AIPF_N01_RAD` 为暂停复核和后续授权使用保留，已停用，`spikes/SP-04/output.txt:378–423` 记录恢复、退出及占用复查。
+`AIPF_T01_FIELDS`、`AIPF_T01_ENUMS`、`AIPF_T01_MOTOR`、`AIPF_T01_MOTOR2` 已核对删除，保留在专用库回收站。证据依次见 `spikes/SP-01/` 的 `output-fields.txt:61`、`output-motor.txt:20`、`output-motor2.txt:19,156`。`AIPF_N01_RAD` 已停用，保留供验收复核及后续获授权的工作使用。`spikes/SP-04/output.txt:378–423` 记录恢复、退出及占用复查。
 
 ## 10 自查表
 
@@ -88,4 +90,4 @@ N01 已建成，跨进程回读 133 项，差异 0；C01 潮流的母线和支�
 | 9 | 清理结果和保留原因已列明 | 是 |
 | 10 | 文件、任务编号和提交说明按仓库命名 | 是 |
 
-附：[分支差异统计](branch-stat.txt)。在暂停证据提交 `47c3342` 上执行 `git diff --stat main...HEAD`，基线 `4545f2d`。其后只附加该统计及本说明。核对摘要时按各 `summary.json` 的 `sha256_lf` 字段统一换行；`core.csv` 原件使用 CRLF，直接以原始字节对比 LF 摘要会不符。按 LF 复核一致，案例文件未改。
+附：[分支差异统计](branch-stat.txt)。基线 `4545f2d`，在停止点 1 的交付内容提交后执行 `git diff --stat main...HEAD`，最后一笔提交仅更新统计附件。核对摘要时按各 `summary.json` 的 `sha256_lf` 字段统一换行；`core.csv` 原件使用 CRLF，按 LF 复核一致，案例文件未改。

@@ -39,18 +39,25 @@ def analyze_faults():
         v = row["row"]
         assert key == (v["case_id"], v["location"], v["fault_type"])
         assert options["shcobj"] == ["ElmTerm", key[1]] and options["Tk"] == 1
+        assert (options["iopt_mde"], options["iec_pub"], options["iopt_cdef"], options["i_lvtol"]) == (1,2016,0,10)
+        assert options["iopt_cur"] == {"max":0, "min":1}[v["minmax"]]
         if key[2] != "3ph":
             continue
         assert impedance is not None
         un = next(x["un_kv"] for x in SPEC["buses"] if x["name"] == key[1])
-        c = (0.95 if un <= 1 else 1.0) if v["minmax"] == "min" else 1.10
+        # 项目负责人确认的 +10% 组合；原文字的 0.95 复算保留在独立列。
+        c = (1.10, 0.90 if un <= 1 else 1.00)[options["iopt_cur"]]
+        case_text_c = 0.95 if un <= 1 and v["minmax"] == "min" else c
         calculated = c*un/math.sqrt(3)/abs(impedance)
+        case_text_ka = case_text_c*un/math.sqrt(3)/abs(impedance)
         data[key[:2]] = (impedance, v, options["Tk"])
         results.append(dict(case_id=key[0], location=key[1], impedance_line=imp_line, result_line=i,
                             r_ohm=impedance.real, x_ohm=impedance.imag, un_kv=un, c=c,
                             c_inferred=math.sqrt(3)*v["ikss_ka"]*abs(impedance)/un,
                             reconstructed_ka=calculated, measured_ka=v["ikss_ka"],
-                            relative_pct=100*(calculated/v["ikss_ka"]-1)))
+                            relative_pct=100*(calculated/v["ikss_ka"]-1),
+                            case_text_c=case_text_c, case_text_ka=case_text_ka,
+                            case_text_relative_pct=100*(case_text_ka/v["ikss_ka"]-1)))
     write("impedance.csv", results)
     return data, types
 

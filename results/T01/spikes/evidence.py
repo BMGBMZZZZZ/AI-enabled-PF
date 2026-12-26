@@ -136,7 +136,7 @@ def export(lf, sc):
     assert len(set(expect)) == len(expect)
     for x in currents:
         if x["case_id"] == "N01-C02" and x["location"] == "LV1":
-            x["note"] += "；暂停：低压最小系数待确认，仅留诊断，禁止用于灵敏度结论，见 questions.md"
+            x["note"] += "；负责人确认保留低压 +10% 标准模式结果（1.10/0.90），见 questions.md"
     table(ROOT/"pf-results/sc_results.csv", HEADERS["sc_results"], currents)
     consistency = {}
     for event, key in (("lf_bus", "bus"), ("lf_branch", "element")):

@@ -137,7 +137,7 @@ F-275,N01,导体温度: 温度,ComShc,temp,20.0,20.0,实测,spikes/SP-01/output-
 F-276,N01,电压因数c,ComShc,iopt_cdef,0,0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-277,N01,电压因数c: 等效电压源因数,ComShc,cfac,1.100000023841858,1.100000023841858,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-278,N01,等效电压源因子,ComShc,cfac_min,0.949999988079071,0.949999988079071,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
-F-279,N01,低压系统最大允许电压偏差:6:10,ComShc,i_lvtol,6；10；10% 且标准模式，LV1 三相反算 cmax≈1.10、cmin≈0.90；与案例文字冲突，暂停,6,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-04/output.txt:70；ft/FT-T01-004/output/impedance.csv:5-9,实测样本；内部模式；%
+F-279,N01,低压系统最大允许电压偏差:6:10,ComShc,i_lvtol,6；10；10% 且标准模式，LV1 三相反算 cmax≈1.10、cmin≈0.90；SP-04 恢复回读 6%，未按 6% 求解,6,实测,spikes/SP-01/output-fields.txt:58；spikes/SP-04/output.txt:70；ft/FT-T01-004/output/impedance.csv:5-9；spikes/SP-04/output.txt:390-397,实测样本；内部模式；%
 F-280,N01,短路电流峰值 (ip): 使用方法:B:C(1):C(012):-,ComShc,iopt_peak,C(1),C(1),实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式
 F-281,N01,"故障阻抗: 电阻, Rf",ComShc,Rf,0.0,0.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；Ohm
 F-282,N01,"故障阻抗: 电抗, Xf",ComShc,Xf,0.0,0.0,实测,spikes/SP-01/output-fields.txt:58,实测样本；内部模式；Ohm

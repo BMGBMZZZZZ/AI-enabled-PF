@@ -1,6 +1,6 @@
 # SP-04 现场与离线证据
 
-沿用 FT-T01-001 环境，普通权限，工作目录 `results/T01`，`f52677e`。读取 `cases/networks/N01_RAD.json`、`cases/suites/core.csv:2,3,5` 和 FT-T01-002 已核对的工程。命令原值和回读见 `../output/options.json`。以下是本次历史入口，当前暂停，不重跑。
+沿用 FT-T01-001 环境，普通权限，工作目录 `results/T01`，`f52677e`。读取 `cases/networks/N01_RAD.json`、`cases/suites/core.csv:2,3,5` 和 FT-T01-002 已核对的工程。命令原值和回读见 `../output/options.json`。以下是现场入口。项目负责人确认低压系数后仅执行下文离线步骤，未重跑现场入口。
 
 ```powershell
 & 'spikes/.venv/Scripts/python.exe' -I -B -X utf8 spikes/SP-04/script.py
