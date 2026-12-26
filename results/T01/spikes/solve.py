@@ -4,7 +4,7 @@ import time
 
 import lab
 from lab import call, check, emit, net
-from n01 import same, configure
+from n01 import same, configure, ports, spec
 
 LF = dict(iopt_net=0, iopt_lim=0, iopt_at=0, iopt_asht=0, iopt_pq=0)
 
@@ -51,7 +51,6 @@ def loadflow(m, pf, cid):
     configure(m.lf, **LF)
     execute(m, pf, "lf", cid+"-lf", LF)
     buses = []
-    from n01 import spec
     for x in spec["buses"]:
         obj = m.obj[x["name"]]
         energized = call(obj, "IsEnergized")
@@ -67,3 +66,27 @@ def loadflow(m, pf, cid):
         emit("lf_bus", row=row)
         buses.append(row)
     return buses
+
+
+def branches(m, cid, alive):
+    for section in ("lines", "trafos"):
+        (a, first), (b, last) = ports[section].items()
+        required = {f"m:{key}:{port}": unit for port in (first, last)
+                    for key, unit in (("P", "MW"), ("Q", "Mvar"), ("I", "kA"))}
+        required["c:loading"] = "%"
+        for x in spec[section]:
+            obj = m.obj[x["name"]]
+            if net.get(obj, "outserv") or not {x[a], x[b]} <= alive:
+                emit("dead_branch", case_id=cid, element=x["name"], outserv=net.get(obj, "outserv"))
+                continue
+            v = net.read_measurements(obj, " ".join(required)+" c:Ploss", required)
+            i = v["m:I:"+first]
+            if section == "lines":
+                i = max(i, v["m:I:"+last])
+            row = dict(case_id=cid, element=x["name"], from_bus=x[a], to_bus=x[b],
+                       p_from_mw=v["m:P:"+first], q_from_mvar=v["m:Q:"+first],
+                       p_to_mw=v["m:P:"+last], q_to_mvar=v["m:Q:"+last], i_ka=i,
+                       loading_pct=v["c:loading"], loss_mw=v["m:P:"+first]+v["m:P:"+last],
+                       third_bus="", p_third_mw="", q_third_mvar="")
+            row["class"] = "line" if section == "lines" else "transformer"
+            emit("lf_branch", row=row, pf_class=call(obj, "GetClassName"))

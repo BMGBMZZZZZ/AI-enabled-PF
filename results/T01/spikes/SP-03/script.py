@@ -3,9 +3,9 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lab import call, check, emit, net, run
-from n01 import create_or_open, cases, spec, ports, finish
-from solve import LF, loadflow, temporary
+from lab import check, emit, net, run
+from n01 import create_or_open, cases, spec, finish
+from solve import LF, loadflow, temporary, branches
 
 
 def trial(app, pf):
@@ -15,24 +15,7 @@ def trial(app, pf):
     with temporary(m.lf, LF):
         buses = loadflow(m, pf, cid)
         check(len(buses) == len(spec["buses"]), "基准工况失电")
-        for section in ("lines", "trafos"):
-            (a, first), (b, last) = ports[section].items()
-            required = {f"m:{key}:{port}": unit for port in (first, last)
-                        for key, unit in (("P", "MW"), ("Q", "Mvar"), ("I", "kA"))}
-            required["c:loading"] = "%"
-            for x in spec[section]:
-                obj = m.obj[x["name"]]
-                v = net.read_measurements(obj, " ".join(required)+" c:Ploss", required)
-                i = v["m:I:"+first]
-                if section == "lines":
-                    i = max(i, v["m:I:"+last])
-                row = dict(case_id=cid, element=x["name"], from_bus=x[a], to_bus=x[b],
-                           p_from_mw=v["m:P:"+first], q_from_mvar=v["m:Q:"+first],
-                           p_to_mw=v["m:P:"+last], q_to_mvar=v["m:Q:"+last], i_ka=i,
-                           loading_pct=v["c:loading"], loss_mw=v["m:P:"+first]+v["m:P:"+last],
-                           third_bus="", p_third_mw="", q_third_mvar="")
-                row["class"] = "line" if section == "lines" else "transformer"
-                emit("lf_branch", row=row, pf_class=call(obj, "GetClassName"))
+        branches(m, cid, {r["bus"] for r in buses})
         for x in spec["motors"]:
             net.read_measurements(m.obj[x["name"]], "m:P:bus1 m:Q:bus1",
                                   {"m:P:bus1":"MW", "m:Q:bus1":"Mvar"})

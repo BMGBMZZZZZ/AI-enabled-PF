@@ -303,10 +303,10 @@ def monitor(folder, label, fn, tools):
         with trace.open("x", encoding="utf-8", newline="\n") as stream:
             print("id\tmethod\tstart_unix_ms\tend_unix_ms\tend_source", file=stream)
             for i, record in enumerate(calls, 1):
-                observed = record[2] is None
-                if observed:
+                incomplete = record[2] is None
+                if incomplete:
                     record[2] = round(end.timestamp()*1000)
-                print(i, *record, "exit_observed" if observed else "worker", sep="\t", file=stream)
+                print(i, *record, "exit_observed" if incomplete else "worker", sep="\t", file=stream)
         if code:
             data["windows_event"] = s.windows_event(child.pid, start)
         data["workspace_log"] = s.logs(DB, child.pid, calls, start)
