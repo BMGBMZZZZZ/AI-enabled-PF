@@ -16,6 +16,9 @@ import time
 import traceback
 
 import win32api
+import win32con
+import win32event
+import win32file
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
@@ -58,6 +61,30 @@ def classify(line, pid):
 
 
 s.classify = classify
+
+
+class LogIndex:
+    """复用 T00 guard 逐次读新增日志；目录项有变化立即重新遍历，避免每次走完整个模型库。"""
+    def __init__(self, db):
+        self.root = db
+        self.handle = win32file.FindFirstChangeNotification(
+            str(db), True, win32con.FILE_NOTIFY_CHANGE_FILE_NAME | win32con.FILE_NOTIFY_CHANGE_DIR_NAME)
+        self.files = None
+
+    def rglob(self, pattern):
+        check(pattern == "*.log", "日志过滤器异常")
+        while True:
+            state = win32event.WaitForSingleObject(self.handle, 0)
+            if state == win32event.WAIT_TIMEOUT:
+                if self.files is not None:
+                    return self.files
+            else:
+                check(state == win32event.WAIT_OBJECT_0, "工作库日志目录监视异常")
+                win32file.FindNextChangeNotification(self.handle)
+            self.files = list(self.root.rglob(pattern))
+
+    def close(self):
+        win32file.FindCloseChangeNotification(self.handle)
 
 
 def preflight():
@@ -162,9 +189,11 @@ def tools_trial(db):
 
 def worker(pipe, fn, db, stderr, tools):
     s._sender = p._pipe = pipe
-    s._guard = s.guard(db)
     s.attach(stderr)
+    index = None
     try:
+        index = LogIndex(db)
+        s._guard = s.guard(index)
         emit("diagnostics", file=stderr.name, faulthandler=s.faulthandler.is_enabled())
         if tools:
             pf, app = tools_trial(db)
@@ -197,6 +226,9 @@ def worker(pipe, fn, db, stderr, tools):
         emit("worker_error", **p.error(exc))
         traceback.print_exc()
         sys.exit(1)
+    finally:
+        if index is not None:
+            index.close()
 
 
 def archive_read(path):
@@ -364,6 +396,7 @@ def diagnostics():
 
 def run(script, fn, stage="", *, initialize=False):
     folder = Path(script).resolve().parent
+    check(not stage or re.fullmatch(r"[a-z0-9-]+", stage), "阶段标签无效")
     dest = folder / ("output" + ("-"+stage if stage else "") + ".txt")
     with dest.open("x", encoding="utf-8", newline="\n") as p._log:
         try:
@@ -374,7 +407,14 @@ def run(script, fn, stage="", *, initialize=False):
             emit("run", spike=folder.name, stage=stage, revision=revision, pf_version=pf_version,
                  python=sys.version.split()[0], bits=64 if sys.maxsize > 2**32 else 32,
                  timeout_s=p.LIMIT, model_sha256_lf=sha(SOURCE), workspace=DB.name,
-                 command=f"python -I -B spikes/{folder.name}/script.py " + " ".join(sys.argv[1:]))
+                  command=f"python -I -B spikes/{folder.name}/script.py " + " ".join(sys.argv[1:]))
+            if folder.name >= "SP-05":
+                inputs = [*sorted((REPO/"cases/networks").glob("*.json")),
+                          *sorted((REPO/"cases/suites").glob("*.csv"))]
+                scripts = [*sorted(folder.parent.glob("*.py")), *sorted(folder.glob("*.py"))]
+                emit("sources", sha256_lf={f.relative_to(REPO).as_posix(): sha(f) for f in inputs+scripts},
+                     marker_anchor=SOURCE.name, log_index="recursive_file_and_dir_change",
+                     log_scan="each_call_and_full_post_exit")
             check(pf_version == "24.0.2.0" and p.PY == "3.12" and sys.maxsize > 2**32 and
                   (p.INTERFACE / "powerfactory.pyd").is_file(), "版本或位数不符")
             preflight()
@@ -405,3 +445,11 @@ def run(script, fn, stage="", *, initialize=False):
             diagnostics()
             raise
     diagnostics()
+
+
+def stage(script, actions):
+    """每次尝试独立保留日志。只允许固定实验动作，可附加一次性证据标签。"""
+    action, *suffix = sys.argv[1:]
+    check(action in actions and len(suffix) <= 1, "未知实验动作或标签过多")
+    tag = "-".join(([action] if action != "run" else []) + suffix)
+    run(script, actions[action], tag)
