@@ -10,13 +10,14 @@
 | `14821d1` | `partition` |
 | `dcad93c` | `details`（拒收） |
 | `fc6e1b9` | `angles`、`rating` |
+| `c35dc99` | `feeders`（五网三相端口补测，预测表已随本提交登记） |
 
-`partition` 额外读取 `spikes/SP-04/output.txt`。后两批分网诊断沿用同一工况及选项，未移动告警时间窗。来源清单核对见 `../../source-history.csv`。
+`partition` 额外读取 `spikes/SP-04/output.txt`。分网诊断和端口补测沿用同一工况及选项，未移动告警时间窗。`feeders` 实际启动时在 `-B` 后另加 `-X utf8`；`runs.csv` 内命令来自原始运行头。来源清单核对见 `../../source-history.csv`。
 
 离线在原始文本副本内依次执行。`consolidate.py` 自动调用原版 `cases/tools/compare.py`，命令和返回摘要存于 `compare/execution.json`。`loadflow.py` 用中立输入独立求解后，读取主表、参考表及 `three_winding.py` 两套模型的预测值作对照。各步失败即停止。
 
 ```powershell
-foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence','currents','differences','mapping','operating') {
+foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence','currents','thermal','mapping','operating','feeder_check','differences') {
     py -3.12 -I -B -X utf8 "spikes/SP-07/$name.py"
     if ($LASTEXITCODE -ne 0) { throw $name }
 }

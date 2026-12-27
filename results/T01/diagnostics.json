@@ -6795,5 +6795,264 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-feeders.txt:3626",
+    "at": "2026-12-27T21:59:34.730+08:00",
+    "pid": 54240,
+    "event": "exit",
+    "label": "feeders-1",
+    "worker": 24508,
+    "start": "2026-12-27T21:58:01.722110+08:00",
+    "end": "2026-12-27T21:59:34.522371+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-feeders-1.txt",
+    "trace": "calls-feeders-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T21:58:21.273+08:00",
+        "pid": 24508,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T21:58:35.662+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:58:35.781+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:58:40.768+08:00",
+        "pid": 24508,
+        "event": "deactivated",
+        "project": "AIPF_N03_IBR",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T21:58:49.696+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:58:49.821+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:58:52.379+08:00",
+        "pid": 24508,
+        "event": "deactivated",
+        "project": "AIPF_N04_ISL_SG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T21:59:03.086+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:03.206+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:06.541+08:00",
+        "pid": 24508,
+        "event": "deactivated",
+        "project": "AIPF_N07_3W_SG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T21:59:17.496+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:17.611+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:21.147+08:00",
+        "pid": 24508,
+        "event": "deactivated",
+        "project": "AIPF_N09_MG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T21:59:26.666+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:26.782+08:00",
+        "pid": 24508,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T21:59:29.019+08:00",
+        "pid": 24508,
+        "event": "deactivated",
+        "project": "AIPF_N11_60HZ",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T21:59:29.035+08:00",
+        "pid": 24508,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798379969034,
+          "end_ms": 1798379969034
+        },
+        "read": {
+          "start_ms": 1798379969035,
+          "end_ms": 1798379969035
+        }
+      }
+    ],
+    "calls": 23053,
+    "workspace_log": {
+      "lines": 18,
+      "first": "2026-12-27 21:58:07.191",
+      "last": "2026-12-27 21:59:29.182",
+      "timestamps": [
+        "2026-12-27 21:58:07.191",
+        "2026-12-27 21:58:07.191",
+        "2026-12-27 21:58:07.196",
+        "2026-12-27 21:58:07.197",
+        "2026-12-27 21:58:07.199",
+        "2026-12-27 21:58:19.195",
+        "2026-12-27 21:58:19.204",
+        "2026-12-27 21:58:19.206",
+        "2026-12-27 21:58:20.158",
+        "2026-12-27 21:58:20.161",
+        "2026-12-27 21:58:20.165",
+        "2026-12-27 21:58:20.170",
+        "2026-12-27 21:58:20.172",
+        "2026-12-27 21:58:30.377",
+        "2026-12-27 21:58:30.415",
+        "2026-12-27 21:59:19.206",
+        "2026-12-27 21:59:29.182",
+        "2026-12-27 21:59:29.182"
+      ],
+      "warning_count": 2,
+      "warnings": [
+        {
+          "at": "2026-12-27 21:58:30.377",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              2940,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        },
+        {
+          "at": "2026-12-27 21:58:30.415",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              2940,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        }
+      ],
+      "warning_first": "2026-12-27 21:58:30.377",
+      "warning_last": "2026-12-27 21:58:30.415"
+    },
+    "stderr_sha256_lf": "9191344723553b3f35f65b9294c0beca90661c6918325b12515d57739d33990d",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

@@ -74,5 +74,12 @@
     "相对值无定义": 3
   },
   "extra_issues": 4,
-  "coverage_audit": true
+  "coverage_audit": true,
+  "ith_conditional": 17,
+  "ith_ports_observed": 14,
+  "ith_without_ports": [
+    "N01-C01|B11|3ph|iec60909|max",
+    "N01-C01|F2A|3ph|iec60909|max",
+    "N10-C04|MV_A|3ph|iec60909|max"
+  ]
 }

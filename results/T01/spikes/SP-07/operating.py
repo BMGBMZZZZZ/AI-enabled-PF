@@ -11,7 +11,7 @@ from consolidate import (CASES, IDS, KEYS, OUT, PF, SOURCES, collect, dump, inpu
 SOURCE_CLASSES = {"ext_grids":"ElmXnet","sync_gens":"ElmSym","converters":"ElmGenstat"}
 
 
-def dispatch(d,case,records,plan):
+def dispatch(d,case,records,plan,*,fault_types=None):
     """按工况表重建运行方式；早期 N01 仅存线路状态，另核对 SP-04 的两次切换。"""
     cid = case["case_id"]
     off,sw = neutral.state(d,case)
@@ -22,7 +22,8 @@ def dispatch(d,case,records,plan):
         top, = [r for r in primary if r["event"]=="topology" and r["case_id"]==cid]
         require(top["outserv"]=={r["name"]:int(r["name"] in off) for r in d["lines"]},"早期拓扑记录错误")
         return top["ref"]
-    require(plan["keys"]==[list(k) for k in neutral.faults(d,case)],"原文故障计划不符")
+    require(plan["keys"]==[list(k) for k in neutral.faults(d,case)
+                           if fault_types is None or k[1] in fault_types],"原文故障计划不符")
     start,applied,end = [next(x for x in records if x["event"]=="state" and x["label"]==cid+"-"+k)
                          for k in ("initial","applied","restored")]
     require(start["values"]==end["values"] and start["line"]<applied["line"]<plan["line"]<end["line"]

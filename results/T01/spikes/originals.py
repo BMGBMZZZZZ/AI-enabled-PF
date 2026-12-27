@@ -21,7 +21,8 @@ def git_files(names):
     git = shutil.which("git")
     if not git and os.name=="nt":
         git = Path(os.environ["ProgramFiles"])/"Git/cmd/git.exe"
-    require(git and all(re.fullmatch(r"[0-9a-f]{40}:(?:cases|results/T01/spikes)/[A-Za-z0-9_./-]+",s)
+    allowed = r"(?:cases|results/T01/spikes)/[A-Za-z0-9_./-]+|results/T01/ft/FT-T01-007/output/heat-plan\.csv"
+    require(git and all(re.fullmatch(r"[0-9a-f]{40}:(?:"+allowed+r")",s)
                         and ".." not in s for s in names),"需要 Git 和仓库内的文件标识")
     data = subprocess.run([git,"cat-file","--batch"],cwd=ROOT,input=("\n".join(names)+"\n").encode("ascii"),
                           check=True,stdout=subprocess.PIPE,timeout=90).stdout
@@ -69,10 +70,16 @@ def history():
         require(found==r["sha256_lf"],"历史文件与现场摘要不符："+key)
         r.update(verified_at=revision,same_revision=revision==r["revision"])
     write(FT/"source-history.csv",rows)
+    probe = json.loads((FT/"FT-T01-007/output/feeder-test.json").read_text(encoding="utf8"))
+    frozen = probe["revision"]+":results/T01/ft/FT-T01-007/output/heat-plan.csv"
+    original = git_files([frozen])[frozen]
+    require(original == probe["plan_sha256_lf"] == digest(FT/"FT-T01-007/output/heat-plan.csv"),
+            "分路预测与启动前提交不同")
     result = dict(entries=len(rows),distinct_inputs=len(names),recorded_revision=sum(r["same_revision"] for r in rows),
                   later_revision=[r for r in rows if not r["same_revision"]],
                   n01_anchor_only=len({r["source"] for r in rows if r["source"].endswith(":1")}),
-                  source_lists=len({r["source"] for r in rows if r["source"].endswith(":2")}))
+                  source_lists=len({r["source"] for r in rows if r["source"].endswith(":2")}),
+                  frozen_plan=frozen,plan_sha256_lf=original)
     dump(FT/"history-check.json",result)
     print(result)
 
@@ -84,7 +91,7 @@ def local():
             "仅使用原环境的离线归档函数")
     jobs = json.loads((ROOT/"diagnostics.json").read_text(encoding="utf8"))
     workers = {int(r["pid"]):r for r in read_csv(FT/"workers.csv")}
-    require(len(jobs)==len(workers)==49,"任务清单不全")
+    require(len(jobs)==len(workers)==50,"任务清单不全")
     counts = Counter()
     receipts = []
     for job in jobs:

@@ -1,7 +1,7 @@
 {
-  "total": 533,
+  "total": 571,
   "first": "F-141",
-  "last": "F-673",
+  "last": "F-711",
   "legacy": 204,
   "distinct_classes": 34,
   "covered": {
@@ -9,6 +9,7 @@
     "measurements": 72,
     "options": 52,
     "state": 39,
+    "heat_fields": 51,
     "model": 139,
     "construction": 153,
     "G1": 31,
@@ -16,15 +17,15 @@
   },
   "evidence_status": {
     "mixed": 159,
-    "complete": 374
+    "complete": 412
   },
   "references": {
     "halt": 192,
-    "complete": 1640,
+    "complete": 1763,
     "derived": 4
   },
   "default_status": {
-    "not_recorded": 185,
+    "not_recorded": 223,
     "complete": 348
   },
   "defaults": 348,

@@ -198,8 +198,12 @@ def extended():
             needed["writes"].add(pair)
         elif event=="measurement":
             needed["measurements"].add(pair)
+        elif event=="heat_fields":
+            needed["heat_fields"].add(pair)
 
-    for p in sorted((ROOT/"spikes").glob("SP-*/output*.txt")):
+    # 在 F-673 后追加来路试验新见的通道，避免改动已经引用的编号及原有样本次序。
+    probe = "spikes/SP-07/output-feeders.txt"
+    for p in sorted((ROOT/"spikes").glob("SP-*/output*.txt"),key=lambda x:(x==ROOT/probe,x)):
         rows = raw(p)
         status = rows[-1]["event"]
         require(status in ("complete","halt"),"现场记录未结束")
@@ -271,7 +275,11 @@ def extended():
     legacy = collect()
     original = read_csv(ROOT/"history/sp01-04/facts/pf2024-facts-additions.csv")
     require(list(legacy)==[(x["pf_class"],x["pf_name"]) for x in original] and len(legacy)==204,"首轮事实编号变化")
-    ordered = list(legacy)+list(G2)+sorted(samples.keys()-legacy.keys()-G2.keys())
+    additions = {k for k,v in direct.items() if v and all(ref.startswith(probe+":") for ref in v)}
+    ordered = list(legacy)+list(G2)+sorted(samples.keys()-legacy.keys()-G2.keys()-additions)
+    require(len(ordered)==533 and len(additions)==38 and additions<=needed["heat_fields"],
+            "分路测量改变了既有事实或漏项")
+    ordered.extend(sorted(additions))
     require(len(ordered)==len(set(ordered)) and G2.keys()<=samples.keys(),"补充事实缺失或重复")
     final,audit = [],[]
     for i,pair in enumerate(ordered,141):
@@ -302,6 +310,8 @@ def extended():
         notes = ["实测样本；内部模式"]
         if unit:
             notes.append(unit)
+        if pair in additions:
+            notes.append("IEC 三相故障；按端口取值，来路与共同等值见 SP-07/heat.md")
         if pair in G2:
             prev,subject,meaning,references = G2[pair]
             notes.append("补 "+prev+"："+meaning)

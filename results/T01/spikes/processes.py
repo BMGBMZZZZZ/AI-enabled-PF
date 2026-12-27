@@ -266,7 +266,7 @@ def main():
     sources = {p:raw(p) for p in (ROOT/"spikes").glob("SP-*/output*.txt")}
     logs = sorted(((diagnostic(p,r),p,r) for p,r in sources.items()),key=lambda x:x[0]["start"])
     require([d for d,p,r in logs]==json.loads((ROOT/"diagnostics.json").read_text(encoding="utf8")),"进程诊断与原文不同")
-    require(len(logs)==len({d["worker"] for d,p,r in logs})==49,"进程遗漏或重复")
+    require(len(logs)==len({d["worker"] for d,p,r in logs})==50,"进程遗漏或重复")
     for pattern,k in (("calls-*.tsv","trace"),("stderr-*.txt","stderr")):
         require(set((ROOT/"spikes").glob("SP-*/"+pattern))=={p.parent/d[k] for d,p,r in logs},"诊断文件不完整")
     totals = defaultdict(Counter)

@@ -1,7 +1,7 @@
 {
-  "entries": 1033,
-  "distinct_inputs": 412,
-  "recorded_revision": 1032,
+  "entries": 1074,
+  "distinct_inputs": 453,
+  "recorded_revision": 1073,
   "later_revision": [
     {
       "source": "spikes/SP-07/output-details.txt:2",
@@ -13,5 +13,7 @@
     }
   ],
   "n01_anchor_only": 8,
-  "source_lists": 41
+  "source_lists": 42,
+  "frozen_plan": "c35dc99f0aa1fc96b0834c2d311dd03523e675ae:results/T01/ft/FT-T01-007/output/heat-plan.csv",
+  "plan_sha256_lf": "40548a50f83ac77513574f68fb19736f08046e6caca0f5596c4aff938a0c531c"
 }

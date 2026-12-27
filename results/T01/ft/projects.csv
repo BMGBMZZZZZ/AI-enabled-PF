@@ -7,17 +7,17 @@ t01-pf,AIPF_N01_RAD,新建,spikes/SP-01/output.txt:16,停用保留,保留试验�
 t01-pf,AIPF_T01_MORE_FIELDS,新建,spikes/SP-05/output-fields.txt:17,专用库回收站,临时试验结束,spikes/SP-05/output-fields.txt:68,
 t01-pf,AIPF_T01_MORE_ENUMS,新建,spikes/SP-05/output-enums.txt:17,专用库回收站,临时试验结束,spikes/SP-05/output-enums-sat.txt:26,
 t01-pf,AIPF_T01_SAT_ENUMS,新建,spikes/SP-05/output-enums-sat.txt:27,专用库回收站,临时试验结束,spikes/SP-05/output-enums-sat.txt:99,
-t01-pf,AIPF_N04_ISL_SG,新建,spikes/SP-05/output-build.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-05/output-joint.txt:212,spikes/SP-07/output-angles.txt:921
+t01-pf,AIPF_N04_ISL_SG,新建,spikes/SP-05/output-build.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-05/output-joint.txt:212,spikes/SP-07/output-feeders.txt:1619
 t01-pf,AIPF_N05_ISL_GFM,新建,spikes/SP-05/output-build.txt:148,停用保留,T01 新进程回读及独立复算,spikes/SP-05/output-build.txt:277,spikes/SP-05/output-injection.txt:360
 t01-pf,AIPF_T01_STATION,新建,spikes/SP-05/output-station.txt:18,专用库回收站,临时试验结束,spikes/SP-05/output-station.txt:39,
 t01-pf,AIPF_N02_DUAL,新建,spikes/SP-06/output-build.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-06/output-build.txt:221,spikes/SP-08/output.txt:963
-t01-pf,AIPF_N03_IBR,新建,spikes/SP-07/output-build-radial.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-radial.txt:288,spikes/SP-07/output-angles.txt:525
+t01-pf,AIPF_N03_IBR,新建,spikes/SP-07/output-build-radial.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-radial.txt:288,spikes/SP-07/output-feeders.txt:1029
 t01-pf,AIPF_N03X_IBR_MISSING,新建,spikes/SP-07/output-build-radial.txt:292,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-radial.txt:560,spikes/SP-07/output-radial.txt:1157
 t01-pf,AIPF_N06_CN35,新建,spikes/SP-07/output-build-station.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-station.txt:185,spikes/SP-11/output-tight.txt:399
-t01-pf,AIPF_N07_3W_SG,新建,spikes/SP-07/output-build-station.txt:189,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-station.txt:359,spikes/SP-07/output-angles.txt:1507
-t01-pf,AIPF_N09_MG,新建,spikes/SP-07/output-build-island.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-island.txt:209,spikes/SP-07/output-angles.txt:2020
+t01-pf,AIPF_N07_3W_SG,新建,spikes/SP-07/output-build-station.txt:189,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-station.txt:359,spikes/SP-07/output-feeders.txt:2371
+t01-pf,AIPF_N09_MG,新建,spikes/SP-07/output-build-island.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-island.txt:209,spikes/SP-07/output-feeders.txt:3170
 t01-pf,AIPF_N10_DC,新建,spikes/SP-07/output-build-island.txt:213,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-island.txt:432,spikes/SP-07/output-rating.txt:480
-t01-pf,AIPF_N11_60HZ,新建,spikes/SP-07/output-build-motor.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-motor.txt:161,spikes/SP-07/output-angles.txt:2293
+t01-pf,AIPF_N11_60HZ,新建,spikes/SP-07/output-build-motor.txt:19,停用保留,T01 新进程回读及独立复算,spikes/SP-07/output-build-motor.txt:161,spikes/SP-07/output-feeders.txt:3617
 t01-pf,AIPF_N08_BIG,新建,spikes/SP-07/output-build-big.txt:19,停用保留,保留试验单线图和导出命令，工作方式已恢复,spikes/SP-09/output.txt:2171,spikes/SP-09/output.txt:2173
 t01-pf,AIPF_T01_ARCHIVE,新建,spikes/SP-08/output-fields.txt:18,专用库回收站,临时试验结束,spikes/SP-08/output-fields.txt:45,
 t01-pf,AIPF_T01_LAYOUT,新建,spikes/SP-09/output-fields.txt:18,专用库回收站,临时试验结束,spikes/SP-09/output-fields.txt:37,
