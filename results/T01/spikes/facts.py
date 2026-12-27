@@ -1,8 +1,15 @@
-"""从 T01 已落盘的逐次测量生成增补；只收录实际存在的属性。"""
+"""从 T01 实际逐项盘点、写入和测量生成事实。保留首批编号，按类及属性去重。"""
+from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
+import re
+import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evidence import dump, read_csv
+from neutral import require
+from records import raw, write
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -83,18 +90,282 @@ def collect():
     return seen
 
 
+G2 = {
+    ("ElmTerm","b:ipat"): ("F-117","lf_bus.island","当次有效潮流的隔离区索引；N09 离网时 B33=1、M11=2。按成员核对，编号不跨工况复用",
+                           "SP-05/output.txt:217;SP-05/output.txt:597;SP-07/output-island-checked.txt:401-413;SP-07/output-island-checked.txt:496-508"),
+    ("ElmTr3","buslv"): ("F-129","lf_branch.third_bus","bushv、busmv、buslv 依次经间隔连接 B110、B35、B10，第三端为低压侧",
+                         "SP-07/output-build-station.txt:321-328;SP-07/output-station.txt:672-677;SP-07/output-station.txt:880"),
+    ("ElmTr3","m:P:buslv"): ("F-130","lf_branch.p_third_mw","从 B10 流入三绕组为正；三端有功之和等于有功损耗",
+                             "SP-07/output-station.txt:879-880"),
+    ("ElmTr3","m:Q:buslv"): ("F-131","lf_branch.q_third_mvar","从 B10 流入三绕组为正；符号独立于有功",
+                             "SP-07/output-station.txt:879-880"),
+}
+G1 = [
+    ("ComLdf","iopt_at","0→1，同时启用设备调压；B10 从 1.06635415 降至 1.03832877 p.u.","output.txt:301-347"),
+    ("ElmTr2","ntrcn t2ldc usetp usp_low usp_up imldc i_cont i_rem","T1 联合设置；以基线减 0.02 p.u. 作目标，保持带宽和原调节位置","output.txt:265-314"),
+    ("ElmTr2","nntap c:nntap m:nntap","输入档 −1 不变，实际档 −1→0，复原后回到 −1","output.txt:300-394"),
+    ("ComLdf","iopt_pq","0→1，配合负荷类型；三台有功和无功随各自母线电压平方变化","output.txt:396-451"),
+    ("ElmLod","typ_id","三台负荷临时关联同一个电压平方特性的类型，试后逐台解除引用并删除类型","output.txt:396-465"),
+    ("TypLod","aP bP aQ bQ kpu kqu","四个系数设为 0，两个指数为 2；按原设定及端电压复算","output.txt:397-451"),
+    ("ComLdf","itrlx","限次观察：25→1；返回 1，有效标志为 0，未读电气量，复原为 25；拒收该进程","output-limit.txt:295-307"),
+    ("ComLdf","errlf allowedBusErrMv allowedBusErrLv erreq","四项同时收紧至 1/100，潮流迭代末序号 2→3；已复原","output-tight.txt:267-353"),
+    ("ElmShnt","qcapn ushnm ncapx ncapa shtype m:Q:bus1","CAP1 在 10 kV 额定 1.2 Mvar，实测流入无功 −1.36453341 Mvar，符合电压平方关系","output.txt:296-301"),
+]
+DETAILS = {
+    ("TypSym","xdsss"): ("输入 xd2_pu 对应饱和值，普通 xdss 未作替代","SP-05/output-enums-sat.txt:39-41"),
+    ("ElmSym","c:Pmax"): ("DG_A 实发 2.36500918 MW 超过 2.00000003 MW；Pmax_uc 单独不能表明上限","SP-07/output-rating.txt:382-384"),
+    ("ElmGenstat","imax"): ("完整法限值与端口总电流需分开看；缺少限流数据不借用默认值","SP-07/output-radial.txt:927"),
+    ("ElmGenstat","Ikss3PF"): ("k_limit 乘输入额定 kA；N03X 的 PV1 未写入，短路被拦截","SP-07/output-radial.txt:1126"),
+    ("ElmTerm","m:upref"): ("N05 与单算潮流幅值不一致，需联合检查变流器正序电压降","SP-05/output-injection.txt:262-272"),
+    ("ElmGenstat","c:di1ss"): ("附加电流馈入与总电流不同，LD1 故障时 PV1 端观测到越限","SP-05/output-injection.txt:285-299"),
+    ("ElmTerm","m:Skss:B"): ("两相故障选 B，相容量为 √3·Un·I″k 的三分之一","SP-07/output-station.txt:351-352"),
+    ("ComPfdimport","g_target"): ("所指目标在现场做对象相等校验，公开记录已去敏","SP-08/output-load.txt:29"),
+    ("ComPfdexport","versionVersion"): ("新建命令返回空列表，单位返回 null；未用作版本选择或数值计算","SP-08/output-fields.txt:35"),
+}
+
+
+def text(v):
+    if isinstance(v,str) and v:
+        return v
+    return json.dumps(v,ensure_ascii=False,separators=(",",":"),allow_nan=False)
+
+
+def proof_lines(ref,origins):
+    path,interval = ref.rsplit(":",1)
+    match = re.fullmatch(r"([1-9]\d*)(?:-([1-9]\d*))?",interval)
+    require(path in origins and match,"未知引用："+ref)
+    status,count = origins[path]
+    start = int(match[1])
+    end = int(match[2] or match[1])
+    require(1<=start<=end<=count,"越界引用："+ref)
+    return status,[path+":"+str(i) for i in range(start,end+1)]
+
+
+def extended():
+    samples = defaultdict(dict)
+    defaults = {}
+    units,subjects = {},{}
+    refs = {}
+    needed = defaultdict(set)
+    origins,initial = {},defaultdict(dict)
+    counted = Counter()
+    direct = defaultdict(set)
+    for name in ("temperature","impedance"):
+        p = ROOT/"ft/FT-T01-004/output"/(name+".csv")
+        origins[p.relative_to(ROOT).as_posix()] = "derived",len(read_csv(p))+1
+
+    def add(cls,key,v,subject,unit,r,default=False):
+        pair = cls,key
+        if unit and unit.strip():
+            require(units.setdefault(pair,unit.strip())==unit.strip(),"同一属性的单位变化："+str(pair))
+        subjects.setdefault(pair,subject or key)
+        reference = r["ref"]
+        direct[pair].add(reference)
+        if default:
+            defaults[pair] = (text(v),reference)
+        # 限制表格宽度。完整取数仍在逐次现场记录中；新建、写后和结果各保留例子。
+        event = r["event"]
+        tag = "write" if event=="write" else "read"
+        recorded = samples[pair].setdefault(tag,{})
+        if len(recorded)<5:
+            recorded.setdefault(text(v),reference)
+        if event=="write":
+            needed["writes"].add(pair)
+        elif event=="measurement":
+            needed["measurements"].add(pair)
+
+    for p in sorted((ROOT/"spikes").glob("SP-*/output*.txt")):
+        rows = raw(p)
+        status = rows[-1]["event"]
+        require(status in ("complete","halt"),"现场记录未结束")
+        origins[p.relative_to(ROOT).as_posix()] = status,len(rows)
+        for r in rows:
+            if r["event"]=="archive_field":
+                initial[r["cls"],r["key"]][r["ref"]] = text(r["value"])
+            if (r["event"]=="fields" and p.name=="output-fields.txt") or r["event"]=="motor_initial":
+                for k,f in r["fields"].items():
+                    if f is not None:
+                        initial[r["obj"][0],k][r["ref"]] = text(f["value"])
+        if rows[-1]["event"]!="complete":
+            # 首轮历史证据仍由 collect() 保留，限次失败只在已有的 itrlx 行中追加负向观察。
+            continue
+        paths = {}
+        for r in rows:
+            e = r["event"]
+            if e=="inventory":
+                paths = r["paths"]
+                for name in ("case","grid","lf","sc"):
+                    obj,cls = paths[name].rsplit("\\",1)[-1].rsplit(".",1)
+                    add(cls,"loc_name",obj,"工程内对象名称","",r)
+            if e=="energized":
+                add("ElmTerm","IsEnergized",r["status"],"拓扑带电状态","",r)
+            if e=="state":
+                for n,fields in r["values"].items():
+                    cls = paths[n].rsplit(".",1)[-1]
+                    needed["state"].update((cls,k) for k in fields)
+            if e=="options":
+                needed["options"].update((r["command"][0],k) for k in r["current"])
+            if e=="object":
+                cls,name = r["readback"]
+                add(cls,"loc_name",name,"创建后回读名称","",r)
+            if e=="command":
+                cls,name = r["identity"]
+                add(cls,"loc_name",name,"算例命令名称","",r)
+            if e=="write":
+                require(r["matches"],"完成批次有不符的写入")
+                add(r["obj"][0],r["key"],r["readback"],r["description"],r["unit"],r)
+            if "obj" in r and "fields" in r and e!="post_error":
+                for k,t in r["fields"].items():
+                    if t is not None:
+                        fresh = (e=="fields" and p.name=="output-fields.txt") or e=="motor_initial"
+                        add(r["obj"][0],k,t["value"],t["description"],t["unit"],r,fresh)
+            if e=="archive_field":
+                add(r["cls"],r["key"],r["value"],r["description"],r["unit"],r,True)
+            if e=="island":
+                add("ElmTerm",r["key"],r["value"],r["description"],r["unit"],r)
+                add("ElmTerm","GetRegion",r["region"],"同一端子另读区域编号；不要用它替代 b:ipat","",r)
+            if e=="fault" and "fault_id" in r:
+                add("ComShc","GetFaultType",r["fault_id"],"实际故障编号","",r)
+            if e=="isolation_scope":
+                add("Application","IsScenarioAttribute",r["scenario_attributes"],"当前工程运行方式属性归属","",r)
+            if e=="clean_scenario":
+                add("Application","SaveAsScenario",r["path"].split("\\")[-1],"干净基线，第二参数 0，创建后未激活","",r)
+            if e=="scenario_active":
+                add("IntScenario","Activate",r["rc"],"激活后检查当前运行方式","",r)
+            if e=="scenario_discarded":
+                add("IntScenario","Deactivate",r["rc"],"参数 0 丢弃改动，退出后无活动运行方式","",r)
+            if e=="imported":
+                add("ComPfdimport","GetImportedObjects",r["added"],"每次导入新增唯一工程，与集合差核对","",r)
+            if e=="drawing":
+                add("IntGrfnet","loc_name",r["diagram"].split("\\")[-1].split(".")[0],"布局生成的单线图名","",r)
+            if e in ("layout_execute","archive_execute","export_graphic"):
+                cls = {"layout_execute":"ComSgllayout","export_graphic":"ComWr"}.get(e,"ComPfd"+r.get("action",""))
+                add(cls,"ExportGraphicTab" if e=="export_graphic" else "Execute",r["rc"],"执行返回值","",r)
+
+    legacy = collect()
+    original = read_csv(ROOT/"history/sp01-04/facts/pf2024-facts-additions.csv")
+    require(list(legacy)==[(x["pf_class"],x["pf_name"]) for x in original] and len(legacy)==204,"首轮事实编号变化")
+    ordered = list(legacy)+list(G2)+sorted(samples.keys()-legacy.keys()-G2.keys())
+    require(len(ordered)==len(set(ordered)) and G2.keys()<=samples.keys(),"补充事实缺失或重复")
+    final,audit = [],[]
+    for i,pair in enumerate(ordered,141):
+        cls,key = pair
+        item = legacy.get(pair,{})
+        old = pair in legacy
+        subject = item.get("subject",subjects.get(pair,key))
+        topic = "result" if key.startswith(("m:","c:","b:")) else "model"
+        if cls.startswith("Com") or cls in ("Application","IntScenario","IntGrfnet","IntGrf"):
+            topic = "operation"
+        default = item.get("default","")
+        if default=="None":
+            default = "null"
+        unit = units.get(pair,item.get("unit",""))
+        vals = ["null" if v=="None" else v for v in item.get("values",[])]
+        proof = list(item.get("refs",[]))
+        if pair in defaults:
+            v,ref = defaults[pair]
+            if not default:
+                default = v
+            require(default==v,"新建默认值冲突："+str(pair))
+            proof.append(ref)
+        for tag in ("write","read"):
+            for v,ref in samples.get(pair,{}).get(tag,{}).items():
+                if v not in vals and len(vals)<(8 if old else 10):
+                    vals.append(v)
+                    proof.append(ref)
+        notes = ["实测样本；内部模式"]
+        if unit:
+            notes.append(unit)
+        if pair in G2:
+            prev,subject,meaning,references = G2[pair]
+            notes.append("补 "+prev+"："+meaning)
+            proof.extend("spikes/"+ref for ref in references.split(";"))
+        if pair in DETAILS:
+            note,ref = DETAILS[pair]
+            notes.append(note)
+            proof.append("spikes/"+ref)
+        for c,keys,note,ref in G1:
+            if cls==c and key in keys.split():
+                notes.append("G1："+note)
+                proof.append("spikes/SP-11/"+ref)
+                if cls=="ElmShnt":
+                    proof.append("spikes/SP-07/output-build-station.txt:133-137")
+                if key=="itrlx" and "1" not in vals:
+                    vals.append("1（限次失败）")
+        require(vals and proof,"缺值或缺证据："+str(pair))
+        fid = f"F-{i:03}"
+        refs[pair] = fid
+        # 旧版按值去重，历史盘点先读到同值会遮掉后续成功证据。每种写入另保留成功回读。
+        historical_only = all(proof_lines(s,origins)[0]=="halt" for s in proof)
+        for tag in ("write","read"):
+            if samples.get(pair,{}).get(tag):
+                proof.append(next(iter(samples[pair][tag].values())))
+        proof = list(dict.fromkeys(proof))
+        status = Counter()
+        lines = set()
+        for s in proof:
+            parent,span = proof_lines(s,origins)
+            status[parent]+=1
+            counted[parent]+=1
+            lines.update(span)
+        success = sorted(direct[pair]&lines)
+        require(success or not status["complete"],"无成功批次的本字段记录："+fid)
+        expected = initial.get(pair,{})
+        require(set(expected.values())==({default} if default else set()),"新建值缺失或冲突："+fid)
+        default_refs = [s for s in expected if s in lines]
+        require(bool(default_refs)==bool(default),"新建值没有原文："+fid)
+        default_refs.sort(key=lambda s:proof_lines(s,origins)[0]!="complete")
+        default_source = proof_lines(default_refs[0],origins)[0] if default_refs else ""
+        label = "mixed" if status["halt"] and status["complete"] else "halt_only" if status["halt"] else "complete"
+        if label=="halt_only":
+            require(all(s.startswith("spikes/SP-01/output-fields.txt:") for s in proof) and
+                    pair not in samples and default,"中止批次不能独立支撑此事实："+fid)
+            notes.append("仅首次新建盘点；子进程正常退出，父进程归档中止，未在完成批次重读；不作写入或求解依据")
+        elif default_source=="halt":
+            notes.append("默认值来自历史盘点；完成批次另有该字段读数")
+        if pair==("TypAsmo","cosn"):
+            notes.append("含历史失败回读；正式写法见 SP-01 方案 A")
+        audit.append(dict(fact_id=fid,pf_class=cls,pf_name=key,evidence_status=label,
+                          complete_refs=status["complete"],halt_refs=status["halt"],derived_refs=status["derived"],
+                          first_direct_complete=success[0] if success else "",default_status=default_source,
+                          default_ref=default_refs[0] if default_refs else "",pf_default=default,
+                          added_complete_evidence=bool(historical_only and success)))
+        final.append(dict(fact_id=fid,topic=topic if pair in samples else "N01",subject=subject,pf_class=cls,
+                           pf_name=key,values="；".join(vals),pf_default=default,evidence="实测",
+                           evidence_ref="；".join(proof),note="；".join(notes)))
+    needed["model"] = {(x["pf_class"],k) for x in read_csv(ROOT/"modelling-map.csv") for k in x["pf_attribute"].split()}
+    needed["construction"] = {(x["pf_class"],x["attribute"]) for x in read_csv(ROOT/"ft/FT-T01-007/output/model-writes.csv")}
+    needed["G1"] = {(cls,k) for cls,keys,_,_ in G1 for k in keys.split()}
+    needed["G2"] = set(G2)
+    for name,keys in needed.items():
+        require(not keys-refs.keys(),"增补事实漏列："+name+str(keys-refs.keys()))
+        require(all(direct[pair] for pair in keys),"必要属性仅有历史记录："+name+str(keys-direct.keys()))
+    require(DETAILS.keys()<=refs.keys(),"附注未对应到实测事实")
+    require(set(initial)<=refs.keys(),"存在已盘点但未列入表的属性")
+    summary = dict(total=len(final),first=final[0]["fact_id"],last=final[-1]["fact_id"],legacy=len(legacy),
+                   distinct_classes=len({c for c,k in ordered}),covered={k:len(v) for k,v in needed.items()},
+                   evidence_status=Counter(x["evidence_status"] for x in audit),
+                   references=counted,default_status=Counter(x["default_status"] or "not_recorded" for x in audit),
+                   defaults=len(initial),added_complete_evidence=sum(x["added_complete_evidence"] for x in audit),
+                   only_first_inventory=[x["fact_id"] for x in audit if x["evidence_status"]=="halt_only"],
+                   G2={d[0]:refs[pair] for pair,d in G2.items()},
+                   G1={".".join(pair):refs[pair] for pair in sorted(needed["G1"])},
+                   uses={name:refs[tuple(name.split(".",1))] for name in
+                         ("TypSym.xdsss","ElmStactrl.psym","ElmGenstat.imax","ElmGenstat.Ikss3PF","ElmSym.c:Pmax",
+                          "ElmTerm.m:upref","ElmGenstat.c:du1ss","ElmGenstat.c:di1ss","Application.IsScenarioAttribute",
+                          "IntScenario.Deactivate","ComPfdimport.GetImportedObjects","ComWr.ExportGraphicTab")})
+    return final,audit,summary
+
+
 def main():
-    folder = ROOT / "facts"
-    folder.mkdir(exist_ok=True)
-    with (ROOT.parent / "T00/facts/pf2024-facts.csv").open(encoding="utf-8-sig") as f:
-        header = next(csv.reader(f))
-    with (folder / "pf2024-facts-additions.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        out = csv.writer(f, lineterminator="\n")
-        out.writerow(header)
-        for i, ((cls, key), item) in enumerate(collect().items(), 141):
-            out.writerow([f"F-{i:03}", "N01", item["subject"], cls, key, "；".join(item["values"]),
-                          item["default"], "实测", "；".join(item["refs"]),
-                          "实测样本；内部模式" + ("；" + item["unit"] if item["unit"] else "")])
+    folder = ROOT/"facts"
+    final,audit,summary = extended()
+    with (ROOT.parent/"T00/facts/pf2024-facts.csv").open(encoding="utf-8-sig") as f:
+        require(next(csv.reader(f))==list(final[0]),"事实表列定义不符")
+    write(folder/"pf2024-facts-additions.csv",final)
+    write(folder/"evidence.csv",audit)
+    dump(folder/"coverage.json",summary)
+    print(summary)
 
 
 if __name__ == "__main__":

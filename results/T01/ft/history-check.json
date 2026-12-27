@@ -1,0 +1,17 @@
+{
+  "entries": 1000,
+  "distinct_inputs": 379,
+  "recorded_revision": 999,
+  "later_revision": [
+    {
+      "source": "spikes/SP-07/output-details.txt:2",
+      "revision": "dcad93c82d7eedde28451aac94f22fb8f45af3de",
+      "path": "results/T01/spikes/SP-07/consolidate.py",
+      "sha256_lf": "b54058724814e88c24abe66f6bf4f54e1e469aabd5f590578a570c9104e090ab",
+      "verified_at": "fc6e1b96ca0a277897600738e8855edac2a5079c",
+      "same_revision": false
+    }
+  ],
+  "n01_anchor_only": 8,
+  "source_lists": 40
+}

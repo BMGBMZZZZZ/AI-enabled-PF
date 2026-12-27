@@ -1,0 +1,13 @@
+﻿pid,status,label,warnings,errors,categories,source
+55352,complete,N01-C04-lf,1,0,{'未分类': 1},spikes/SP-04/output.txt:317
+55352,complete,N01-C04|B11|3ph,1,0,{'未分类': 1},spikes/SP-04/output.txt:365
+55352,complete,N01-C04|F1B|3ph,1,0,{'未分类': 1},spikes/SP-04/output.txt:374
+54284,complete,N04-C01|G11|3ph|complete,1,0,{'输出格式占位符不足': 1},spikes/SP-05/output-full.txt:250
+54284,complete,N05-C01|M11|3ph|complete,1,0,{'输出格式占位符不足': 1},spikes/SP-05/output-full.txt:639
+55068,complete,N05-C01|M11|3ph|complete,1,0,{'输出格式占位符不足': 1},spikes/SP-05/output-injection.txt:251
+47268,halt,N10-C04-lf,1,0,{'未分类': 1},spikes/SP-07/output-island.txt:1293
+51348,complete,N10-C04-lf,1,0,{'有功超过上限': 1},spikes/SP-07/output-island-checked.txt:1296
+34112,complete,N01-C04-lf,1,0,{'失电或开路': 1},spikes/SP-07/output-partition.txt:423
+652,halt,one-iteration,1,2,"{'未收敛': 2, '短路': 1}",spikes/SP-11/output-limit.txt:302
+58712,halt,N10-C04-lf,1,0,{'有功超过上限': 1},spikes/SP-07/output-details.txt:2345
+27700,complete,N10-C04-lf,1,0,{'有功超过上限': 1},spikes/SP-07/output-rating.txt:351

@@ -1,0 +1,9 @@
+﻿spike,label,pid,exit_code,reason,halt_ref,follow_up
+SP-01,fields-1,49048,0,归档首次打开失败，已离线补查,spikes/SP-01/output-fields.txt:69,spikes/SP-01/audit-fields.json
+SP-01,enums-1,7040,1,cosn 不符，停止写入,spikes/SP-01/output-enums.txt:49,spikes/SP-01/output-motor.txt:20
+SP-01,motor-1,51924,1,M2 参数错误，缺写后值及访问模式恢复回读,spikes/SP-01/output-motor.txt:55,spikes/SP-01/output-motor2.txt:16-19
+SP-05,enums-1,27644,1,普通次暂态电抗探针报错，缺即时回读,spikes/SP-05/output-enums.txt:35,spikes/SP-05/output-enums-sat.txt:24-26
+SP-05,audit-1,53664,1,同母线调压冲突，命令恢复未核验,spikes/SP-05/output-audit.txt:215,spikes/SP-05/output-joint.txt:198-205
+SP-07,island-1,47268,0,调度越限 WARN 无唯一调用归属,spikes/SP-07/output-island.txt:1424,spikes/SP-07/output-island-checked.txt:1295-1297
+SP-11,limit-1,652,1,限次观察未收敛，拒读结果,spikes/SP-11/output-limit.txt:325,spikes/SP-11/output-tight.txt:266-302
+SP-07,details-1,58712,0,补测 WARN 无唯一调用归属，整批排除,spikes/SP-07/output-details.txt:2756,spikes/SP-07/output-rating.txt:350-352

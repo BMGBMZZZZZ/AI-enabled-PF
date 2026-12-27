@@ -1,0 +1,81 @@
+{
+  "worker_exit": {
+    "0": 43,
+    "1": 5
+  },
+  "parent": {
+    "halt": {
+      "SetAttribute": 641,
+      "write": 639,
+      "SetAttributeModeInternal": 16,
+      "mode": 15,
+      "timed": 1332,
+      "workers": 8,
+      "calls": 35151,
+      "windows": 197,
+      "preflight": 8,
+      "release": 3,
+      "history": 4,
+      "mismatch": 3,
+      "interrupted": 1,
+      "lf": 18,
+      "sc": 63,
+      "invalid": 1
+    },
+    "complete": {
+      "SetAttribute": 7198,
+      "write": 7198,
+      "timed": 14406,
+      "SetAttributeModeInternal": 80,
+      "mode": 80,
+      "sc": 469,
+      "workers": 40,
+      "calls": 294167,
+      "windows": 1416,
+      "preflight": 80,
+      "release": 40,
+      "history": 34,
+      "lf": 120,
+      "archive_execute": 4,
+      "layout_execute": 2,
+      "export_graphic": 4
+    }
+  },
+  "workspace": {
+    "t01-pf": 46,
+    "t01-import": 2
+  },
+  "projects": {
+    "专用库回收站": 12,
+    "停用保留": 14
+  },
+  "calls": 329318,
+  "largest_call_ms": 25693,
+  "launch_ms": [
+    12888,
+    25693
+  ],
+  "max_release_to_exit_ms": 5433,
+  "trace_timestamps_compared": 15738,
+  "historical_halts_after_worker_success": 3,
+  "archive_retries": 1,
+  "archive_supplements": 1,
+  "notices": {
+    "0x80000004": 96
+  },
+  "start_crash": 0,
+  "release_timeout": 0,
+  "call_timeout": 0,
+  "zero_substitution": 0,
+  "workspace_entries": {
+    "halt_ERROR": 6,
+    "complete_WARN": 51,
+    "halt_WARN": 8
+  },
+  "workspace_unassigned": 4,
+  "window_entries": {
+    "warnings": 12,
+    "errors": 2
+  },
+  "sample": 13
+}

@@ -1,0 +1,7 @@
+﻿pid,action,call,field,issue,source,trace_ref
+7040,SetAttribute,260,TypAsmo.cosn,写入回读不同,spikes/SP-01/output-enums.txt:42,spikes/SP-01/calls-enums-1.tsv:261
+51924,SetAttribute,221,TypAsmo.cosn,写入回读不同,spikes/SP-01/output-motor.txt:34,spikes/SP-01/calls-motor-1.tsv:222
+51924,SetAttribute,250,TypAsmo.cosn,写入回读不同,spikes/SP-01/output-motor.txt:37,spikes/SP-01/calls-motor-1.tsv:251
+51924,SetAttribute,426,,无即时回读,spikes/SP-01/output-motor.txt:51,spikes/SP-01/calls-motor-1.tsv:427
+51924,SetAttributeModeInternal,427,,无即时回读,spikes/SP-01/output-motor.txt:51,spikes/SP-01/calls-motor-1.tsv:428
+27644,SetAttribute,131,,无即时回读,spikes/SP-05/output-enums.txt:31,spikes/SP-05/calls-enums-1.tsv:132

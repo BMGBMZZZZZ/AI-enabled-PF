@@ -1,0 +1,14 @@
+﻿pf_class,name,attribute,unit,requested,readback,matches,source,write_call,read_call,trace_ref
+ElmXnet,GRID,snssmin,MVA,900.0,900.0,True,spikes/SP-01/output.txt:60,324,325,spikes/SP-01/calls-run-1.tsv:325-326
+ElmXnet,GRID,x0tx1,,1.0,1.0,True,spikes/SP-01/output.txt:63,345,346,spikes/SP-01/calls-run-1.tsv:346-347
+ElmXnet,GRID,r0tx0min,,0.1,0.10000000149011612,True,spikes/SP-01/output.txt:66,366,367,spikes/SP-01/calls-run-1.tsv:367-368
+TypLne,CAB11_185,rline0,Ohm/km,0.656,0.656000018119812,True,spikes/SP-01/output.txt:77,443,444,spikes/SP-01/calls-run-1.tsv:444-445
+TypLne,CAB11_185,xline0,Ohm/km,0.42,0.41999998688697815,True,spikes/SP-01/output.txt:78,450,451,spikes/SP-01/calls-run-1.tsv:451-452
+TypLne,CAB11_185,cline0,uF/km,0.33,0.33000001311302185,True,spikes/SP-01/output.txt:79,457,458,spikes/SP-01/calls-run-1.tsv:458-459
+TypTr2,T33_11_20MVA,uk0tr,%,10.0,10.0,True,spikes/SP-01/output.txt:129,842,843,spikes/SP-01/calls-run-1.tsv:843-844
+TypTr2,T33_11_20MVA,ur0tr,%,0.5,0.5,True,spikes/SP-01/output.txt:130,849,850,spikes/SP-01/calls-run-1.tsv:850-851
+ComLdf,潮流计算,iopt_net,,0,0,True,spikes/SP-03/output.txt:23,519,520,spikes/SP-03/calls-run-1.tsv:520-521
+ComShc,短路计算,iopt_mde,,1,1,True,spikes/SP-04/output.txt:199,2198,2199,spikes/SP-04/calls-run-1.tsv:2199-2200
+ComShc,短路计算,iopt_cur,,1,1,True,spikes/SP-04/output.txt:201,2212,2213,spikes/SP-04/calls-run-1.tsv:2213-2214
+ComShc,短路计算,i_lvtol,%,10,10,True,spikes/SP-04/output.txt:207,2254,2255,spikes/SP-04/calls-run-1.tsv:2255-2256
+ComShc,短路计算,iopt_tdef,,0,0,True,spikes/SP-04/output.txt:208,2261,2262,spikes/SP-04/calls-run-1.tsv:2262-2263
