@@ -161,6 +161,32 @@ def generator(obj, x, synchronous):
     net.inspect(obj, "bustp ip_ctrl av_mode pgini qgini usetp phiini", "controller")
 
 
+def station(m, install):
+    """同一等电位区的多机恒压必须由唯一站控制器协调，见同步机技术参考 §2.1.1。"""
+    sg = m.data["sync_gens"]
+    if len(sg) < 2:
+        return
+    buses = {g["bus"] for g in sg}
+    ties = [x for x in m.data["switches"] if x["kind"] == "bus_bus" and {x["bus"], x["element"]} == buses]
+    check(len(buses) == 1 or len(ties) == 1, "多机母线未形成共同调压点")
+    target, = {g["u_set_pu"] for g in sg}
+    name, bus, machines = "AIPF_VCTRL", sg[0]["bus"], [g["name"] for g in sg]
+    members = [m.obj[k] for k in machines]
+    active = any(x.get("reference") for x in sg)
+    if install:
+        check(not call(m.grid, "GetContents", "*.ElmStactrl", 0), "已存在站控制器")
+        obj = net.create(m.grid, "ElmStactrl", name)
+        configure(obj, rembar=m.obj[bus], usetp=target, psym=members, outserv=int(not active))
+    else:
+        obj = existing(m.grid, "ElmStactrl", name)
+    m.obj[name] = obj
+    m.controls[name] = dict(bus=bus, machines=machines)
+    net.inspect(obj, "rembar usetp psym i_ctrl selBus uset_mode imode i_droop outserv", "joint_control")
+    check(net.get(obj, "psym") == members and net.get(obj, "rembar") == m.obj[bus] and
+          same(net.get(obj, "usetp"), target) and net.get(obj, "outserv") == int(not active)
+          and all(net.get(o, "c_pstac") == obj for o in members), "联合调压引用不符")
+
+
 def inventory(m):
     net.check_grids(m.app, m.project, m.case, m.grid, call(m.app, "GetProjectFolder", "netdat", 0), empty=False)
     check(call(m.app, "GetActiveScenario") is None, "发现非预期运行方式")
@@ -195,11 +221,12 @@ def inventory(m):
 
 
 @contextmanager
-def project(app, pf, code, *, build=False, imported=None):
+def project(app, pf, code, *, build=False, imported=None, upgrade=False):
     neutral.inputs()
     d = neutral.network(code)
     net.PROJECT, net.GRID = "AIPF_"+d["id"], "AIPF_"+code+"_GRID"
-    check(call(app, "GetActiveProject") is None and not (build and imported), "上下文非空")
+    check(call(app, "GetActiveProject") is None and sum(map(bool, (build, imported, upgrade))) <= 1,
+          "上下文非空或工程操作冲突")
     if imported:
         check(code in ("N02", "N07") and imported == "AIPF_T01_RT_"+code, "非登记的往返副本")
         net.PROJECT = imported
@@ -214,7 +241,7 @@ def project(app, pf, code, *, build=False, imported=None):
         grid = existing(call(app, "GetProjectFolder", "netdat", 0), "ElmNet", net.GRID)
     m = SimpleNamespace(code=code, data=d, app=app, project=prj, case=case, grid=grid,
                         equip=call(app, "GetProjectFolder", "equip", int(build)), obj={}, typ={}, cub={},
-                        scenario=None, building=build, pf=pf, maxima={})
+                        scenario=None, building=build, pf=pf, maxima={}, controls={})
     try:
         get = net.create if build else existing
         for s, cls in TYPES.items():
@@ -245,10 +272,18 @@ def project(app, pf, code, *, build=False, imported=None):
                 write(m.obj[name], "on_off", int(x["closed"]))
             emit("switch", name=name, kind=x["kind"], bus=x["bus"], element=x["element"],
                  path=net.path(prj, m.obj[name]), closed=net.get(m.obj[name], "on_off"))
+        if upgrade:
+            check(code == "N04", "未登记的调压修复目标")
+            inventory(m)
+            from readback import audit
+            audit(m)
+            from solve import LF, verify_options
+            verify_options(m.lf, LF, "after_failed_probe")
+        station(m, build or upgrade)
         m.paths = inventory(m)
         lab.window(app, pf, "inventory", clear=True)
         yield m
-        if build:
+        if build or upgrade:
             call(app, "CommitTransaction")
             emit("retained", name=net.PROJECT, reason="T01 新进程回读及独立复算")
         finish(m, pf)

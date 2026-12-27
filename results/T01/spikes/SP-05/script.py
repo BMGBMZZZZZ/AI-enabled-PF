@@ -162,6 +162,12 @@ def station_probe(app, pf):
     net.delete(app, project)
 
 
+def joint(app, pf):
+    from models import project
+    with project(app, pf, "N04", upgrade=True):
+        pass
+
+
 if __name__ == "__main__":
     lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs,
-                         "station": station_probe})
+                         "station": station_probe, "joint": joint})
