@@ -241,7 +241,7 @@ def project(app, pf, code, *, build=False, imported=None, upgrade=False):
         grid = existing(call(app, "GetProjectFolder", "netdat", 0), "ElmNet", net.GRID)
     m = SimpleNamespace(code=code, data=d, app=app, project=prj, case=case, grid=grid,
                         equip=call(app, "GetProjectFolder", "equip", int(build)), obj={}, typ={}, cub={},
-                        scenario=None, building=build, pf=pf, maxima={}, controls={})
+                        scenario=None, building=build, pf=pf, maxima={}, controls={}, island_meta={})
     try:
         get = net.create if build else existing
         for s, cls in TYPES.items():

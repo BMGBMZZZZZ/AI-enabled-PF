@@ -168,6 +168,29 @@ def joint(app, pf):
         pass
 
 
+def solve_islands(app, pf, *, complete):
+    from models import project
+    from readback import audit
+    from neutral import suite
+    from study import sequence
+    for code in ("N04", "N05"):
+        with project(app, pf, code) as m:
+            audit(m)
+            rows = [x for key,x in suite().items() if key.startswith(code+"-C")]
+            if complete:
+                # 同一运行点只测一轮，不在完整法给 IEC 最大/最小标签。
+                rows = [x for x in rows if x["sc_minmax"] == "max"]
+            sequence(m, rows, complete=complete, run="prefault" if complete else "core")
+
+
+def iec(app, pf):
+    solve_islands(app, pf, complete=False)
+
+
+def full(app, pf):
+    solve_islands(app, pf, complete=True)
+
+
 if __name__ == "__main__":
     lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs,
-                         "station": station_probe, "joint": joint})
+                         "station": station_probe, "joint": joint, "run": iec, "full": full})

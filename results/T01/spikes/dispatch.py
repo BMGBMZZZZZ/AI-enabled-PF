@@ -64,7 +64,7 @@ def changes(m, case, before):
             if name != ref and x["p_mw"] is not None and float(case["gen_scale"]) != 1:
                 plan.append((name, "pgini", x["p_mw"]*float(case["gen_scale"])))
     for name, station in m.controls.items():
-        active = any(len(set(g["synchronous"]) & set(station["machines"])) >= 1
+        active = any(len(set(g["synchronous"]) & set(station["machines"])) >= 2
                      for g in neutral.islands(m.data, case))
         if before[name]["outserv"] != int(not active):
             plan.append((name, "outserv", int(not active)))
