@@ -17,6 +17,6 @@
 
 **主表取数和解释。** FT-T01-004 的 N01 及 FT-T01-005 的 N04/N05 与本记录按固定名单合并。`output/coverage.json:2–74` 给出文件摘要和范围；`output/provenance.csv` 联结每个工况键、主表行、原始行及补测岛号。`output/excluded.csv` 保留失电、停运行。`output/negative.csv` 区分现场拒绝、离线检查与未判定。
 
-**离线复核。** `output/hand.csv`、`physics.json` 给出手算和五项一致性；`output/models.json`、`n07.json`、`sequence.json`、`currents.json`、`operating.json` 分别记录映射、三绕组、序网络、峰值热效应、逐岛平衡和运行约束。原版比较、逐项证据和额外比较分别见 `../../compare/`、`../../discrepancies.csv` 和 [SP-07 说明](../../spikes/SP-07/notes.md)。两批拒收时间、版本与处置见 `../../questions.md:98–102,110–118`。
+**离线复核。** `output/hand.csv`、`physics.json` 给出手算和五项一致性；`output/models.json`、`n07.json`、`loadflow.json`、`sequence.json`、`currents.json`、`operating.json` 分别记录映射、三绕组、全网交流潮流、序网络、峰值热效应、逐岛平衡和运行约束。原版比较、逐项证据和额外比较分别见 `../../compare/`、`../../discrepancies.csv` 和 [SP-07 说明](../../spikes/SP-07/notes.md)。两批拒收时间、版本与处置见 `../../questions.md:98–102,110–118`。
 
 各工程停用保留，见 `../projects.csv`。没有正式保护写回；N03X 不补默认倍数，N05、N09 纯变流器故障岛只作 C 级筛查。未核对标准原文。

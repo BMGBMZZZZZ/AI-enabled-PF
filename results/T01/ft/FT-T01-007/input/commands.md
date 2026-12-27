@@ -13,10 +13,10 @@
 
 `partition` 额外读取 `spikes/SP-04/output.txt`。后两批分网诊断沿用同一工况及选项，未移动告警时间窗。来源清单核对见 `../../source-history.csv`。
 
-离线在原始文本副本内依次执行。`consolidate.py` 自动调用原版 `cases/tools/compare.py`，命令和返回摘要存于 `compare/execution.json`。末尾两步还需首轮建模表及原始对象、选项、各端口测量。各步失败即停止。
+离线在原始文本副本内依次执行。`consolidate.py` 自动调用原版 `cases/tools/compare.py`，命令和返回摘要存于 `compare/execution.json`。`loadflow.py` 用中立输入独立求解后，读取主表、参考表及 `three_winding.py` 两套模型的预测值作对照。各步失败即停止。
 
 ```powershell
-foreach ($name in 'consolidate','physics','three_winding','sequence','currents','differences','mapping','operating') {
+foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence','currents','differences','mapping','operating') {
     py -3.12 -I -B -X utf8 "spikes/SP-07/$name.py"
     if ($LASTEXITCODE -ne 0) { throw $name }
 }
