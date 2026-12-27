@@ -1,0 +1,64 @@
+{
+  "points": 231,
+  "matrices": 127,
+  "max_inverse_residual": 4.6056997016081074e-14,
+  "frequency_hz": [
+    50,
+    60
+  ],
+  "mixed": 10,
+  "converter_only_separate": 7,
+  "peak_and_thermal": {
+    "points": 191,
+    "methods": {
+      "分路相加": 12,
+      "共同等值": 27,
+      "独立单路": 152
+    },
+    "feeders": 24,
+    "largest_common_residual_ka": 0.04865494891945943,
+    "largest_kappa": 1.941145966809045,
+    "max_pf_peak_residual_pct": 6.781160371445271e-06,
+    "ref_ip_rounds": 191,
+    "ref_ith_rounds": 191,
+    "max_abs": {
+      "pf_ip_residual_ka": 4.8523294111646464e-06,
+      "ref_ip_residual_ka": 4.917583424912664e-06,
+      "ref_ith_residual_ka": 4.913359276770279e-06,
+      "grid_hz_effect_ka": 0.054307987610783925
+    }
+  },
+  "3ph": {
+    "points": 183,
+    "reference_rounds": 183,
+    "max_abs": {
+      "pf_minus_model_ka": 1.6343089228598728e-06,
+      "ref_minus_model_ka": 4.870546188806557e-06,
+      "pf_residual_pct": 7.0901203796935874e-06,
+      "ref_residual_pct": 0.0004304935696475276,
+      "unexplained_ka": 5.543251631934254e-06
+    }
+  },
+  "2ph": {
+    "points": 8,
+    "reference_rounds": 8,
+    "max_abs": {
+      "pf_minus_model_ka": 1.1432561564106436e-07,
+      "ref_minus_model_ka": 3.2074116989022627e-06,
+      "pf_residual_pct": 3.044271157381928e-06,
+      "ref_residual_pct": 0.0001456617685358097,
+      "unexplained_ka": 3.1793828787485268e-06
+    }
+  },
+  "1ph_g": {
+    "points": 40,
+    "reference_rounds": 40,
+    "max_abs": {
+      "pf_minus_model_ka": 1.782636452674069e-06,
+      "ref_minus_model_ka": 4.858779959704407e-06,
+      "pf_residual_pct": 5.6717982976906e-06,
+      "ref_residual_pct": 0.00023767589345524698,
+      "unexplained_ka": 4.8780776218393385e-06
+    }
+  }
+}

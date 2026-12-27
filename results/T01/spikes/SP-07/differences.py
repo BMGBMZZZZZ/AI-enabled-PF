@@ -123,7 +123,7 @@ def compare_all(tables,refs):
 
 
 def classify(row,lookup):
-    cid,obj,*_ = row["key"].split("|")
+    cid,obj,*tail = row["key"].split("|")
     field = row["field"]
     if not field:
         item = lookup["excluded"][row["kind"],row["key"]]
@@ -133,22 +133,23 @@ def classify(row,lookup):
         if field=="ip_ka":
             name = "peaks"
             r = lookup[name][cid,obj]
-            why = ("故障点 PF 峰值 R/X 为 %.6f，参考反推 %.6f；扣除路径阻抗后参考机端约 %.6f，"
-                   "PF 输入为 0.10。两侧独立复算残差 %.3g / %.3g kA。"%
+            why = ("故障点 PF 实测 R/X 为 %.6f，参考反推 %.6f；扣除路径阻抗后参考机端约 %.6f，"
+                   "符合参考源码峰值机阻 0.07X；PF 输入为 0.10X。两侧独立复算残差 %.3g / %.3g kA。"%
                    tuple(float(r[k]) for k in ("pf_rx","ref_rx_inferred","ref_generator_rx_inferred",
                                                "pf_residual_ka","ref_residual_ka")))
             if float(r["injection_equiv_ka"]):
                 why += "已分离电流源项。"
         else:
             name = "thermal"
-            r = lookup[name][cid,obj]
+            r = lookup[name][cid,obj,tail[0]]
             require(r["exceeds"]=="True","热等效交叉检查失败")
-            why = ("Tk=1 s，PF I″k/Ik=%.4f；由热效应反推交流项 n，PF %.5f、参考 %.5f。"
-                   % tuple(float(r[k]) for k in ("pf_ikss_over_ik","pf_n_eq","ref_n_eq")))
+            why = ("Tk=1 s，PF I″k/Ik=%.4f，按故障点 R/X 反推等效 n≈%.5f；参考源码 n=1。"
+                   "扣除舍入、频率、初始电流与直流项后余 %.6g kA。"
+                   % tuple(float(r[k]) for k in ("pf_ikss_over_ik","pf_n_terminal","remaining_ka")))
             if r["hz"]=="60":
-                why += "参考若按 50 Hz 折算 n≈%.6f，频率只能解释部分差异。"%float(r["ref_n_if_50hz"])
-            if r["ip_method"]!="总电流折算":
-                why += "电流源已分开估算。"
+                why += "仅将参考热效应的固定 50 Hz 换作 60 Hz，变动 %.6g kA。"%float(r["frequency_ka"])
+            if float(r["pf_inv_equiv_ka"]):
+                why += "电流源按两侧转移阻抗分别复算。"
         if field=="ip_ka" or r.get("synchronous_in_island")=="True":
             why += "同步机近端参考算法受限（案例 §6.2）。"
         category = "算法差异"
@@ -194,7 +195,7 @@ def open_cable(tables,refs):
 
 def summarize(checks,detail,supplement,omitted):
     lookup = {name:unique(annotated(OUT/(name+".csv")),cols) for name,cols in
-              (("excluded","kind key"),("peaks","case_id location"),("thermal","case_id location"),
+              (("excluded","kind key"),("peaks","case_id location"),("thermal","case_id location fault_type"),
                ("n07-delta","case_id object field"))}
     issues,index,extra = [],[],[]
     for x,r in zip(checks,detail,strict=True):

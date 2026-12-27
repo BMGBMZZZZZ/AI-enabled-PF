@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from consolidate import CASES, OUT, PF, KEYS, collect, dump, inputs, neutral, read, read_csv, require, unique, write
 from physics import groups_at, machine, transformer
+from sequence import thermal_m
 
 SQ2 = math.sqrt(2)
 
@@ -18,11 +19,6 @@ def kappa(rx):
 
 def inferred_rx(k):
     return -math.log((k-1.02)/.98)/3
-
-
-def thermal_m(k,hz,tk):
-    a = 2*hz*tk*math.log(k-1)
-    return math.expm1(a)/a if a else 1.
 
 
 def channels(r):
@@ -139,7 +135,7 @@ def peak_model(case,loc):
     return zg,zp,base,injection*abs(zg/z)
 
 
-def peaks(tables,ref,peak):
+def peaks(tables,ref,peak,sequence):
     cases = neutral.suite()
     rows = []
     for k,x in tables["sc_results"].items():
@@ -157,14 +153,15 @@ def peaks(tables,ref,peak):
         z = zg+zp
         ratio = z.real/z.imag
         observed = v["m:RtoX"]
-        eq_kappa = (expected/SQ2-inv)/(float(ref[k]["ikss_ka"])-inv)
+        ref_inv = float(sequence[cid,loc,ft]["vector_modulus_ka"])
+        eq_kappa = (expected/SQ2-ref_inv)/(float(ref[k]["ikss_ka"])-ref_inv)
         ref_rx = inferred_rx(eq_kappa)
-        # 用机端点反推的约 0.07 作为固定假设；所有馈线和低压点沿用，不改 PF 参数。
+        # 参考发布版 ppc_conversion.py 的峰值电阻分支：本批机组 >1 kV 且 <100 MVA。
         test_ratio = (.07*zg.imag+zp.real)/z.imag
         pred_pf = SQ2*(source*kappa(ratio)+inv)
-        pred_ref = SQ2*(source*kappa(test_ratio)+inv)
+        pred_ref = SQ2*(source*kappa(test_ratio)+ref_inv)
         rows.append(dict(case_id=cid,location=loc,rg_ohm=zg.real,xg_ohm=zg.imag,rpath_ohm=zp.real,
-                         xpath_ohm=zp.imag,voltage_source_ka=source,injection_equiv_ka=inv,
+                         xpath_ohm=zp.imag,voltage_source_ka=source,injection_equiv_ka=inv,ref_inv_ka=ref_inv,
                          pf_rx=observed,rebuilt_rx=ratio,ref_rx_inferred=ref_rx,ref_rx_test=test_ratio,
                          ref_generator_rx_inferred=(ref_rx*z.imag-zp.real)/zg.imag,
                          pf_ip_ka=actual,pf_rebuilt_ka=pred_pf,pf_residual_ka=actual-pred_pf,
@@ -175,50 +172,61 @@ def peaks(tables,ref,peak):
     return rows
 
 
-def heat(tables,ref,peak):
+def heat(tables,ref,peak,sequence,model):
+    """PF 的 m、n 都是等值反推；同时列出总峰值折算与故障点 R/X 两种假设。"""
     rows = []
     cases = neutral.suite()
     for k,x in tables["sc_results"].items():
         cid,loc,ft,_,mode = k
-        if ft!="3ph" or not ref[k]["ith_ka"]:
+        if not ref[k]["ith_ka"]:
             continue
         d,g = groups_at(cases[cid],loc)
         hz = d["f_hz"]
         ip,ir = (float(a["ikss_ka"]) for a in (x,ref[k]))
-        ua = next(b["un_kv"] for b in d["buses"] if b["name"]==loc)
-        add_pf = add_ref = 0.
-        method = "总电流折算"
-        if g["converters"]:
-            obs = channels(peak[cid,loc])
-            add_pf = ip-1.1*ua/(math.sqrt(3)*math.hypot(obs["m:R"],obs["m:X"]))
-            if cid=="N03-C01":
-                add_ref = ir-float(ref[("N03-C03",*k[1:])]["ikss_ka"])
-                method = "PF 按故障阻抗分解；参考扣同点退出工况"
-            elif cid=="N09-C02":
-                add_ref = peak_model(cases[cid],loc)[-1]
-                method = "PF 按故障阻抗分解；参考按离网转移阻抗"
-            else:
-                add_ref = add_pf
-                method = "两侧按 PF 故障阻抗估算电流源项"
-        def factors(a,i,add):
-            k_eff = (float(a["ip_ka"])/SQ2-add)/(i-add)
-            mn = (float(a["ith_ka"])/i)**2
-            m = thermal_m(k_eff,hz,1.)
-            return k_eff,m,mn,mn-m,i*math.sqrt(1+m),mn-thermal_m(k_eff,50,1.)
-        kp,mp,sp,np,unitp,n50p = factors(x,ip,add_pf)
-        kr,mr,sr,nr,unitr,n50r = factors(ref[k],ir,add_ref)
+        key = cid,loc,ft
+        z,sample = sequence[key],model[key]
+        require(hz==int(sample["hz"]) and float(sample["tk_s"])==1 and
+                z["pf_ka"]==x["ikss_ka"] and z["minmax"]==mode and
+                sample["pf_ip_ka"]==x["ip_ka"] and sample["pf_ith_ka"]==x["ith_ka"] and
+                sample["ref_ip_rounds"]==sample["ref_ith_rounds"]=="True","等值核对与本轮主表不同")
+        add_pf,add_ref = float(z["sum_of_moduli_ka"]),float(z["vector_modulus_ka"])
+        method = "独立转移阻抗分解" if add_pf else "无电流源项"
+        kp = (float(x["ip_ka"])/SQ2-add_pf)/(ip-add_pf)
+        kr = (float(ref[k]["ip_ka"])/SQ2-add_ref)/(ir-add_ref)
         actual,expected = float(x["ith_ka"]),float(ref[k]["ith_ka"])
-        rows.append(dict(case_id=cid,location=loc,minmax=mode,hz=hz,tk_s=1.,ip_method=method,
+        sp,sr = (actual/ip)**2,(expected/ir)**2
+        mp,mr = thermal_m(kp,hz,1.),thermal_m(kr,50,1.)
+        rx = float(sample["nominal_rx" if sample["branch_model"]=="分路相加" else "common_rx"])
+        obs = peak.get((cid,loc)) if ft=="3ph" else None
+        measured = channels(obs)["m:RtoX"] if obs else None
+        if obs:
+            require(abs(measured-rx)<=1e-6*abs(measured),"补测的故障点 R/X 与等值不符："+obs["ref"])
+        kt = kappa(measured if obs else rx)
+        mt = thermal_m(kt,hz,1.)
+        unitp = ip*math.sqrt(1+mt)
+        # 从已发布五位参考值到实测值，按固定次序分解；最后一项包含所有未建模效应。
+        ref_model = float(sample["ref_model_ith_ka"])
+        at_grid_hz = float(sample["ref_ith_grid_hz_ka"])
+        at_pf_current = ip*math.sqrt(1+thermal_m(float(sample["ref_kappa"]),hz,1.))
+        changes = dict(rounding_ka=ref_model-expected,frequency_ka=at_grid_hz-ref_model,
+                       initial_ka=at_pf_current-at_grid_hz,dc_ka=unitp-at_pf_current,
+                       remaining_ka=actual-unitp)
+        require(abs(sum(changes.values())-(actual-expected))<1e-11,"热等效差额不闭合")
+        rows.append(dict(case_id=cid,location=loc,fault_type=ft,minmax=mode,hz=hz,tk_s=1.,ip_method=method,
                          pf_inv_equiv_ka=add_pf,ref_inv_equiv_ka=add_ref,pf_ikss_ka=ip,ref_ikss_ka=ir,
                          pf_ikss_over_ik=ip/float(x["ik_ka"]),pf_kappa_eq=kp,ref_kappa_eq=kr,
-                         pf_m_eq=mp,ref_m_eq=mr,pf_m_plus_n=sp,ref_m_plus_n=sr,pf_n_eq=np,ref_n_eq=nr,
-                         pf_n_if_50hz=n50p,ref_n_if_50hz=n50r,pf_ith_n1_ka=unitp,ref_ith_n1_ka=unitr,
+                         pf_m_eq=mp,ref_m_eq=mr,pf_m_plus_n=sp,ref_m_plus_n=sr,pf_n_eq=sp-mp,ref_n_eq=sr-mr,
+                         ref_n_if_grid_hz=sr-thermal_m(kr,hz,1.),ref_n_used=1,ref_hz_used=50,
+                         branch_model=sample["branch_model"],pf_rx_model=rx,pf_rx_measured=measured,
+                         pf_kappa_terminal=kt,pf_m_terminal=mt,pf_n_terminal=sp-mt,
+                         pf_ith_n1_ka=unitp,ref_ith_n1_ka=ref_model,**changes,
                          pf_ith_ka=actual,ref_ith_ka=expected,exceeds=abs(actual/expected-1)>.02,
-                         synchronous_in_island=bool(g["synchronous"])))
+                         synchronous_in_island=bool(g["synchronous"]),model_line=sample["line"],
+                         rx_ref=obs["ref"] if obs else "",result_ref=z["result_ref"]))
     failed = [r for r in rows if r["exceeds"]]
-    require(len(failed)==17,"热等效超差范围不同")
+    require(len(failed)==17 and len(rows)==len(model)==191,"热等效范围不同")
     write(OUT/"thermal.csv",rows)
-    return failed
+    return failed,rows
 
 
 def run():
@@ -227,16 +235,26 @@ def run():
     ref = unique(read_csv(CASES/"expected/sc_results.csv"),KEYS["sc_results"])
     peak,devices = repeated(tables)
     phasors(peak,devices)
-    p = peaks(tables,ref,peak)
-    t = heat(tables,ref,peak)
+    sequence,model = [unique((dict(r,line=i) for i,r in enumerate(read_csv(OUT/file),2)),
+                             "case_id location fault_type") for file in ("sequence.csv","peak-thermal-model.csv")]
+    p = peaks(tables,ref,peak,sequence)
+    t,total = heat(tables,ref,peak,sequence,model)
     def bounds(items,key):
         values = [x[key] for x in items]
         return [min(values),max(values)]
     stats = dict(diagnostic_points=len(peak),peak_exceeds=len(p),thermal_exceeds=len(t),
+                 thermal_points=Counter(r["fault_type"] for r in total),
+                 r_to_x_observed=sum(bool(r["rx_ref"]) for r in total),
+                 all_reference_n_from_rounded=bounds(total,"ref_n_eq"),
+                 largest_n_effect_of_kappa_model=max(abs(r["pf_n_eq"]-r["pf_n_terminal"]) for r in total),
                  ref_generator_rx=bounds(p,"ref_generator_rx_inferred"),
                  max_abs_pf_ip_residual_ka=max(abs(x["pf_residual_ka"]) for x in p),
                  max_abs_ref_ip_residual_ka=max(abs(x["ref_residual_ka"]) for x in p),
-                 pf_n=bounds(t,"pf_n_eq"),reference_n=bounds(t,"ref_n_eq"),
+                 pf_n_from_peak=bounds(t,"pf_n_eq"),pf_n_terminal=bounds(t,"pf_n_terminal"),
+                 reference_n_from_rounded=bounds(t,"ref_n_eq"),
+                 remaining_ka=bounds(t,"remaining_ka"),
+                 residual_dominates=sum(abs(x["remaining_ka"])>sum(abs(x[k]) for k in
+                         ("rounding_ka","frequency_ka","initial_ka","dc_ka")) for x in t),
                  thermal_with_sg=sum(x["synchronous_in_island"] for x in t),
                  pf_total_below_one=sum(x["pf_m_plus_n"]<1 for x in t))
     dump(OUT/"currents.json",stats)

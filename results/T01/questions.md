@@ -112,3 +112,7 @@ M1 已获验收，不重跑。项目负责人批准在 T01 库新建 `AIPF_T01_M
 `spikes/SP-07/output-details.txt:2344–2346` 和末尾 `exit`、`halt`：首次诊断的 N10-C04 仍出现有功越限。进程 58712 的 WARN 时间为 20:07:40.334，`calls-details-1.tsv` 中调用 17134 在 .333 结束，调用 17135 在 .335 开始。原生记录没有唯一调用归属，整批拒收。它和已接受的 `output-island-checked.txt` 属不同进程，不能合并、转用。本次对 N10 单独复测，其他网络在另一进程复测；另读 N09 的 `m:phii`，用相量和核对故障总电流与各支路的关系。原调度、求解设置、超时和告警规则均不变。
 
 分网复测 `spikes/SP-07/output-angles.txt`、`output-rating.txt` 均以 `complete` 结束。后者第 351、382–384 行记录 DG_A 实发 2.36500918 MW、`c:Pmax=2.00000003 MW`，窗口有功超过上限。保留越限判断，未改非参考机 DG_B 的 1.5 MW 调度。SP-11 新进程 `spikes/SP-11/output-tight.txt:302,386–387` 读得限次前及收紧后复原的同一基线，见 `ft/FT-T01-011/output/baseline.csv`。
+
+### 2026-12-27 SP-04 与 SP-07 的热效应离线公式勘误
+
+核查 [pandapower 3.5.6 源码](spikes/SP-07/reference.md) 和热效应平方积分时，发现首轮 SP-04 与 `7253e23` 的 SP-07 离线反推将 `expm1(2a)` 写成 `expm1(a)`，其中 `a=2fTk ln(κ−1)`。同时，旧的 SP-07 按电网频率推算两侧，在 N09-C01 以 PF 估计代替参考电流源项。现以参考实现的固定 50 Hz、n=1 复算；两侧电流源都从输入独立计算。保留原始首轮 `ft/FT-T01-004/output/thermal.csv` 和同一 κ 的修正表 `thermal-correction.csv`。全量 `ft/FT-T01-007/output/thermal.csv` 另列故障点 R/X 和总峰值两种推断。原测量和原版比较文件均未改动，17 个热等效超差仍在。仅修正分析及归因，没有补跑 PF。

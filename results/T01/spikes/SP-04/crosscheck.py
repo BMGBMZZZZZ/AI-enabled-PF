@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from evidence import ROOT, INITIAL, CASES, SPEC, IDS, read_csv, table, dump, source
+from evidence import ROOT, INITIAL, CASES, SPEC, IDS, read_csv, table, dump, source, digest
 
 OUT = ROOT/"ft/FT-T01-004/output"
 
@@ -110,22 +110,30 @@ def temperatures(data, types):
 
 
 def thermal(data):
-    """用两侧各自 ip 反推等效 κ，估算 m、n；这些系数不是 API 的读取值。"""
+    """保留首轮热效应估算，在同一 κ 下量化修正。完整分路分析见 SP-07。"""
     ref = {(r["case_id"],r["location"]):r for r in read_csv(CASES/"expected/sc_results.csv")
            if r["fault_type"] == "3ph"}
-    rows = []
+    rows,corrections = [],[]
     for (cid, bus), (_, v, duration) in data.items():
         result = dict(case_id=cid, location=bus, tk_s=duration, ikss_over_ik=v["ikss_ka"]/v["ik_ka"])
         for prefix, source_row in (("pf", v), ("ref", ref[cid,bus])):
             i, ip, ith = (float(source_row[k]) for k in ("ikss_ka","ip_ka","ith_ka"))
             kappa = ip/(math.sqrt(2)*i)
             a = 2*SPEC["f_hz"]*duration*math.log(kappa-1)
-            m = math.expm1(a)/a
+            m = math.expm1(a)/a  # 仅重建归档旧式；不能用它作当前的 m
+            updated = math.expm1(2*a)/a
+            corrections.append(dict(case_id=cid,location=bus,source=prefix,kappa=kappa,a=a,old_m=m,
+                                    m=updated,delta_m=updated-m,old_n=(ith/i)**2-m,n=(ith/i)**2-updated,
+                                    old_ith_n1_ka=i*math.sqrt(1+m),ith_n1_ka=i*math.sqrt(1+updated),
+                                    ith_ka=ith,original_line=len(rows)+2))
             for name, val in dict(kappa=kappa, m=m, m_plus_n=(ith/i)**2, n=(ith/i)**2-m,
                                   ith_n1_ka=i*math.sqrt(1+m), ith_ka=ith).items():
                 result[prefix+"_"+name] = val
         rows.append(result)
-    write("thermal.csv", rows)
+    old = OUT/"thermal.csv"
+    assert digest(old)=="24ef647bed6f8ed88479b137ff05202b39d38fd8240cf7bd7577c0b1e78c291e"
+    assert read_csv(old)==[{k:str(v) for k,v in r.items()} for r in rows]
+    write("thermal-correction.csv", corrections)
 
 
 def differences():

@@ -2,20 +2,39 @@
   "diagnostic_points": 33,
   "peak_exceeds": 12,
   "thermal_exceeds": 17,
+  "thermal_points": {
+    "3ph": 183,
+    "2ph": 8
+  },
+  "r_to_x_observed": 33,
+  "all_reference_n_from_rounded": [
+    0.9999940545279385,
+    1.00001068776131
+  ],
+  "largest_n_effect_of_kappa_model": 0.004366198365331475,
   "ref_generator_rx": [
-    0.0699965264724325,
+    0.06999635236477397,
     0.07000105494070528
   ],
   "max_abs_pf_ip_residual_ka": 4.432973241819127e-07,
   "max_abs_ref_ip_residual_ka": 4.916130768695126e-06,
-  "pf_n": [
-    0.5068670345243009,
-    0.9500686807386614
+  "pf_n_from_peak": [
+    0.5068670345242945,
+    0.9500686787575671
   ],
-  "reference_n": [
+  "pf_n_terminal": [
+    0.5068670348989308,
+    0.9503863928262077
+  ],
+  "reference_n_from_rounded": [
     0.9999979385470003,
-    1.0025394131599499
+    1.00001068776131
   ],
+  "remaining_ka": [
+    -2.556142062757118,
+    -0.1800527768344693
+  ],
+  "residual_dominates": 17,
   "thermal_with_sg": 11,
   "pf_total_below_one": 13
 }
