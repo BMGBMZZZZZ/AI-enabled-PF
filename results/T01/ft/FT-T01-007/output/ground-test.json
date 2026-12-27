@@ -1,0 +1,63 @@
+{
+  "revision": "d5c35c21dfd714950eecb955fef448e64495c1de",
+  "plan_sha256_lf": "b40f53da60adf5fc172ddeab096db434b250c3e57884d854e1b51c36e4ca1063",
+  "cases": 8,
+  "points": 23,
+  "ports": 44,
+  "repeated_rows": {
+    "lf_bus": 42,
+    "lf_branch": 37,
+    "sc_results": 23
+  },
+  "predictions": 264,
+  "verdicts": {
+    "相符": 175,
+    "不符": 1,
+    "未评估": 88
+  },
+  "checks": {
+    "ia_ka": {
+      "相符": 44
+    },
+    "ib_phase_ka": {
+      "相符": 44
+    },
+    "ic_ka": {
+      "相符": 44
+    },
+    "ip_a_ka": {
+      "相符": 43,
+      "不符": 1
+    },
+    "ik_a_ka": {
+      "未评估": 44
+    },
+    "ith_a_ka": {
+      "未评估": 44
+    }
+  },
+  "max_abs_ka": {
+    "ia_ka": 1.5170828859822905e-06,
+    "ib_phase_ka": 3.4724785713535766e-08,
+    "ic_ka": 3.47174745618517e-08,
+    "ip_a_ka": 3.984875931450915e-06,
+    "ik_a_ka": null,
+    "ith_a_ka": null
+  },
+  "vectors": {
+    "phase_rows": 132,
+    "nonzero_angle_pairs": 110,
+    "max_relative_angle_error_deg": 0.0002234994748562258,
+    "max_bus_angle_error_deg": 1.8000683752461555e-06,
+    "max_port_vector_error_ka": 1.5353089444118734e-06,
+    "max_kcl_ka": {
+      "a": 1.746787693217593e-08,
+      "b": 3.5079589874616527e-10,
+      "c": 3.5079626412687015e-10
+    },
+    "max_abs_peak_sum_minus_bus_ka": {
+      "split": 1.4210854715202004e-14,
+      "common": 0.952813232201617
+    }
+  }
+}

@@ -28,7 +28,8 @@ ORDER = (
     "archive_check", "evidence", "SP-01/motor_check", COMPARE, "SP-04/crosscheck",
     "SP-05/crosscheck", "SP-05/island", "SP-06/repeat",
     *(f"SP-07/{s}" for s in ("consolidate", "physics", "three_winding", "loadflow", "sequence", "currents",
-                            "thermal", "mapping", "operating", "feeder_check", "infeed", "ground", "differences")),
+                            "thermal", "mapping", "operating", "feeder_check", "infeed", "ground", "ground_check",
+                            "differences")),
     "SP-08/roundtrip", "SP-09/diagrams", "SP-10/timings", "SP-10/batch_check", "SP-11/observe",
     "facts", "processes",
 )
@@ -110,7 +111,7 @@ def catalogue():
             role = "rebuilt"
         roles[path] = role
     check((set(PROGRAMS) | SUPPORT) <= roles.keys(), "复现脚本不全")
-    check(sum(v == "raw" for v in roles.values()) == 150, "原文、时序或标准错误数量不同")
+    check(sum(v == "raw" for v in roles.values()) == 153, "原文、时序或标准错误数量不同")
     return roles
 
 

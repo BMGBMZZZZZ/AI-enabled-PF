@@ -2,7 +2,7 @@
 
 12 个工程均已在独立库建成并由新进程回读；33 个正常工况、238 个 IEC 故障点完整。另有 N03-X01 潮流有效，PV1 缺限流倍数，未运行短路。N10-C04 潮流有效，指定出力不可行。全过程保留两批因告警归属失败而被拒收的原文。
 
-**环境。** PF 24.0.2.0，CPython 3.12.10 x64，普通权限，`t01-pf`。见 [输入与版本](input/commands.md) 和 [17 次现场记录](input/runs.csv)。下列位置指拼接的 `log.txt`，每段可按清单回到独立的 `output*.txt`、逐调用时序和标准错误。
+**环境。** PF 24.0.2.0，CPython 3.12.10 x64，普通权限，`t01-pf`。见 [输入与版本](input/commands.md) 和 [18 次现场记录](input/runs.csv)。下列位置指拼接的 `log.txt`，每段可按清单回到独立的 `output*.txt`、逐调用时序和标准错误。
 
 | 日志行 | 步骤及处理 |
 |---|---|
@@ -14,7 +14,8 @@
 | 12585–13368 | 只补 N01-C01/C02/C04 的潮流岛号，核对原有各值完全一致，原 IEC 数据仍取 FT-T01-004。 |
 | 13369–16124 | `details` 补测中再次遇到异步 WARN，整批拒收。现场版本清单中一份离线脚本的字节摘要由下一提交核实，见 `../history-check.json`。 |
 | 16125–18919 | 分两进程做 `angles` 和 `rating`，核实电源、故障点 R/X、相角、分接和功率上限。`output/diagnostic-repeat.csv` 逐例对照主表，未将补测计入正常点数。 |
-| 18920–22548 | `feeders`：原选项下 9 次潮流、30 次三相故障，47 个来路端口。命令恢复、工程停用、访问模式恢复、进程退出与占用复查见 `../../spikes/SP-07/output-feeders.txt:3616–3629`；库里两条压缩包定位 WARN 归属第 2940 次调用，见 `../workspace-warnings.csv` 末两行。 |
+| 18920–22548 | `feeders`：原选项下 9 次潮流、30 次三相故障，47 个来路端口。命令恢复、工程停用、访问模式恢复、进程退出与占用复查见 `../../spikes/SP-07/output-feeders.txt:3616–3629`；库里两条压缩包定位 WARN 归属第 2940 次调用，见 `../workspace-warnings.csv:67–68`。 |
+| 22549–25176 | `ground`：N02、N03、N11 共 8 次潮流、23 次单相接地故障，44 个端口。库里两条压缩包定位 WARN 归属第 2598 次调用。命令恢复、停用、退出及占用复查见 `../../spikes/SP-07/output-ground.txt:2614–2628` 及第 2625 行清单。 |
 
 **先登记、后补测。** `c35dc99` 固化 `output/heat-plan.csv`；现场入口不读该表。版本摘要见 `../history-check.json`。`output/feeder-test.json` 核实重复的 39 行母线、28 行支路和 30 行短路与主表相同。28 个端口的三种电流及 47 个比值符合事前假设。支路 R/X 均不可读。故障点条件复算依赖实测 Ik，分路检验和限制见 [热效应说明](../../spikes/SP-07/heat.md)。
 
@@ -23,5 +24,7 @@
 **离线复核。** `output/hand.csv`、`physics.json` 给出手算和五项一致性；`output/models.json`、`n07.json`、`loadflow.json`、`sequence.json`、`currents.json`、`operating.json` 分别记录映射、三绕组、全网交流潮流、序网络、峰值热效应、逐岛平衡和运行约束。原版比较、逐项证据和额外比较分别见 `../../compare/`、`../../discrepancies.csv` 和 [SP-07 说明](../../spikes/SP-07/notes.md)。两批拒收时间、版本与处置见 `../../questions.md:98–102,110–118`。
 
 **三相相量核对。** `output/infeed.json` 覆盖 183 个带电压源的故障点、63 条相应机组或电机记录、18 条纯变流器岛源端记录及 47 个靠近故障母线的端口。N09-C02 两处远端故障的 6 条源侧峰值读数为零，同一批次的故障母线峰值均非零，见 `output/source-vectors.csv:5–10`。N03 仅一对端口有效区分三种峰值合成假设，见 `output/paired-peaks.csv:3` 和 [相量说明](../../spikes/SP-07/vectors.md)。这些是已有现场数据的事后分析。
+
+**单相端口核对。** `d5c35c2` 登记 `output/ground-plan.csv`。`output/ground-test.json`：42 行母线、37 行支路、23 行故障与主表相同。132 个分相 I″k、43 个 A 相 ip 符合事前假设；N11-C02 T1 高压端有一处微小非零峰值不符。44 个端口的 A 相 Ik 和 Ith 均未检出，88 项未评估。N02-C03 两次故障的母联电流及峰值不同，详见 [分相说明](../../spikes/SP-07/ground.md)。该批不进入主表。
 
 各工程停用保留，见 `../projects.csv`。没有正式保护写回；N03X 不补默认倍数，N05、N09 纯变流器故障岛只作 C 级筛查。未核对标准原文。

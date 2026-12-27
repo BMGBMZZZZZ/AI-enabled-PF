@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evidence import ROOT, digest, lf_bytes, read_csv
-from processes import FT, diagnostic, ms
+from processes import FT, WORKERS, diagnostic, ms
 from records import logfile, raw, require
 
 FIRST = FT/"FT-T01-001/output"
@@ -113,6 +113,10 @@ def history(anchors):
             ":results/T01/ft/FT-T01-007/output/heat-plan.csv"
             and checked["plan_sha256_lf"] == "40548a50f83ac77513574f68fb19736f08046e6caca0f5596c4aff938a0c531c",
             "补测前版本证据不符")
+    require(checked["ground_plan"] == header["spikes/SP-07/output-ground.txt:2"]+
+            ":results/T01/ft/FT-T01-007/output/ground-plan.csv"
+            and checked["ground_sha256_lf"] == "b40f53da60adf5fc172ddeab096db434b250c3e57884d854e1b51c36e4ca1063",
+            "单相补测前版本证据不符")
 
 
 def main():
@@ -132,7 +136,7 @@ def main():
             sources, ref = {"cases/networks/N01_RAD.json":first["model_sha256_lf"]}, first["ref"]
         anchors.extend(dict(source=ref,revision=first["revision"],path=k,sha256_lf=v) for k,v in sources.items())
     jobs = sorted(logs.values(), key=lambda x:x["start"])
-    require(len(jobs) == 50, "工作进程数不符")
+    require(len(jobs) == WORKERS, "工作进程数不符")
     receipts(jobs, headers)
     history(anchors)
     prior_checks(logs)

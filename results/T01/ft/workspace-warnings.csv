@@ -66,3 +66,5 @@
 45228,complete,2026-12-27 20:13:30.109,WARN,图层辅助模块长度断言,False,2045,Execute,spikes/SP-09/output.txt:2181,spikes/SP-09/calls-run-1.tsv:2046
 24508,complete,2026-12-27 21:58:30.377,WARN,压缩包内文件定位,False,2940,Execute,spikes/SP-07/output-feeders.txt:3626,spikes/SP-07/calls-feeders-1.tsv:2941
 24508,complete,2026-12-27 21:58:30.415,WARN,压缩包内文件定位,False,2940,Execute,spikes/SP-07/output-feeders.txt:3626,spikes/SP-07/calls-feeders-1.tsv:2941
+36348,complete,2026-12-27 23:02:53.653,WARN,压缩包内文件定位,False,2598,Execute,spikes/SP-07/output-ground.txt:2625,spikes/SP-07/calls-ground-1.tsv:2599
+36348,complete,2026-12-27 23:02:53.691,WARN,压缩包内文件定位,False,2598,Execute,spikes/SP-07/output-ground.txt:2625,spikes/SP-07/calls-ground-1.tsv:2599

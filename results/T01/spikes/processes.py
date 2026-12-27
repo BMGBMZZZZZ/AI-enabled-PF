@@ -13,6 +13,7 @@ from records import matches, raw, require, validate, write
 
 FT = ROOT/"ft"
 DATA = FT/"FT-T01-007/output"
+WORKERS = 51
 # 这些批次保持原有的 halt，禁止加入任何基准结果。按批次定位，不能按退出码选取。
 HALTS = {
     ("SP-01","fields"): ("归档首次打开失败，已离线补查","SP-01/audit-fields.json"),
@@ -266,7 +267,7 @@ def main():
     sources = {p:raw(p) for p in (ROOT/"spikes").glob("SP-*/output*.txt")}
     logs = sorted(((diagnostic(p,r),p,r) for p,r in sources.items()),key=lambda x:x[0]["start"])
     require([d for d,p,r in logs]==json.loads((ROOT/"diagnostics.json").read_text(encoding="utf8")),"进程诊断与原文不同")
-    require(len(logs)==len({d["worker"] for d,p,r in logs})==50,"进程遗漏或重复")
+    require(len(logs)==len({d["worker"] for d,p,r in logs})==WORKERS,"进程遗漏或重复")
     for pattern,k in (("calls-*.tsv","trace"),("stderr-*.txt","stderr")):
         require(set((ROOT/"spikes").glob("SP-*/"+pattern))=={p.parent/d[k] for d,p,r in logs},"诊断文件不完整")
     totals = defaultdict(Counter)
@@ -321,6 +322,13 @@ def main():
         folder = FT/("FT-T01-"+sp[-2:].zfill(3))
         target = folder/"log.txt"
         if target.exists():
+            if sp=="SP-07" and lf_bytes(target)!=body:
+                # 旧拼接件须与前 17 批逐字节相同。只追加本次独立补测，不改历史内容。
+                extra = lf_bytes(ROOT/"spikes/SP-07/output-ground.txt")
+                require(len(indices[sp])==18 and indices[sp][-1]["source"]=="spikes/SP-07/output-ground.txt"
+                        and lf_bytes(target)+extra==body,"SP-07 前序记录不全或已发生变化")
+                with target.open("ab") as f:
+                    f.write(extra)
             require(lf_bytes(target)==body,"已有 FT 日志与现场原文不同："+sp)
         else:
             with target.open("xb") as f:
