@@ -8,9 +8,9 @@ from readback import audit
 from study import IEC, LF, commands, execute, lf_results, short_one
 
 
-def details(app,pf):
+def details(app,pf,*,codes=("N03","N04","N07","N09","N10","N11")):
     tests = suite()
-    for code in ("N03","N04","N07","N09","N10","N11"):
+    for code in codes:
         with project(app,pf,code) as m:
             audit(m)
             for x in m.data["trafos3w"]:
@@ -47,7 +47,11 @@ def details(app,pf):
                             group, = [x for x in groups if loc in x["buses"]]
                             short_one(m,case,lf,loc,ft,group)
                             check(call(app,"IsShcValid")==1,"复测时短路失效")
-                            fields = net.inspect(m.obj[loc],"m:RtoX m:XtoR m:R m:X m:Ikss m:ip m:Ith m:Ik",
+                            fields = net.inspect(m.obj[loc],"m:RtoX m:XtoR m:R m:X m:Ikss m:ip m:Ith m:Ik m:phii",
                                                  "peak_fields")
                             emit("peak_context",case_id=cid,location=loc,available=sorted(k for k,v in fields.items() if v))
+                            if cid=="N09-C02":
+                                for name in group["synchronous"]+group["converters"]:
+                                    net.inspect(m.obj[name],"m:Ikss:bus1 m:phii:bus1 m:I:bus1 m:ip:bus1",
+                                                "infeed_angle")
                         emit("diagnostic_complete",case_id=cid,points=len(plan))
