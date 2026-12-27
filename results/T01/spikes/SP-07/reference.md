@@ -38,3 +38,28 @@
 ## 3 证据边界
 
 现场证明的是 PF 命令、状态、实际变量、单位和数值。对 PF 侧的分路峰值，依据本机 `TechRef_CommonResultVariables_ShortCircuit.pdf` §2、式 (5)、(6)、(24)、(25) 建立可检验的电路模型；式 (10) 支持区分热效应 m 与 n。分路选择、等效修正系数、内部插值和交流衰减量均没有直接读取。独立重建与实测的残差见 [SP-07 说明](notes.md)。源码确认的处理只适用于上述参考版本与选项，无权据此判定哪一侧符合标准原文。
+
+## 4 用 PyPI 的两个发行包复核源码
+
+**第 1 节的九个文件在 wheel 和源码包中逐字节相同，按原字节计算的 Git blob ID 也都与固定提交一致。** 2026-12-28 从 PyPI 查询 `pandapower` 3.5.6 的发布元数据，分别核对以下两个文件的长度和 SHA-256。只在内存中读取包，未安装或执行其代码。版本分别由 wheel 的 `METADATA` 和源码包的 `PKG-INFO` 核实。网络访问中曾出现 TLS 握手超时，随后按已取得的发行文件地址和摘要核实。两份包均不随本项目分发；这项旁证不参与 32 步离线重建。
+
+| PyPI 文件 | 字节数 | SHA-256 |
+|---|---:|---|
+| `pandapower-3.5.6-py3-none-any.whl` | 5664256 | `b6d15d0d506136fd0b8d58a18c2e05ad4947fe1c8d5db2b74c9615cbb473c877` |
+| `pandapower-3.5.6.tar.gz` | 5345259 | `41820e7f365ed76e71d82adb7063006a44c4b4d21c3012fc382e83e8f5e32cd8` |
+
+下表相对 wheel 内的 `pandapower/`、源码包内的 `pandapower-3.5.6/pandapower/`。逐文件核对第 1 节的长度、Git 对象和行号范围；另将 SHA-256 的 URL 安全 Base64 编码去掉末尾填充，与 wheel 中 `pandapower-3.5.6.dist-info/RECORD` 的 `sha256=` 后缀及对应字节数核对。行数按 UTF-8 解码后 `splitlines()` 统计。摘要计算不转换换行符。
+
+| 相对路径 | 行数 | 两个发行包内文件共同的 SHA-256 |
+|---|---:|---|
+| `auxiliary.py` | 2427 | `61fb26009bea6f168c32016531294fd0d11343917a8f368dd66ff3249897b296` |
+| `run.py` | 553 | `3315cf4973fc21bc4169b6e3d78cd5bd668e08c7bdc20cf54b24b6bada798670` |
+| `build_bus.py` | 1122 | `cadedacbceb376649a6aae69d0e75a1bcbae63b8dd614c3607b9005d6fba8616` |
+| `build_branch.py` | 1793 | `d951d6d0e0e7518c193e9b40daa72030139cad9ae922c50b04b005e53fe7a3f6` |
+| `pd2ppc_zero.py` | 774 | `ad82e9b453dbfd11164450e728e96ca1fe619b13ac873d5265c6f3d85520095a` |
+| `shortcircuit/calc_sc.py` | 263 | `2423be47603124115f63ba11a50689fb34f9baaaf5f285967639d4137b26a8d4` |
+| `shortcircuit/ppc_conversion.py` | 326 | `85a6259c6db9d769a4ee5bbb9350ce85dc7c5480e89f9dc123261f83060c4ca5` |
+| `shortcircuit/kappa.py` | 127 | `f48c4287ab92271a5277e6e1be5921cf0b231d836e3289b3778b88bb09c291e4` |
+| `shortcircuit/currents.py` | 663 | `ea764661c27ec0f1c84c766892e462fe92ab0ca06906dabf89e165f9a0c73077` |
+
+例如，从 wheel 只读取得 `pandapower/shortcircuit/currents.py` 的字节串 `data`，核对 `len(data)=30212` 和本表末行；用 `hashlib.sha1(b"blob 30212\0" + data).hexdigest()` 可对应第 1 节的 `bfe427d4…`。该文件第 225–231 行给出第 2 节所述的热效应计算。这里核实的是两种公开发行物中的文件身份，发布参考结果时的实际安装环境仍未取得。

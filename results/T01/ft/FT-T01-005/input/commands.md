@@ -10,9 +10,13 @@
 | `c634bcf` | `run`、`full` |
 | `006ae3d` | `injection`（在 SP-07 建网后补测） |
 
-仅作历史调用记录。已存在同名工程和原文，不可在原库重放建网或故障探针。完整法独立地重复 N04-C01、N04-C02、N05-C01 的三相点。后两步离线分析不连接 PF：
+仅作历史调用记录。已存在同名工程和原文，不可在原库重放建网或故障探针。完整法独立地重复 N04-C01、N04-C02、N05-C01 的三相点。下列两步不连接 PF，会在当前副本写入派生表。整套只读复现请用[复现说明](../../../reproduction.md)中的入口。
 
 ```powershell
 py -3.12 -I -B -X utf8 spikes/SP-05/crosscheck.py
+if ($LASTEXITCODE -ne 0) { throw '完整法原量和相量核查失败' }
 py -3.12 -I -B -X utf8 spikes/SP-05/island.py
+if ($LASTEXITCODE -ne 0) { throw '孤岛电路复算失败' }
 ```
+
+`crosscheck.py` 另调用 `node_balance.py`，用现场相量核对端电流和节点平衡，保留实测零值。`island.py` 先由中立输入独立求解，再读现场结果作对照。两者的数据依赖、公式和限制见 [SP-05](../../../spikes/SP-05/notes.md)。

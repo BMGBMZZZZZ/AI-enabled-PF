@@ -36,6 +36,8 @@ Di = Zif If − Σj Zij Jj
 
 在 [source-vectors.csv:2–10](../../ft/FT-T01-007/output/source-vectors.csv) 中，M11 故障的三项 `m:ip:bus1` 非零；LDA、LDB 故障的六项均为零，三台设备的 `m:I:bus1`、`m:Ikss:bus1` 均为正。母线 `m:ip` 分别为 2.714990、2.585423 kA，故障侧线路端口也读到相应峰值。例如 LDB 见 `output-angles.txt:1983–1987`、`output-feeders.txt:2869–2871`。零值是实际返回值，不能当作字段缺失、设备停运或可用的远端峰值。内部置零条件和其他拓扑下的行为尚未验证。
 
+**测量位置的依据。** 本机 `TechRef_CommonResultVariables_ShortCircuit.pdf` PDF 第 4 页将相关支路派生量的适用位置限定在直接接到故障点的一侧。第 10 页说明独立馈入时使用故障点总 R/X 的限制，第 15 页的支路 R/X 涉及通往贡献源的整条路径。因此核对 LDB 的峰值时取故障侧线路端；分析 DG1 的馈入时保留其设备端初始电流和相角。不能用线路本体的 R/X 或故障点总 R/X 代替每条独立来路的 R/X。本次 47 个三相端口均未检出 `m:RtoX:<端口>`，来路阻抗只能由电路复算，见 [热效应核查](heat.md)及 [feeder-test.json](../../ft/FT-T01-007/output/feeder-test.json)。
+
 ## 3 峰值的三种合成假设
 
 令 a 为变流器投入时的端口相量，b 为相同故障条件下不计变流器的端口相量，`κ=1.02+0.98·exp(−3R/X)`。`port-vectors.csv` 用输入网络分别求 a、b 和 κ。三种假设依次为：

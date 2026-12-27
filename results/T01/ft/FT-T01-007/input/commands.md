@@ -30,6 +30,8 @@ foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence',
 
 `ground.py` 复算 40 个单相点、7 个纯变流器点，并重建单相端口预测；`ground_check.py` 先校验实测版号和事前预测的 LF 摘要，再核对 44 个端口。未检出的分相 Ik 和 Ith 记为空。没有补跑 N01 的 IEC 试验。两次补测各自的冻结文件由 `../../history-check.json` 核实。
 
+`ground_check.py` 还从固定批次重读单相、三相主表对应的测量和 `mapping.py` 指定的重开记录。用 `provenance.csv`、`heat-points.csv`、`field-checks.csv` 核查配对、来路、零序参数和单位，生成 `ground-transfer.csv`、`ground-zero.csv` 及 `ground-test.json` 的 `transfer` 段。该部分只做事后诊断，见[同点复算](../../../spikes/SP-07/ground.md)第 5 节。
+
 在其他 SP 的复算完成后，按顺序运行以下四步：
 
 ```powershell

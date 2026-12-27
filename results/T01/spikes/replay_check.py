@@ -583,6 +583,142 @@ def run_tests(folder, roles):
             test("额外文件："+name, REPLAY, error=error)
         if name!="replay":
             directory.rmdir()
+    # 直接检验相量和计时的关系，先排除依靠清单摘要才发现问题的情形。
+    injection = "spikes/SP-05/output-injection.txt"
+    balance = "潮流出力、母线电压或电源端电流不符"
+    vector = "电压项相量未解释设备端电流差额"
+    events(COMPLETE,injection,[
+        (234,"values/BESS_A/reference",1,"变流器潮流参考标记变为整数",balance),
+        (233,"fields/m:P:bus1/unit","kW","变流器潮流有功单位错用千瓦","完整法通道、对象或单位不同"),
+        (232,"fields/m:Q:bus1/value",-.2,"设备潮流无功和出力快照异号",balance),
+        (299,"fields/m:phii:bus1/value",-154.27384927085625,"异母线故障的光伏电流方向相反",vector),
+        (327,"fields/m:phii:bus1/value",-154.47620382042647,"同设备零残压对照的电流相角反向",vector),
+    ])
+    title = "同时改动潮流源端电流和快照但保留原功率"
+    with edits(title,injection,[(231,"fields/m:I:bus1/value",0.),(234,"values/BESS_A/i_ka",0.)]):
+        test(title,COMPLETE,error=balance)
+    for field, value, title, reason in (
+        ("m:phiu",-126.05695968281628,"光伏接入母线残压相角反向",vector),
+        ("m:u",0.,"把异母线残压误作金属性故障点的零电压","电源接入点残压或端电流不符"),
+    ):
+        with edits(title,injection,[(293,"fields/"+field+"/value",value),(294,"sc/"+field,value)]):
+            test(title,COMPLETE,error=reason)
+    mismatch = "求解和逐调用计时不对应"
+    events(TIMINGS,batch,[
+        (3999,"trial/start_ms",1798373025696,"批量潮流的起始时戳偏移一毫秒",mismatch),
+        (12266,"seconds",True,"把扫描前基准潮流耗时写成布尔值",mismatch),
+        (12823,"trial/end_ms",1798373177210.,"扫描的毫秒时戳为浮点数",mismatch),
+        (13038,"trace","calls-other-1.tsv","批量出口记录换用其他调用表","批量调用时序文件不同"),
+        (12820,"fault_id",False,"扫描与独立工况的故障枚举类型不同","扫描与独立核心样本不同"),
+    ])
+    trace = "SP-10/calls-run-1.tsv"
+    method(trace,79815,"Execute","GetContent","扫描前单列的基准潮流调用缺失",
+           "批量、基准潮流与扫描的执行范围不同",TIMINGS)
+    method(trace,85173,"IsShcValid","IsLdfValid","扫描后检查了潮流有效标志",mismatch,TIMINGS)
+    method(trace,28432,"GetOutputWindow","GetContent","批量潮流前未取得窗口",mismatch,TIMINGS)
+    cell("已登记的光伏相量被用于正式结论","ft/FT-T01-005/output/terminal-phasors.csv",7,"formal_use","True",
+         "已交清单内容不符：results/T01/ft/FT-T01-005/output/terminal-phasors.csv",REPLAY)
+    cell("已登记的扫描调用时序被换成外层秒数","ft/FT-T01-010/output/scan.csv",2,"trace_s","0.18194319994654506",
+         "已交清单内容不符：results/T01/ft/FT-T01-010/output/scan.csv",REPLAY)
+    # 完整法：不靠清单验证故障、测量、运行快照和另进程重开记录之间的关系。
+    events(COMPLETE,"spikes/SP-05/output-full.txt",[
+        (212,"case/reference_source","DG2","完整法计划换用另一台参考机","完整法现场工况或故障计划不同"),
+        (243,"obj",["ComShc","其他命令"],"完整法上下文指向同类另一命令","完整法初始化或短路选项不同"),
+        (328,"fields/iIgnLneCap/value",False,"完整法计入线路电容的枚举被改成布尔值","完整法命令上下文不符"),
+        (632,"fields/curerr/unit","%","完整法电流容差被标作百分数","完整法命令上下文不符"),
+    ])
+    state = "节点复算的工程或运行方式不同"
+    grid = "节点复算的电网对象数或摘要引用不同"
+    events(COMPLETE,injection,[
+        (19,"scenario","其他方式","节点复算引用其他运行方式","完整法工程、算例或活动电网不符"),
+        (20,"matches_project_folder_active",[1,1,0],"完整法目标电网未激活","完整法工程、算例或活动电网不符"),
+        (21,"classes/StaCubic",8,"活动电网实有间隔少于盘点",grid),
+        (22,"refs_to_created",[False],"摘要电网引用未指回目标电网",grid),
+        (28,"fields/frnom/unit","kHz","节点复算的电网频率量纲不符","节点复算的回读对象、属性或单位不同"),
+        (36,"fields/outserv/value",1,"故障母线重开时已停运","节点复算的潮流电压基准或投退不同"),
+        (54,"fields/dline/value",.6,"线路重开长度被换成中立输入","节点复算的重开值与换算记录不同"),
+        (64,"fields/outserv/value",False,"线路投退的枚举被转换为布尔值","节点复算的接线或投退不同"),
+        (71,"fields/bus2/value",["StaCubic","L_PV_bus1"],"光伏线路两端引用同一间隔","节点复算的接线或投退不同"),
+        (84,"fields/scale0/value",.9,"节点复算采用不同负荷缩放","重开负荷与运行快照不同"),
+        (109,"fields/iNoShcContr/value",1,"参考储能的短路贡献被禁用","重开电源与运行快照不同"),
+        (135,"fields/Kfactor/value",1.,"变流器补测与重开电流增益不同","完整法电源探针与重开设置不同"),
+        (171,"fields/cline/unit","nF/km","线路电容微法与纳法混用","节点复算的回读对象、属性或单位不同"),
+        (179,"fields/frnom/value",60.,"线路频率与重开电网不同","线路类型、并联数或频率不同"),
+        (201,"checked",66,"重开核对遗漏一项但仍记为无差异","节点复算的回读覆盖或顺序不同"),
+        (211,"values/PV1/pgini",0.,"只改变求解前快照中的光伏有功",state),
+        (212,"groups",[],"补测缺少参考源所在岛","完整法单算潮流的电气岛或工况不同"),
+        (213,"current/iopt_pq",False,"单算潮流的负荷选项类型不同","完整法单算潮流选项不同"),
+        (260,"sc",True,"补测短路有效标志以布尔值代替整数","补测有效标记不符"),
+        (267,"pid",1,"同母线端电流引用其他工作进程","完整法求解与测量不在同一工作进程"),
+        (267,"fields/m:u:bus1",dict(value=0.,unit="p.u.",description="电压"),"变流器缺测设备端电压被填零",
+         "变流器通道可见性变化"),
+        (268,"same_bus",1,"探针物理同点标记改成整数","变流器现场记录错位"),
+        (330,"changed",1,"无运行方式调整却记录恢复了一项",state),
+    ])
+    for i,title in ((263,"无源末端零电压被替换成反推值"),(291,"负荷故障点零电压被替换成反推值")):
+        with edits(title,injection,[(i,"fields/m:u/value",5e-8),(i+1,"sc/m:u",5e-8)]):
+            test(title,COMPLETE,error="零电压或邻接关系超出反推范围")
+    # 单相和三相分开回到原测量。N01 无端口补测，仍须核实同点两种故障的主表和来源。
+    paired = "单相与三相配对的主表、选相或原始行不符"
+    origin = "同点单相与三相的故障量、频率或来源不同"
+    scope = "配对故障的测量进程、持续时间或取量不同"
+    events(GROUND,IEC,[
+        (216,"path","<REDACTED>\\AIPF_N01_RAD.IntPrj\\其他电网.ElmNet\\B11.ElmTerm",
+         "同名三相故障母线属于另一电网","配对故障的算例、命令或母线路径不同"),
+        (221,"fields/m:Ith/unit","A","配对用的三相热等效单位被替换","量纲或读数异常"),
+        (263,"fields/m:Ikss:B/value",0,"非故障相的实测浮点零被换成整数",scope),
+        (264,"pid",1,"单相峰值测量与主表求解跨进程",scope),
+        (264,"fields/m:ip:A/description","","配对用的单相峰值没有量的说明",scope),
+    ])
+    for name,line,key,value,title,reason in (
+        ("pf-results/sc_results.csv",10,"ip_ka","23.804053319793578","三相主表误取单相峰值",paired),
+        ("pf-results/sc_results.csv",14,"ith_ka","8.83438766733629","单相主表误取三相热等效",paired),
+        (DATA+"provenance.csv",32,"output_line","14","三相来源行号指向单相主表",paired),
+        (DATA+"provenance.csv",36,"result_ref","spikes/SP-04/output.txt:224","单相来源指向三相原文",paired),
+        (DATA+"ground.csv",6,"ith_delta_ka","0","原单相热等效差额被消除",origin),
+        (DATA+"heat-points.csv",6,"hz","60","同点三相频率被改成六十赫兹",origin),
+        (DATA+"heat-points.csv",6,"route","分路相加","同点三相来路改为分路相加","同点单相与三相的来路分类不同"),
+        (DATA+"ground-paths.csv",10,"b_imag","0","仅零序支路丢失分流虚部","单相分流系数与原序网络不同"),
+    ):
+        cell(title,name,line,key,value,reason,GROUND)
+    zero = "零序复核的回读及换算依据不同"
+    for line,key,value,title in (
+        (24,"attributes","snss","零序核查用最大短路容量替代最小容量"),
+        (87,"actual","330.0","零序电容换算值被中立标称值替换"),
+        (105,"stored_ref","spikes/SP-07/output.txt:222","架空线零序参数误引电缆原文"),
+        (113,"units","MW;MVA","用于变压器修正的铜损换算单位不同"),
+        (118,"attributes","uktr","零序电阻分量引用了正序短路电压"),
+    ):
+        cell(title,DATA+"field-checks.csv",line,key,value,zero,GROUND)
+    events(GROUND,"spikes/SP-07/output.txt",[
+        (24,"built",True,"把首次建网当成另进程零序回读","零序参数未对应同一重开工程及回读区间"),
+        (262,"fields/cline0/value",.005,"零序原始存储值与现场换算记录不同","原始存储值或单位错位"),
+    ])
+    # 只在独立副本改变径向算式，节点矩阵和依据网络保持原样。
+    replace("径向复算把整段充电电纳重复放在两端",GROUND,b"h = 1j*math.pi",b"h = 2j*math.pi",
+            "单路正序或径向零序分流与矩阵核对不同",GROUND)
+    events(GROUND,PORTS,[
+        (2095,"built",True,"单相补测被标为现场新建工程","单相补测工程或间隔核对不同"),
+        (2402,"cubicle","T1_bushv.StaCubic","单相端口只保留间隔短名","端口侧不符"),
+        (2403,"pid",1,"零值端口来自另一进程","单相补测跨工作进程"),
+        (2403,"fields/m:Ikss:bushv:C/value",1e-10,"无馈入端口出现非零 C 相读数","零值端口的分相实测变化"),
+        (2404,"valid",True,"单相补测有效标志被填成布尔值","现场可见性或有效性不符"),
+        (2420,"fields/m:Ikss:bus1:A/value",1e-10,"最小方式未计入的电机出现正电流","零值端口的分相实测变化"),
+    ])
+    title = "同步改写端口热等效读数和未检出清单"
+    with edits(title,PORTS,[(2403,"fields/m:Ith:bushv:A",dict(description="热等效短路电流",unit="kA",value=0.)),
+                            (2404,"missing/T1",["m:Ik:bushv:A"])]):
+        test(title,GROUND,error="现场可见性或有效性不符")
+    complete_dir = "ft/FT-T01-005/output/"
+    for name,line,key,value,title in (
+        (complete_dir+"node-balance.csv",11,"measured_pu","4.230001583199403e-08","已登记的反推电压覆盖实测零值"),
+        (complete_dir+"node-sources.csv",8,"angle_source","PV1","已登记的光伏电流用自身定角"),
+        (DATA+"ground-transfer.csv",2,"original_outside_1e_6","False","已登记的单路超差标记被消除"),
+        (DATA+"ground-zero.csv",3,"measured_port_peak_ka","0","未补测的架空线支路峰值被填零"),
+    ):
+        cell(title,name,line,key,value,"已交清单内容不符："+replay.PREFIX+name,REPLAY)
+    replace("无馈入端口的必要下界判定被反转",DATA+"ground-test.json",b'"below_minimum": true',
+            b'"below_minimum": false',"已交清单内容不符："+replay.PREFIX+DATA+"ground-test.json")
     check(after == snapshot(folder), "变更试验后副本未复原")
     for name in replay.files(task):
         file = task/name

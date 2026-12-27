@@ -37,7 +37,8 @@ ORDER = (
     "facts", "processes", "SP-07/repeats", "SP-07/overview",
 )
 PROGRAMS = (VERIFY, *(s if s == COMPARE else PREFIX+"spikes/"+s+".py" for s in ORDER))
-MODULES = {"neutral.py", "records.py", "SP-07/heat_plan.py", "SP-07/ground_plan.py", "SP-07/branch_check.py"}
+MODULES = {"neutral.py", "records.py", "SP-05/node_balance.py", "SP-07/heat_plan.py",
+           "SP-07/ground_plan.py", "SP-07/branch_check.py"}
 SUPPORT = {PREFIX+"spikes/"+s for s in MODULES}
 # 这些文件的生成需要当时的环境、未公开原件、完整 Git 或初版人工判断。
 RECEIPTS = {

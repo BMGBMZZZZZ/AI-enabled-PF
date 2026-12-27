@@ -4,23 +4,23 @@
   "system": "Windows",
   "bits": 64,
   "started_pf": false,
-  "manifest_sha256_lf": "4a513ef1df86d42cd1b42ba50ca3f39718a3f75807d750aaf67fa45d6f6cedfc",
-  "files": 499,
-  "task_files": 471,
+  "manifest_sha256_lf": "e9598a44f5c96ee84a74b58f89839bcf99c2d4522dde3a9472d13415b0a0b9b7",
+  "files": 505,
+  "task_files": 477,
   "roles": {
     "baseline": 1,
     "case": 26,
     "document": 46,
-    "offline": 35,
+    "offline": 36,
     "raw": 153,
-    "rebuilt": 193,
+    "rebuilt": 198,
     "retained": 15,
     "script": 29,
     "verifier": 1
   },
-  "copied": 231,
+  "copied": 232,
   "preexisting_outputs": 0,
-  "rebuilt": 193,
+  "rebuilt": 198,
   "different": 0,
   "steps": [
     {
@@ -63,7 +63,7 @@
       "step": 7,
       "program": "results/T01/spikes/SP-05/crosscheck.py",
       "exit_code": 0,
-      "new_files": 4
+      "new_files": 7
     },
     {
       "step": 8,
@@ -153,7 +153,7 @@
       "step": 22,
       "program": "results/T01/spikes/SP-07/ground_check.py",
       "exit_code": 0,
-      "new_files": 4
+      "new_files": 6
     },
     {
       "step": 23,

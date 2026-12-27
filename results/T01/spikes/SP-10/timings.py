@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from evidence import CASES, ROOT, dump, read_csv
 from neutral import inputs, network, require, suite
-from records import read, unique, write
+from records import read, same, unique, write
 
 OUT = ROOT/"ft/FT-T01-010/output"
 
@@ -24,7 +24,42 @@ def group(rows,cid):
 def core(rows):
     return [{k:v for k,v in x.items() if k not in ("at","line","pid","ref")}
             for x in rows if x["event"] in ("lf_bus","lf_branch","island","measurement","sources_lf",
-                                             "sc_results","sc_observation","fault","options")]
+                                              "sc_results","sc_observation","fault","options")]
+
+
+def execute_times(data, trace, job, tests, scan):
+    """逐次对齐求解与调用时序；外层耗时和整毫秒时间戳独立留存。"""
+    solves = [x for x in data if x["event"]=="solve"]
+    calls = [(i,x) for i,x in enumerate(trace) if x["method"]=="Execute"]
+    labels = [cid+"-lf" for cid in tests]+["N08-C01-lf"]+[x["label"] for x in scan]
+    require(len(calls)==len(solves)==len(set(labels)) and [x["label"] for x in solves]==labels,
+            "批量、基准潮流与扫描的执行范围不同")
+    paired = {}
+    for s,(i,call) in zip(solves,calls,strict=True):
+        kind = "lf" if s["label"].endswith("-lf") else "sc"
+        valid = "IsLdfValid" if kind=="lf" else "IsShcValid"
+        a,b = int(call["start_unix_ms"]),int(call["end_unix_ms"])
+        require(s["pid"]==job["worker"] and s["kind"]==kind and type(s["seconds"]) is float
+                and 0<s["seconds"]<=120 and same(s.get("trial"),dict(start_ms=a,end_ms=b))
+                and int(call["id"])==i+1 and call["end_source"]=="worker" and 0<=b-a<=120000
+                and 0<i<len(trace)-1 and trace[i-1]["method"]=="GetOutputWindow" and trace[i+1]["method"]==valid,
+                "求解和逐调用计时不对应："+s["ref"])
+        paired[s["label"]] = dict(solve_ref=s["ref"],trace_ref=f"spikes/SP-10/{job['trace']}:{i+2}",
+                                  trace_s=(b-a)/1000,elapsed_minus_trace_s=s["seconds"]-(b-a)/1000)
+
+    def total(group):
+        return dict(calls=len(group),elapsed_s=math.fsum(s["seconds"] for s in group),
+                    trace_s=math.fsum(paired[s["label"]]["trace_s"] for s in group))
+
+    # 基准潮流属于单列的扫描试验，不能计入 30 个工况或 51 个短路点。
+    baseline = solves[len(tests)]
+    summary = dict(paired=len(paired),batch_lf=total(solves[:len(tests)]),
+                   scan_lf=dict(elapsed_s=baseline["seconds"],**paired[baseline["label"]]),
+                   scan_sc=total(scan))
+    for key,fn in (("min",min),("max",max)):
+        label = fn(paired,key=lambda k:paired[k]["elapsed_minus_trace_s"])
+        summary[key+"_difference"] = dict(label=label,**paired[label])
+    return paired,summary
 
 
 def audit():
@@ -66,7 +101,7 @@ def audit():
     bench, = [x for x in data if x["event"]=="benchmark"]
     sample = group(data,"N08-C01")
     other = group(read(7,"big"),"N08-C01")
-    require(core(sample)==core(other),"扫描与独立核心样本不同")
+    require(same(core(sample),core(other)),"扫描与独立核心样本不同")
     scan = [x for x in sample if x["event"]=="solve" and x["kind"]=="sc"]
     require(len(scan)==51 and [x["label"] for x in scan]==["N08-C01|"+b["name"]+"|3ph|iec60909" for b in d["buses"]],
             "扫描范围不完整")
@@ -83,9 +118,13 @@ def audit():
     job, = [x for x in data if x["event"]=="exit"]
     duration = (datetime.fromisoformat(job["end"])-datetime.fromisoformat(job["start"])).total_seconds()
     require(bench["open_and_audit_s"]+elapsed+bench["lf_and_scan_s"]<=duration,"批量分段耗时超过工作进程")
+    require(job["trace"]=="calls-run-1.tsv","批量调用时序文件不同")
     with (Path(__file__).parent/job["trace"]).open(encoding="utf8") as stream:
         trace = list(csv.DictReader(stream,delimiter="\t"))
     require(len(trace)==job["calls"],"逐调用记录缺失")
+    paired, execution = execute_times(data,trace,job,tests,scan)
+    for t in times:
+        t.update(paired[t["case_id"]+"-lf"])
     call_counts = Counter(x["method"] for x in trace)
     total = [x["total_s"] for x in times]
     summary = dict(benchmark_ref=bench["ref"],batch_s=elapsed,loop_total_s=loop,command_context_s=elapsed-loop,
@@ -100,10 +139,12 @@ def audit():
                    estimated_1000_scans_h=bench["estimated_1000_scans_s"]/3600,
                    sample_worker_s=duration,
                    calls=len(trace),top_methods=call_counts.most_common(8),
-                   max_abs_difference_from_batch_summary={k:max(abs(x["delta_"+k]) for x in checkpoints) for k in values})
+                    max_abs_difference_from_batch_summary={k:max(abs(x["delta_"+k]) for x in checkpoints) for k in values},
+                    execute_windows=execution)
     write(OUT/"timings.csv",times)
     write(OUT/"batch.csv",checkpoints)
-    write(OUT/"scan.csv",[dict(label=x["label"],execute_s=x["seconds"],rc=x["rc"],valid=x["valid"],ref=x["ref"])
+    write(OUT/"scan.csv",[dict(label=x["label"],execute_s=x["seconds"],rc=x["rc"],valid=x["valid"],ref=x["ref"],
+                               **{k:v for k,v in paired[x["label"]].items() if k!="solve_ref"})
                           for x in scan])
     dump(OUT/"benchmark.json",summary)
     print(summary)

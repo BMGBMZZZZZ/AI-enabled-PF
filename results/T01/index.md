@@ -18,6 +18,9 @@
 | 独立比较是否完整 | [原版执行](compare/execution.json)、[明细](compare/compare_detail.csv)、[汇总](compare/compare_summary.csv) | [逐项判据和行号](compare/scope.csv)、[分母与归类](compare/scope.json)、[分字段](compare/by-field.csv)、[极值及并列](compare/extrema.csv)、[舍入与差额](compare/overview.json) |
 | 差异为何保留 | [原版差异](discrepancies.csv)、[归因依据](compare/evidence.csv) | [补比较](compare/supplement.csv)、[补充差异](compare/supplemental-discrepancies.csv)、[现场、参考和模型逐行定位](compare/issue-trace.csv) |
 | 手算和相互约束 | [手算点](ft/FT-T01-007/output/hand.csv)、[手算等值](ft/FT-T01-007/output/hand-models.csv)、[五条检查](ft/FT-T01-007/output/physics.json) | [相同工况](ft/FT-T01-007/output/equal-cases.csv)、[两相](ft/FT-T01-007/output/two-phase.csv)、[最大最小配对](ft/FT-T01-007/output/minmax.csv)、[柴油机相量](ft/FT-T01-007/output/diesel-vectors.csv) |
+| N05 的附加电流、实际端电流和零电压 | [独立电路](ft/FT-T01-005/output/terminal-circuit.csv)、[实测相量](ft/FT-T01-005/output/terminal-phasors.csv) | [邻点电流平衡](ft/FT-T01-005/output/node-balance.csv)、[同母线电源复核](ft/FT-T01-005/output/node-sources.csv)、[数据来源及限制](spikes/SP-05/notes.md) |
+| 单相接地端口的预测和事后复算 | [测前登记](ft/FT-T01-007/output/ground-plan.csv)、[逐端结果](ft/FT-T01-007/output/ground-test.csv)、[分相说明](spikes/SP-07/ground.md) | [单路同点比值](ft/FT-T01-007/output/ground-transfer.csv)、[仅零序的端口](ft/FT-T01-007/output/ground-zero.csv)、[无馈入端口和径向分流核查](ft/FT-T01-007/output/ground-test.json)第 93–129 行 |
+| 外推千例用哪段时间 | [全批、扫描及逐调用合计](ft/FT-T01-010/output/benchmark.json)、[计时区间](spikes/SP-10/notes.md) | [逐例](ft/FT-T01-010/output/timings.csv)的 `solve_ref` 和[逐点](ft/FT-T01-010/output/scan.csv)的 `ref` 定位求解事件；两表的 `trace_ref` 定位逐调用时序 |
 | 能否实际运行 | [逐岛功率平衡](ft/FT-T01-007/output/island-balance.csv)、[电源功率](ft/FT-T01-007/output/source-power.csv) | [电压、负载率](ft/FT-T01-007/output/screen-check.csv)、[机组有功上限](ft/FT-T01-007/output/generator-limits.csv)、[纯变流器限制](ft/FT-T01-007/output/converter-limits.csv) |
 | 日志、历史中止及清理 | [进程汇总](ft/audit.json)、[工作进程](ft/workers.csv)、[中止及后续](ft/halts.csv)、[诊断](diagnostics.json) | [工作库](ft/workspace-warnings.csv)、[输出窗口](ft/windows.csv)、[工程去向](ft/projects.csv) |
 | 如何独立复核 | [复现说明](reproduction.md)、[文件清单](replay/manifest.csv)、[各步输出数](replay/summary.json) | [回归日志](ft/replay-tests.txt)、[跨进程复测](ft/repeats.json)、[现场版本](ft/history-check.json)、[原件核查](ft/originals.json) |
@@ -40,6 +43,12 @@
 3. [原文](spikes/SP-07/output-radial.txt)第 531–532 行有两个端口、功率方向、负载率通道和结果；对应[求解台账](ft/solve-ledger.csv)第 157 行和 [FT 日志](ft/FT-T01-007/log.txt)第 4493–4494 行。`different_ports=True` 只说明取端不同。是否过载看 `over_100`，本例为否。
 4. N02-C03 T2 和 N02-C05 L3 在逐端表第 37、45 行，`screen_line` 指向[越限筛查](ft/FT-T01-007/output/screen-check.csv)第 7、9 行。若端口断开，另按 `pf_line` 查[开路端表](ft/open-ports.csv)；同一位置并列中立输入和重开回读，`implied_u2_kv` 为推算的设备侧电压。
 
+## 实例：N01-C02 的 B11 单相差额能查到哪里
+
+1. [主表](pf-results/sc_results.csv)第 10、14 行分别是 B11 三相、单相接地；[来源表](ft/FT-T01-007/output/provenance.csv)第 32、36 行对应 [SP-04 原文](spikes/SP-04/output.txt)第 224、266 行。单相峰值和热等效没有独立参考，不能把两种故障的实测比值当成参考值。
+2. [原序网复算](ft/FT-T01-007/output/ground.csv)第 6 行保留两项差额。[同点复算](ft/FT-T01-007/output/ground-transfer.csv)第 2 行的 `ground_line=6` 指向该行，`path_line=11` 指向[分流表](ft/FT-T01-007/output/ground-paths.csv)第 11 行 T1 低压端。`reopened_*` 只换用重开的零序网络参数，仍有差额。
+3. [仅零序端口表](ft/FT-T01-007/output/ground-zero.csv)第 2–3 行的 `transfer_line=2` 回到同一组复算。L_F2 的 `within_bounds=True` 表示反推的数值落入所检范围。`port_ref` 和实测栏为空，未实测这两个端口。与 [N11-C02 的不符项](ft/FT-T01-007/output/ground-test.csv)第 43 行不同，B11 没有进入端口补测。详见[分相说明第 5 节](spikes/SP-07/ground.md)。
+
 ## 复核即时回读和历史缺口
 
 - [写入表](ft/write-ledger.csv) 按工作进程、调用号排列。`call` 和 `read_call` 为两次实际调用号，`trace_ref` 定位写入。`requested_json`、`readback_json` 保留类型；`null` 表示读到空引用，空栏表示没有该记录。浮点请求值非零时，`relative_error=|回读−请求|/|请求|`，未乘 100。`model_line`、`sample_line`、`exception_line`、`restoration_line` 分别指向[正式建网写入](ft/FT-T01-007/output/model-writes.csv)、[抽查](ft/write-sample.csv)、[例外](ft/write-exceptions.csv)、[恢复](ft/restorations.csv)的行号。
@@ -56,7 +65,7 @@
 | SP-02 重开与回读 | [FT-T01-002](ft/FT-T01-002/record.md) | [说明](spikes/SP-02/notes.md)、[原值和换算](ft/FT-T01-002/output/readback.csv) |
 | SP-03 基准潮流 | [FT-T01-003](ft/FT-T01-003/record.md) | [说明](spikes/SP-03/notes.md)、[选项](ft/FT-T01-003/output/options.json) |
 | SP-04 IEC、导体温度 | [FT-T01-004](ft/FT-T01-004/record.md) | [低压系数及 KT](spikes/SP-04/notes.md)、[末温实证](ft/FT-T01-004/output/temperature.csv)、[热效应勘误](ft/FT-T01-004/output/thermal-correction.csv) |
-| SP-05 离网与完整法 | [FT-T01-005](ft/FT-T01-005/record.md) | [LL-17](spikes/SP-05/notes.md)、[完整法专表](ft/FT-T01-005/output/complete.csv)、[故障前量](ft/FT-T01-005/output/prefault.csv)、[设备端等值](ft/FT-T01-005/output/terminal-circuit.csv) |
+| SP-05 离网与完整法 | [FT-T01-005](ft/FT-T01-005/record.md) | [LL-17](spikes/SP-05/notes.md)、[完整法专表](ft/FT-T01-005/output/complete.csv)、[故障前量](ft/FT-T01-005/output/prefault.csv)、[独立电路](ft/FT-T01-005/output/terminal-circuit.csv)、[实测相量复核](ft/FT-T01-005/output/terminal-phasors.csv) |
 | SP-06 运行方式与恢复 | [FT-T01-006](ft/FT-T01-006/record.md) | [ADR-008](spikes/SP-06/notes.md)、[逐轮证据](ft/FT-T01-006/output/trials.csv) |
 | SP-07 全案例复核 | [FT-T01-007](ft/FT-T01-007/record.md) | [综合分析](spikes/SP-07/notes.md)、[参考实现](spikes/SP-07/reference.md)、[三相相量](spikes/SP-07/vectors.md)、[热等效](spikes/SP-07/heat.md)、[单相与纯变流器](spikes/SP-07/ground.md) |
 | SP-08 PFD 往返 | [FT-T01-008](ft/FT-T01-008/record.md) | [步骤与范围](spikes/SP-08/notes.md)、[摘要](ft/FT-T01-008/output/archives.csv)、[跨库比较](ft/FT-T01-008/output/comparisons.csv) |

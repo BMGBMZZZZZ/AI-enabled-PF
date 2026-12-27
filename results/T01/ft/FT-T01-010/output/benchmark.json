@@ -64,5 +64,39 @@
     "u_max_pu": 0.0,
     "loading_max_pct": 0.03436058749042559,
     "loss_mw": 0.00018000772398796272
+  },
+  "execute_windows": {
+    "paired": 82,
+    "batch_lf": {
+      "calls": 30,
+      "elapsed_s": 0.05900509946513921,
+      "trace_s": 0.058
+    },
+    "scan_lf": {
+      "elapsed_s": 0.0040611999575048685,
+      "solve_ref": "spikes/SP-10/output.txt:12266",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:79816",
+      "trace_s": 0.005,
+      "elapsed_minus_trace_s": -0.0009388000424951316
+    },
+    "scan_sc": {
+      "calls": 51,
+      "elapsed_s": 0.3818919990444556,
+      "trace_s": 0.374
+    },
+    "min_difference": {
+      "label": "N08-B08-lf",
+      "solve_ref": "spikes/SP-10/output.txt:3999",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:28434",
+      "trace_s": 0.003,
+      "elapsed_minus_trace_s": -0.0014452000353485346
+    },
+    "max_difference": {
+      "label": "N08-C01|F4N5|3ph|iec60909",
+      "solve_ref": "spikes/SP-10/output.txt:12823",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:85173",
+      "trace_s": 0.003,
+      "elapsed_minus_trace_s": 0.0019495999701321124
+    }
   }
 }
