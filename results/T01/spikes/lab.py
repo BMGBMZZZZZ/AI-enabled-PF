@@ -64,11 +64,20 @@ s.classify = classify
 
 
 class LogIndex:
-    """复用 T00 guard 逐次读新增日志；目录项有变化立即重新遍历，避免每次走完整个模型库。"""
+    """逐调用查本 PID 与共享日志；退出时核对异 PID 独占日志摘要，父进程再查全部日志。"""
     def __init__(self, db):
         self.root = db
+        self.history = {}
         self.handle = win32file.FindFirstChangeNotification(
             str(db), True, win32con.FILE_NOTIFY_CHANGE_FILE_NAME | win32con.FILE_NOTIFY_CHANGE_DIR_NAME)
+        for file in db.rglob("*.log"):
+            if file.stem.isdecimal() and int(file.stem) != os.getpid():
+                body = file.read_bytes()
+                ids = {int(m[2]) for line in body.splitlines() if (m := s.HEADER.match(line))}
+                if ids == {int(file.stem)}:
+                    self.history[file] = hashlib.sha256(body).digest()
+        emit("log_index", exclusive_history=len(self.history), current_pid=os.getpid(),
+             shared_and_current_every_call=True, entire_database_at_exit=True)
         self.files = None
 
     def rglob(self, pattern):
@@ -81,10 +90,44 @@ class LogIndex:
             else:
                 check(state == win32event.WAIT_OBJECT_0, "工作库日志目录监视异常")
                 win32file.FindNextChangeNotification(self.handle)
-            self.files = list(self.root.rglob(pattern))
+            self.files = [f for f in self.root.rglob(pattern) if f not in self.history]
 
     def close(self):
-        win32file.FindCloseChangeNotification(self.handle)
+        if self.handle is not None:
+            win32file.FindCloseChangeNotification(self.handle)
+            self.handle = None
+        else:
+            return
+        changed = sum(not f.is_file() or hashlib.sha256(f.read_bytes()).digest() != digest
+                      for f, digest in self.history.items())
+        emit("history_unchanged", count=len(self.history), changed=changed)
+        check(not changed, "异进程独占日志发生变化，请隔离核查")
+
+
+def paired_write(obj, key, target, *, exact=True):
+    """先取得同一次写操作的诊断回读，再联合检查日志。任何异常均不再写下一项。"""
+    check(exact and call(obj, "HasAttribute", key), "属性不存在或写入模式不符：" + key)
+    desc = call(obj, "GetAttributeDescription", key)
+    unit = call(obj, "GetAttributeUnit", key)
+    identity = net.value(obj)
+    val = net.value(target)
+    write, read = {}, {}
+    s._timed(obj, "SetAttribute", key, target, trial=write)
+    actual = s._timed(obj, "GetAttribute", key, trial=read)
+    ok = ("failure" not in write and "failure" not in read and
+          (isinstance(actual, (int, float)) and abs(actual-target) <= 1e-6*abs(target)
+           if isinstance(target, float) else actual == target))
+    # 对象型回读尚需查询类名和对象名，先保存标量及异常，再触发工作库门禁。
+    serial = isinstance(actual, (float, int, str, bool, type(None)))
+    if serial:
+        emit("write", obj=identity, key=key, description=desc, unit=unit, requested=val, readback=actual,
+             matches=ok, write=write, read=read)
+    s._guard()
+    if not serial:
+        emit("write", obj=identity, key=key, description=desc, unit=unit, requested=val,
+             readback=net.value(actual), matches=ok, write=write, read=read)
+    check(ok, "写入异常或回读不符：" + key)
+    return actual
 
 
 def preflight():
@@ -213,6 +256,8 @@ def worker(pipe, fn, db, stderr, tools):
         emit("original_mode", mode=mode)
         try:
             switch(app, 1, "internal")
+            if Path(stderr).name.startswith(tuple(f"SP-{k:02}-" for k in range(5, 12))):
+                net.write = paired_write
             fn(app, pf)
             window(app, pf, "finish")
         finally:
@@ -221,6 +266,8 @@ def worker(pipe, fn, db, stderr, tools):
         with p.timing("release"):
             del app
             gc.collect()
+        index.close()
+        index = None
         emit("done")
     except BaseException as exc:
         emit("worker_error", **p.error(exc))
@@ -414,7 +461,7 @@ def run(script, fn, stage="", *, initialize=False):
                 scripts = [*sorted(folder.parent.glob("*.py")), *sorted(folder.glob("*.py"))]
                 emit("sources", sha256_lf={f.relative_to(REPO).as_posix(): sha(f) for f in inputs+scripts},
                      marker_anchor=SOURCE.name, log_index="recursive_file_and_dir_change",
-                     log_scan="each_call_and_full_post_exit")
+                     log_scan="current_and_shared_each_call_history_digest_full_post_exit")
             check(pf_version == "24.0.2.0" and p.PY == "3.12" and sys.maxsize > 2**32 and
                   (p.INTERFACE / "powerfactory.pyd").is_file(), "版本或位数不符")
             preflight()

@@ -1,0 +1,52 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x00009750 (most recent call first):
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x00009750 (most recent call first):
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\lab.py", line 216, in worker
+    fn(app, pf)
+  File "<WORKSPACE>\spikes\SP-05\script.py", line 65, in enums
+    configure(sy, sgn=gen["sn_mva"], ugn=float(gen["un_kv"]), cosn=gen["cos_phi_n"],
+  File "<WORKSPACE>\spikes\n01.py", line 37, in configure
+    write(obj, key, value)
+  File "<WORKSPACE>\spikes\n01.py", line 30, in write
+    actual = net.write(obj, key, value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+<REDACTED>
+    call(obj, "SetAttribute", key, target)
+<REDACTED>
+    _guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\lab.py", line 219, in worker
+    switch(app, mode, "restore")
+  File "<WORKSPACE>\spikes\lab.py", line 135, in switch
+    s._guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件

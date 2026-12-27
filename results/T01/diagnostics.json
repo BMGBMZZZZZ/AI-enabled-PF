@@ -1001,5 +1001,105 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-05",
+    "source": "output-enums.txt:34",
+    "at": "2026-12-27T19:20:09.481+08:00",
+    "pid": 22060,
+    "event": "exit",
+    "label": "enums-1",
+    "worker": 27644,
+    "start": "2026-12-27T19:19:48.041582+08:00",
+    "end": "2026-12-27T19:20:08.945224+08:00",
+    "exit_code": 1,
+    "phase": "returned",
+    "pipe_error": "EOFError",
+    "done": false,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-enums-1.txt",
+    "trace": "calls-enums-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:20:04.183+08:00",
+        "pid": 27644,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:20:05.900+08:00",
+        "pid": 27644,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798370405898,
+          "end_ms": 1798370405898
+        },
+        "read": {
+          "start_ms": 1798370405900,
+          "end_ms": 1798370405900
+        }
+      }
+    ],
+    "calls": 133,
+    "workspace_log": {
+      "lines": 16,
+      "first": "2026-12-27 19:19:53.445",
+      "last": "2026-12-27 19:20:06.072",
+      "timestamps": [
+        "2026-12-27 19:19:53.445",
+        "2026-12-27 19:19:53.445",
+        "2026-12-27 19:19:53.450",
+        "2026-12-27 19:19:53.452",
+        "2026-12-27 19:19:53.453",
+        "2026-12-27 19:20:02.183",
+        "2026-12-27 19:20:02.188",
+        "2026-12-27 19:20:02.196",
+        "2026-12-27 19:20:03.155",
+        "2026-12-27 19:20:03.158",
+        "2026-12-27 19:20:03.161",
+        "2026-12-27 19:20:03.165",
+        "2026-12-27 19:20:03.169",
+        "2026-12-27 19:20:05.886",
+        "2026-12-27 19:20:06.071",
+        "2026-12-27 19:20:06.072"
+      ],
+      "warning_count": 1,
+      "warnings": [
+        {
+          "at": "2026-12-27 19:20:05.886",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              131,
+              "SetAttribute"
+            ]
+          ],
+          "stop": true
+        }
+      ],
+      "warning_first": "2026-12-27 19:20:05.886",
+      "warning_last": "2026-12-27 19:20:05.886"
+    },
+    "stderr_sha256_lf": "16298ac2fcea2b10cabe748f4d75439b34458cabf47770a640ab6c420543890b",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

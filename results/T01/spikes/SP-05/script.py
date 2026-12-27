@@ -57,13 +57,15 @@ def enums(app, pf):
     """由盘点的选项列表、PF 自带 DGS 示例和本机用户手册取候选，先在一次性工程核对。"""
     import neutral
     neutral.inputs()
-    net.PROJECT, net.GRID = "AIPF_T01_MORE_ENUMS", "AIPF_ENUMS_GRID"
+    remove_probe(app)
+    net.PROJECT, net.GRID = "AIPF_T01_SAT_ENUMS", "AIPF_SAT_GRID"
     project, case, grid = net.new_grid(app)
     equip = call(app, "GetProjectFolder", "equip", 1)
     gen = neutral.network("N04")["sync_gens"][0]
     sy = net.create(equip, "TypSym", "AIPF_SG_Type")
+    # 同步机技术参考 §3.2–3.3：IEC 和完整法次暂态采用饱和值；不改动态电路。
     configure(sy, sgn=gen["sn_mva"], ugn=float(gen["un_kv"]), cosn=gen["cos_phi_n"],
-              rstr=gen["ra_pu"], xdss=gen["xd2_pu"], xdsss=gen["xd2_pu"])
+              rstr=gen["ra_pu"], xdsss=gen["xd2_pu"])
     net.inspect(sy, "sgn ugn cosn rstr xdss xdsss xl xqss x2sy r2sy")
     for cls in ("ElmSym", "ElmGenstat"):
         obj = net.create(grid, cls, "AIPF_"+cls)
@@ -97,6 +99,25 @@ def enums(app, pf):
     configure(sh, shtype=2, ushnm=10.0, qcapn=1.2)
     net.inspect(sh, "shtype ushnm qcapn qtotn bcap ccap tandc")
     lab.window(app, pf, "enums")
+    net.delete(app, project)
+
+
+def remove_probe(app):
+    """核对先前建成的探针工程、类型和唯一电网，删除前记录错误后遗留的实际值。"""
+    from n01 import existing
+    net.PROJECT, net.GRID = "AIPF_T01_MORE_ENUMS", "AIPF_ENUMS_GRID"
+    user = call(app, "GetCurrentUser")
+    if not call(user, "GetContents", net.PROJECT+".IntPrj", 0):
+        emit("probe_absent", project=net.PROJECT)
+        return
+    project = existing(user, "IntPrj", net.PROJECT)
+    case = net.activate(app, project)
+    folder = call(app, "GetProjectFolder", "netdat", 0)
+    grid = existing(folder, "ElmNet", net.GRID)
+    net.check_grids(app, project, case, grid, folder)
+    typ = existing(call(app, "GetProjectFolder", "equip", 0), "TypSym", "AIPF_SG_Type")
+    emit("probe_identity", path=net.path(project, typ))
+    net.inspect(typ, "sgn ugn cosn rstr xdss xdsss xl xqss x2sy r2sy", "post_error")
     net.delete(app, project)
 
 
