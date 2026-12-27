@@ -1,0 +1,23 @@
+# SP-07 输入与命令
+
+工作目录 `results/T01`，沿用 [FT-T01-001 环境](../../FT-T01-001/input/commands.md)。输入为 `cases/MANIFEST.sha256` 登记的网络、`suites/core.csv` 和前序在 `t01-pf` 创建的工程。参考结果只用于离线比较。现场命令前缀 `spikes/.venv/Scripts/python.exe -I -B spikes/SP-07/script.py`。下表列每个独立进程的参数；[runs.csv](runs.csv) 给出完整提交号和时间顺序。原库已有这些对象与日志，不可按建库前状态重放。
+
+| 提交 | 参数（逐项执行） |
+|---|---|
+| `6239296` | `build-radial`、`build-station`、`build-island`、`build-motor`、`build-big` |
+| `006ae3d` | `run`、`radial`、`station`、`island`（拒收） |
+| `081dce1` | `island checked`、`motor`、`big` |
+| `14821d1` | `partition` |
+| `dcad93c` | `details`（拒收） |
+| `fc6e1b9` | `angles`、`rating` |
+
+`partition` 额外读取 `spikes/SP-04/output.txt`。后两批分网诊断沿用同一工况及选项，未移动告警时间窗。来源清单核对见 `../../source-history.csv`。
+
+离线在原始文本副本内依次执行。`consolidate.py` 自动调用原版 `cases/tools/compare.py`，命令和返回摘要存于 `compare/execution.json`。末尾两步还需首轮建模表及原始对象、选项、各端口测量。各步失败即停止。
+
+```powershell
+foreach ($name in 'consolidate','physics','three_winding','sequence','currents','differences','mapping','operating') {
+    py -3.12 -I -B -X utf8 "spikes/SP-07/$name.py"
+    if ($LASTEXITCODE -ne 0) { throw $name }
+}
+```
