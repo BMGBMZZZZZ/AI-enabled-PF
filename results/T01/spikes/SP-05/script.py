@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lab
 from lab import call, check, emit, net
+from n01 import configure, write
 
 
 def fields(app, pf):
@@ -52,5 +53,52 @@ def fields(app, pf):
     net.delete(app, project)
 
 
+def enums(app, pf):
+    """由盘点的选项列表、PF 自带 DGS 示例和本机用户手册取候选，先在一次性工程核对。"""
+    import neutral
+    neutral.inputs()
+    net.PROJECT, net.GRID = "AIPF_T01_MORE_ENUMS", "AIPF_ENUMS_GRID"
+    project, case, grid = net.new_grid(app)
+    equip = call(app, "GetProjectFolder", "equip", 1)
+    gen = neutral.network("N04")["sync_gens"][0]
+    sy = net.create(equip, "TypSym", "AIPF_SG_Type")
+    configure(sy, sgn=gen["sn_mva"], ugn=float(gen["un_kv"]), cosn=gen["cos_phi_n"],
+              rstr=gen["ra_pu"], xdss=gen["xd2_pu"], xdsss=gen["xd2_pu"])
+    net.inspect(sy, "sgn ugn cosn rstr xdss xdsss xl xqss x2sy r2sy")
+    for cls in ("ElmSym", "ElmGenstat"):
+        obj = net.create(grid, cls, "AIPF_"+cls)
+        if cls == "ElmSym":
+            configure(obj, typ_id=sy, i_mot=0)
+        else:
+            inv = neutral.network("N05")["converters"][0]
+            configure(obj, sgn=inv["sn_mva"], iShcModel=3, imax=inv["k_limit"],
+                      Ikss3PF=inv["i_rated_ka"]*inv["k_limit"])
+            net.inspect(obj, "iShcModel imax Kfactor Ikss3PF IkPFmax IkPFmin iNoShcContr")
+        # PF 2024 UserManual_en.pdf §潮流（PDF 544–545）与 T00 F-008。
+        for key, value in [("bustp", "PV"), ("ip_ctrl", 1), ("ip_ctrl", 0), ("bustp", "PQ")]:
+            write(obj, key, value)
+            net.inspect(obj, "ip_ctrl av_mode iv_mode bustp usetp phiini pgini qgini", "controller")
+    for cls in ("StaSwitch", "ElmCoup"):
+        parent = grid
+        if cls == "StaSwitch":
+            bus = net.create(grid, "ElmTerm", "AIPF_Bus")
+            parent = net.create(bus, "StaCubic", "AIPF_Cub")
+        obj = net.create(parent, cls, "AIPF_"+cls)
+        write(obj, "on_off", 1)
+        write(obj, "on_off", 0)
+    tr = net.create(equip, "TypTr3", "AIPF_Tr3")
+    configure(tr, tr3cn_h="YN", tr3cn_m="YN", tr3cn_l="D", nt3ag_l=11.0, oltc_h=1,
+              strn3_h=40., strn3_m=40., strn3_l=20., pcut3_h=120., pcut3_m=60., pcut3_l=60.)
+    net.inspect(tr, "vecgrp uktrr3_h uktrr3_m uktrr3_l")
+    tr2 = net.create(grid, "ElmTr2", "AIPF_Tr2")
+    configure(tr2, ignd_l=2, ntrcn=1)
+    net.inspect(tr2, "ignd_l ntrcn i_cont usetp uset_mode usp_low usp_up")
+    sh = net.create(grid, "ElmShnt", "AIPF_Cap")
+    configure(sh, shtype=2, ushnm=10.0, qcapn=1.2)
+    net.inspect(sh, "shtype ushnm qcapn qtotn bcap ccap tandc")
+    lab.window(app, pf, "enums")
+    net.delete(app, project)
+
+
 if __name__ == "__main__":
-    lab.stage(__file__, {"fields": fields})
+    lab.stage(__file__, {"fields": fields, "enums": enums})
