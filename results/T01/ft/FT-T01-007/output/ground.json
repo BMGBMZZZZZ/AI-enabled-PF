@@ -1,0 +1,42 @@
+{
+  "reference_blanks_per_field": 47,
+  "ground": 40,
+  "ports": 73,
+  "split": 30,
+  "port_routes": {
+    "仅零序": 11,
+    "正序来路": 36,
+    "共同等值": 17,
+    "无馈入": 9
+  },
+  "diagnostic_plan": {
+    "cases": 8,
+    "points": 23,
+    "ports": 44
+  },
+  "max_abs": {
+    "positive_kcl": 1.3735331447096892e-15,
+    "zero_kcl": 1.0118239982826459e-15,
+    "phase_kcl": 8.74281279789348e-16,
+    "initial_delta_ka": 1.7826364384632143e-06,
+    "steady_delta_ka": 0.0,
+    "common_peak_delta_ka": 0.18939443299608172,
+    "common_ith_delta_ka": 0.009785161941262999,
+    "peak_delta_ka": 1.7469441665696195e-05,
+    "ith_delta_ka": 1.1578192374628316e-05
+  },
+  "outside_relative_1e_6": [
+    [
+      "N01-C02",
+      "B11"
+    ]
+  ],
+  "converter_only": 7,
+  "maximum": 6,
+  "maximum_ik_zero": 2,
+  "maximum_ik_equals_initial": 4,
+  "maximum_max_abs": {
+    "peak_minus_sqrt2_i_ka": 2.6944541042794867e-09,
+    "ith_minus_i_ka": 1.9052667221686193e-09
+  }
+}
