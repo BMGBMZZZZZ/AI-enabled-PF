@@ -2394,5 +2394,563 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-build-radial.txt:570",
+    "at": "2026-12-27T19:39:21.631+08:00",
+    "pid": 57868,
+    "event": "exit",
+    "label": "build-radial-1",
+    "worker": 45860,
+    "start": "2026-12-27T19:38:38.953030+08:00",
+    "end": "2026-12-27T19:39:21.546023+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-radial-1.txt",
+    "trace": "calls-build-radial-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:39:02.812+08:00",
+        "pid": 45860,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:39:10.951+08:00",
+        "pid": 45860,
+        "event": "retained",
+        "name": "AIPF_N03_IBR",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:39:11.049+08:00",
+        "pid": 45860,
+        "event": "deactivated",
+        "project": "AIPF_N03_IBR",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:39:18.351+08:00",
+        "pid": 45860,
+        "event": "retained",
+        "name": "AIPF_N03X_IBR_MISSING",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:39:18.477+08:00",
+        "pid": 45860,
+        "event": "deactivated",
+        "project": "AIPF_N03X_IBR_MISSING",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:39:18.494+08:00",
+        "pid": 45860,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798371558492,
+          "end_ms": 1798371558492
+        },
+        "read": {
+          "start_ms": 1798371558494,
+          "end_ms": 1798371558494
+        }
+      }
+    ],
+    "calls": 5398,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:38:43.423",
+      "last": "2026-12-27 19:39:18.656",
+      "timestamps": [
+        "2026-12-27 19:38:43.423",
+        "2026-12-27 19:38:43.423",
+        "2026-12-27 19:38:43.427",
+        "2026-12-27 19:38:43.428",
+        "2026-12-27 19:38:43.430",
+        "2026-12-27 19:39:00.999",
+        "2026-12-27 19:39:01.005",
+        "2026-12-27 19:39:01.013",
+        "2026-12-27 19:39:01.969",
+        "2026-12-27 19:39:01.972",
+        "2026-12-27 19:39:01.974",
+        "2026-12-27 19:39:01.979",
+        "2026-12-27 19:39:01.982",
+        "2026-12-27 19:39:18.656",
+        "2026-12-27 19:39:18.656"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "c744257eea3315459ae5c1a4561d6c6a935357b7389e43cbc9127154e8e11338",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-build-station.txt:369",
+    "at": "2026-12-27T19:39:59.092+08:00",
+    "pid": 56576,
+    "event": "exit",
+    "label": "build-station-1",
+    "worker": 34252,
+    "start": "2026-12-27T19:39:25.556222+08:00",
+    "end": "2026-12-27T19:39:59.009754+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-station-1.txt",
+    "trace": "calls-build-station-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:39:44.053+08:00",
+        "pid": 34252,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:39:48.859+08:00",
+        "pid": 34252,
+        "event": "retained",
+        "name": "AIPF_N06_CN35",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:39:48.984+08:00",
+        "pid": 34252,
+        "event": "deactivated",
+        "project": "AIPF_N06_CN35",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:39:53.506+08:00",
+        "pid": 34252,
+        "event": "retained",
+        "name": "AIPF_N07_3W_SG",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:39:53.614+08:00",
+        "pid": 34252,
+        "event": "deactivated",
+        "project": "AIPF_N07_3W_SG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:39:53.630+08:00",
+        "pid": 34252,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798371593628,
+          "end_ms": 1798371593628
+        },
+        "read": {
+          "start_ms": 1798371593630,
+          "end_ms": 1798371593630
+        }
+      }
+    ],
+    "calls": 3200,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:39:30.753",
+      "last": "2026-12-27 19:39:53.793",
+      "timestamps": [
+        "2026-12-27 19:39:30.753",
+        "2026-12-27 19:39:30.754",
+        "2026-12-27 19:39:30.759",
+        "2026-12-27 19:39:30.760",
+        "2026-12-27 19:39:30.761",
+        "2026-12-27 19:39:42.183",
+        "2026-12-27 19:39:42.190",
+        "2026-12-27 19:39:42.198",
+        "2026-12-27 19:39:43.146",
+        "2026-12-27 19:39:43.150",
+        "2026-12-27 19:39:43.152",
+        "2026-12-27 19:39:43.157",
+        "2026-12-27 19:39:43.160",
+        "2026-12-27 19:39:53.792",
+        "2026-12-27 19:39:53.793"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "18c105a835beb68ababfa1233a7767e657c67617462ffd6f24515260d14a5ee8",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-build-island.txt:442",
+    "at": "2026-12-27T19:40:34.739+08:00",
+    "pid": 24160,
+    "event": "exit",
+    "label": "build-island-1",
+    "worker": 43508,
+    "start": "2026-12-27T19:40:03.016178+08:00",
+    "end": "2026-12-27T19:40:34.662217+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-island-1.txt",
+    "trace": "calls-build-island-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:40:19.431+08:00",
+        "pid": 43508,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:40:25.120+08:00",
+        "pid": 43508,
+        "event": "retained",
+        "name": "AIPF_N09_MG",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:40:25.200+08:00",
+        "pid": 43508,
+        "event": "deactivated",
+        "project": "AIPF_N09_MG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:40:31.394+08:00",
+        "pid": 43508,
+        "event": "retained",
+        "name": "AIPF_N10_DC",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:40:31.535+08:00",
+        "pid": 43508,
+        "event": "deactivated",
+        "project": "AIPF_N10_DC",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:40:31.552+08:00",
+        "pid": 43508,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798371631551,
+          "end_ms": 1798371631551
+        },
+        "read": {
+          "start_ms": 1798371631552,
+          "end_ms": 1798371631552
+        }
+      }
+    ],
+    "calls": 3984,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:40:08.636",
+      "last": "2026-12-27 19:40:31.705",
+      "timestamps": [
+        "2026-12-27 19:40:08.636",
+        "2026-12-27 19:40:08.636",
+        "2026-12-27 19:40:08.641",
+        "2026-12-27 19:40:08.642",
+        "2026-12-27 19:40:08.644",
+        "2026-12-27 19:40:17.576",
+        "2026-12-27 19:40:17.581",
+        "2026-12-27 19:40:17.590",
+        "2026-12-27 19:40:18.539",
+        "2026-12-27 19:40:18.542",
+        "2026-12-27 19:40:18.545",
+        "2026-12-27 19:40:18.550",
+        "2026-12-27 19:40:18.554",
+        "2026-12-27 19:40:31.705",
+        "2026-12-27 19:40:31.705"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "d49d4d55edc9851e525c1164a6eda2f96fce634cd4dbab77ba1ae88b36f4ca21",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-build-motor.txt:171",
+    "at": "2026-12-27T19:41:02.633+08:00",
+    "pid": 28804,
+    "event": "exit",
+    "label": "build-motor-1",
+    "worker": 56772,
+    "start": "2026-12-27T19:40:38.680671+08:00",
+    "end": "2026-12-27T19:41:02.556288+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-motor-1.txt",
+    "trace": "calls-build-motor-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:40:54.610+08:00",
+        "pid": 56772,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:40:59.316+08:00",
+        "pid": 56772,
+        "event": "retained",
+        "name": "AIPF_N11_60HZ",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:40:59.411+08:00",
+        "pid": 56772,
+        "event": "deactivated",
+        "project": "AIPF_N11_60HZ",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:40:59.428+08:00",
+        "pid": 56772,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798371659426,
+          "end_ms": 1798371659426
+        },
+        "read": {
+          "start_ms": 1798371659428,
+          "end_ms": 1798371659428
+        }
+      }
+    ],
+    "calls": 1535,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:40:44.277",
+      "last": "2026-12-27 19:40:59.590",
+      "timestamps": [
+        "2026-12-27 19:40:44.277",
+        "2026-12-27 19:40:44.278",
+        "2026-12-27 19:40:44.283",
+        "2026-12-27 19:40:44.284",
+        "2026-12-27 19:40:44.284",
+        "2026-12-27 19:40:52.809",
+        "2026-12-27 19:40:52.814",
+        "2026-12-27 19:40:52.823",
+        "2026-12-27 19:40:53.747",
+        "2026-12-27 19:40:53.750",
+        "2026-12-27 19:40:53.752",
+        "2026-12-27 19:40:53.756",
+        "2026-12-27 19:40:53.759",
+        "2026-12-27 19:40:59.589",
+        "2026-12-27 19:40:59.590"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "93e16ee4d2061fecd8135e435d40e9b7e5d5eb37fc613a0dff5e14bc45e66b66",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-build-big.txt:1018",
+    "at": "2026-12-27T19:42:03.996+08:00",
+    "pid": 24160,
+    "event": "exit",
+    "label": "build-big-1",
+    "worker": 50472,
+    "start": "2026-12-27T19:41:06.586249+08:00",
+    "end": "2026-12-27T19:42:03.891801+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-big-1.txt",
+    "trace": "calls-build-big-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:41:30.236+08:00",
+        "pid": 50472,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:42:00.457+08:00",
+        "pid": 50472,
+        "event": "retained",
+        "name": "AIPF_N08_BIG",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:42:00.603+08:00",
+        "pid": 50472,
+        "event": "deactivated",
+        "project": "AIPF_N08_BIG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:42:00.618+08:00",
+        "pid": 50472,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798371720616,
+          "end_ms": 1798371720616
+        },
+        "read": {
+          "start_ms": 1798371720618,
+          "end_ms": 1798371720618
+        }
+      }
+    ],
+    "calls": 10749,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:41:10.943",
+      "last": "2026-12-27 19:42:00.775",
+      "timestamps": [
+        "2026-12-27 19:41:10.943",
+        "2026-12-27 19:41:10.943",
+        "2026-12-27 19:41:10.948",
+        "2026-12-27 19:41:10.949",
+        "2026-12-27 19:41:10.951",
+        "2026-12-27 19:41:28.421",
+        "2026-12-27 19:41:28.425",
+        "2026-12-27 19:41:28.431",
+        "2026-12-27 19:41:29.382",
+        "2026-12-27 19:41:29.386",
+        "2026-12-27 19:41:29.388",
+        "2026-12-27 19:41:29.393",
+        "2026-12-27 19:41:29.396",
+        "2026-12-27 19:42:00.775",
+        "2026-12-27 19:42:00.775"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "64cb59cae0c58cf8d2f44e43829cd39d022e7fb5fb79e8b2b3a61b4b04782958",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

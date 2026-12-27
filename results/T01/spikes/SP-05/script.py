@@ -191,6 +191,44 @@ def full(app, pf):
     solve_islands(app, pf, complete=True)
 
 
+def injection(app, pf):
+    """按原完整法选项重测同一故障，同时取母线和转换器两个定义不同的量。"""
+    import math
+    from dispatch import apply
+    from models import project
+    from neutral import suite, faults
+    from readback import audit
+    from study import commands, FULL, LF, execute, lf_results, short_one, read
+    case = suite()["N05-C01"]
+    with project(app, pf, "N05") as m:
+        audit(m)
+        with commands(m, complete=True), apply(m, case) as groups:
+            group, = groups
+            check(group["converter_only"], "需要纯变流器岛")
+            execute(m, "lf", "independent-lf", LF)
+            lf = lf_results(m, "N05-C01", groups)
+            voltages = {x["bus"]:x for x in lf["lf_bus"]}
+            configure(m.sc, **{k:v for k,v in FULL.items() if k != "shcobj"})
+            net.inspect(m.sc, "ildfinit iiterMethod iIgnLoad iIgnShnt iIgnLneCap iIgnTrfMag curerr maxiter",
+                        "command_context")
+            for loc, ft in faults(m.data, case):
+                short_one(m, case, lf, loc, ft, group, complete=True)
+                emit("simultaneous_validity", fault=loc, sc=call(m.app,"IsShcValid"), lf=call(m.app,"IsLdfValid"))
+                for name in voltages:
+                    v = read(m, name, [], ["m:upref","m:phiupref","m:urpref","m:uipref","m:u","m:phiu"])
+                    emit("bus_probe", fault=loc, bus=name, lf=voltages[name], sc=v)
+                for x in m.data["converters"]:
+                    obj = m.obj[x["name"]]
+                    # 本机静态发电机技术参考 §4.2.5，表 4.1；先核对有无计算参数及单位。
+                    fields = net.inspect(obj, "c:du1ss c:di1ss c:du1s c:di1s m:du1ss m:di1ss "
+                                         "m:du1ss:bus1 m:di1ss:bus1 m:Ikss:bus1 m:phii:bus1 "
+                                         "m:u:bus1 imax sgn Kfactor iShcModel shcDeadband", "converter_probe")
+                    check(all(not v or math.isfinite(v["value"]) for v in fields.values()), "探针非有限量")
+                    emit("converter_lf", fault=loc, source=x["name"], bus=x["bus"],
+                         u_pu=voltages[x["bus"]]["u_pu"], same_bus=loc == x["bus"])
+
+
 if __name__ == "__main__":
     lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs,
-                         "station": station_probe, "joint": joint, "run": iec, "full": full})
+                         "station": station_probe, "joint": joint, "run": iec, "full": full,
+                         "injection": injection})
