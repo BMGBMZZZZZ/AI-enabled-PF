@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from evidence import ROOT, CASES, SPEC, IDS, read_csv, table, dump, source
+from evidence import ROOT, INITIAL, CASES, SPEC, IDS, read_csv, table, dump, source
 
 OUT = ROOT/"ft/FT-T01-004/output"
 
@@ -129,11 +129,11 @@ def thermal(data):
 
 
 def differences():
-    rows = read_csv(ROOT/"compare/compare_detail.csv")
+    rows = read_csv(INITIAL/"compare/compare_detail.csv")
     scope = [dict(detail_line=i, **x) for i,x in enumerate(rows,2) if x["key"].split("|")[0] in IDS]
     counts = Counter(x["verdict"] for x in scope)
-    table(ROOT/"compare/scope.csv", " ".join(scope[0]), scope)
-    dump(ROOT/"compare/scope.json", dict(cases=IDS, all_rows=len(rows), in_scope=len(scope), verdicts=counts,
+    table(INITIAL/"compare/scope.csv", " ".join(scope[0]), scope)
+    dump(INITIAL/"compare/scope.json", dict(cases=IDS, all_rows=len(rows), in_scope=len(scope), verdicts=counts,
          not_in_scope=Counter(x["verdict"] for x in rows if x["key"].split("|")[0] not in IDS),
          ikss_matches=sum(x["field"]=="ikss_ka" and x["verdict"]=="一致" for x in scope)))
     bad = []
@@ -155,7 +155,7 @@ def differences():
             raise ValueError("尚待分析的对比差异：" + row["key"])
         bad.append(dict(case_id=cid, **{k:row[k] for k in ("kind","key","field","expected","actual","rel_pct")},
                         category=category, reason=reason))
-    table(ROOT/"discrepancies.csv", "case_id kind key field expected actual rel_pct category reason", bad)
+    table(INITIAL/"discrepancies.csv", "case_id kind key field expected actual rel_pct category reason", bad)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+INITIAL = ROOT/"history/sp01-04"
 CASES = ROOT.parents[1] / "cases"
 MODEL = CASES / "networks/N01_RAD.json"
 SUITE = CASES / "suites/core.csv"
@@ -101,7 +102,7 @@ def record(n):
         keys |= {("network", SPEC["id"], k) for k in ("id", "f_hz")}
         assert keys == {(x["section"],x["name"],x["field"]) for x in checks} and len(keys) == len(checks)
         assert all(x["matches"] for x in checks)
-        mapping = read_csv(ROOT/"modelling-map.csv")
+        mapping = read_csv(INITIAL/"modelling-map.csv")
         fields = {(s,k) for s,_,k in keys} | {("network",k) for k in SPEC}
         assert len(fields) == len(mapping) and fields == {(x["json_section"],x["json_field"]) for x in mapping}
         brief.update(mapping_rows=len(mapping), checked=len(checks), differences=sum(not x["matches"] for x in checks))
@@ -137,7 +138,7 @@ def export(lf, sc):
     for x in currents:
         if x["case_id"] == "N01-C02" and x["location"] == "LV1":
             x["note"] += "；负责人确认保留低压 +10% 标准模式结果（1.10/0.90），见 questions.md"
-    table(ROOT/"pf-results/sc_results.csv", HEADERS["sc_results"], currents)
+    table(INITIAL/"pf-results/sc_results.csv", HEADERS["sc_results"], currents)
     consistency = {}
     for event, key in (("lf_bus", "bus"), ("lf_branch", "element")):
         batch = extract(lf, event, IDS[0])
@@ -151,7 +152,7 @@ def export(lf, sc):
         targets = {(cid, name) for cid in IDS for name in names}
         targets.remove((IDS[2], "F2A" if key == "bus" else "L_F2"))
         assert len(rows) == len(targets) and {(x["case_id"],x[key]) for x in rows} == targets
-        table(ROOT/f"pf-results/{event}.csv", HEADERS[event], rows)
+        table(INITIAL/f"pf-results/{event}.csv", HEADERS[event], rows)
     dump(ROOT/"ft/FT-T01-004/output/consistency.json", consistency)
 
 
