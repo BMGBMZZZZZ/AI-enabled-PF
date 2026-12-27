@@ -121,5 +121,10 @@ def remove_probe(app):
     net.delete(app, project)
 
 
+def build(app, pf):
+    from models import construct
+    construct(app, pf, ["N04", "N05"])
+
+
 if __name__ == "__main__":
-    lab.stage(__file__, {"fields": fields, "enums": enums})
+    lab.stage(__file__, {"fields": fields, "enums": enums, "build": build})
