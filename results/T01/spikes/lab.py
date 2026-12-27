@@ -204,7 +204,8 @@ def switch(app, mode, reason):
 
 def launch(pf, db):
     args = f'/general.workspacedirectory "{db}"'
-    emit("launch", arguments=[None, None, '/general.workspacedirectory "<WORKSPACE>/workspace/t01-pf"'])
+    check(db in (ROOT/"workspace"/"t01-pf", ROOT/"workspace"/"t01-import"), "未登记的工作库")
+    emit("launch", arguments=[None, None, f'/general.workspacedirectory "<WORKSPACE>/workspace/{db.name}"'])
     with p.timing("GetApplicationExt"):
         return pf.GetApplicationExt(None, None, args)
 
@@ -487,6 +488,8 @@ def run(script, fn, stage="", *, initialize=False):
             check(DB.resolve() == DB and not DB.is_junction() and not DB.is_symlink() and
                   not DB.parent.is_junction() and not MARKER.is_symlink(), "库位置异常")
             if initialize:
+                check((folder.name, DB.name) in (("SP-01","t01-pf"),("SP-08","t01-import")),
+                      "初始化入口与独立库不符")
                 check(not MARKER.exists(), "初始化标记已存在")
                 DB.mkdir(parents=True, exist_ok=False)
                 check(not any(DB.iterdir()), "新库不为空")
@@ -495,7 +498,7 @@ def run(script, fn, stage="", *, initialize=False):
                   "工作库身份或输入变化")
             emit("workspace", new=initialize, initially_empty=not any(DB.iterdir()), identity_verified=True)
             for attempt in (1, 2):
-                result = monitor(folder, f"{stage or 'run'}-{attempt}", fn, initialize)
+                result = monitor(folder, f"{stage or 'run'}-{attempt}", fn, initialize and folder.name=="SP-01")
                 preflight()
                 if result["exit_code"] != s.START_CRASH:
                     break

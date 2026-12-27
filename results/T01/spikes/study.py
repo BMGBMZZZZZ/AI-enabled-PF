@@ -32,6 +32,7 @@ def classify(text):
     if base != "未分类":
         return base
     for label, regex in [
+        ("有功超过上限", r"超出有功功率最大值|Pmax\s*=|maximum active power.*exceed"),
         ("未收敛", r"未收敛|不收敛|没有收敛|未能收敛|not converg|no convergence|diverg"),
         ("迭代次数", r"迭代|iterat"), ("同点控制", r"控制状态|control status"),
         ("馈入或电源", r"馈入|电源|infeed|feed.in|source|generator"),
@@ -79,6 +80,11 @@ def execute(m, kind, label, expected, *, observe_failure=False):
          accepted=ok, observation=observe_failure, iterations=iterations)
     emit("window", label=label, messages=len(messages), warnings=len(warnings), errors=len(errors),
          categories=categories, zero_substitution=zero, risks=risks)
+    for text in warnings:
+        if classify(text)=="有功超过上限":
+            emit("active_limit_warning", label=label, category=classify(text),
+                 sources=[x["name"] for x in m.data["sync_gens"] if x["name"] in text],
+                 quantities_mw=[float(v) for v in re.findall(r"([-+]?\d+(?:\.\d+)?)\s*MW\b",text,re.I)])
     s._guard()
     check(not zero and not risks and "failure" not in trial, "原生错误或零序替代")
     if not ok:

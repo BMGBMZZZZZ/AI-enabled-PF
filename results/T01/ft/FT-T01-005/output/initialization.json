@@ -1,0 +1,24 @@
+{
+  "minimum_ka": 1.7320485036734683e-09,
+  "minimum_source_ka": {
+    "BESS_A": 0.0,
+    "BESS_B": 0.0,
+    "PV1": 0.0
+  },
+  "iec_limit_sum_ka": 0.488124,
+  "complete_repeat": true,
+  "du_lf_max_abs_pu": 1.2683913919175893e-08,
+  "peak_terminal_excess_pct": 0.6575831819286115,
+  "N04": {
+    "matches": 6,
+    "total": 6,
+    "max_abs_u_pu": 1.4326367869799128e-09,
+    "max_abs_angle_deg": 1.1460950016588262e-07
+  },
+  "N05": {
+    "matches": 0,
+    "total": 3,
+    "max_abs_u_pu": 1.0023702771026912,
+    "max_abs_angle_deg": 51.986893507648276
+  }
+}

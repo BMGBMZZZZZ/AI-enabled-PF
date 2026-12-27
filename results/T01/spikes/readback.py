@@ -63,7 +63,11 @@ def audit(m):
         for (key, target), item in zip(wanted.items(), vals):
             check(same(item["value"], target), "附加属性变化："+name+"."+key)
 
-    field("id", m.project, "loc_name", "去掉 AIPF_ 前缀", lambda v: v.removeprefix("AIPF_"))
+    if m.imported:
+        extra(m.project, loc_name=m.imported)
+        field("id", note="已单独实测归档内原名与新建工程身份；本副本按导入登记重命名")
+    else:
+        field("id", m.project, "loc_name", "去掉 AIPF_ 前缀", lambda v: v.removeprefix("AIPF_"))
     field("f_hz", m.grid, "frnom")
     for key in sorted(set(neutral.METADATA) - {"id", "f_hz"}):
         field(key, note="输入元数据；不写设备属性")
@@ -158,6 +162,8 @@ def audit(m):
                         else:
                             field(k, obj, attr)
                 read(obj, "av_mode pgini qgini usetp")
+                if section == "sync_gens":
+                    net.inspect(obj, "Pmax_uc Pmin_uc PmaxInv PminInv pmaxratf isLimPmax", "operating_limits")
             if section == "converters":
                 extra(obj, iShcModel=3, iNoShcContr=0, searchBlockTrf=0)
                 v = net.get(m.obj[row["bus"]], "uknom")
