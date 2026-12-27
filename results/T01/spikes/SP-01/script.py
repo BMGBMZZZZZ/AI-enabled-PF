@@ -8,9 +8,10 @@ import lab
 from lab import call, check, emit, net
 
 
-def fields(app, pf):
+def fields(app, pf, *, repeat=False):
     # 候选来自本机技术参考与 E-07 的离线索引；仅以本轮对象实测确认。
-    net.PROJECT, net.GRID = "AIPF_T01_FIELDS", "AIPF_FIELD_GRID"
+    net.PROJECT = "AIPF_T01_CHECK_FIELDS" if repeat else "AIPF_T01_FIELDS"
+    net.GRID = "AIPF_CHECK_GRID" if repeat else "AIPF_FIELD_GRID"
     project, case, grid = net.new_grid(app)
     equip = call(app, "GetProjectFolder", "equip", 1)
     for cls, keys in {
@@ -39,6 +40,11 @@ def fields(app, pf):
             net.inspect(obj, keys)
     lab.window(app, pf, "inventory")
     net.delete(app, project)
+
+
+def verify_fields(app, pf):
+    """用新工程补核首次归档中断的盘点。只读新建默认值，不打开正式工程。"""
+    fields(app,pf,repeat=True)
 
 
 def enums(app, pf):
@@ -76,6 +82,8 @@ if __name__ == "__main__":
     if stage == "build":
         from build import build
         lab.run(__file__, build)
+    elif stage == "verify-fields":
+        lab.run(__file__, verify_fields, stage)
     elif stage in ("motor", "motor2"):
         if stage == "motor2":
             import motor2 as module

@@ -475,7 +475,7 @@ def run(script, fn, stage="", *, initialize=False):
                  python=sys.version.split()[0], bits=64 if sys.maxsize > 2**32 else 32,
                  timeout_s=p.LIMIT, model_sha256_lf=sha(SOURCE), workspace=DB.name,
                   command=f"python -I -B spikes/{folder.name}/script.py " + " ".join(sys.argv[1:]))
-            if folder.name >= "SP-05":
+            if folder.name >= "SP-05" or (folder.name,stage)==("SP-01","verify-fields"):
                 inputs = [*sorted((REPO/"cases/networks").glob("*.json")),
                           *sorted((REPO/"cases/suites").glob("*.csv"))]
                 scripts = [*sorted(folder.parent.glob("*.py")), *sorted(folder.glob("*.py"))]
