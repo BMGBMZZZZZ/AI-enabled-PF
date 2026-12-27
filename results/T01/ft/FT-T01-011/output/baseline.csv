@@ -1,0 +1,7 @@
+﻿label,channels,exact,ref
+baseline,53,True,spikes/SP-11/output.txt:301
+tap-restored,53,True,spikes/SP-11/output.txt:394
+load-u2-restored,53,True,spikes/SP-11/output.txt:501
+limit-baseline,53,True,spikes/SP-11/output-limit.txt:295
+tight-baseline,53,True,spikes/SP-11/output-tight.txt:302
+tight-restored,53,True,spikes/SP-11/output-tight.txt:386

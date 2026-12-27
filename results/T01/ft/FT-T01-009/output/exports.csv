@@ -1,0 +1,5 @@
+﻿code,export,seconds,file,width,height,bytes,blocks,sha256,export_ref,image_ref
+N01,1,0.166223100037314,N01.png,1547,1423,48814,1,5d3d61eb8da95074c168d122f19da58d1f539fc1ed3d4ce2ebd7a275e7164f52,spikes/SP-09/output.txt:391,spikes/SP-09/output.txt:393
+N01,2,0.09646729996893555,N01.png,1547,1423,48814,1,5d3d61eb8da95074c168d122f19da58d1f539fc1ed3d4ce2ebd7a275e7164f52,spikes/SP-09/output.txt:395,spikes/SP-09/output.txt:397
+N08,1,1.7442850999068469,N08.png,6035,6348,556570,9,c4bf9a718e753e2079e0db3bae80c3764f2e73cad1d89eaae2f7b2d56f46a046,spikes/SP-09/output.txt:2154,spikes/SP-09/output.txt:2156
+N08,2,1.4789631000021473,N08.png,6035,6348,556570,9,c4bf9a718e753e2079e0db3bae80c3764f2e73cad1d89eaae2f7b2d56f46a046,spikes/SP-09/output.txt:2158,spikes/SP-09/output.txt:2160

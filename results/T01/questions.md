@@ -110,3 +110,5 @@ M1 已获验收，不重跑。项目负责人批准在 T01 库新建 `AIPF_T01_M
 ### 2026-12-27 SP-07 峰值与分接位置补充诊断
 
 `spikes/SP-07/output-details.txt:2344–2346` 和末尾 `exit`、`halt`：首次诊断的 N10-C04 仍出现有功越限。进程 58712 的 WARN 时间为 20:07:40.334，`calls-details-1.tsv` 中调用 17134 在 .333 结束，调用 17135 在 .335 开始。原生记录没有唯一调用归属，整批拒收。它和已接受的 `output-island-checked.txt` 属不同进程，不能合并、转用。本次对 N10 单独复测，其他网络在另一进程复测；另读 N09 的 `m:phii`，用相量和核对故障总电流与各支路的关系。原调度、求解设置、超时和告警规则均不变。
+
+分网复测 `spikes/SP-07/output-angles.txt`、`output-rating.txt` 均以 `complete` 结束。后者第 351、382–384 行记录 DG_A 实发 2.36500918 MW、`c:Pmax=2.00000003 MW`，窗口有功超过上限。保留越限判断，未改非参考机 DG_B 的 1.5 MW 调度。SP-11 新进程 `spikes/SP-11/output-tight.txt:302,386–387` 读得限次前及收紧后复原的同一基线，见 `ft/FT-T01-011/output/baseline.csv`。
