@@ -77,5 +77,77 @@
     "warnings": 12,
     "errors": 2
   },
-  "sample": 13
+  "sample": 36,
+  "event_and_restore_checks": {
+    "halt": {
+      "parent_events": 67,
+      "worker_events": 4861,
+      "lifecycle": 19,
+      "saved_groups": 19,
+      "restored_groups": 18,
+      "restored_fields": 174,
+      "unverified_groups": 1,
+      "legacy_write_times": 0
+    },
+    "complete": {
+      "parent_events": 425,
+      "worker_events": 46598,
+      "lifecycle": 129,
+      "saved_groups": 97,
+      "restored_groups": 97,
+      "restored_fields": 868,
+      "unverified_groups": 0,
+      "legacy_write_times": 8
+    }
+  },
+  "command_checks": {
+    "halt": {
+      "attempts": 83,
+      "written_fields": 1109,
+      "baseline_fields": 13
+    },
+    "complete": {
+      "attempts": 659,
+      "written_fields": 8964,
+      "initializations": 12,
+      "initialization_fields": 60,
+      "baseline_fields": 55
+    }
+  },
+  "reopened_command": {
+    "saved": "spikes/SP-05/output-audit.txt:200",
+    "reopened": "spikes/SP-05/output-joint.txt:199",
+    "equal_fields": 5,
+    "restoration_verified": false
+  },
+  "write_index": {
+    "complete": {
+      "actions": 7832,
+      "outcomes": {
+        "模式核实": 86,
+        "原值相同": 6031,
+        "与单精度舍入相同": 1715
+      },
+      "model_fields": 1827,
+      "restored_fields": 868,
+      "matched_nonzero_floats": 3960,
+      "max_relative_error": 5.39815651298733e-08,
+      "max_error_ref": "spikes/SP-07/output-build-island.txt:323"
+    },
+    "halt": {
+      "actions": 657,
+      "outcomes": {
+        "模式核实": 15,
+        "原值相同": 605,
+        "与单精度舍入相同": 31,
+        "写入回读不同": 3,
+        "无即时回读": 3
+      },
+      "model_fields": 0,
+      "restored_fields": 174,
+      "matched_nonzero_floats": 81,
+      "max_relative_error": 4.749745128457272e-08,
+      "max_error_ref": "spikes/SP-05/output-enums.txt:29"
+    }
+  }
 }

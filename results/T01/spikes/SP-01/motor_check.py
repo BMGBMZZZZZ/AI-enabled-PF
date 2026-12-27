@@ -70,6 +70,10 @@ def rating(data, motor):
     initial = {k:f["value"] for k,f in start["fields"].items()}
     expected = dict(ugn=motor["un_kv"], i_optpn=1, pgn=1000*motor["p_mech_mw"], aiaznshc=motor["i_lr_pu"],
                     rtoxshc=motor["rx"], i_mode=0, cosn=motor["cos_phi"], effic=motor["eff_pct"])
+    units = dict(ugn="kV", pgn="kW", sgn="kVA", cosn="", effic="%", anend="rpm", frequ="Hz",
+                 aiaznshc="p.u.", rtoxshc="")
+    require(start["obj"] == ["TypAsmo","AIPF_M2_A"] and
+            all(start["fields"][k]["unit"].strip() == v for k,v in units.items()), "方案 A 初始对象或量纲不同")
     choice = single(data, "candidate")
     steps = [x for x in data if x["event"] == "write" and x["obj"] == start["obj"]]
     require(choice["choice"] == "A" and choice["eligible"] and not choice["errors"] and not choice["mismatches"]
@@ -84,6 +88,11 @@ def rating(data, motor):
     for key, row in zip(expected, steps[:len(expected)], strict=True):
         item = sample["after_"+key,]
         counterpart = built["after_"+key,]
+        declared, end = data[row["line"]-2], data[item["line"]]
+        require(declared["event"]=="observation_only" and end["event"]=="observation_window"
+                and declared["key"]==end["key"]==key and declared["requested"]==expected[key]
+                and declared["tag"]==end["tag"]==item["tag"]=="A0" and not end["paired_errors"]
+                and "failure" not in row, "方案 A 写入观察范围不符："+key)
         require(row["requested"] == expected[key] and row["matches"] and matches(row["readback"], expected[key])
                 and row["line"]+1 == item["line"] and item["values"][key] == row["readback"]
                 and item["values"].keys() == initial.keys() and item["values"] == counterpart["values"],
@@ -92,20 +101,33 @@ def rating(data, motor):
     before = sample["after_rtoxshc",]["values"]
     sync = 60*before["frequ"]/before["nppol"]
     derived = before["sgn"]*before["cosn"]*before["effic"]/100
+    transition = single(data,"consistency")
     require(before["i_mode"] == 1 and 0 < before["anend"] < sync and 0 < before["effic"] < 100
-            and matches(derived, expected["pgn"]) and derived == single(data, "consistency")["derived_kw"],
+            and 0 < before["cosn"] <= 1 and transition["matches"] and matches(derived, expected["pgn"])
+            and (transition["sync_rpm"],transition["rpm"],transition["pgn_kw"],transition["efficiency_pct"],
+                 transition["derived_kw"],transition["relative"]) ==
+                (sync,before["anend"],before["pgn"],before["effic"],derived,abs(derived-before["pgn"])/before["pgn"])
+            and sample["after_rtoxshc",]["line"] < transition["line"] < steps[5]["line"],
             "切换前额定点不自洽")
     final = sample["M2-2e",]["values"]
     formal_final = single(formal, "motor_final")
-    for trial in (x for x in data if x["event"] == "rating_check"):
-        require(trial["matches"] and all(sample[trial["stage"],]["values"][k] == v for k,v in trial["values"].items()),
+    checks = [x for x in data if x["event"]=="rating_check"]
+    require([x["stage"] for x in checks]==["M2-2e","M3-initial","M3-final"], "额定点核对轮次不符")
+    for trial in checks:
+        values = sample[trial["stage"],]["values"]
+        delta = {k:abs(values[k]-v)/v for k,v in expected.items() if k not in ("i_mode","i_optpn")}
+        require(trial["matches"] and all(values[k] == v for k,v in trial["values"].items())
+                and set(trial["values"]) == set(expected)|{"sgn","nppol","frequ","i_trans"}
+                and trial["relative"]==delta and max(delta.values())<=1e-6 and trial["reference_kva"]==956.938
+                and trial["sgn_relative"]==abs(values["sgn"]-956.938)/956.938<=1e-5,
                 "额定点检查与类型回读不符")
     require(final == sample["after_effic",]["values"] == sample["M3-initial",]["values"]
             == sample["M3-final",]["values"] == {k:x["value"] for k,x in formal_final["fields"].items()}
             and all(matches(final[k], u) for k,u in expected.items()) and abs(final["sgn"]/956.938-1) <= 1e-5
             and initial["nppol"] == final["nppol"] and final["i_trans"] == 0, "方案 A 或恢复值不一致")
     p = single(data, "placeholders")
-    require(p["initial"] == {k:before[k] for k in p["keys"]} and not p["switch"]
+    require(p["keys"]=="anend aiazn amazn amkzn rstr xstr xm rrtrA xrtrA".split()
+            and p["initial"] == {k:before[k] for k in p["keys"]} and not p["switch"]
             and set(p["cosn"]) == set(p["effic"]) == {"amazn"}, "方案 A 占位量范围不同")
     for tag, left, right in (("switch", "rtoxshc", "i_mode"), ("cosn", "i_mode", "cosn"), ("effic", "cosn", "effic")):
         x, y = (sample["after_"+k,]["values"] for k in (left, right))
@@ -127,8 +149,12 @@ def currents(data, motor):
     expected = dict(snss=grid["sk_max_mva"], snssmin=grid["sk_min_mva"], rntxn=grid["rx_max"],
                     rntxnmin=grid["rx_min"], x0tx1=grid["x0x1_max"], x0tx1min=grid["x0x1_min"],
                     r0tx0=grid["r0x0_max"], r0tx0min=grid["r0x0_min"], cmax=1.1, cmin=1.)
-    require(machine["obj"] == motor_id and supply["obj"][0] == "ElmXnet" and len(ports) == 2
+    require(machine["obj"] == motor_id and supply["obj"] == ["ElmXnet","AIPF_GRID"] and len(ports) == 2
             and all(r["reciprocal"] and r["port"] == "bus1" and r["bus"] == ports[0]["bus"] for r in ports)
+            and all(r["bus"].startswith("<REDACTED>\\AIPF_T01_MOTOR2.IntPrj\\")
+                    and r["element"].rsplit("\\",1)[0]==r["bus"].rsplit("\\",1)[0]
+                    and r["cubicle"]==r["bus"]+"\\"+name+"_port.StaCubic"
+                    for r,name in zip(ports,("AIPF_GRID","AIPF_M")))
             and bus["readback"] == motor["un_kv"] and bus["unit"] == "kV" and ports[0]["bus"].endswith("\\AIPF_B11.ElmTerm")
             and [r["element"].split("\\")[-1] for r in ports] == ["AIPF_GRID.ElmXnet","AIPF_M.ElmAsm"]
             and values["typ_id"] == single(data, "motor_initial")["obj"]
@@ -145,6 +171,8 @@ def currents(data, motor):
     rated = 1000*motor["p_mech_mw"]/(motor["eff_pct"]/100*motor["cos_phi"]*math.sqrt(3)*motor["un_kv"])
     external = grid["sk_max_mva"]/(math.sqrt(3)*motor["un_kv"])
     cases = []
+    require([x["label"] for x in data if x["event"]=="solve"]==["M3-b","M3-c5","M3-c6"]
+            and sum(x["event"]=="measurement" for x in data)==6, "M3 试验顺序或测量次数不同")
     for f, k in zip((r for r in data if r["event"] == "fault"), (6, 5, 6), strict=True):
         # 每个工况取最后一次倍数回读，不能用原文中的试验标签代替。
         writes = [r for r in data[:f["line"]-1] if r["event"] == "write" and r["key"] == "aiaznshc"]
@@ -166,7 +194,8 @@ def currents(data, motor):
         target = 331.5 if k == 6 else 276.2
         require(current["unit"] == total["unit"] == saved["unit"] == "kA" and observed == saved["motor_a"]
                 and saved["variable"] == "m:Ikss:bus1" and saved["multiple"] == k and saved["target_a"] == target
-                and total["value"] == saved["total_ka"] and estimate == saved["hand_a"]
+                and total["value"] == saved["total_ka"] and estimate == saved["hand_a"] and rated == saved["rated_a"]
+                and saved["relative"] == abs(observed-target)/target
                 and math.isfinite(total["value"]) and total["value"] > 0
                 and abs(observed/estimate-1) <= .01 and abs(observed/target-1) <= .01, "M3 电流复算不同")
         # 本单母线两路输入 R/X 相同，按同相叠加。合量差只用于解释。
@@ -175,7 +204,9 @@ def currents(data, motor):
                           total_residual_ka=total["value"]-(external+estimate/1000),
                           write_ref=writes[-1]["ref"], motor_ref=br["ref"], bus_ref=bus["ref"]))
     restore = single(data, "restore")
-    require(restore["attribute"] == "aiaznshc" and restore["readback"] == 6 and single(data,"M3c")["identical"]
+    result = single(data,"M3c")
+    require(restore["attribute"] == "aiaznshc" and restore["readback"] == 6 and result["identical"]
+            and [result[k] for k in ("first_a","reduced_a","restored_a")] == [r["observed_a"] for r in cases]
             and not single(data,"M3d")["changed"] and cases[0]["observed_a"] == cases[-1]["observed_a"] and
             cases[0]["observed_total_ka"] == cases[-1]["observed_total_ka"], "M3 恢复后电流不同")
     return cases
@@ -185,7 +216,8 @@ def main():
     motor, = SPEC["motors"]
     data = raw(logfile(1, "motor2"))
     status = single(data, "exit")
-    require(data[-1]["event"] == "complete" and single(data,"motor_gate")["passed"]
+    gate = single(data,"motor_gate")
+    require(data[-1]["event"] == "complete" and gate["passed"] and gate["stopped"] is None
             and status["exit_code"] == 0 and status["done"] and not status["timeout"] and not status["release_timeout"]
             and all(w["level"] == "WARN" and not w["stop"] and len(w["calls"]) == 1
                     for w in status["workspace_log"]["warnings"])

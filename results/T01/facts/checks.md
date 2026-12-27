@@ -29,3 +29,19 @@
 | F-719、F-722、F-725、F-726 | N02-C03 两次接地故障的母联端口、A 相 I″k 和 ip | `spikes/SP-07/output-ground.txt:625–630,643–650`；`ft/FT-T01-007/output/ground-test.csv:14–18` |
 
 G1 的所有属性编号、G2 的四项对应关系在 `coverage.json` 的同名字段中。未探查回收站恢复接口，T00 的 F-077 保持原结论。
+
+## 按计算方法复核取量
+
+增补表按对象类和属性名去重，`subject` 有时采用结果列名。[通道表](../ft/measurement-channels.csv)另按计算方法区分，保留现场说明、端口和相别。`fields` 明列的 222 种类与属性组合中有 194 种可读；再按方法分列后为 236 行，其中 208 行有值、28 行仅有未检出记录。见 [repeats.json](../ft/repeats.json)第 357–422 行。这里的 208 行与 `coverage.json` 的 208 种写入分别统计。
+
+- `present` 指该通道在该方法的测量事件中是否取到值。`complete_count` 和 `halt_count` 为两类进程中出现的次数，`primary_count` 是其中主表求解的次数。`zero_count` 只统计数值零，分项见 `complete_zeros`、`halt_zeros` 及 `primary_zeros`。`ledger_line` 指向[求解台账](../ft/solve-ledger.csv)，与 `example_ref` 对应。`zero_ref` 单独举出一条完成批次的零值，不一定来自同一求解。
+- F-448、F-522 的样本来自潮流。`ElmGenstat`、`ElmSym` 的 `m:I:bus1` 在 IEC 探针中说明为“短路电流”，同一键在潮流中说明为“电流, 幅值”。见通道表第 66、103、183、202 行及 `spikes/SP-07/output-angles.txt:1917–1918,1951–1953`。F-345、F-347、F-348 的标题是业务字段名，按类和属性关联原生说明。
+- 例如 `spikes/SP-07/output-ground.txt:2402–2404` 的 T1 高压端，分相初始电流均为零，A 相峰值为微小非零，A 相 Ik 和 Ith 显式为空。另有可选量未检出时原文省略键，按结果备注另查，见 [SP-07 第 9.2 节](../spikes/SP-07/notes.md)。未出现的键不能凭空推定为不可读。
+
+## 支路量与额定基准
+
+[通道表](../ft/measurement-channels.csv)第 186–189、211–212、216–217、224–228 行列出线路、双绕组、三绕组的 `c:Ploss`、`c:loading` 和端电流，分别对应 F-316/317、F-324/325、F-572/573 等。[逐端复算](../ft/branch-loading.csv)保留 `i_port` 和 `loading_port`。这些列由实测量和输出约定推得，未将推断的端口新增为 PF 原生属性。
+
+- F-210/211、F-229：本批单回线路 `sline`、`InomAir` 相等。`spikes/SP-07/output.txt:115,123,226` 对应逐端表第 2 行的类型、回数和额定量。
+- F-144–146、F-320/323：逐端表第 57 行 N03-C02 T1 的两侧电流与容量、额定电压分开核对，原文 `spikes/SP-07/output-radial.txt:343–348,531–532`。
+- F-658–660、F-670–672、F-577–579：按高、中、低**端名**分别取三侧量。逐端表第 89 行的原文是 `spikes/SP-07/output-station.txt:802–813,974–975`。F 编号的先后顺序不表示绕组顺序。

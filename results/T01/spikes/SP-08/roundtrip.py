@@ -52,7 +52,27 @@ def check(local=False):
         times = {}
         for rows,action in ((before,"export"),(load,"import")):
             ev, = select(rows,"archive_execute",action=action,code=code)
-            require(ev["rc"]==0 and "failure" not in ev["trial"] and 0<ev["seconds"]<120,"归档命令失败")
+            pre,post = rows[ev["line"]-2],rows[ev["line"]]
+            label = action+"-"+code
+            require(ev["rc"]==0 and "failure" not in ev["trial"] and 0<ev["seconds"]<120
+                    and pre["event"]==post["event"]=="window" and pre["label"]==label+"-before"
+                    and post["label"]==label and not pre["warnings"] and not post["warnings"],"归档命令失败")
+            exporting = action=="export"
+            cmd = ["ComPfd"+action,"AIPF_T01_PFD_"+("OUT_" if exporting else "IN_")+code]
+            settings = select(rows,"write",obj=cmd)
+            expected = {"g_file":"<WORKSPACE>/workspace/roundtrip/"+sent["file"]}
+            if exporting:
+                expected["g_objects"] = [["IntPrj",original]]
+                current, = select(rows,"export_options",obj=cmd)
+                require({k:v["value"] for k,v in current["fields"].items()}==
+                        dict(g_objects=expected["g_objects"],g_undo=0,exportExternalFiles=0,exportCurrentState=1,
+                             exportModBy=0,format=-1) and current["line"]<ev["line"]<sent["line"],
+                        "导出工程或附加数据范围不符")
+            else:
+                expected.update(g_target="<REDACTED>",activatePrj=0)
+                require(received["line"]<ev["line"]<added["line"]<rename["line"], "导入与改名次序不符")
+            require(len(settings)==len(expected) and {r["key"]:r["readback"] for r in settings}==expected
+                    and all(r["line"]<ev["line"] for r in settings),"归档命令对象或选项不符")
             times[action+"_s"] = ev["seconds"]
         blocks = []
         tests = [x for x in suite().values() if x["network"]==data["id"] and x["expect"]=="ok"]

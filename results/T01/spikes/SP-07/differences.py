@@ -18,6 +18,22 @@ def annotated(path):
     return [dict(x,line=i) for i,x in enumerate(read_csv(path),2)]
 
 
+def numeric_limits(field,ref):
+    """原版数值判据的独立实现，供逐项复核和舍入敏感性核对共用。"""
+    if field=="ikss_ka":
+        return 0.,(.01 if ref["minmax"]=="max" and ref["fault_type"]=="3ph" else .02)
+    if field in ("ip_ka","ith_ka"):
+        return 0.,.02
+    if field in ("u_pu","angle_deg"):
+        return (.001 if field=="u_pu" else .05),0.
+    if field=="loading_pct":
+        return .5,.005
+    if field in ("loss_mw","i_ka"):
+        return .0005,(.02 if field=="loss_mw" else .005)
+    require(field.startswith(("p_","q_")),"未知比较变量")
+    return .005,.005
+
+
 def check_value(field,ref,actual):
     e,a = float(ref[field]),float(actual[field])
     require(math.isfinite(e) and math.isfinite(a),"非有限的输入或输出")
@@ -32,20 +48,7 @@ def check_value(field,ref,actual):
         verdict = "一致" if abs(a)<1e-6 else "需解释（最小短路出现了馈入）"
         test = "无有效馈入"
     else:
-        if field=="ikss_ka":
-            absolute = 0.
-            relative = .01 if ref["minmax"]=="max" and ref["fault_type"]=="3ph" else .02
-        elif field in ("ip_ka","ith_ka"):
-            absolute,relative = 0.,.02
-        elif field in ("u_pu","angle_deg"):
-            absolute,relative = (.001 if field=="u_pu" else .05),0.
-        elif field=="loading_pct":
-            absolute,relative = .5,.005
-        elif field in ("loss_mw","i_ka"):
-            absolute,relative = .0005,(.02 if field=="loss_mw" else .005)
-        else:
-            require(field.startswith(("p_","q_")),"未知比较变量")
-            absolute,relative = .005,.005
+        absolute,relative = numeric_limits(field,ref)
         test = "数值"
         verdict = "一致" if abs(diff)<=max(absolute,abs(e)*relative) else "超差"
     return dict(expected=str(e),actual=str(a),diff=str(round(diff,6)),
@@ -267,7 +270,7 @@ def summarize(checks,detail,supplement,omitted):
     print(result)
 
 
-def negative():
+def negative_rows():
     rows = []
     refusal, = [x for x in read(7,"radial") if x["event"]=="rejected"]
     for cid,x in neutral.suite().items():
@@ -276,7 +279,7 @@ def negative():
         groups = neutral.islands(neutral.network(x["network"].split("_")[0]),x)
         bad = [g for g in groups if not g["reference"] and g["loads"]]
         missing = [n for g in groups for n in g["missing_limit"]]
-        label = "未在 PF 执行，未判定"
+        label = "未在 PF 执行，未判定 PF 求解状态"
         evidence = ""
         if bad:
             require(x["expect"]=="reject:E_TOPOLOGY_INVALID","无参考岛的预期不同")
@@ -290,14 +293,14 @@ def negative():
                          buses_without_reference=";".join(n for g in bad for n in g["buses"]),
                          evidence=label,ref=evidence))
     require(len(rows)==6,"缺陷工况数量不同")
-    write(OUT/"negative.csv",rows)
+    return rows
 
 
 def run():
     neutral.inputs()
     tables,refs = [{k:unique(annotated(path/(k+".csv")),keys) for k,keys in KEYS.items()}
                    for path in (PF,CASES/"expected")]
-    negative()
+    write(OUT/"negative.csv",negative_rows())
     open_cable(tables,refs)
     summarize(*compare_all(tables,refs))
 

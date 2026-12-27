@@ -88,13 +88,10 @@ def record(n):
     target = ft/"log.txt"
     body = history + lf_bytes(src) + after
     if target.exists():
-        previous = lf_bytes(target)
-        assert previous in (history, history + lf_bytes(src), body)
-        if previous!=body:
-            with target.open("ab") as stream:
-                stream.write(body[len(previous):])
+        assert lf_bytes(target) == body, "既有现场日志不全或与原始记录不同"
     else:
-        target.write_bytes(body)
+        with target.open("xb") as stream:
+            stream.write(body)
     brief = dict(run=start, suite_sha256_lf=digest(SUITE), log_sha256_lf=digest(src), worker=exit_row["worker"],
                  calls=exit_row["calls"], counts=Counter(x["event"] for x in rows),
                  inventory={k:inventory[k] for k in ("elements", "types", "cubicles", "reciprocal")},

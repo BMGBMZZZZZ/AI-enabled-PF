@@ -1,0 +1,237 @@
+﻿method,pf_class,pf_name,present,fact_id,topic,value_type,unit,description,events,complete_count,halt_count,primary_count,zero_count,complete_zeros,halt_zeros,primary_zeros,ledger_line,example_object,example_ref,zero_ref
+complete,ElmGenstat,Kfactor,True,F-427,model,float,,故障贡献: K 系数,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,c:di1s,True,F-433,result,float,p.u.,瞬时电流馈入，位置顺序,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,c:di1ss,True,F-434,result,float,p.u.,次瞬态电流馈入，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,c:du1s,True,F-435,result,float,p.u.,瞬时电压降，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,c:du1ss,True,F-436,result,float,p.u.,次瞬态电压降，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,iShcModel,True,F-439,model,int,,短路型号:等效同步电机:动态电压支持:双馈异步发电机:全尺寸转换器,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,imax,True,F-443,model,float,p.u.,故障贡献: 最大电流,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:Ikss:bus1,True,F-449,result,float,kA,最大故障贡献: 初始短路电流,converter_probe;measurement,27,0,0,0,0,0,0,53,BESS_A,spikes/SP-05/output-full.txt:643,
+complete,ElmGenstat,m:di1ss,True,F-452,result,float,p.u.,次瞬态电流馈入，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:di1ss:bus1,True,F-453,result,float,p.u.,次瞬态电流馈入，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:du1ss,True,F-454,result,float,p.u.,次瞬态电压降，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:du1ss:bus1,True,F-455,result,float,p.u.,次瞬态电压降，位置序列,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:phii:bus1,True,F-457,result,float,deg,"相电流, 相角",converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,m:u:bus1,False,,,,,,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,sgn,True,F-467,model,float,MVA,等级: 额定视在功率,converter_probe,9,0,0,0,0,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,
+complete,ElmGenstat,shcDeadband,True,F-468,model,int,,电压死区,converter_probe,9,0,0,9,9,0,0,113,BESS_A,spikes/SP-05/output-injection.txt:267,spikes/SP-05/output-injection.txt:267
+complete,ElmSym,m:Ikss:bus1,True,F-523,result,float,kA,初始短路电流,measurement,9,0,0,0,0,0,0,45,DG1,spikes/SP-05/output-full.txt:254,
+complete,ElmTerm,m:Ib,True,F-330,result,float,kA,短路开断电流,measurement,12,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:Ikss,True,F-305,result,float,kA,初始短路电流,measurement,12,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:Ith,True,F-332,result,float,kA,热等效短路电流,measurement,12,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:R,True,F-334,result,float,Ohm,"短路阻抗, 实部",measurement,6,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:Skss,True,F-333,result,float,MVA,初始短路功率,measurement,12,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:X,True,F-335,result,float,Ohm,"短路阻抗, 虚部",measurement,6,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:ip,True,F-329,result,float,kA,短路电流峰值,measurement,12,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:251,
+complete,ElmTerm,m:phiu,True,F-309,result,float,deg,"电压, 相角",measurement,9,0,0,4,4,0,0,113,M11,spikes/SP-05/output-injection.txt:261,spikes/SP-05/output-injection.txt:261
+complete,ElmTerm,m:phiupref,True,F-545,result,float,deg,故障前电压、角度,measurement,21,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:252,
+complete,ElmTerm,m:u,True,F-308,result,float,p.u.,"电压, 幅值",measurement,9,0,0,4,4,0,0,113,M11,spikes/SP-05/output-injection.txt:261,spikes/SP-05/output-injection.txt:261
+complete,ElmTerm,m:uipref,True,F-546,result,float,p.u.,故障前电压，虚部,measurement,21,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:252,
+complete,ElmTerm,m:upref,True,F-547,result,float,p.u.,故障前电压，幅值,measurement,21,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:252,
+complete,ElmTerm,m:urpref,True,F-548,result,float,p.u.,故障前电压，实部,measurement,21,0,0,0,0,0,0,45,G11,spikes/SP-05/output-full.txt:252,
+iec60909,ElmAsm,m:Ik:bus1,True,F-674,result,float,kA,稳态短路电流,heat_fields,3,0,0,2,2,0,0,677,M_F2A,spikes/SP-07/output-feeders.txt:501,spikes/SP-07/output-feeders.txt:631
+iec60909,ElmAsm,m:Ik:bus1:A,False,,,,,,ground_fields,3,0,0,0,0,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,
+iec60909,ElmAsm,m:Ikss,False,,,,,,measurement,3,0,0,0,0,0,0,2,AIPF_M,spikes/SP-01/output-motor2.txt:129,
+iec60909,ElmAsm,m:Ikss:bus1,True,F-304,result,float,kA,故障贡献: 初始短路电流,heat_fields;measurement,36,6,14,3,3,0,3,2,AIPF_M,spikes/SP-01/output-motor2.txt:129,spikes/SP-04/output.txt:244
+iec60909,ElmAsm,m:Ikss:bus1:A,True,F-712,result,float,kA,故障贡献: 初始短路电流,ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:Ikss:bus1:B,True,F-713,result,float,kA,故障贡献: 初始短路电流,ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:Ikss:bus1:C,True,F-714,result,float,kA,故障贡献: 初始短路电流,ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:Ith:bus1,True,F-675,result,float,kA,热等效短路电流,heat_fields,3,0,0,0,0,0,0,677,M_F2A,spikes/SP-07/output-feeders.txt:501,
+iec60909,ElmAsm,m:Ith:bus1:A,False,,,,,,ground_fields,3,0,0,0,0,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,
+iec60909,ElmAsm,m:RtoX:bus1,False,,,,,,heat_fields,3,0,0,0,0,0,0,677,M_F2A,spikes/SP-07/output-feeders.txt:501,
+iec60909,ElmAsm,m:ip:bus1,True,F-676,result,float,kA,短路电流峰值,heat_fields,3,0,0,0,0,0,0,677,M_F2A,spikes/SP-07/output-feeders.txt:501,
+iec60909,ElmAsm,m:ip:bus1:A,True,F-715,result,float,kA,短路电流峰值,ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:phii:bus1,True,F-677,result,float,deg,"相电流, 相角",heat_fields,3,0,0,0,0,0,0,677,M_F2A,spikes/SP-07/output-feeders.txt:501,
+iec60909,ElmAsm,m:phii:bus1:A,True,F-716,result,float,deg,"相电流, 相角",ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:phii:bus1:B,True,F-717,result,float,deg,"相电流, 相角",ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmAsm,m:phii:bus1:C,True,F-718,result,float,deg,"相电流, 相角",ground_fields,3,0,0,1,1,0,0,736,M_F2A,spikes/SP-07/output-ground.txt:1690,spikes/SP-07/output-ground.txt:2420
+iec60909,ElmCoup,m:Ik:bus1:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:Ik:bus2:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:Ikss:bus1:A,True,F-719,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:Ikss:bus1:B,True,F-720,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:Ikss:bus1:C,True,F-721,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:Ikss:bus2:A,True,F-722,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:Ikss:bus2:B,True,F-723,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:Ikss:bus2:C,True,F-724,result,float,kA,初始短路电流,ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:Ith:bus1:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:Ith:bus2:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:ip:bus1:A,True,F-725,result,float,kA,短路电流峰值,ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:ip:bus2:A,True,F-726,result,float,kA,短路电流峰值,ground_fields,2,0,0,1,1,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,spikes/SP-07/output-ground.txt:647
+iec60909,ElmCoup,m:phii:bus1:A,True,F-727,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:phii:bus1:B,True,F-728,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:phii:bus1:C,True,F-729,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,718,QF_TIE,spikes/SP-07/output-ground.txt:511,
+iec60909,ElmCoup,m:phii:bus2:A,True,F-730,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:phii:bus2:B,True,F-731,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmCoup,m:phii:bus2:C,True,F-732,result,float,deg,"相电流, 相角",ground_fields,2,0,0,0,0,0,0,719,QF_TIE,spikes/SP-07/output-ground.txt:531,
+iec60909,ElmGenstat,m:I:bus1,True,F-448,result,float,kA,短路电流,infeed_angle,6,0,0,0,0,0,0,662,BESS1,spikes/SP-07/output-angles.txt:1952,
+iec60909,ElmGenstat,m:Ik:bus1,True,F-678,result,float,kA,故障贡献: 稳态短路电流,heat_fields,6,0,0,5,5,0,0,675,BESS1,spikes/SP-07/output-feeders.txt:455,spikes/SP-07/output-feeders.txt:455
+iec60909,ElmGenstat,m:Ikss:bus1,True,F-449,result,float,kA,最大故障贡献: 初始短路电流,heat_fields;infeed_angle;measurement,90,38,38,3,3,0,3,39,BESS_A,spikes/SP-05/output.txt:638,spikes/SP-05/output.txt:724
+iec60909,ElmGenstat,m:Ith:bus1,True,F-679,result,float,kA,热等效短路电流,heat_fields,6,0,0,0,0,0,0,675,BESS1,spikes/SP-07/output-feeders.txt:455,
+iec60909,ElmGenstat,m:RtoX:bus1,False,,,,,,heat_fields,6,0,0,0,0,0,0,675,BESS1,spikes/SP-07/output-feeders.txt:455,
+iec60909,ElmGenstat,m:ip:bus1,True,F-456,result,float,kA,短路电流峰值,heat_fields;infeed_angle,12,0,0,4,4,0,0,662,BESS1,spikes/SP-07/output-angles.txt:1952,spikes/SP-07/output-angles.txt:1969
+iec60909,ElmGenstat,m:phii:bus1,True,F-457,result,float,deg,"相电流, 相角",heat_fields;infeed_angle,12,0,0,0,0,0,0,662,BESS1,spikes/SP-07/output-angles.txt:1952,
+iec60909,ElmLne,m:Ik:bus1,True,F-680,result,float,kA,稳态短路电流,heat_fields,3,0,0,3,3,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,spikes/SP-07/output-feeders.txt:457
+iec60909,ElmLne,m:Ik:bus1:A,False,,,,,,ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:Ik:bus2,True,F-681,result,float,kA,稳态短路电流,heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:Ik:bus2:A,False,,,,,,ground_fields,11,0,0,0,0,0,0,716,L2,spikes/SP-07/output-ground.txt:432,
+iec60909,ElmLne,m:Ikss:bus1,True,F-682,result,float,kA,初始短路电流,heat_fields,3,0,0,0,0,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,
+iec60909,ElmLne,m:Ikss:bus1:A,True,F-733,result,float,kA,初始短路电流,ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:Ikss:bus1:B,True,F-734,result,float,kA,初始短路电流,ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:Ikss:bus1:C,True,F-735,result,float,kA,初始短路电流,ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:Ikss:bus2,True,F-683,result,float,kA,初始短路电流,heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:Ikss:bus2:A,True,F-736,result,float,kA,初始短路电流,ground_fields,11,0,0,0,0,0,0,716,L2,spikes/SP-07/output-ground.txt:432,
+iec60909,ElmLne,m:Ikss:bus2:B,True,F-737,result,float,kA,初始短路电流,ground_fields,11,0,0,5,5,0,0,716,L2,spikes/SP-07/output-ground.txt:432,spikes/SP-07/output-ground.txt:432
+iec60909,ElmLne,m:Ikss:bus2:C,True,F-738,result,float,kA,初始短路电流,ground_fields,11,0,0,5,5,0,0,716,L2,spikes/SP-07/output-ground.txt:432,spikes/SP-07/output-ground.txt:432
+iec60909,ElmLne,m:Ith:bus1,True,F-684,result,float,kA,热等效短路电流,heat_fields,3,0,0,0,0,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,
+iec60909,ElmLne,m:Ith:bus1:A,False,,,,,,ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:Ith:bus2,True,F-685,result,float,kA,热等效短路电流,heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:Ith:bus2:A,False,,,,,,ground_fields,11,0,0,0,0,0,0,716,L2,spikes/SP-07/output-ground.txt:432,
+iec60909,ElmLne,m:RtoX:bus1,False,,,,,,heat_fields,3,0,0,0,0,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,
+iec60909,ElmLne,m:RtoX:bus2,False,,,,,,heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:ip:bus1,True,F-686,result,float,kA,短路电流峰值,heat_fields,3,0,0,0,0,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,
+iec60909,ElmLne,m:ip:bus1:A,True,F-739,result,float,kA,短路电流峰值,ground_fields,11,0,0,6,6,0,0,714,L1,spikes/SP-07/output-ground.txt:396,spikes/SP-07/output-ground.txt:396
+iec60909,ElmLne,m:ip:bus2,True,F-687,result,float,kA,短路电流峰值,heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:ip:bus2:A,True,F-740,result,float,kA,短路电流峰值,ground_fields,11,0,0,1,1,0,0,716,L2,spikes/SP-07/output-ground.txt:432,spikes/SP-07/output-ground.txt:894
+iec60909,ElmLne,m:phii:bus1,True,F-688,result,float,deg,"相电流, 相角",heat_fields,3,0,0,0,0,0,0,675,L_F1a,spikes/SP-07/output-feeders.txt:457,
+iec60909,ElmLne,m:phii:bus1:A,True,F-741,result,float,deg,"相电流, 相角",ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:phii:bus1:B,True,F-742,result,float,deg,"相电流, 相角",ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:phii:bus1:C,True,F-743,result,float,deg,"相电流, 相角",ground_fields,11,0,0,0,0,0,0,714,L1,spikes/SP-07/output-ground.txt:396,
+iec60909,ElmLne,m:phii:bus2,True,F-689,result,float,deg,"相电流, 相角",heat_fields,17,0,0,0,0,0,0,676,L_F1b,spikes/SP-07/output-feeders.txt:479,
+iec60909,ElmLne,m:phii:bus2:A,True,F-744,result,float,deg,"相电流, 相角",ground_fields,11,0,0,0,0,0,0,716,L2,spikes/SP-07/output-ground.txt:432,
+iec60909,ElmLne,m:phii:bus2:B,True,F-745,result,float,deg,"相电流, 相角",ground_fields,11,0,0,5,5,0,0,716,L2,spikes/SP-07/output-ground.txt:432,spikes/SP-07/output-ground.txt:432
+iec60909,ElmLne,m:phii:bus2:C,True,F-746,result,float,deg,"相电流, 相角",ground_fields,11,0,0,5,5,0,0,716,L2,spikes/SP-07/output-ground.txt:432,spikes/SP-07/output-ground.txt:432
+iec60909,ElmSym,m:I:bus1,True,F-522,result,float,kA,短路电流,infeed_angle,3,0,0,0,0,0,0,662,DG1,spikes/SP-07/output-angles.txt:1951,
+iec60909,ElmSym,m:Ik:bus1,True,F-690,result,float,kA,稳态短路电流,heat_fields,7,0,0,0,0,0,0,685,DG1,spikes/SP-07/output-feeders.txt:1278,
+iec60909,ElmSym,m:Ikss:bus1,True,F-523,result,float,kA,初始短路电流,heat_fields;infeed_angle;measurement,107,41,29,0,0,0,0,31,DG1,spikes/SP-05/output.txt:257,
+iec60909,ElmSym,m:Ith:bus1,True,F-691,result,float,kA,热等效短路电流,heat_fields,7,0,0,0,0,0,0,685,DG1,spikes/SP-07/output-feeders.txt:1278,
+iec60909,ElmSym,m:RtoX:bus1,False,,,,,,heat_fields,7,0,0,0,0,0,0,685,DG1,spikes/SP-07/output-feeders.txt:1278,
+iec60909,ElmSym,m:ip:bus1,True,F-526,result,float,kA,短路电流峰值,heat_fields;infeed_angle,10,0,0,2,2,0,0,662,DG1,spikes/SP-07/output-angles.txt:1951,spikes/SP-07/output-angles.txt:1968
+iec60909,ElmSym,m:phii:bus1,True,F-527,result,float,deg,"相电流, 相角",heat_fields;infeed_angle,10,0,0,0,0,0,0,662,DG1,spikes/SP-07/output-angles.txt:1951,
+iec60909,ElmTerm,m:Ib,True,F-330,result,float,kA,短路开断电流,measurement,382,54,190,4,3,1,3,7,B11,spikes/SP-04/output.txt:84,spikes/SP-05/output.txt:637
+iec60909,ElmTerm,m:Ib:A,True,F-341,result,float,kA,短路开断电流,measurement,117,9,40,0,0,0,0,11,B11,spikes/SP-04/output.txt:123,
+iec60909,ElmTerm,m:Ib:B,True,F-538,result,float,kA,短路开断电流,measurement,8,0,8,0,0,0,0,173,B10,spikes/SP-07/output-station.txt:352,
+iec60909,ElmTerm,m:Ik,True,F-331,result,float,kA,稳态短路电流,heat_fields;measurement;peak_fields,445,87,190,4,3,1,3,7,B11,spikes/SP-04/output.txt:84,spikes/SP-05/output.txt:637
+iec60909,ElmTerm,m:Ik:A,True,F-342,result,float,kA,稳态短路电流,ground_fields;measurement,140,9,40,0,0,0,0,11,B11,spikes/SP-04/output.txt:123,
+iec60909,ElmTerm,m:Ik:B,True,F-539,result,float,kA,稳态短路电流,measurement,8,0,8,0,0,0,0,173,B10,spikes/SP-07/output-station.txt:352,
+iec60909,ElmTerm,m:Ikss,True,F-305,result,float,kA,初始短路电流,heat_fields;measurement;peak_fields,448,87,190,0,0,0,0,2,AIPF_B11,spikes/SP-01/output-motor2.txt:130,
+iec60909,ElmTerm,m:Ikss:A,True,F-337,result,float,kA,初始短路电流,ground_fields;measurement,148,9,48,8,8,0,8,11,B11,spikes/SP-04/output.txt:122,spikes/SP-07/output-station.txt:351
+iec60909,ElmTerm,m:Ikss:B,True,F-338,result,float,kA,初始短路电流,ground_fields;measurement,148,9,48,149,140,9,40,11,B11,spikes/SP-04/output.txt:122,spikes/SP-04/output.txt:122
+iec60909,ElmTerm,m:Ikss:C,True,F-339,result,float,kA,初始短路电流,ground_fields;measurement,148,9,48,149,140,9,40,11,B11,spikes/SP-04/output.txt:122,spikes/SP-04/output.txt:122
+iec60909,ElmTerm,m:Ith,True,F-332,result,float,kA,热等效短路电流,heat_fields;measurement;peak_fields,445,87,190,0,0,0,0,7,B11,spikes/SP-04/output.txt:84,
+iec60909,ElmTerm,m:Ith:A,True,F-343,result,float,kA,热等效短路电流,ground_fields;measurement,140,9,40,0,0,0,0,11,B11,spikes/SP-04/output.txt:123,
+iec60909,ElmTerm,m:Ith:B,True,F-540,result,float,kA,热等效短路电流,measurement,8,0,8,0,0,0,0,173,B10,spikes/SP-07/output-station.txt:352,
+iec60909,ElmTerm,m:R,True,F-334,result,float,Ohm,"短路阻抗, 实部",impedance;measurement;peak_fields,408,84,183,0,0,0,0,7,B11,spikes/SP-04/output.txt:85,
+iec60909,ElmTerm,m:RtoX,True,F-336,result,float,,R/X 比 (峰值),heat_fields;impedance;peak_fields,73,33,10,0,0,0,0,7,B11,spikes/SP-04/output.txt:85,
+iec60909,ElmTerm,m:Skss,True,F-333,result,float,MVA,初始短路功率,measurement,382,54,190,0,0,0,0,7,B11,spikes/SP-04/output.txt:84,
+iec60909,ElmTerm,m:Skss:A,True,F-344,result,float,MVA,初始短路功率,measurement,117,9,40,0,0,0,0,11,B11,spikes/SP-04/output.txt:123,
+iec60909,ElmTerm,m:Skss:B,True,F-541,result,float,MVA,初始短路功率,measurement,8,0,8,0,0,0,0,173,B10,spikes/SP-07/output-station.txt:352,
+iec60909,ElmTerm,m:X,True,F-335,result,float,Ohm,"短路阻抗, 虚部",impedance;measurement;peak_fields,408,84,183,0,0,0,0,7,B11,spikes/SP-04/output.txt:85,
+iec60909,ElmTerm,m:XtoR,True,F-542,result,float,,X/R比(最大值),peak_fields,33,33,0,0,0,0,0,630,B11,spikes/SP-07/output-angles.txt:451,
+iec60909,ElmTerm,m:ip,True,F-329,result,float,kA,短路电流峰值,heat_fields;measurement;peak_fields,445,87,190,0,0,0,0,7,B11,spikes/SP-04/output.txt:84,
+iec60909,ElmTerm,m:ip:A,True,F-340,result,float,kA,短路电流峰值,ground_fields;measurement,140,9,40,0,0,0,0,11,B11,spikes/SP-04/output.txt:123,
+iec60909,ElmTerm,m:ip:B,True,F-543,result,float,kA,短路电流峰值,measurement,8,0,8,0,0,0,0,173,B10,spikes/SP-07/output-station.txt:352,
+iec60909,ElmTerm,m:phii,True,F-544,result,float,deg,"相电流, 相角",heat_fields;peak_fields,63,0,0,0,0,0,0,630,B11,spikes/SP-07/output-angles.txt:451,
+iec60909,ElmTerm,m:phii:A,True,F-747,result,float,deg,"相电流, 相角",ground_fields,23,0,0,0,0,0,0,714,B11_I,spikes/SP-07/output-ground.txt:394,
+iec60909,ElmTerm,m:phii:B,True,F-748,result,float,deg,"相电流, 相角",ground_fields,23,0,0,23,23,0,0,714,B11_I,spikes/SP-07/output-ground.txt:394,spikes/SP-07/output-ground.txt:394
+iec60909,ElmTerm,m:phii:C,True,F-749,result,float,deg,"相电流, 相角",ground_fields,23,0,0,23,23,0,0,714,B11_I,spikes/SP-07/output-ground.txt:394,spikes/SP-07/output-ground.txt:394
+iec60909,ElmTr2,m:Ik:bushv,True,F-692,result,float,kA,稳态短路电流,heat_fields,1,0,0,1,1,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,spikes/SP-07/output-feeders.txt:3405
+iec60909,ElmTr2,m:Ik:bushv:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,
+iec60909,ElmTr2,m:Ik:buslv,True,F-693,result,float,kA,稳态短路电流,heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:Ik:buslv:A,False,,,,,,ground_fields,13,0,0,0,0,0,0,714,T1,spikes/SP-07/output-ground.txt:398,
+iec60909,ElmTr2,m:Ikss:bushv,True,F-694,result,float,kA,初始短路电流,heat_fields,1,0,0,0,0,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,
+iec60909,ElmTr2,m:Ikss:bushv:A,True,F-750,result,float,kA,初始短路电流,ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:Ikss:bushv:B,True,F-751,result,float,kA,初始短路电流,ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:Ikss:bushv:C,True,F-752,result,float,kA,初始短路电流,ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:Ikss:buslv,True,F-695,result,float,kA,初始短路电流,heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:Ikss:buslv:A,True,F-753,result,float,kA,初始短路电流,ground_fields,13,0,0,0,0,0,0,714,T1,spikes/SP-07/output-ground.txt:398,
+iec60909,ElmTr2,m:Ikss:buslv:B,True,F-754,result,float,kA,初始短路电流,ground_fields,13,0,0,3,3,0,0,714,T1,spikes/SP-07/output-ground.txt:398,spikes/SP-07/output-ground.txt:860
+iec60909,ElmTr2,m:Ikss:buslv:C,True,F-755,result,float,kA,初始短路电流,ground_fields,13,0,0,3,3,0,0,714,T1,spikes/SP-07/output-ground.txt:398,spikes/SP-07/output-ground.txt:860
+iec60909,ElmTr2,m:Ith:bushv,True,F-696,result,float,kA,热等效短路电流,heat_fields,1,0,0,0,0,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,
+iec60909,ElmTr2,m:Ith:bushv:A,False,,,,,,ground_fields,2,0,0,0,0,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,
+iec60909,ElmTr2,m:Ith:buslv,True,F-697,result,float,kA,热等效短路电流,heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:Ith:buslv:A,False,,,,,,ground_fields,13,0,0,0,0,0,0,714,T1,spikes/SP-07/output-ground.txt:398,
+iec60909,ElmTr2,m:RtoX:bushv,False,,,,,,heat_fields,1,0,0,0,0,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,
+iec60909,ElmTr2,m:RtoX:buslv,False,,,,,,heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:ip:bushv,True,F-698,result,float,kA,短路电流峰值,heat_fields,1,0,0,0,0,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,
+iec60909,ElmTr2,m:ip:bushv:A,True,F-756,result,float,kA,短路电流峰值,ground_fields,2,0,0,0,0,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,
+iec60909,ElmTr2,m:ip:buslv,True,F-699,result,float,kA,短路电流峰值,heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:ip:buslv:A,True,F-757,result,float,kA,短路电流峰值,ground_fields,13,0,0,0,0,0,0,714,T1,spikes/SP-07/output-ground.txt:398,
+iec60909,ElmTr2,m:phii:bushv,True,F-700,result,float,deg,"相电流, 相角",heat_fields,1,0,0,0,0,0,0,711,T1,spikes/SP-07/output-feeders.txt:3405,
+iec60909,ElmTr2,m:phii:bushv:A,True,F-758,result,float,deg,"相电流, 相角",ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:phii:bushv:B,True,F-759,result,float,deg,"相电流, 相角",ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:phii:bushv:C,True,F-760,result,float,deg,"相电流, 相角",ground_fields,2,0,0,1,1,0,0,739,T1,spikes/SP-07/output-ground.txt:2323,spikes/SP-07/output-ground.txt:2403
+iec60909,ElmTr2,m:phii:buslv,True,F-701,result,float,deg,"相电流, 相角",heat_fields,6,0,0,0,0,0,0,675,T1,spikes/SP-07/output-feeders.txt:461,
+iec60909,ElmTr2,m:phii:buslv:A,True,F-761,result,float,deg,"相电流, 相角",ground_fields,13,0,0,0,0,0,0,714,T1,spikes/SP-07/output-ground.txt:398,
+iec60909,ElmTr2,m:phii:buslv:B,True,F-762,result,float,deg,"相电流, 相角",ground_fields,13,0,0,3,3,0,0,714,T1,spikes/SP-07/output-ground.txt:398,spikes/SP-07/output-ground.txt:860
+iec60909,ElmTr2,m:phii:buslv:C,True,F-763,result,float,deg,"相电流, 相角",ground_fields,13,0,0,3,3,0,0,714,T1,spikes/SP-07/output-ground.txt:398,spikes/SP-07/output-ground.txt:860
+iec60909,ElmTr3,m:Ik:buslv,True,F-702,result,float,kA,稳态短路电流,heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:Ik:busmv,True,F-703,result,float,kA,稳态短路电流,heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+iec60909,ElmTr3,m:Ikss:buslv,True,F-704,result,float,kA,初始短路电流,heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:Ikss:busmv,True,F-705,result,float,kA,初始短路电流,heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+iec60909,ElmTr3,m:Ith:buslv,True,F-706,result,float,kA,热等效短路电流,heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:Ith:busmv,True,F-707,result,float,kA,热等效短路电流,heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+iec60909,ElmTr3,m:RtoX:buslv,False,,,,,,heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:RtoX:busmv,False,,,,,,heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+iec60909,ElmTr3,m:ip:buslv,True,F-708,result,float,kA,短路电流峰值,heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:ip:busmv,True,F-709,result,float,kA,短路电流峰值,heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+iec60909,ElmTr3,m:phii:buslv,True,F-710,result,float,deg,"相电流, 相角",heat_fields,2,0,0,0,0,0,0,694,T3W,spikes/SP-07/output-feeders.txt:1951,
+iec60909,ElmTr3,m:phii:busmv,True,F-711,result,float,deg,"相电流, 相角",heat_fields,2,0,0,0,0,0,0,693,T3W,spikes/SP-07/output-feeders.txt:1933,
+lf,ElmAsm,m:P:bus1,True,F-326,result,float,MW,有功功率,measurement,1,0,0,0,0,0,0,5,M_F2A,spikes/SP-03/output.txt:60,
+lf,ElmAsm,m:Q:bus1,True,F-327,result,float,Mvar,无功功率,measurement,1,0,0,0,0,0,0,5,M_F2A,spikes/SP-03/output.txt:60,
+lf,ElmGenstat,bustp,True,F-432,model,str,,相应母线类型:,source_probe,3,0,0,0,0,0,0,29,BESS_A,spikes/SP-05/output-audit-joint.txt:428,
+lf,ElmGenstat,ip_ctrl,True,F-445,model,int,,参考电机,source_probe,3,0,0,2,2,0,0,29,BESS_A,spikes/SP-05/output-audit-joint.txt:428,spikes/SP-05/output-audit-joint.txt:429
+lf,ElmGenstat,m:I:bus1,True,F-448,result,float,kA,"电流, 幅值",measurement;source_probe,39,12,18,0,0,0,0,29,BESS_A,spikes/SP-05/output-audit-joint.txt:428,
+lf,ElmGenstat,m:P:bus1,True,F-450,result,float,MW,有功功率,measurement;source_probe,39,12,18,0,0,0,0,29,BESS_A,spikes/SP-05/output-audit-joint.txt:428,
+lf,ElmGenstat,m:Q:bus1,True,F-451,result,float,Mvar,无功功率,measurement;source_probe,39,12,18,33,22,11,10,29,BESS_A,spikes/SP-05/output-audit-joint.txt:428,spikes/SP-07/output-radial.txt:421
+lf,ElmLne,c:Ploss,True,F-317,result,float,MW,损耗(总量),measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,c:loading,True,F-316,result,float,%,载荷,measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:I:bus1,True,F-312,result,float,kA,"电流, 幅值",measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:I:bus2,True,F-315,result,float,kA,"电流, 幅值",measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:P:bus1,True,F-310,result,float,MW,有功功率,measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:P:bus2,True,F-313,result,float,MW,有功功率,measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:Q:bus1,True,F-311,result,float,Mvar,无功功率,measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLne,m:Q:bus2,True,F-314,result,float,Mvar,无功功率,measurement,1895,27,169,0,0,0,0,5,L_F1a,spikes/SP-03/output.txt:50,
+lf,ElmLod,m:P:bus1,True,F-473,result,float,MW,有功功率,measurement,27,3,0,0,0,0,0,239,LD_K1,spikes/SP-11/output-fields.txt:295,
+lf,ElmLod,m:Q:bus1,True,F-474,result,float,Mvar,无功功率,measurement,27,3,0,0,0,0,0,239,LD_K1,spikes/SP-11/output-fields.txt:295,
+lf,ElmShnt,m:P:bus1,True,F-481,result,float,MW,有功功率,measurement,9,1,0,0,0,0,0,239,CAP1,spikes/SP-11/output-fields.txt:298,
+lf,ElmShnt,m:Q:bus1,True,F-482,result,float,Mvar,无功功率,measurement,9,1,0,0,0,0,0,239,CAP1,spikes/SP-11/output-fields.txt:298,
+lf,ElmSym,Pmax_uc,True,F-506,model,float,MW,有功功率运行限值: Max.,machine_limit,9,9,0,0,0,0,0,634,DG1,spikes/SP-07/output-angles.txt:746,
+lf,ElmSym,bustp,True,F-511,model,str,,相应母线类型:,source_probe,2,0,0,0,0,0,0,28,DG1,spikes/SP-05/output-audit-joint.txt:217,
+lf,ElmSym,c:Pmax,True,F-512,result,float,MW,有功功率上限,machine_limit,9,9,0,0,0,0,0,634,DG1,spikes/SP-07/output-angles.txt:746,
+lf,ElmSym,ip_ctrl,True,F-518,model,int,,参考电机,source_probe,2,0,0,1,1,0,0,28,DG1,spikes/SP-05/output-audit-joint.txt:217,spikes/SP-05/output-audit-joint.txt:218
+lf,ElmSym,m:I:bus1,True,F-522,result,float,kA,"电流, 幅值",measurement;source_probe,34,13,9,0,0,0,0,28,DG1,spikes/SP-05/output-audit-joint.txt:217,
+lf,ElmSym,m:P:bus1,True,F-524,result,float,MW,有功功率,machine_limit;measurement;source_probe,43,22,9,0,0,0,0,28,DG1,spikes/SP-05/output-audit-joint.txt:217,
+lf,ElmSym,m:Q:bus1,True,F-525,result,float,Mvar,无功功率,machine_limit;measurement;source_probe,43,22,9,0,0,0,0,28,DG1,spikes/SP-05/output-audit-joint.txt:217,
+lf,ElmSym,ngnum,True,F-529,model,int,,的数量: parallel Machines,machine_limit,9,9,0,0,0,0,0,634,DG1,spikes/SP-07/output-angles.txt:746,
+lf,ElmSym,pmaxratf,True,F-533,model,float,,有功功率: 额定: Rating Factor,machine_limit,9,9,0,0,0,0,0,634,DG1,spikes/SP-07/output-angles.txt:746,
+lf,ElmTerm,b:ipat,True,F-345,result,int,,隔离区索引,island_probe,6,0,0,0,0,0,0,28,G11,spikes/SP-05/output-audit-joint.txt:211,
+lf,ElmTerm,m:phiu,True,F-309,result,float,deg,"电压, 相角",island_probe;measurement,2250,85,263,155,135,20,36,5,B33,spikes/SP-03/output.txt:33,spikes/SP-03/output.txt:33
+lf,ElmTerm,m:u,True,F-308,result,float,p.u.,"电压, 幅值",island_probe;measurement,2250,85,263,0,0,0,0,5,B33,spikes/SP-03/output.txt:33,
+lf,ElmTr2,b:nntap,False,,,,,,tap_results,9,1,0,0,0,0,0,239,T1,spikes/SP-11/output-fields.txt:299,
+lf,ElmTr2,c:Ploss,True,F-325,result,float,MW,损耗(总量),measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,c:loading,True,F-324,result,float,%,载荷,measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,c:nntap,True,F-549,result,float,,"分接头1, 目前位置",tap_results,9,1,0,1,1,0,0,239,T1,spikes/SP-11/output-fields.txt:299,spikes/SP-11/output.txt:346
+lf,ElmTr2,c:nntapint,False,,,,,,tap_results,9,1,0,0,0,0,0,239,T1,spikes/SP-11/output-fields.txt:299,
+lf,ElmTr2,c:tap,False,,,,,,tap_results,9,1,0,0,0,0,0,239,T1,spikes/SP-11/output-fields.txt:299,
+lf,ElmTr2,m:I:bushv,True,F-320,result,float,kA,"电流, 幅值",measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:I:buslv,True,F-323,result,float,kA,"电流, 幅值",measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:P:bushv,True,F-318,result,float,MW,有功功率,measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:P:buslv,True,F-321,result,float,MW,有功功率,measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:Q:bushv,True,F-319,result,float,Mvar,无功功率,measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:Q:buslv,True,F-322,result,float,Mvar,无功功率,measurement,186,29,52,0,0,0,0,5,T1,spikes/SP-03/output.txt:56,
+lf,ElmTr2,m:nntap,True,F-560,result,float,,"分接头1, 目前位置",tap_results,9,1,0,1,1,0,0,239,T1,spikes/SP-11/output-fields.txt:299,spikes/SP-11/output.txt:346
+lf,ElmTr2,nntap,True,F-175,model,int,,分接头切换器 1: 分接头位置,tap_results,9,1,0,0,0,0,0,239,T1,spikes/SP-11/output-fields.txt:299,
+lf,ElmTr3,c:Ploss,True,F-572,result,float,MW,损耗(总量),measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,c:loading,True,F-573,result,float,%,最大负荷,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:I:bushv,True,F-577,result,float,kA,"电流, 幅值",measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:I:buslv,True,F-578,result,float,kA,"电流, 幅值",measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:I:busmv,True,F-579,result,float,kA,"电流, 幅值",measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:P:bushv,True,F-580,result,float,MW,有功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:P:buslv,True,F-347,result,float,MW,有功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:P:busmv,True,F-581,result,float,MW,有功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:Q:bushv,True,F-582,result,float,Mvar,无功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:Q:buslv,True,F-348,result,float,Mvar,无功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmTr3,m:Q:busmv,True,F-583,result,float,Mvar,无功功率,measurement,14,3,3,0,0,0,0,187,T3W,spikes/SP-07/output-station.txt:879,
+lf,ElmXnet,m:I:bus1,True,F-590,result,float,kA,"电流, 幅值",measurement,119,16,28,0,0,0,0,56,GRID,spikes/SP-06/output.txt:368,
+lf,ElmXnet,m:P:bus1,True,F-591,result,float,MW,有功功率,measurement,119,16,28,0,0,0,0,56,GRID,spikes/SP-06/output.txt:368,
+lf,ElmXnet,m:Q:bus1,True,F-592,result,float,Mvar,无功功率,measurement,119,16,28,0,0,0,0,56,GRID,spikes/SP-06/output.txt:368,

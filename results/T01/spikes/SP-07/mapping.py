@@ -47,7 +47,7 @@ NOTES = {
     ("converters","reference"): "参考机先设 PV、再置 ip_ctrl=1 转 SL；非参考 PQ",
     ("converters","k_limit"): "iShcModel=3，imax=k_limit，Ikss3PF=k_limit×输入额定 kA；缺失时两项均不写且拒绝短路",
     ("converters","i_rated_ka"): "反算只核对基准，IEC 电流按输入的六位小数计算",
-    ("switches","closed"): "母联 ElmCoup；线路、变压器或发电机所接间隔下设 StaSwitch。分闸与元件停运分列",
+    ("switches","closed"): "分闸与元件停运分列；端口开关安装在所属间隔内",
 }
 
 
@@ -169,6 +169,9 @@ def writes(d,build,opened,inv,stored,placement):
             actual = dict(**placement["fields"][attr],ref=placement["ref"])
             how = "另进程补读"
         require(actual is not None,"缺少复查："+r["ref"])
+        require(type(r["readback"]) is type(actual["value"]) and
+                (how=="盘点核对类型对象引用" or
+                 all(r[k]==actual[k] for k in ("unit","description"))), "重开属性类型、单位或说明不同："+r["ref"])
         if r["readback"]!=actual["value"]:
             related = attrs.get((cls,name,"ip_ctrl"))
             # ip_ctrl 按现场顺序在 bustp 之后才写入；在完整日志中查找。
@@ -200,7 +203,8 @@ def unpack(d,r,item,paths,stored):
         obj = paths[n].split("\\")[-2].removesuffix(".StaCubic")
     samples = [stored[cls,obj,a] for a in r["attributes"].split()]
     raw = [x["value"] for x in samples]
-    require(raw==r["raw"] and [x["unit"] for x in samples]==r["units"], "原始存储值或单位错位："+r["ref"])
+    require(compact(raw)==compact(r["raw"]) and [x["unit"] for x in samples]==r["units"],
+            "原始存储值或单位错位："+r["ref"])
     v = raw[0]
     if cls=="IntPrj":
         v = v.removeprefix("AIPF_")
@@ -226,6 +230,8 @@ def unpack(d,r,item,paths,stored):
         elif cls=="ElmShnt":
             v = {2:"capacitor"}[v]
     elif k=="closed":
+        require(type(v) is int and v in (0,1) and r["attributes"]=="on_off" and cls in ("ElmCoup","StaSwitch"),
+                "开关状态枚举不符："+r["ref"])
         v = {0:False,1:True}[v]
     elif k in ("c0_nf","c1_nf"):
         v *= 1000
@@ -255,7 +261,7 @@ def unpack(d,r,item,paths,stored):
     elif k.startswith("ukr_"):
         v /= 10*min(raw[1],raw[2])
         require(matches(raw[3],v),"三绕组百分量核对失败")
-    require(v==r["actual"],"重建结果与现场换算不同："+r["ref"])
+    require(type(v) is type(r["actual"]) and v==r["actual"],"重建结果与现场换算不同："+r["ref"])
     return v,";".join(dict.fromkeys(x["ref"] for x in samples))
 
 
@@ -271,7 +277,9 @@ def field_rows(d,opened,inv,stored):
     for (s,n,k),item in meta.items():
         r = by_key[s,n,k]
         a = r["event"]=="annotation"
-        require(r["network"]==d["id"] and r["value" if a else "expected"]==item[k],"输入错位："+r["ref"])
+        recorded = r["value" if a else "expected"]
+        require(r["network"]==d["id"] and type(recorded) is type(item[k]) and recorded==item[k],
+                "输入错位："+r["ref"])
         value,raw_ref = None,""
         if a:
             require((s=="network" and k not in ("id","f_hz")) or item[k] is None or
@@ -280,8 +288,15 @@ def field_rows(d,opened,inv,stored):
             notes.append((s,n,k))
         else:
             value,raw_ref = unpack(d,r,item,inv["paths"],stored)
-            target = float(item[k]) if isinstance(value,float) else item[k]
-            require(r["matches"] and matches(value,target),"字段独立复核失败："+r["ref"])
+            if k=="reference":
+                # 中立文件用布尔值，现场的比较行在 actual 中保留 ip_ctrl 原始整数。
+                require(s in ("sync_gens","converters") and r["cls"]==CLASSES[s] and r["attributes"]=="ip_ctrl"
+                        and type(item[k]) is bool and type(value) is int and value in (0,1),
+                        "参考源标志或枚举不符："+r["ref"])
+                target = int(item[k])
+            else:
+                target = float(item[k]) if type(value) is float and type(item[k]) in (int,float) else item[k]
+            require(r["matches"] is True and matches(value,target),"字段独立复核失败："+r["ref"])
         rows.append(dict(network=d["id"],section=s,name=n,field=k,expected=compact(item[k]),
                          pf_class=r.get("cls",""),attributes=r.get("attributes",""),
                          units=";".join(x.strip() for x in r.get("units",[])),raw="" if a else compact(r["raw"]),
@@ -357,7 +372,9 @@ def mapping(fields,objects_by_section):
                 if k in ("vector","lv_neutral","kind","reference"):
                     for val in sorted({x["expected"] for x in samples}):
                         refs.append(next(x["ref"] for x in samples if x["expected"]==val))
-                if conv=="原值":
+                if k=="reference":
+                    conv = "true→1，false→0；回读 ip_ctrl 整数"
+                elif conv=="原值":
                     conv = (units+" " if units else "")+"原值"
                 note = NOTES.get((s,k),"")
                 if cls=="TypTr3" and k.startswith("ukr_"):

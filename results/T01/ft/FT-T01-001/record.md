@@ -41,3 +41,5 @@ PF 24.0.2.0、CPython 3.12.10 x64，普通权限。`0816b40`，步骤见 `input/
 ## 阶段交付的离线复算
 
 在 `results/T01/` 执行 `py -3.12 -I -B -X utf8 spikes/SP-01/motor_check.py`。根据上述原文重建 [M2 和 M3 事件摘录](output/motor2.json)，另列 [电路复算、逐步对比和故障量](output/motor-check.json)。脚本只读归档，原先依赖现场原件和当时进程状态的 `audit_fields.py`、`audit_motor.py` 保留作历史记录。首次失败证据和审批范围见 [问题记录](../../questions.md)。
+
+[逐次写入](../write-ledger.csv)第 16、19、20 行均有 `TypAsmo.cosn` 即时值，写入和回读不符；第 22、23 行有 M2 属性和访问模式设置调用，缺即时值。表中不会从脚本意图补填未取得的读数。[命令来源](../command-sources.csv)第 2–4 行对应 M3 的三次求解，早期命令复读在 `fault.options`。这些诊断、M3 三次短路和正式工程的 153 次建网写入分开统计。

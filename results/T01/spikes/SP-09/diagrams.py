@@ -8,7 +8,7 @@ import zlib
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from evidence import ROOT, dump, read_csv
-from neutral import SECTIONS, inputs, network, require
+from neutral import SECTIONS, inputs, islands, network, require, suite
 from records import read, unique, write
 
 OUT = ROOT/"ft/FT-T01-009/output"
@@ -38,11 +38,21 @@ def inspect_png(blob,obs):
     return len(raster)
 
 
+def invocation(data, item, kind):
+    before,after = data[item["line"]-2],data[item["line"]]
+    require(before["event"]==after["event"]=="window" and before["label"]=="before_"+kind
+            and after["label"]=="after_"+kind and not before["warnings"] and not after["warnings"]
+            and item["rc"]==0 and "failure" not in item["trial"] and 0<item["seconds"]<120,
+            "图形命令或消息窗口异常："+item["ref"])
+
+
 def audit(local=False):
     inputs()
     data = read(9)
     job, = [r for r in data if r["event"]=="exit"]
     warnings = job["workspace_log"]["warnings"]
+    require(len(warnings)==8 and all(r["category"]=="图层辅助模块长度断言" and
+            r["calls"]==[[2045,"Execute"]] for r in warnings), "布局工作库告警范围不符")
     results = []
     details = []
     for code in ("N01","N08"):
@@ -52,12 +62,32 @@ def audit(local=False):
         layout, = pick("layout_execute")
         new, = pick("new_diagrams")
         page, = pick("drawing")
+        invocation(data,layout,"layout")
+        cfg,setting = data[layout["line"]-4:layout["line"]-2]
+        require(cfg["event"]=="layout_options" and cfg["obj"]==["ComSgllayout","AIPF_NewLayout"]
+                and cfg["fields"]["iAction"]["value"]==cfg["fields"]["iGenType"]["value"]==0
+                and cfg["fields"]["pGrids"]["value"] is None and setting["event"]=="write"
+                and setting["obj"]==cfg["obj"] and setting["key"]=="pGrids"
+                and setting["readback"]==["ElmNet","AIPF_"+code+"_GRID"], "单线图电网或布局范围不符")
         objects = {o["name"] for k in SECTIONS for o in model[k]}
         require(layout["rc"]==0 and new["classes"]=={"IntGrfnet":1} and new["count"]==1 and
                 page["graphics"]==len(objects) and sorted(objects)==page["represented"] and not page["missing_buses"],
                 "布局或图元覆盖不完整")
         solve, = [r for r in data if r["event"]=="solve" and r["label"]==code+"-diagram"]
-        require(layout["line"]<page["line"]<solve["line"],"布局或求解顺序不符")
+        sample = data[page["line"]-2]
+        require(page["diagram"].startswith("<REDACTED>\\AIPF_"+model["id"]+".IntPrj\\")
+                and page["diagram"].endswith("\\AIPF_"+code+"_GRID.IntGrfnet") and sample["event"]=="shape_fields"
+                and sample["obj"][0]=="IntGrf" and sample["fields"]["pDataObj"]["value"] in
+                [["ElmTerm",b["name"]] for b in model["buses"]], "图页或图元引用不符")
+        require(layout["line"]<new["line"]<sample["line"]<page["line"]<solve["line"],"布局或求解顺序不符")
+        start = data[page["line"]:solve["line"]-1]
+        writes = [r for r in start if r["event"]=="write" and r["obj"][0]=="ComWr"]
+        top, = [r for r in start if r["event"]=="topology"]
+        cid = code+"-C01"
+        require([(r["key"],r["readback"]) for r in writes]==[("iopt_savas",0),("drawPageFrame",0)]
+                and all(r["obj"]==["ComWr","AIPF_ExportGraphic"] for r in writes)
+                and top["case_id"]==cid and top["groups"]==islands(model,suite()[cid])
+                and solve["kind"]=="lf", "导出选项或运行方式错误")
         counts = {}
         for name,key in (("lf_bus","bus"),("lf_branch","element")):
             ref = unique((r for r in read_csv(ROOT/("pf-results/"+name+".csv")) if r["case_id"]==code+"-C01"),key)
@@ -73,6 +103,7 @@ def audit(local=False):
                 solve["line"]<exports[0]["line"]<first["line"]<exports[1]["line"]<second["line"],"重复导出不一致")
         target = OUT/(code+".png")
         for result,obs in zip(exports,(first,second)):
+            invocation(data,result,"image")
             require(result["rc"]==0 and result["file"]==obs["file"]==f"{code}-{result['index']}.png","导出失败")
             src = ROOT/"workspace/diagrams"/obs["file"] if local else target
             blob = src.read_bytes()

@@ -10,7 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from evidence import CASES, ROOT, HEADERS, IDS, digest, dump, read_csv, table
 import neutral
 from neutral import require
-from records import logfile, matches, origin_file, read, unique, write
+from records import logfile, matches, origin_file, read, same, unique, write
 
 OUT = ROOT/"ft/FT-T01-007/output"
 PF = ROOT/"pf-results"
@@ -58,6 +58,8 @@ def collect(rows,tests):
     cmd, active, fault = {},None,None
     for i,r in enumerate(rows):
         e = r["event"]
+        if e in ("context","inventory"):
+            cmd,active,fault = {},None,None
         if e=="write" and r["obj"][0] in ("ComLdf","ComShc"):
             cmd[r["obj"][0],r["key"]] = r
         if e=="fault":
@@ -74,17 +76,20 @@ def collect(rows,tests):
                 loc,ft = label.split("|")[1:3]
                 keys = loc, ft
                 token, ident = FT[ft]
-                require(fault["label"]==label and fault["fault_id"]==ident and
-                        fault["path"].endswith("\\"+loc+".ElmTerm") and
-                        f"AIPF_{case['network']}.IntPrj\\" in fault["path"],"故障对象或类型不同："+label)
+                require(fault and fault["label"]==label and same(fault["fault_id"],ident) and
+                         fault["path"].endswith("\\"+loc+".ElmTerm") and
+                         f"AIPF_{case['network']}.IntPrj\\" in fault["path"],"故障对象或类型不同："+label)
                 wanted = dict(IEC,iopt_cur=int(case["sc_minmax"]=="min"),iopt_shc=token,shcobj=["ElmTerm",loc])
+                fault = None
             current = opt["current"]
             require(set(current)==set(wanted),"选项缺失或有多余项："+label)
             command = "ComLdf" if lf else "ComShc"
+            require(opt["command"][0]==command and r["kind"] in ("lf","sc"),"计算命令类型不同："+label)
             settings = {}
             for k,v in wanted.items():
-                w = cmd[command,k]
-                require(w["readback"]==current[k] and matches(current[k],v),"选项变化："+label+"."+k)
+                w = cmd.get((command,k))
+                require(w and w["obj"]==opt["command"] and same(w["readback"],current[k]) and matches(current[k],v),
+                        "选项变化："+label+"."+k)
                 src = "default" if k=="Ta" else "project" if k in ("i_lvtol","iopt_cdef","iopt_tdef") else "explicit"
                 settings[k] = dict(pf_attribute=k,requested=v,source=src,written=w["requested"],
                                    readback=current[k],write_ref=w["ref"])
@@ -105,16 +110,26 @@ def collect(rows,tests):
 
 
 def value(point,cls,name,key,unit):
+    require((cls,name,key) in point["measure"],"未检出必需通道："+name+"."+key)
     item,ref = point["measure"][cls,name,key]
     require(item["unit"].strip()==unit and math.isfinite(item["value"]),"量纲或读数异常："+ref)
     return item["value"]
+
+
+def single(value):
+    return struct.unpack("<f",struct.pack("<f",value))[0]
+
+
+def base_voltages(data):
+    """按本批 uknom 的单精度存储重建线电压基准。"""
+    return {b["name"]:single(b["un_kv"]) for b in data["buses"]}
 
 
 def loadflow(cid,data,point,groups,alive,branches,extra):
     require(point["keys"]==() and point["solve"]["label"]==cid+"-lf","潮流标识不符")
     events = point["events"]
     buses = unique(events["lf_bus"],"ref")
-    un = {b["name"]:b["un_kv"] for b in data["buses"]}
+    un = base_voltages(data)
     actual = {r["row"]["bus"] for r in buses.values()}
     require(len(buses)==len(actual) and actual==alive and
             {r["bus"] for r in events["dead_bus"]}==set(un)-alive,"母线拓扑："+cid)
@@ -127,17 +142,17 @@ def loadflow(cid,data,point,groups,alive,branches,extra):
         name = row["bus"]
         u = value(point,"ElmTerm",name,"m:u","p.u.")
         a = value(point,"ElmTerm",name,"m:phiu","deg")
-        # uknom 的内部值为单精度；由输入重建其二进制值，电压换算严格使用现场读数。
-        base, = struct.unpack("<f",struct.pack("<f",un[name]))
-        require(row["case_id"]==cid and row["un_kv"]==base and row["u_pu"]==u and row["angle_deg"]==a
-                and row["u_kv"]==u*row["un_kv"] and u>0,"母线测量复算："+item["ref"])
+        base = un[name]
+        require(row["case_id"]==cid and same([row[k] for k in ("un_kv","u_pu","angle_deg","u_kv")],
+                [base,u,a,u*base]) and u>0,"母线测量复算："+item["ref"])
         obs = observations[cid,name]
-        require(obs["key"]=="b:ipat" and obs["energized"]==1,"岛号来源错误")
+        require(obs["key"]=="b:ipat" and same(obs["energized"],1)
+                and type(obs["value"]) is int and obs["value"]>0,"岛号来源错误")
         if cid in IDS:
             addon, = [r for r in extra["lf_bus"] if r["row"]["case_id"]==cid and r["row"]["bus"]==name]
-            require(row==dict(addon["row"],island=""),"补测改变原始潮流数据")
+            require(same(row,dict(addon["row"],island="")),"补测改变原始潮流数据")
             row["island"] = addon["row"]["island"]
-        require(row["island"]==obs["value"],"岛号与测量不同："+cid)
+        require(same(row["island"],obs["value"]),"岛号与测量不同："+cid)
         parts[row["island"]].append(name)
         results.append(("lf_bus",row,item["ref"],obs["ref"]))
     require(sorted(sorted(v) for v in parts.values())==sorted(g["buses"] for g in groups if g["reference"]),
@@ -151,17 +166,22 @@ def loadflow(cid,data,point,groups,alive,branches,extra):
         n = row["element"]
         cls,terminals = branches[n]
         ports = ENDS[cls]
-        require(row["case_id"]==cid and row["class"]==cls and item["pf_class"]==CLASSES[cls],"支路类型不符")
+        require(row["case_id"]==cid and row["class"]==cls and item["pf_class"]==CLASSES[cls]
+                and (item.get("ports")==list(ports) if "ports" in item else cid in IDS)
+                and (len(ports)==3 or row["third_bus"]==row["p_third_mw"]==row["q_third_mvar"]==""),
+                "支路类型或端口不符")
         current, power = [],[]
         for bus,port,side in zip(terminals,ports,("from","to","third")):
             v = [value(point,CLASSES[cls],n,f"m:{k}:{port}",unit) for k,unit in
                  (("P","MW"),("Q","Mvar"),("I","kA"))]
-            require([row[side+"_bus"],row["p_"+side+"_mw"],row["q_"+side+"_mvar"]]==[bus,*v[:2]],
+            require(same([row[side+"_bus"],row["p_"+side+"_mw"],row["q_"+side+"_mvar"]],[bus,*v[:2]]),
                     "端口测量不符："+item["ref"])
             power.append(v[0])
             current.append(v[2])
-        require(row["i_ka"]==(max(current) if cls=="line" else current[0]) and row["loss_mw"]==sum(power)
-                and row["loading_pct"]==value(point,CLASSES[cls],n,"c:loading","%"),"支路复算："+item["ref"])
+        require(same(value(point,CLASSES[cls],n,"c:Ploss","MW"),sum(power)),
+                "有功损耗通道与各端功率和不符："+item["ref"])
+        require(same(row["i_ka"],max(current) if cls=="line" else current[0]) and same(row["loss_mw"],sum(power))
+                and same(row["loading_pct"],value(point,CLASSES[cls],n,"c:loading","%")),"支路复算："+item["ref"])
         results.append(("lf_branch",row,item["ref"],""))
     return results
 
@@ -180,20 +200,21 @@ def current(cid,case,point,groups):
         require(sum(vv>0 for vv in phases.values())=={"1ph_g":1,"2ph":2}[ft],"故障相别不符")
     for out,k in VARIABLES.items():
         key = "m:"+k+suffix
-        if ("ElmTerm",loc,key) not in point["measure"]:
-            require(v[out]=="" and key in v["note"],"缺通道未说明："+row["ref"])
-            continue
+        # 本批 IEC 主表的六个原始通道都已取得。完整法或端口补测的缺项不在这里处理。
         actual = value(point,"ElmTerm",loc,key,"MVA" if k=="Skss" else "kA")
-        require(v[out]==actual and actual>=0,"故障量不符："+row["ref"])
+        require(same(v[out],actual) and actual>=0,"故障量不符："+row["ref"])
     group, = [g for g in groups if loc in g["buses"]]
     require(v["confidence"]==("C" if group["converter_only"] else "B")
+            and v["confidence"] in case["expect_grade"].split("或")
+            and (not group["converter_only"] or "不用于正式结论" in v["note"])
             and v["purpose"]==("保护灵敏度" if v["minmax"]=="min" else "设备选型"),"故障等级或用途不符")
     if case["expect"]=="ok_no_infeed":
         observation, = point["events"]["sc_observation"]
-        require(observation["no_infeed"] and not observation["sensitivity_usable"] and
+        require(observation["no_infeed"] is True and observation["sensitivity_usable"] is False and
                 "禁止用于灵敏度" in v["note"] and v["ikss_ka"]<1e-6 and
                 set(observation["source_ka"])==set(group["converters"]) and
-                all(x==0 for x in observation["source_ka"].values()),"无馈入未闭合")
+                all(x==value(point,"ElmGenstat",name,"m:Ikss:bus1","kA")==0
+                    for name,x in observation["source_ka"].items()),"无馈入未闭合")
     else:
         require(v["ikss_ka"]>0,"故障幅值异常")
     if cid=="N01-C02" and loc=="LV1":
@@ -227,9 +248,10 @@ def analyze():
         results = loadflow(cid,data,lf,groups,alive,branches,extra)
         if fail:
             rejected, = lf["events"]["rejected"]
-            require("reject:"+rejected["reason"]==case["expect"] and rejected["short_calls"]==0
+            require(rejected["case_id"]==cid and "reject:"+rejected["reason"]==case["expect"] and same(rejected["short_calls"],0)
                     and rejected["keys"]==[list(k) for k in plan] and any(g["missing_limit"] for g in groups),
                     "缺参拒绝无依据")
+        require(sum(len(p["events"]["rejected"]) for p in registry[cid]) == int(fail), "拒绝事件数量不符："+cid)
         for point in registry[cid]:
             kind = "shortcircuit" if point["keys"] else "loadflow"
             label = point["solve"]["label"]

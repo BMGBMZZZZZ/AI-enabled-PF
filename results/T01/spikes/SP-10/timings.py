@@ -44,6 +44,7 @@ def audit():
         timing = rows[-1]
         solve, = [x for x in rows if x["event"]=="solve"]
         require(solve["kind"]=="lf" and solve["label"]==cid+"-lf" and
+                0<solve["seconds"]<=timing["calculation_and_readout_s"] and
                 any(x["event"]=="restored_state" and x["verified"] for x in rows),"潮流或恢复不符")
         u = [x["row"] for x in rows if x["event"]=="lf_bus"]
         b = [x["row"] for x in rows if x["event"]=="lf_branch"]
@@ -52,7 +53,8 @@ def audit():
                 "断面覆盖不符："+cid)
         values = dict(u_min_pu=min(x["u_pu"] for x in u),u_max_pu=max(x["u_pu"] for x in u),
                       loading_max_pct=max(x["loading_pct"] for x in b),loss_mw=sum(x["loss_mw"] for x in b))
-        require(all(results[cid,][k]==v and math.isfinite(v) for k,v in values.items()),"汇总复算不符")
+        require(all(results[cid,][k]==v and math.isfinite(v) for k,v in values.items())
+                and results[cid,]["buses"]==len(u) and results[cid,]["branches"]==len(b),"汇总复算不符")
         ref = expected[cid,]
         require(ref["lf_converged"]=="True","参考不收敛")
         delta = {"delta_"+k:v-float(ref[k]) for k,v in values.items()}
@@ -70,10 +72,17 @@ def audit():
             "扫描范围不完整")
     elapsed = bench["batch_s"]
     loop = sum(x["total_s"] for x in times)
-    require(elapsed>=loop and elapsed/len(tests)==bench["batch_mean_s"] and
+    require(bench["cases"]==len(tests) and bench["faults"]==len(scan) and
+            all(math.isfinite(v) and v>0 for k,v in bench.items() if k.endswith("_s")) and
+            all(0<x["seconds"]<=120 for x in scan) and
+            sum(x["seconds"] for x in sample if x["event"]=="solve")<=sample[-1]["calculation_and_readout_s"] and
+            bench["lf_and_scan_s"]>=sample[-1]["total_s"] and
+            elapsed>=loop and elapsed/len(tests)==bench["batch_mean_s"] and
             1000*elapsed/len(tests)==bench["estimated_1000_lf_s"] and
             bench["lf_and_scan_s"]*1000==bench["estimated_1000_scans_s"],"估时复算失败")
     job, = [x for x in data if x["event"]=="exit"]
+    duration = (datetime.fromisoformat(job["end"])-datetime.fromisoformat(job["start"])).total_seconds()
+    require(bench["open_and_audit_s"]+elapsed+bench["lf_and_scan_s"]<=duration,"批量分段耗时超过工作进程")
     with (Path(__file__).parent/job["trace"]).open(encoding="utf8") as stream:
         trace = list(csv.DictReader(stream,delimiter="\t"))
     require(len(trace)==job["calls"],"逐调用记录缺失")
@@ -89,7 +98,7 @@ def audit():
                    scan_execute_total_s=sum(x["seconds"] for x in scan),scan_first_execute_s=scan[0]["seconds"],
                    estimated_1000_lf_s=bench["estimated_1000_lf_s"],estimated_1000_lf_h=bench["estimated_1000_lf_s"]/3600,
                    estimated_1000_scans_h=bench["estimated_1000_scans_s"]/3600,
-                   sample_worker_s=(datetime.fromisoformat(job["end"])-datetime.fromisoformat(job["start"])).total_seconds(),
+                   sample_worker_s=duration,
                    calls=len(trace),top_methods=call_counts.most_common(8),
                    max_abs_difference_from_batch_summary={k:max(abs(x["delta_"+k]) for x in checkpoints) for k in values})
     write(OUT/"timings.csv",times)

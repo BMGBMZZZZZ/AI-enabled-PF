@@ -51,7 +51,9 @@ def prior_checks(logs):
     error, = job["workspace_log"]["warnings"]
     zone = datetime.fromisoformat(job["start"]).tzinfo
     at = round(1000*datetime.fromisoformat(error["at"]).replace(tzinfo=zone).timestamp())
-    require(stop["error"] == error and old["worker"] == job["worker"] and error["at"] == old["stamp"]
+    require(stop["log_sha256_lf"] == digest(logfile(1, "motor")) and stop["i_mode_readback_verified"] is False
+            and stop["mode_restore_verified"] is False and stop["error"] == error
+            and old["worker"] == job["worker"] and error["at"] == old["stamp"]
             and error["category"] == old["category"] and error["level"] == "ERROR" and not error["calls"]
             and all(stop["classification"].values()) and old["type_conversion"] and not old["risk"]
             and not old["named_attributes"] and stop["trace_sha256_lf"] == digest(trace)
@@ -69,7 +71,7 @@ def prior_checks(logs):
     for item, warn in zip(review, job["workspace_log"]["warnings"], strict=True):
         require(item["pid"] == job["worker"] and not item["storage_or_license_risk"]
                 and {k:item[k] for k in warn} == warn, "SP-04 告警补证错位")
-    require(len(review) == 5 and sum(x["unsupplied_marker"] for x in review) == 3, "失电标记计数不符")
+    require([x["unsupplied_marker"] for x in review] == [False,False,True,True,True], "失电标记次序不符")
 
 
 def receipts(jobs, headers):
@@ -81,6 +83,7 @@ def receipts(jobs, headers):
         log = job["workspace_log"]
         require(int(item["pid"]) == job["worker"] and item["workspace"] == headers[job["worker"]]["workspace"]
                 and item["signals_equal"] == item["clean_equal"] == item["log_equal"] == "True"
+                and int(item["stderr_bytes"]) > 0 and int(item["archive_retries"]) >= 0
                 and item["public_sha256_lf"] == job["stderr_sha256_lf"]
                 and int(item["log_headers"]) == log["lines"]
                 and int(item["log_warnings_and_errors"]) == log["warning_count"], "本机核对记录与现场归档不同")
@@ -97,6 +100,11 @@ def history(anchors):
     rows = read_csv(FT/"source-history.csv")
     checked = document(FT/"history-check.json")
     exception, = checked["later_revision"]
+    require(exception["source"] == "spikes/SP-07/output-details.txt:2"
+            and exception["path"] == "results/T01/spikes/SP-07/consolidate.py"
+            and exception["revision"] == "dcad93c82d7eedde28451aac94f22fb8f45af3de"
+            and exception["verified_at"] == "fc6e1b96ca0a277897600738e8855edac2a5079c",
+            "后续版本补证的范围不同")
     for item, expected in zip(rows, anchors, strict=True):
         require({k:item[k] for k in expected} == expected, "版本核对记录与现场原文不同："+item["source"])
         same = item["revision"] == item["verified_at"]

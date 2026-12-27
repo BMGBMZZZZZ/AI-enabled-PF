@@ -25,6 +25,8 @@
 | 环节 | 直接依据 | 本期影响 |
 |---|---|---|
 | 参考输入、计算与取整 | `cases/reference/run.py:53–103,105–124`；`cases/reference/export.py:21–26,46–87` | 变流器额定 kA 在中立表保留 6 位；参考电流源由 MVA 计算。潮流用平衡模型，短路另算；取 `tk_s=1`、`lv_tol_percent=10`。参考短路表各电流只保留 5 位，纯变流器部分是解析上限或无馈入预期。 |
+| 纯变流器稳态列 | `cases/reference/export.py:69–77` | 最大方式六行把 `Σ k_limit·Sn/(√3·11)` 取五位小数，写入初始和稳态两列。该 `ik_ka` 不能当成独立稳态仿真结果。最小方式的 `ik_ka` 留空。对照 [逐点表](../../compare/ikss-check.csv) 第 68–71、208–210 行。 |
+| 极值选择 | `cases/reference/export.py:21–26,61–65` | 选最低和最高电压对象用未取整的母线电压，最高负载率对象按已导出的支路值选择。并列时选择顺序可影响对象名，见 [极值核对](../../compare/extrema.csv)。 |
 | 短路电压、温度、分接 | `build_bus.py`、`build_branch.py`、`shortcircuit/calc_sc.py` 表中行 | 低压判别为 **低于** 1 kV；10% 取 1.10/0.90，6% 取 1.05/0.95。其他电压取 1.10/1.00。本组没有恰好 1 kV 的母线。未采用故障前电压叠加时，短路使用额定变比，最小方式电阻按末温和 0.004/K 修正，电动机退出，KT=1。 |
 | 三绕组 | `run.py`、`auxiliary.py`、`build_branch.py` 表中行 | 潮流默认 T 型，三绕组励磁损耗分配给高压臂。短路时按各对容量和阻抗先作 KT 修正，再作星形转换。`cases/reference/export.py:62` 的汇总只加线路与双绕组损耗；三绕组损耗在支路表可见。 |
 | 零序 | `pd2ppc_zero.py`、`shortcircuit/calc_sc.py`、`shortcircuit/currents.py:103–128` | 本组短路的 π 模型中，Dyn 低压侧有对地通道。外网按对应方式的零序比值，线路零序计充电和末温；与正序串联等值区分。只核对本组有定义的接地故障。 |

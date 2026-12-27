@@ -14,6 +14,9 @@ TASK = Path(__file__).resolve().parents[1]
 REPO = TASK.parents[1]
 PREFIX = "results/T01/"
 PROOF = TASK/"replay"
+RECORDED = dict(implementation="CPython", python="3.12.10", system="Windows", bits=64)
+TABLE = ("path","role","step","bytes","sha256")
+DIRECTORIES = ("compare","facts","ft","history","pf-results")
 VERIFY = "tools/verify_manifest.py"
 COMPARE = "cases/tools/compare.py"
 T00 = "results/T00/facts/pf2024-facts.csv"
@@ -31,10 +34,10 @@ ORDER = (
                             "thermal", "mapping", "operating", "feeder_check", "infeed", "ground", "ground_check",
                             "differences")),
     "SP-08/roundtrip", "SP-09/diagrams", "SP-10/timings", "SP-10/batch_check", "SP-11/observe",
-    "facts", "processes",
+    "facts", "processes", "SP-07/repeats", "SP-07/overview",
 )
 PROGRAMS = (VERIFY, *(s if s == COMPARE else PREFIX+"spikes/"+s+".py" for s in ORDER))
-MODULES = {"neutral.py", "records.py", "SP-07/heat_plan.py", "SP-07/ground_plan.py"}
+MODULES = {"neutral.py", "records.py", "SP-07/heat_plan.py", "SP-07/ground_plan.py", "SP-07/branch_check.py"}
 SUPPORT = {PREFIX+"spikes/"+s for s in MODULES}
 # 这些文件的生成需要当时的环境、未公开原件、完整 Git 或初版人工判断。
 RECEIPTS = {
@@ -61,12 +64,38 @@ def sha(block):
     return hashlib.sha256(block).hexdigest()
 
 
+def environment():
+    return dict(implementation=platform.python_implementation(), python=platform.python_version(),
+                system=platform.system(), bits=64 if sys.maxsize>2**32 else 32)
+
+
+def encoded(summary):
+    return (json.dumps(summary, ensure_ascii=False, allow_nan=False, indent=2)+"\n").encode("utf8")
+
+
 def files(base):
     return {p.relative_to(base).as_posix() for p in base.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
 
 
+def layout():
+    """只排除指定的本地库、环境、缓存、统计附件和复现记录本身。"""
+    directories = {*DIRECTORIES, "spikes", "replay", "workspace", "__pycache__"}
+    spikes = {f"SP-{n:02}" for n in range(1,12)} | {".venv","__pycache__"}
+    for base, allowed in ((TASK,directories),(TASK/"spikes",spikes)):
+        for p in base.iterdir():
+            if p.is_dir():
+                check(p.name in allowed and p.resolve() == p, "未登记目录或跳转："+p.relative_to(TASK).as_posix())
+            else:
+                check(p.is_file() and p.resolve() == p and (base == TASK or p.suffix == ".py"),
+                      "未登记文件或跳转："+p.relative_to(TASK).as_posix())
+    if PROOF.exists():
+        check(PROOF.is_dir() and all(p.is_file() and p.resolve() == p and p.name in ("manifest.csv","summary.json")
+                                     for p in PROOF.iterdir()), "复现记录目录中有未登记项")
+
+
 def catalogue():
     """从固定目录和案例清单列出所有交付数据。生成项绝不作为初始输入。"""
+    layout()
     for name, expected in ANCHORS.items():
         check(sha(normalized(REPO/name)) == expected, "历史基准文件不同："+name)
     cases = {"MANIFEST.sha256"}
@@ -87,7 +116,7 @@ def catalogue():
         ft = f"ft/FT-T01-{n:03}/"
         check(all((TASK/ft/s).is_file() for s in ("record.md","input/commands.md","input/runs.csv","log.txt")),
               "缺现场记录："+ft)
-    for folder in ("compare","facts","ft","history","pf-results"):
+    for folder in DIRECTORIES:
         task.update(folder+"/"+s for s in files(TASK/folder))
     check(RECEIPTS <= task, "缺少原始补证："+str(sorted(RECEIPTS-task)))
     for name in task:
@@ -97,7 +126,7 @@ def catalogue():
             role = "retained"
         elif path in PROGRAMS or path in SUPPORT:
             role = "offline"
-        elif file.suffix == ".md":
+        elif file.suffix == ".md" or name == "ft/replay-tests.txt":
             role = "document"
         elif name.startswith("spikes/"):
             if file.suffix == ".py":
@@ -123,19 +152,40 @@ def index(roles):
     return data
 
 
+def report(listing, roles, stages, machine):
+    totals = dict(sorted(Counter(roles.values()).items()))
+    return dict(**machine, started_pf=False, manifest_sha256_lf=sha(listing), files=len(roles),
+                task_files=sum(k.startswith(PREFIX) for k in roles), roles=totals,
+                copied=sum(v not in ("rebuilt","document","script") for v in roles.values()),
+                preexisting_outputs=0, rebuilt=totals["rebuilt"], different=0, steps=stages)
+
+
 def precheck(listing, receipt):
     """先核验已交清单，再执行脚本。清单随 Git 版本发布，不能单凭清单证明其自身来源。"""
-    saved = json.loads(receipt.read_text(encoding="utf8"))
+    raw = normalized(receipt)
+    saved = json.loads(raw)
     content = normalized(listing)
     check(sha(content) == saved["manifest_sha256_lf"], "已交清单摘要不符")
-    rows = list(csv.DictReader(io.StringIO(content.decode("utf-8-sig"))))
-    data = index(catalogue())
+    reader = csv.DictReader(io.StringIO(content.decode("utf-8-sig")), strict=True)
+    check(tuple(reader.fieldnames) == TABLE, "已交清单列名不同")
+    rows = list(reader)
+    roles = catalogue()
+    data = index(roles)
     check(len(rows) == saved["files"] == len(data), "已交清单文件数不符")
     check([r["path"] for r in rows] == list(data), "已交清单文件集合或顺序不符")
+    counts = Counter()
     for r in rows:
         name = r["path"]
-        check(all(r[k] == str(v) for k,v in data[name].items() if k != "step"), "已交清单内容不符："+name)
-    return saved
+        check(len(r) == len(TABLE) and all(r[k] == str(v) for k,v in data[name].items() if k != "step"),
+              "已交清单内容不符："+name)
+        if r["role"] == "rebuilt":
+            check(r["step"] in {str(i) for i in range(2,len(PROGRAMS)+1)}, "生成步骤不符："+name)
+            counts[int(r["step"])] += 1
+        else:
+            check(r["step"] == "", "非生成项带有步骤："+name)
+    stages = [dict(step=i, program=p, exit_code=0, new_files=counts[i]) for i,p in enumerate(PROGRAMS,1)]
+    check(raw == encoded(report(content, roles, stages, RECORDED)), "已交复现记录与清单或登记环境不同")
+    return raw
 
 
 def compare(temp, expected, name):
@@ -145,7 +195,8 @@ def compare(temp, expected, name):
     original = normalized(REPO/name)
     position = next((i for i,(x,y) in enumerate(zip(original,actual)) if x != y), min(len(original),len(actual)))
     where = ("字节 "+str(position+1) if name.endswith(".png") else "行 "+str(actual[:position].count(b"\n")+1))
-    raise ValueError(f"重建内容不同：{name}，首次差异在{where}；实得 SHA-256={sha(actual)}")
+    raise ValueError(f"重建内容不同：{name}，首次差异在{where}；实得 SHA-256={sha(actual)}，"
+                     f"应为 {expected['sha256']}；登记环境 {RECORDED}，本次 {environment()}")
 
 
 def run(temp, program):
@@ -164,7 +215,7 @@ def temporary():
 
 
 def rebuild():
-    check(__debug__ and sys.version_info >= (3,10), "需要启用断言的 Python 3.10 以上版本，现场为 3.12")
+    check(__debug__ and sys.version_info >= (3,10), "需要启用断言；逐字节复现环境为 Windows CPython 3.12.10 x64")
     roles = catalogue()
     data = index(roles)
     generated = {k for k,v in roles.items() if v == "rebuilt"}
@@ -199,24 +250,23 @@ def rebuild():
     check(catalogue() == roles and all(sha(normalized(REPO/k)) == v["sha256"] for k,v in data.items()),
           "复算期间原始文件发生改变")
     stream = io.StringIO(newline="")
-    writer = csv.DictWriter(stream, fieldnames=("path","role","step","bytes","sha256"), lineterminator="\n")
+    writer = csv.DictWriter(stream, fieldnames=TABLE, lineterminator="\n")
     writer.writeheader()
     writer.writerows(data.values())
     listing = stream.getvalue().encode("utf-8-sig")
-    totals = dict(sorted(Counter(roles.values()).items()))
-    summary = dict(python=platform.python_version(), system=platform.system(), bits=64 if sys.maxsize>2**32 else 32,
-                   started_pf=False, manifest_sha256_lf=sha(listing), files=len(data),
-                   task_files=sum(k.startswith(PREFIX) for k in data), roles=totals, copied=len(seeds),
-                   preexisting_outputs=0, rebuilt=len(generated), different=0, steps=stages)
+    summary = report(listing, roles, stages, environment())
+    check(summary["copied"] == len(seeds) and summary["rebuilt"] == len(generated), "文件分类与实际复制不符")
     return listing, summary
 
 
 def main():
     check(sys.argv[1:] in ([],["--record"]), "无参数复核；仅首次登记可用 --record")
+    layout()
     listing = PROOF/"manifest.csv"
     receipt = PROOF/"summary.json"
     if len(sys.argv) > 1:
         check(not listing.exists() and not receipt.exists(), "不能覆盖已登记的复现记录")
+        check(environment() == RECORDED, "首次登记需要现场同版环境："+str(RECORDED))
     else:
         check(listing.is_file() and receipt.is_file(), "缺交付清单或复现记录")
         saved = precheck(listing, receipt)
@@ -225,15 +275,13 @@ def main():
         PROOF.mkdir(exist_ok=True)
         with listing.open("xb") as stream:
             stream.write(content)
-        with receipt.open("x", encoding="utf8", newline="\n") as stream:
-            json.dump(result, stream, ensure_ascii=False, allow_nan=False, indent=2)
-            stream.write("\n")
+        with receipt.open("xb") as stream:
+            stream.write(encoded(result))
+        precheck(listing, receipt)
     else:
         check(normalized(listing) == content, "已交清单与逐文件核对结果不同")
-        # 记录生成时的平台留档。其他平台运行仍要求逐文件完全相同。
-        for key in ("system","python","bits"):
-            saved[key] = result[key]
-        check(saved == result, "复现记录与本次核查不一致")
+        # 原件的登记环境由 precheck 独立核对；本次环境在标准输出中如实报告。
+        check(saved == normalized(receipt) == encoded({**result, **RECORDED}), "复现记录与本次核查不一致")
     print(json.dumps({k:v for k,v in result.items() if k != "steps"},ensure_ascii=False))
 
 

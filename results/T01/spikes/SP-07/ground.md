@@ -57,3 +57,5 @@ N02-C03 合母联、停 T1。两段母线发生的是两次各自独立的单相
 ## 4 纯变流器岛的三相量
 
 [converter-extra.csv:2–8](../../ft/FT-T01-007/output/converter-extra.csv) 对照 [source-limits.csv](../../ft/FT-T01-007/output/source-limits.csv) 和主表。N05-C01、N09-C03 六个最大方式点中，`ip−√2·I″k`、`Ith−I″k` 的绝对值分别小于 2.695×10⁻⁹ 和 1.906×10⁻⁹ kA。两处 M11 的 Ik 读到 0，其余四个位置为 I″k。在 N05-C02 M11，三台源 I″k 均为 0，母线 I″k、ip、Ith 仍读得约 1.732×10⁻⁹、8.165×10⁻¹⁰、5.773×10⁻¹⁰ kA，Ik 为 0。微小残余不作为有效馈入，未用它计算比值或推断装置动作。七点全部保留 C 级，只用于验证和上限筛查。
+
+`cases/reference/export.py:69–77` 对六个最大方式点都把限流上限写进 `ik_ka`。两处 M11 的参考列分别为 0.48812、0.42514 kA，PF 同名物理量读到零，见 [逐点表](../../compare/ikss-check.csv) 第 68、208 行和 `../SP-05/output.txt:637`、`output-island-checked.txt:541`。两处均为参考源所在母线；PVB 也有在运变流器，但其 Ik 非零。这组结果不足以确定内部置零条件。未据此变更 I″k 判据或增加稳态电流一致性结论。

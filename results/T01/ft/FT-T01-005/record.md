@@ -15,4 +15,8 @@ N04 的完整法初始相量与独立潮流一致。N05 的故障前输出不能
 
 **离线解释。** `output/injection.csv:2–10` 分列跌落、附加项和端总量；`output/fault-circuit.csv`、`output/terminal-circuit.csv`、`output/bus-circuit.csv` 及 `output/circuit.json` 比较由输入独立求得的两种等值和现场值。对照支持端电流含电压相关分量。近零 `m:upref` 仍标不一致，未用等值替代本机结果。完整法 `m:Ik` 不可得，`Ib` 只记录。
 
+**中断和重开。** [求解台账](../solve-ledger.csv)第 27 行没有 `rc`、`valid` 或测量。调用 1187 有 `Execute` 时序；[恢复表](../restorations.csv)第 9 行没有该批的恢复或回读证据。站控制器盘点后，第 15 批重开 N04，在改动前核对了同一命令的五个设置，见 `../../spikes/SP-05/output-joint.txt:199`、`input/runs.csv:6–8` 和 `../audit.json:117–122`。写 `xdss` 的异常另见[逐次写入](../write-ledger.csv)第 362 行，两次中止发生在不同进程。
+
+**完整法通道。** [命令来源](../command-sources.csv)第 45–46 行分别给出 G11 首次完整法的潮流初始化及短路选项。[测量通道](../measurement-channels.csv)第 15 行记录了九次显式为空的设备端 `m:u:bus1`。母线 `m:Ik` 是另一种记录方式：九行 `output/complete.csv` 及三次复测 `output-injection.txt:259,287,315` 均保留缺通道备注和空的 `ik_ka`。这两类缺测均未填零。
+
 四个探针工程进入专用库回收站，两个正式工程已停用并保留，见 `../projects.csv:7–12`。异常经过与后续更正见 `../../questions.md:82–96`。

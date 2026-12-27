@@ -1,6 +1,7 @@
 """按中立输入复算主表的交流潮流。只针对本批平衡、固定档位网络，不调用 PF。"""
 import cmath
 from collections import Counter
+from fractions import Fraction
 import math
 from pathlib import Path
 import sys
@@ -253,8 +254,74 @@ def summary_row(cid, model, observed):
                 full_loss_rounds=round(all_losses, 6) == ref)
 
 
+def radial_limit():
+    """八倍负荷工况的必要条件。不用迭代失败证明无解，不推断 PF 返回码。"""
+    cases = neutral.suite()
+    failed, = [c for c in cases.values() if c["expect"] == "reject:E_GATE_LF_NOT_CONVERGED"]
+    d = neutral.network(failed["network"].split("_")[0])
+    un = {b["name"]:Fraction(str(b["un_kv"])) for b in d["buses"]}
+    grid, = d["ext_grids"]
+    edges = [(x["frm"],x["to"]) for x in d["lines"]] + [(x["hv"],x["lv"]) for x in d["trafos"]]
+    require(not any(d[k] for k in ("switches","converters","sync_gens","trafos3w","shunts"))
+            and not failed["outage"] and not failed["switch_overrides"]
+            and len(neutral.islands(d,failed)) == 1 and grid["u_set_pu"] == 1.
+            and sorted(b for a,b in edges) == sorted(set(un)-{grid["bus"]})
+            and all(a in un for a,b in edges), "电压界只用于单电源、按供电方向登记的辐射网")
+    require(all(x["p_mw"]>=0 and x["q_mvar"]>=0 for x in d["loads"])
+            and all(x["p_el_mw"]>=0 and x["q_mvar"]>=0 for x in d["motors"]), "下游存在负负荷")
+    # 有理数运算；任一根到节点的串联电抗不大于全网总和，变压器用 |Z| 代替 X 取上界。
+    def f(x):
+        return Fraction(str(x))
+
+    xs = cap = Fraction()
+    for item in d["trafos"]:
+        t = d["trafo_types"][item["type"]]
+        require(item["tap_pos"] == 0 and t["hv_kv"] == un[item["hv"]] and f(t["lv_kv"]) == un[item["lv"]]
+                and 0 <= t["ukr_pct"] < t["uk_pct"] and t["sn_mva"]>0
+                and 0 <= f(t["pfe_kw"])/1000 <= f(t["i0_pct"])*f(t["sn_mva"])/100, "变压器不满足无源等幅变比假设")
+        xs += f(t["uk_pct"])/(100*f(t["sn_mva"]))
+    lines = []
+    for item in d["lines"]:
+        t, base = d["line_types"][item["type"]], un[item["to"]]**2
+        require(un[item["frm"]] == un[item["to"]] and item["km"]>0 and
+                min(t["x1"],t["r1"],t["c1_nf"]) >= 0, "线路参数越出证明范围")
+        r, x = (f(t[k])*f(item["km"])/base for k in ("r1","x1"))
+        xs += x
+        cap += 2*Fraction(22,7)*f(d["f_hz"])*f(t["c1_nf"])*f(item["km"])*base/10**9
+        lines.append((item,r,x))
+    require(0 < 2*xs*cap < 1, "充电上界不能限制最高电压")
+    vmax2 = 1/(1-2*xs*cap)
+    bounds = []
+    for cid,c in cases.items():
+        if c["network"] != d["id"] or c["outage"] or c["switch_overrides"]:
+            continue
+        scale = f(c["load_scale"])
+        require(scale>0, "倍率非正")
+        for line,r,x in lines:
+            # 仅计受端本地普通负荷，忽略其他消耗；允许全网充电都补到这一处。
+            loads = [a for a in d["loads"] if a["bus"] == line["to"]]
+            p, q = (scale*sum(f(a[k]) for a in loads) for k in ("p_mw","q_mvar"))
+            qmin = q-cap*vmax2
+            require(p>0 and qmin>0, "本算例受端负荷下界应为正")
+            # |Vs|² ≥ 2(rP+xQ) + 2|z||S|。根号先向下截取 12 位；全程按分数比较。
+            square = (r*r+x*x)*(p*p+qmin*qmin)
+            product_floor = Fraction(math.isqrt(int(square*10**24)),10**12)
+            require(product_floor**2 <= square < (product_floor+Fraction(1,10**12))**2, "下界舍入方向错误")
+            lower = 2*(r*p+x*qmin+product_floor)
+            bounds.append(dict(case_id=cid,load_scale=float(scale),line=line["name"],sending_bus=line["frm"],
+                               receiving_bus=line["to"],r_pu=float(r),x_pu=float(x),local_load_mw=float(p),
+                               local_load_mvar=float(q),q_lower_mvar=float(qmin),sending_u2_lower=float(lower),
+                               u2_lower_minus_upper=float(lower-vmax2),contradiction=lower>vmax2))
+    conflicts = [b for b in bounds if b["contradiction"]]
+    require({x["case_id"] for x in conflicts} == {failed["case_id"]}, "无解界与同拓扑对照不符")
+    return dict(case_id=failed["case_id"],pf_executed=False,base_mva=1,slack=grid["bus"],pi_upper="22/7",
+                sum_x_upper_pu=float(xs),charging_upper_pu=float(cap),all_u2_upper=float(vmax2),
+                max_charging_mvar=float(cap*vmax2),inconsistent_lines=[x["line"] for x in conflicts],bounds=bounds)
+
+
 def run():
     tests = inputs()
+    limit = radial_limit()
     # 两组预报全部完成后才打开结果文件。参考侧电机按额定参数换算，PF 侧采用 JSON 的恒功率。
     models = {(cid, pf): predict(neutral.network(c["network"].split("_")[0]), c, pf)
               for cid, c in tests.items() for pf in (True, False)}
@@ -313,6 +380,7 @@ def run():
     write(OUT/"lf-summary.csv", envelopes)
     write(OUT/"lf-couplers.csv", ties)
     dump(OUT/"loadflow.json", result)
+    dump(OUT/"voltage-bound.json",limit)
     print({k: v for k, v in result.items() if not k.endswith("_largest")})
 
 
