@@ -126,5 +126,24 @@ def build(app, pf):
     construct(app, pf, ["N04", "N05"])
 
 
+def check_inputs(app, pf):
+    from models import project
+    from readback import audit
+    from solve import LF, temporary, execute
+    for code in ("N04", "N05"):
+        with project(app, pf, code) as m:
+            audit(m)
+            with temporary(m.lf, LF):
+                configure(m.lf, **LF)
+                execute(m, pf, "lf", code+"-reference-probe", LF)
+                for x in m.data["buses"]:
+                    bus = m.obj[x["name"]]
+                    net.inspect(bus, "b:ipat m:u m:phiu", "island_probe")
+                    emit("region", name=x["name"], energized=call(bus, "IsEnergized"),
+                         region=call(bus, "GetRegion"))
+                for x in m.data["sync_gens"]+m.data["converters"]:
+                    net.inspect(m.obj[x["name"]], "ip_ctrl bustp m:P:bus1 m:Q:bus1 m:I:bus1", "source_probe")
+
+
 if __name__ == "__main__":
-    lab.stage(__file__, {"fields": fields, "enums": enums, "build": build})
+    lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs})

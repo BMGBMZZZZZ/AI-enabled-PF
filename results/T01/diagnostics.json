@@ -1203,5 +1203,123 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-05",
+    "source": "output-build.txt:287",
+    "at": "2026-12-27T19:24:59.822+08:00",
+    "pid": 28124,
+    "event": "exit",
+    "label": "build-1",
+    "worker": 30864,
+    "start": "2026-12-27T19:24:34.274923+08:00",
+    "end": "2026-12-27T19:24:59.768545+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-build-1.txt",
+    "trace": "calls-build-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:24:49.139+08:00",
+        "pid": 30864,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:24:52.915+08:00",
+        "pid": 30864,
+        "event": "retained",
+        "name": "AIPF_N04_ISL_SG",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:24:52.993+08:00",
+        "pid": 30864,
+        "event": "deactivated",
+        "project": "AIPF_N04_ISL_SG",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:24:56.552+08:00",
+        "pid": 30864,
+        "event": "retained",
+        "name": "AIPF_N05_ISL_GFM",
+        "reason": "T01 新进程回读及独立复算"
+      },
+      {
+        "at": "2026-12-27T19:24:56.678+08:00",
+        "pid": 30864,
+        "event": "deactivated",
+        "project": "AIPF_N05_ISL_GFM",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:24:56.692+08:00",
+        "pid": 30864,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798370696690,
+          "end_ms": 1798370696690
+        },
+        "read": {
+          "start_ms": 1798370696692,
+          "end_ms": 1798370696692
+        }
+      }
+    ],
+    "calls": 2517,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:24:37.025",
+      "last": "2026-12-27 19:24:56.844",
+      "timestamps": [
+        "2026-12-27 19:24:37.025",
+        "2026-12-27 19:24:37.025",
+        "2026-12-27 19:24:37.026",
+        "2026-12-27 19:24:37.027",
+        "2026-12-27 19:24:37.028",
+        "2026-12-27 19:24:47.114",
+        "2026-12-27 19:24:47.118",
+        "2026-12-27 19:24:47.127",
+        "2026-12-27 19:24:48.070",
+        "2026-12-27 19:24:48.073",
+        "2026-12-27 19:24:48.074",
+        "2026-12-27 19:24:48.079",
+        "2026-12-27 19:24:48.082",
+        "2026-12-27 19:24:56.844",
+        "2026-12-27 19:24:56.844"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "c5067655d70749d17abdb3798df289730f8a5ffdb05d68405aaded811cf47155",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]
