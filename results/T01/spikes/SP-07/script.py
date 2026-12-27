@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path[:0] = [str(Path(__file__).resolve().parent),str(Path(__file__).resolve().parents[1])]
 import lab
 import neutral
 from lab import check, emit, net
@@ -78,6 +78,7 @@ def partition(app,pf):
 
 
 if __name__ == "__main__":
+    from details import details
     actions = {"build-"+label: partial(construct, codes=codes) for label,codes in BUILD.items()}
     actions.update({"run" if label == "base" else label: partial(run, codes=codes)
                     for label,codes in SOLVE.items()})
@@ -88,4 +89,4 @@ if __name__ == "__main__":
         actions[code.lower()] = partial(run, codes=[code])
         if code not in ("N01", "N02"):
             actions["build-"+code.lower()] = partial(construct, codes=[code])
-    lab.stage(__file__, dict(actions,partition=partition))
+    lab.stage(__file__, dict(actions,partition=partition,details=details))

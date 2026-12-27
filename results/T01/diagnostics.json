@@ -4740,5 +4740,734 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-08",
+    "source": "output-load.txt:57",
+    "at": "2026-12-27T19:56:36.928+08:00",
+    "pid": 24680,
+    "event": "exit",
+    "label": "load-1",
+    "worker": 54232,
+    "start": "2026-12-27T19:56:09.604725+08:00",
+    "end": "2026-12-27T19:56:36.909968+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-load-1.txt",
+    "trace": "calls-load-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:56:32.309+08:00",
+        "pid": 54232,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:56:33.271+08:00",
+        "pid": 54232,
+        "event": "retained",
+        "name": "AIPF_T01_RT_N02",
+        "reason": "独立导入库；另起进程回读重算"
+      },
+      {
+        "at": "2026-12-27T19:56:33.503+08:00",
+        "pid": 54232,
+        "event": "retained",
+        "name": "AIPF_T01_RT_N07",
+        "reason": "独立导入库；另起进程回读重算"
+      },
+      {
+        "at": "2026-12-27T19:56:33.640+08:00",
+        "pid": 54232,
+        "event": "delete",
+        "name": "AIPF_T01_PFD_IMPORT",
+        "rc": 0,
+        "absent": true
+      },
+      {
+        "at": "2026-12-27T19:56:33.695+08:00",
+        "pid": 54232,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798372593693,
+          "end_ms": 1798372593694
+        },
+        "read": {
+          "start_ms": 1798372593695,
+          "end_ms": 1798372593695
+        }
+      }
+    ],
+    "calls": 258,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:56:21.351",
+      "last": "2026-12-27 19:56:33.851",
+      "timestamps": [
+        "2026-12-27 19:56:21.351",
+        "2026-12-27 19:56:21.351",
+        "2026-12-27 19:56:21.356",
+        "2026-12-27 19:56:21.357",
+        "2026-12-27 19:56:21.358",
+        "2026-12-27 19:56:30.008",
+        "2026-12-27 19:56:30.014",
+        "2026-12-27 19:56:30.020",
+        "2026-12-27 19:56:31.216",
+        "2026-12-27 19:56:31.219",
+        "2026-12-27 19:56:31.219",
+        "2026-12-27 19:56:31.224",
+        "2026-12-27 19:56:31.227",
+        "2026-12-27 19:56:33.849",
+        "2026-12-27 19:56:33.851"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "0d0f639400a3cf2b89d2a75537e55edd033e5bac03f21fede8e9c684fc32c8ef",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-08",
+    "source": "output-recalculate.txt:1535",
+    "at": "2026-12-27T19:57:34.841+08:00",
+    "pid": 40348,
+    "event": "exit",
+    "label": "recalculate-1",
+    "worker": 33004,
+    "start": "2026-12-27T19:56:41.260044+08:00",
+    "end": "2026-12-27T19:57:34.777118+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-recalculate-1.txt",
+    "trace": "calls-recalculate-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:57:00.016+08:00",
+        "pid": 33004,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:57:18.789+08:00",
+        "pid": 33004,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:57:18.901+08:00",
+        "pid": 33004,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:57:18.988+08:00",
+        "pid": 33004,
+        "event": "deactivated",
+        "project": "AIPF_T01_RT_N02",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:57:29.202+08:00",
+        "pid": 33004,
+        "event": "restore",
+        "obj": [
+          "ComShc",
+          "短路计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:57:29.310+08:00",
+        "pid": 33004,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:57:29.400+08:00",
+        "pid": 33004,
+        "event": "deactivated",
+        "project": "AIPF_T01_RT_N07",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:57:29.458+08:00",
+        "pid": 33004,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798372649456,
+          "end_ms": 1798372649456
+        },
+        "read": {
+          "start_ms": 1798372649458,
+          "end_ms": 1798372649458
+        }
+      }
+    ],
+    "calls": 10805,
+    "workspace_log": {
+      "lines": 17,
+      "first": "2026-12-27 19:56:46.519",
+      "last": "2026-12-27 19:57:29.610",
+      "timestamps": [
+        "2026-12-27 19:56:46.519",
+        "2026-12-27 19:56:46.520",
+        "2026-12-27 19:56:46.525",
+        "2026-12-27 19:56:46.526",
+        "2026-12-27 19:56:46.527",
+        "2026-12-27 19:56:58.147",
+        "2026-12-27 19:56:58.154",
+        "2026-12-27 19:56:58.161",
+        "2026-12-27 19:56:59.103",
+        "2026-12-27 19:56:59.107",
+        "2026-12-27 19:56:59.109",
+        "2026-12-27 19:56:59.115",
+        "2026-12-27 19:56:59.118",
+        "2026-12-27 19:57:07.639",
+        "2026-12-27 19:57:07.664",
+        "2026-12-27 19:57:29.610",
+        "2026-12-27 19:57:29.610"
+      ],
+      "warning_count": 2,
+      "warnings": [
+        {
+          "at": "2026-12-27 19:57:07.639",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              2631,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        },
+        {
+          "at": "2026-12-27 19:57:07.664",
+          "level": "WARN",
+          "category": "压缩包内文件定位",
+          "calls": [
+            [
+              2631,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        }
+      ],
+      "warning_first": "2026-12-27 19:57:07.639",
+      "warning_last": "2026-12-27 19:57:07.664"
+    },
+    "stderr_sha256_lf": "1854bb922ef54c5733bd7cbb8f49a89c97d844674760f0acecd695bba62fd578",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-07",
+    "source": "output-partition.txt:781",
+    "at": "2026-12-27T19:58:08.494+08:00",
+    "pid": 59148,
+    "event": "exit",
+    "label": "partition-1",
+    "worker": 34112,
+    "start": "2026-12-27T19:57:39.292985+08:00",
+    "end": "2026-12-27T19:58:08.380283+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-partition-1.txt",
+    "trace": "calls-partition-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:57:53.252+08:00",
+        "pid": 34112,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:58:00.741+08:00",
+        "pid": 34112,
+        "event": "restore",
+        "obj": [
+          "ElmLne",
+          "L_F2"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:00.871+08:00",
+        "pid": 34112,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:05.110+08:00",
+        "pid": 34112,
+        "event": "deactivated",
+        "project": "AIPF_N01_RAD",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:58:05.129+08:00",
+        "pid": 34112,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798372685127,
+          "end_ms": 1798372685127
+        },
+        "read": {
+          "start_ms": 1798372685129,
+          "end_ms": 1798372685129
+        }
+      }
+    ],
+    "calls": 4120,
+    "workspace_log": {
+      "lines": 16,
+      "first": "2026-12-27 19:57:41.855",
+      "last": "2026-12-27 19:58:05.282",
+      "timestamps": [
+        "2026-12-27 19:57:41.855",
+        "2026-12-27 19:57:41.855",
+        "2026-12-27 19:57:41.857",
+        "2026-12-27 19:57:41.857",
+        "2026-12-27 19:57:41.857",
+        "2026-12-27 19:57:51.474",
+        "2026-12-27 19:57:51.480",
+        "2026-12-27 19:57:51.488",
+        "2026-12-27 19:57:52.414",
+        "2026-12-27 19:57:52.418",
+        "2026-12-27 19:57:52.420",
+        "2026-12-27 19:57:52.424",
+        "2026-12-27 19:57:52.427",
+        "2026-12-27 19:58:00.477",
+        "2026-12-27 19:58:05.281",
+        "2026-12-27 19:58:05.282"
+      ],
+      "warning_count": 1,
+      "warnings": [
+        {
+          "at": "2026-12-27 19:58:00.477",
+          "level": "WARN",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              2505,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        }
+      ],
+      "warning_first": "2026-12-27 19:58:00.477",
+      "warning_last": "2026-12-27 19:58:00.477"
+    },
+    "stderr_sha256_lf": "6a6498ef367e9586019ed3b318e36c808fa0d81f995e80e47aaf552d582e8822",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-11",
+    "source": "output.txt:522",
+    "at": "2026-12-27T19:58:46.677+08:00",
+    "pid": 35200,
+    "event": "exit",
+    "label": "run-1",
+    "worker": 46684,
+    "start": "2026-12-27T19:58:12.952590+08:00",
+    "end": "2026-12-27T19:58:46.570755+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-run-1.txt",
+    "trace": "calls-run-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:58:32.022+08:00",
+        "pid": 46684,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:58:38.881+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:38.992+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ElmTr2",
+          "T1"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:40.344+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:40.377+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ElmLod",
+          "LD_K3"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:40.410+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ElmLod",
+          "LD_K2"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:40.443+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ElmLod",
+          "LD_K1"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:41.088+08:00",
+        "pid": 46684,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:58:41.179+08:00",
+        "pid": 46684,
+        "event": "deactivated",
+        "project": "AIPF_N06_CN35",
+        "rc": 0,
+        "idle": true,
+        "retained": true
+      },
+      {
+        "at": "2026-12-27T19:58:41.197+08:00",
+        "pid": 46684,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798372721195,
+          "end_ms": 1798372721195
+        },
+        "read": {
+          "start_ms": 1798372721197,
+          "end_ms": 1798372721197
+        }
+      }
+    ],
+    "calls": 3201,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 19:58:18.367",
+      "last": "2026-12-27 19:58:41.349",
+      "timestamps": [
+        "2026-12-27 19:58:18.367",
+        "2026-12-27 19:58:18.367",
+        "2026-12-27 19:58:18.371",
+        "2026-12-27 19:58:18.372",
+        "2026-12-27 19:58:18.373",
+        "2026-12-27 19:58:30.149",
+        "2026-12-27 19:58:30.154",
+        "2026-12-27 19:58:30.161",
+        "2026-12-27 19:58:31.092",
+        "2026-12-27 19:58:31.095",
+        "2026-12-27 19:58:31.099",
+        "2026-12-27 19:58:31.104",
+        "2026-12-27 19:58:31.107",
+        "2026-12-27 19:58:41.349",
+        "2026-12-27 19:58:41.349"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "83f48213c3b9b1380f43e0e28d7672135ca28b70028d376018ded5412ece8a43",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
+  },
+  {
+    "spike": "SP-11",
+    "source": "output-limit.txt:324",
+    "at": "2026-12-27T19:59:24.971+08:00",
+    "pid": 46964,
+    "event": "exit",
+    "label": "limit-1",
+    "worker": 652,
+    "start": "2026-12-27T19:58:51.152705+08:00",
+    "end": "2026-12-27T19:59:24.385245+08:00",
+    "exit_code": 1,
+    "phase": "returned",
+    "pipe_error": "EOFError",
+    "done": false,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-limit-1.txt",
+    "trace": "calls-limit-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:59:14.966+08:00",
+        "pid": 652,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:59:20.854+08:00",
+        "pid": 652,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:59:21.034+08:00",
+        "pid": 652,
+        "event": "restore",
+        "obj": [
+          "ComLdf",
+          "潮流计算"
+        ],
+        "verified": true
+      },
+      {
+        "at": "2026-12-27T19:59:21.112+08:00",
+        "pid": 652,
+        "event": "deactivated",
+        "project": "AIPF_N06_CN35",
+        "rc": 0,
+        "idle": true,
+        "retained": true,
+        "quarantine": true
+      },
+      {
+        "at": "2026-12-27T19:59:21.114+08:00",
+        "pid": 652,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798372761112,
+          "end_ms": 1798372761113
+        },
+        "read": {
+          "start_ms": 1798372761114,
+          "end_ms": 1798372761114
+        }
+      }
+    ],
+    "calls": 2045,
+    "workspace_log": {
+      "lines": 18,
+      "first": "2026-12-27 19:58:55.541",
+      "last": "2026-12-27 19:59:21.400",
+      "timestamps": [
+        "2026-12-27 19:58:55.541",
+        "2026-12-27 19:58:55.542",
+        "2026-12-27 19:58:55.547",
+        "2026-12-27 19:58:55.548",
+        "2026-12-27 19:58:55.550",
+        "2026-12-27 19:59:13.157",
+        "2026-12-27 19:59:13.164",
+        "2026-12-27 19:59:13.171",
+        "2026-12-27 19:59:14.091",
+        "2026-12-27 19:59:14.094",
+        "2026-12-27 19:59:14.095",
+        "2026-12-27 19:59:14.099",
+        "2026-12-27 19:59:14.102",
+        "2026-12-27 19:59:20.805",
+        "2026-12-27 19:59:20.807",
+        "2026-12-27 19:59:20.807",
+        "2026-12-27 19:59:21.400",
+        "2026-12-27 19:59:21.400"
+      ],
+      "warning_count": 3,
+      "warnings": [
+        {
+          "at": "2026-12-27 19:59:20.805",
+          "level": "WARN",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              1950,
+              "Execute"
+            ]
+          ],
+          "stop": false
+        },
+        {
+          "at": "2026-12-27 19:59:20.807",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              1950,
+              "Execute"
+            ]
+          ],
+          "stop": true
+        },
+        {
+          "at": "2026-12-27 19:59:20.807",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              1950,
+              "Execute"
+            ]
+          ],
+          "stop": true
+        }
+      ],
+      "warning_first": "2026-12-27 19:59:20.805",
+      "warning_last": "2026-12-27 19:59:20.807"
+    },
+    "stderr_sha256_lf": "b5f2dbbc899adcbb1bf65c99433d0dc576bcad8f30ac6f211749f45703c83d45",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

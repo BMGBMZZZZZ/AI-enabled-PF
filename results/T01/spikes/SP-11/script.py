@@ -171,8 +171,11 @@ def tight(app,pf):
     with project(app,pf,"N06") as m:
         audit(m)
         initial(m)
+        # 上一次触及迭代上限后曾隔离。先核实再次打开时的原始状态，再设置潮流。
+        reopened = baseline(m)
         with commands(m,short=False), apply(m,suite()["N06-C01"]) as groups:
             before = baseline(m)
+            check(before==reopened,"重开基线与试验前基线不同")
             base = observe(m,"tight-baseline",groups,before[0])
             settings = {k:before[0][k]/100 for k in ERRORS}
             with temporary(m.lf,ERRORS):
