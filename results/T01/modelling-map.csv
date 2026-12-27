@@ -1,82 +1,152 @@
-json_section,json_field,pf_class,pf_attribute,conversion,evidence_ref,note
-network,schema,,,校验文件格式；不写入模型,spikes/SP-02/output.txt:291,元数据保留在证据中
-network,id,IntPrj,loc_name,加 AIPF_ 前缀,spikes/SP-02/output.txt:22,电网和研究工况路径见第20行
-network,title,,,保留原文,spikes/SP-02/output.txt:291,元数据
-network,purpose,,,保留原文,spikes/SP-02/output.txt:291,元数据
-network,data_status,,,保留原文,spikes/SP-02/output.txt:291,虚构算例
-network,f_hz,ElmNet,frnom,Hz 原值,spikes/SP-02/output.txt:24,TypLne 和 TypTr2 同频率；核对 TypAsmo.frequ
-network,buses,ElmTerm,loc_name,按数组逐个新建,spikes/SP-02/output.txt:20-48,以下 name 均保留案例标识
-network,ext_grids,ElmXnet,loc_name,按数组逐个新建,spikes/SP-02/output.txt:50-70,参考电源
-network,trafos,ElmTr2,loc_name,按数组逐个新建,spikes/SP-02/output.txt:102-120,双绕组
-network,lines,ElmLne,loc_name,按数组逐个新建,spikes/SP-02/output.txt:72-100,逐条引用类型
-network,loads,ElmLod,loc_name,按数组逐个新建,spikes/SP-02/output.txt:122-152,恒功率
-network,motors,ElmAsm,loc_name,按数组逐个新建,spikes/SP-02/output.txt:154-173,类型名加 TYPE_ 前缀
-network,line_types,TypLne,loc_name,字典键作类型名,spikes/SP-02/output.txt:20,设备类型库
-network,trafo_types,TypTr2,loc_name,字典键作类型名,spikes/SP-02/output.txt:20,设备类型库
-network,trafos3w,,,空数组,spikes/SP-02/output.txt:291,本轮未建模
-network,shunts,,,空数组,spikes/SP-02/output.txt:291,本轮未建模
-network,sync_gens,,,空数组,spikes/SP-02/output.txt:291,本轮未建模
-network,converters,,,空数组,spikes/SP-02/output.txt:291,本轮未建模
-network,switches,,,空数组,spikes/SP-02/output.txt:291,本轮未建模
-network,trafo3w_types,,,空字典,spikes/SP-02/output.txt:291,本轮未建模
-buses,name,ElmTerm,loc_name,原名,spikes/SP-02/output.txt:26-48,父对象为自建 ElmNet
-buses,un_kv,ElmTerm,uknom,kV 原值,spikes/SP-02/output.txt:26-48,线电压；同级线路 uline 取端点额定电压
-ext_grids,name,ElmXnet,loc_name,原名,spikes/SP-02/output.txt:50,bustp=SL；phiini=0°
-ext_grids,bus,ElmXnet,bus1,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:70,单端
-ext_grids,u_set_pu,ElmXnet,usetp,标幺原值,spikes/SP-02/output.txt:52,参考电压
-ext_grids,sk_max_mva,ElmXnet,snss,MVA 原值,spikes/SP-02/output.txt:54,最大
-ext_grids,sk_min_mva,ElmXnet,snssmin,MVA 原值,spikes/SP-02/output.txt:56,最小；显式写入
-ext_grids,rx_max,ElmXnet,rntxn,比值原值,spikes/SP-02/output.txt:58,最大
-ext_grids,rx_min,ElmXnet,rntxnmin,比值原值,spikes/SP-02/output.txt:60,最小
-ext_grids,x0x1_max,ElmXnet,x0tx1,比值原值,spikes/SP-02/output.txt:62,最大
-ext_grids,x0x1_min,ElmXnet,x0tx1min,比值原值,spikes/SP-02/output.txt:64,最小
-ext_grids,r0x0_max,ElmXnet,r0tx0,比值原值,spikes/SP-02/output.txt:66,最大
-ext_grids,r0x0_min,ElmXnet,r0tx0min,比值原值,spikes/SP-02/output.txt:68,最小
-lines,name,ElmLne,loc_name,原名,spikes/SP-02/output.txt:72-100,nlnum=1
-lines,type,ElmLne,typ_id,按类型名唯一引用 TypLne,spikes/SP-02/output.txt:80,核对对象身份
-lines,frm,ElmLne,bus1,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:76,首端
-lines,to,ElmLne,bus2,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:78,末端
-lines,km,ElmLne,dline,km 原值,spikes/SP-02/output.txt:74,单回
-line_types,kind,TypLne,aohl_,cable→cab；overhead→ohl,spikes/SP-02/output.txt:189-227,电缆或架空线
-line_types,r1,TypLne,rline,Ω/km 原值,spikes/SP-02/output.txt:175,20 °C
-line_types,x1,TypLne,xline,Ω/km 原值,spikes/SP-02/output.txt:177,正序
-line_types,c1_nf,TypLne,cline,nF/km÷1000 得 μF/km,spikes/SP-02/output.txt:185,正序
-line_types,r0,TypLne,rline0,Ω/km 原值,spikes/SP-02/output.txt:179,零序
-line_types,x0,TypLne,xline0,Ω/km 原值,spikes/SP-02/output.txt:181,零序
-line_types,c0_nf,TypLne,cline0,nF/km÷1000 得 μF/km,spikes/SP-02/output.txt:187,零序
-line_types,i_rated_ka,TypLne,sline InomAir,kA 原值写两项,spikes/SP-02/output.txt:191,回读相同
-line_types,end_temp_c,TypLne,rtemp,°C 原值,spikes/SP-02/output.txt:183-221,保留 alpha 和 tmax 原值
-trafos,name,ElmTr2,loc_name,原名,spikes/SP-02/output.txt:102-120,双绕组
-trafos,type,ElmTr2,typ_id,按类型名唯一引用 TypTr2,spikes/SP-02/output.txt:110,核对对象身份
-trafos,hv,ElmTr2,bushv,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:106,高压侧
-trafos,lv,ElmTr2,buslv,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:108,低压侧
-trafos,tap_pos,ElmTr2,nntap,档号原值,spikes/SP-02/output.txt:104,固定档位
-trafo_types,sn_mva,TypTr2,strn,MVA 原值,spikes/SP-02/output.txt:232,额定容量
-trafo_types,hv_kv,TypTr2,utrn_h,kV 原值,spikes/SP-02/output.txt:234,高压侧
-trafo_types,lv_kv,TypTr2,utrn_l,kV 原值,spikes/SP-02/output.txt:236,低压侧
-trafo_types,uk_pct,TypTr2,uktr,百分数原值,spikes/SP-02/output.txt:238,短路电压
-trafo_types,ukr_pct,TypTr2,pcutr,铜损 kW=10×sn_mva×ukr_pct,spikes/SP-02/output.txt:254-284,按本机 strn 反算
-trafo_types,pfe_kw,TypTr2,pfe,kW 原值,spikes/SP-02/output.txt:240,铁损
-trafo_types,i0_pct,TypTr2,curmg,百分数原值,spikes/SP-02/output.txt:242,空载电流
-trafo_types,vector,TypTr2,tr2cn_h tr2cn_l nt2ag,Dyn11→D、YN、11,spikes/SP-02/output.txt:258,另读 vecgrp
-trafo_types,uk0_pct,TypTr2,uk0tr,百分数原值,spikes/SP-02/output.txt:244,零序
-trafo_types,ukr0_pct,TypTr2,ur0tr,百分数原值,spikes/SP-02/output.txt:246,零序电阻分量
-trafo_types,lv_neutral,ElmTr2,iintgnd ignd_l re0tr_l xe0tr_l,solid→0、0、0 Ω、0 Ω,spikes/SP-02/output.txt:260-290,每台实例设置；核对低压 YN
-trafo_types,tap_side,TypTr2,tap_side,hv→0,spikes/SP-02/output.txt:256,itapch=1；nntap0=0
-trafo_types,tap_min,TypTr2,ntpmn,档号原值,spikes/SP-02/output.txt:248,最小档
-trafo_types,tap_max,TypTr2,ntpmx,档号原值,spikes/SP-02/output.txt:250,最大档
-trafo_types,tap_step_pct,TypTr2,dutap,百分数原值,spikes/SP-02/output.txt:252,每档变化
-loads,name,ElmLod,loc_name,原名,spikes/SP-02/output.txt:122-152,普通负荷
-loads,bus,ElmLod,bus1,StaCubic 父母线；核对 obj_id,spikes/SP-02/output.txt:128,单端
-loads,p_mw,ElmLod,plini,MW 原值,spikes/SP-02/output.txt:124,恒功率
-loads,q_mvar,ElmLod,qlini,Mvar 原值,spikes/SP-02/output.txt:126,恒功率
-motors,name,ElmAsm,loc_name,原名；类型另建,spikes/SP-02/output.txt:154,经 typ_id 指向 TypAsmo
-motors,bus,ElmAsm,bus1,母线下建 StaCubic 并核对 obj_id,spikes/SP-02/output.txt:160,单端电动机
-motors,un_kv,TypAsmo,ugn,kV 原值,spikes/SP-01/output-motor2.txt:33-75,默认模式1依次写 ugn→i_optpn=1→pgn→aiaznshc→rtoxshc；转速和功率自洽后写 i_mode=0→cosn→effic 并全读
-motors,p_mech_mw,TypAsmo,pgn,MW×1000 得 kW；i_optpn=1,spikes/SP-01/output-motor2.txt:38-75,保留默认极对数；转速和转矩及等值电路为占位值；不可用于起动或动态仿真
-motors,cos_phi,TypAsmo,cosn,切换到模式0后写入,spikes/SP-01/output-motor2.txt:59-75,模式1会由等值电路推导
-motors,eff_pct,TypAsmo,effic,百分数原值；sgn=pgn/(cosn×effic/100) kVA,spikes/SP-01/output-motor2.txt:69-75,完整回读
-motors,i_lr_pu,TypAsmo,aiaznshc,标幺原值；i_trans=0,spikes/SP-01/output-motor2.txt:123-153,电机自身贡献取 ElmAsm.m:Ikss:bus1；aiazn 仅作占位
-motors,rx,TypAsmo,rtoxshc,比值原值,spikes/SP-01/output-motor2.txt:53-75,堵转 R/X
-motors,p_el_mw,ElmAsm,pgini,MW 原值,spikes/SP-01/output-motor2.txt:94-99,i_mot=1；bustp=PQ
-motors,q_mvar,ElmAsm,qgini,Mvar 原值,spikes/SP-01/output-motor2.txt:94-99,固定 PQ
+﻿json_section,json_field,pf_class,pf_attribute,conversion,evidence_ref,note
+network,schema,,,输入元数据；不写设备属性,spikes/SP-07/output.txt:32,不作 PF 属性实测
+network,id,IntPrj,loc_name,去掉 AIPF_ 前缀,spikes/SP-07/output.txt:27,建网加 AIPF_ 前缀；建网、重开、工作库和对象清单见 models.csv
+network,title,,,输入元数据；不写设备属性,spikes/SP-07/output.txt:33,不作 PF 属性实测
+network,purpose,,,输入元数据；不写设备属性,spikes/SP-07/output.txt:31,不作 PF 属性实测
+network,data_status,,,输入元数据；不写设备属性,spikes/SP-07/output.txt:30,不作 PF 属性实测
+network,f_hz,ElmNet,frnom,Hz 原值,spikes/SP-07/output.txt:29,同时核对线路及双绕组 frnom、电动机与同步机 frequ；N11 为 60 Hz
+network,buses,ElmTerm,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+buses,name,ElmTerm,loc_name,原值,spikes/SP-07/output.txt:35,
+buses,un_kv,ElmTerm,uknom,kV 原值,spikes/SP-07/output.txt:38,线电压；线路 uline 取两端相同的额定电压
+network,ext_grids,ElmXnet,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+ext_grids,name,ElmXnet,loc_name,原值,spikes/SP-07/output.txt:65,
+ext_grids,bus,ElmXnet,bus1,间隔父母线，双向引用核对,spikes/SP-07/output.txt:86,
+ext_grids,u_set_pu,ElmXnet,usetp,p.u. 原值,spikes/SP-07/output.txt:68,参考节点 bustp=SL，phiini=0°
+ext_grids,sk_max_mva,ElmXnet,snss,MVA 原值,spikes/SP-07/output.txt:70,
+ext_grids,sk_min_mva,ElmXnet,snssmin,MVA 原值,spikes/SP-07/output.txt:72,逐台显式写；最小 R/X 和零序同样显式写
+ext_grids,rx_max,ElmXnet,rntxn,原值,spikes/SP-07/output.txt:74,
+ext_grids,rx_min,ElmXnet,rntxnmin,原值,spikes/SP-07/output.txt:76,
+ext_grids,x0x1_max,ElmXnet,x0tx1,原值,spikes/SP-07/output.txt:78,
+ext_grids,r0x0_max,ElmXnet,r0tx0,原值,spikes/SP-07/output.txt:82,
+ext_grids,x0x1_min,ElmXnet,x0tx1min,原值,spikes/SP-07/output.txt:80,
+ext_grids,r0x0_min,ElmXnet,r0tx0min,原值,spikes/SP-07/output.txt:84,
+network,trafos,ElmTr2,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+trafos,name,ElmTr2,loc_name,原值,spikes/SP-07/output.txt:89,
+trafos,type,ElmTr2,typ_id,类型引用的对象名,spikes/SP-07/output.txt:92,
+trafos,hv,ElmTr2,bushv,间隔父母线，双向引用核对,spikes/SP-07/output.txt:96,
+trafos,lv,ElmTr2,buslv,间隔父母线，双向引用核对,spikes/SP-07/output.txt:98,
+trafos,tap_pos,ElmTr2,nntap,原值,spikes/SP-07/output.txt:94,
+network,trafos3w,ElmTr3,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output-station.txt:606,对象总表见 models.csv
+trafos3w,name,ElmTr3,loc_name,原值,spikes/SP-07/output-station.txt:666,
+trafos3w,type,ElmTr3,typ_id,类型引用的对象名,spikes/SP-07/output-station.txt:669,
+trafos3w,hv,ElmTr3,bushv,间隔父母线，双向引用核对,spikes/SP-07/output-station.txt:673,
+trafos3w,mv,ElmTr3,busmv,间隔父母线，双向引用核对,spikes/SP-07/output-station.txt:675,
+trafos3w,lv,ElmTr3,buslv,间隔父母线，双向引用核对,spikes/SP-07/output-station.txt:677,第三端；潮流 m:P:buslv、m:Q:buslv 以流入支路为正；见 SP-07 站网原文第 879 行
+trafos3w,tap_pos,ElmTr3,n3tap_h,原值,spikes/SP-07/output-station.txt:671,
+network,lines,ElmLne,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+lines,name,ElmLne,loc_name,原值,spikes/SP-07/output.txt:113,
+lines,type,ElmLne,typ_id,类型引用的对象名,spikes/SP-07/output.txt:116,
+lines,frm,ElmLne,bus1,间隔父母线，双向引用核对,spikes/SP-07/output.txt:120,
+lines,to,ElmLne,bus2,间隔父母线，双向引用核对,spikes/SP-07/output.txt:122,
+lines,km,ElmLne,dline,km 原值,spikes/SP-07/output.txt:118,单回 nlnum=1
+network,loads,ElmLod,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+loads,name,ElmLod,loc_name,原值,spikes/SP-07/output.txt:152,
+loads,bus,ElmLod,bus1,间隔父母线，双向引用核对,spikes/SP-07/output.txt:159,
+loads,p_mw,ElmLod,plini,MW 原值,spikes/SP-07/output.txt:155,基线恒 PQ；工况乘 scale0，电动机不缩放
+loads,q_mvar,ElmLod,qlini,Mvar 原值,spikes/SP-07/output.txt:157,
+network,motors,ElmAsm,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:24,对象总表见 models.csv
+motors,name,ElmAsm,loc_name,原值,spikes/SP-07/output.txt:192,实例经 typ_id 引用新建的 TYPE_<name>，i_mot=1、bustp=PQ、iNoShcContr=0
+motors,bus,ElmAsm,bus1,间隔父母线，双向引用核对,spikes/SP-07/output.txt:199,
+motors,p_mech_mw,TypAsmo,pgn,kW÷1000,spikes/SP-07/output.txt:204,按机械功率×1000 写入；极对数、电路、转速与转矩占位量不用于起动或动态研究
+motors,cos_phi,TypAsmo,cosn,原值,spikes/SP-07/output.txt:205,
+motors,eff_pct,TypAsmo,effic,% 原值,spikes/SP-07/output.txt:206,sgn=pgn/(cosn×effic/100)，类型容量 kVA
+motors,i_lr_pu,TypAsmo,aiaznshc,p.u. 原值,spikes/SP-07/output.txt:207,i_trans=0；IEC 堵转倍数取 aiaznshc，区别于电路推导的 aiazn
+motors,rx,TypAsmo,rtoxshc,原值,spikes/SP-07/output.txt:208,IEC 堵转 R/X
+motors,un_kv,TypAsmo,ugn,kV 原值,spikes/SP-07/output.txt:202,方案 A：模式 1 写 ugn→i_optpn=1→pgn→aiaznshc→rtoxshc，自洽后 i_mode=0→cosn→effic；逐步全读
+motors,p_el_mw,ElmAsm,pgini,MW 原值,spikes/SP-07/output.txt:195,
+motors,q_mvar,ElmAsm,qgini,Mvar 原值,spikes/SP-07/output.txt:197,
+network,shunts,ElmShnt,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output-station.txt:24,对象总表见 models.csv
+shunts,name,ElmShnt,loc_name,原值,spikes/SP-07/output-station.txt:164,
+shunts,bus,ElmShnt,bus1,间隔父母线，双向引用核对,spikes/SP-07/output-station.txt:171,
+shunts,q_mvar_rated,ElmShnt,qcapn,Mvar 原值,spikes/SP-07/output-station.txt:167,单组 ncapx=ncapa=1，tandc=0；实测流入电容器无功为负
+shunts,un_kv,ElmShnt,ushnm,kV 原值,spikes/SP-07/output-station.txt:169,
+shunts,kind,ElmShnt,shtype,2 纯电容；按电压平方复核,spikes/SP-07/output-station.txt:173,
+network,sync_gens,ElmSym,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-05/output.txt:26,对象总表见 models.csv
+sync_gens,name,ElmSym,loc_name,原值,spikes/SP-05/output.txt:98,经 typ_id 引用 TYPE_<name>，i_mot=0；同点多机由 ElmStactrl 联合恒压
+sync_gens,bus,ElmSym,bus1,间隔父母线，双向引用核对,spikes/SP-05/output.txt:101,
+sync_gens,sn_mva,TypSym,sgn,MVA 原值,spikes/SP-05/output.txt:106,
+sync_gens,un_kv,TypSym,ugn,kV 原值,spikes/SP-05/output.txt:104,
+sync_gens,cos_phi_n,TypSym,cosn,原值,spikes/SP-05/output.txt:108,
+sync_gens,xd2_pu,TypSym,xdsss,p.u. 原值,spikes/SP-05/output.txt:110,饱和次暂态电抗；保留 xdss 和其他未给的电路参数
+sync_gens,ra_pu,TypSym,rstr,p.u. 原值,spikes/SP-05/output.txt:112,
+sync_gens,p_mw,,,无调度值；参考源功率由潮流平衡，停备用时不出力,spikes/SP-05/output.txt:118,不作 PF 属性实测
+sync_gens,p_mw,ElmSym,pgini,MW 原值,spikes/SP-05/output.txt:145,
+sync_gens,u_set_pu,ElmSym,usetp,p.u. 原值,spikes/SP-05/output.txt:120,
+sync_gens,reference,ElmSym,ip_ctrl,原值,spikes/SP-05/output.txt:121；spikes/SP-05/output.txt:148,先写 bustp=PV，再写 ip_ctrl=1 确认 SL；非参考 PV
+sync_gens,ra_ohm,TypSym,rstr ugn sgn,标幺值×额定 kV²/MVA,spikes/SP-05/output.txt:113,
+sync_gens,xd2_ohm,TypSym,xdsss ugn sgn,标幺值×额定 kV²/MVA,spikes/SP-05/output.txt:114,
+network,converters,ElmGenstat,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output-radial.txt:24,对象总表见 models.csv
+converters,name,ElmGenstat,loc_name,原值,spikes/SP-07/output-radial.txt:211,
+converters,bus,ElmGenstat,bus1,间隔父母线，双向引用核对,spikes/SP-07/output-radial.txt:216,
+converters,sn_mva,ElmGenstat,sgn,MVA 原值,spikes/SP-07/output-radial.txt:214,
+converters,p_mw,ElmGenstat,pgini,MW 原值,spikes/SP-07/output-radial.txt:219,
+converters,p_mw,,,无调度值；参考源功率由潮流平衡，停备用时不出力,spikes/SP-05/output.txt:482,不作 PF 属性实测
+converters,q_mvar,ElmGenstat,qgini,Mvar 原值,spikes/SP-07/output-radial.txt:221,
+converters,q_mvar,,,无调度值；参考源功率由潮流平衡，停备用时不出力,spikes/SP-05/output.txt:483,不作 PF 属性实测
+converters,control,,,控制类别用于参考源资格；非参考恒 PQ，未模拟动态控制,spikes/SP-07/output-radial.txt:229,不作 PF 属性实测
+converters,k_limit,ElmGenstat,imax Ikss3PF,完整法标幺限值；IEC 三相注入÷输入额定 kA,spikes/SP-07/output-radial.txt:226,iShcModel=3，imax=k_limit，Ikss3PF=k_limit×输入额定 kA；缺失时两项均不写且拒绝短路
+converters,k_limit,,,输入为空；未写限流和 IEC 电流，禁用短路。PF 对象默认值不作为输入,spikes/SP-07/output-radial.txt:927,不作 PF 属性实测；iShcModel=3，imax=k_limit，Ikss3PF=k_limit×输入额定 kA；缺失时两项均不写且拒绝短路
+converters,neg_seq_injection,,,未请求负序注入；变流器在线仅算三相，未验证不平衡特性,spikes/SP-07/output-radial.txt:230,不作 PF 属性实测
+converters,kind,,,能源类别保留在中立输入；统一用静态发电机,spikes/SP-07/output-radial.txt:228；spikes/SP-07/output-radial.txt:249,不作 PF 属性实测
+converters,i_rated_ka,ElmGenstat,sgn bus1,容量÷(√3×所接母线 kV)，按输入保留 6 位小数,spikes/SP-07/output-radial.txt:224,反算只核对基准，IEC 电流按输入的六位小数计算
+converters,reference,ElmGenstat,ip_ctrl,原值,spikes/SP-05/output.txt:486；spikes/SP-05/output.txt:508,参考机先设 PV、再置 ip_ctrl=1 转 SL；非参考 PQ
+converters,u_set_pu,ElmGenstat,usetp,p.u. 原值,spikes/SP-05/output.txt:485,
+network,switches,ElmCoup,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:432,母联，两个间隔
+network,switches,StaSwitch,loc_name,按数组逐个建对象，保留中立标识,spikes/SP-07/output.txt:432,端口开关；父级为 StaCubic
+switches,name,ElmCoup,loc_name,原值,spikes/SP-07/output.txt:620,母联
+switches,name,StaSwitch,loc_name,原值,spikes/SP-07/output.txt:629,端口开关
+switches,kind,ElmCoup,bus1 bus2,母联两间隔,spikes/SP-07/output.txt:627,母联
+switches,kind,StaCubic,obj_id,按被接元件类及端口核对,spikes/SP-07/output.txt:636；spikes/SP-05/output.txt:158；spikes/SP-07/output.txt:656,端口开关
+switches,bus,ElmCoup,bus1,间隔父母线，双向引用核对,spikes/SP-07/output.txt:622,母联
+switches,bus,StaCubic,loc_name,取开关所在间隔的父母线,spikes/SP-07/output.txt:633,端口开关
+switches,element,ElmCoup,bus2,间隔父母线，双向引用核对,spikes/SP-07/output.txt:624,母联
+switches,element,StaCubic,obj_id,取间隔所接对象名,spikes/SP-07/output.txt:635,端口开关
+switches,closed,ElmCoup,on_off,1 合，0 分,spikes/SP-07/output.txt:626,母联；母联 ElmCoup；线路、变压器或发电机所接间隔下设 StaSwitch。分闸与元件停运分列
+switches,closed,StaSwitch,on_off,1 合，0 分,spikes/SP-07/output.txt:631,端口开关；母联 ElmCoup；线路、变压器或发电机所接间隔下设 StaSwitch。分闸与元件停运分列
+network,line_types,TypLne,loc_name,字典键作类型名,spikes/SP-07/output.txt:24,对象总表见 models.csv
+line_types,r1,TypLne,rline,Ohm/km 原值,spikes/SP-07/output.txt:211,20 °C 正序
+line_types,x1,TypLne,xline,Ohm/km 原值,spikes/SP-07/output.txt:213,
+line_types,c1_nf,TypLne,cline,μF/km×1000,spikes/SP-07/output.txt:221,
+line_types,r0,TypLne,rline0,Ohm/km 原值,spikes/SP-07/output.txt:215,
+line_types,x0,TypLne,xline0,Ohm/km 原值,spikes/SP-07/output.txt:217,
+line_types,c0_nf,TypLne,cline0,μF/km×1000,spikes/SP-07/output.txt:223,
+line_types,i_rated_ka,TypLne,sline InomAir,校核室内外额定电流,spikes/SP-07/output.txt:227,
+line_types,end_temp_c,TypLne,rtemp,degC 原值,spikes/SP-07/output.txt:219,IEC 最小方式 iopt_tdef=0；保留 tmax 和 alpha；末温效果见 SP-04
+line_types,kind,TypLne,aohl_,cab 电缆；ohl 架空线,spikes/SP-07/output.txt:225；spikes/SP-07/output.txt:265,
+network,trafo_types,TypTr2,loc_name,字典键作类型名,spikes/SP-07/output.txt:24,对象总表见 models.csv
+trafo_types,sn_mva,TypTr2,strn,MVA 原值,spikes/SP-07/output.txt:271,
+trafo_types,hv_kv,TypTr2,utrn_h,kV 原值,spikes/SP-07/output.txt:273,
+trafo_types,lv_kv,TypTr2,utrn_l,kV 原值,spikes/SP-07/output.txt:275,
+trafo_types,uk_pct,TypTr2,uktr,% 原值,spikes/SP-07/output.txt:277,
+trafo_types,ukr_pct,TypTr2,pcutr strn,铜损 kW÷(10×MVA),spikes/SP-07/output.txt:294,写入 pcutr=10×额定 MVA×百分数，单位 kW
+trafo_types,pfe_kw,TypTr2,pfe,kW 原值,spikes/SP-07/output.txt:279,
+trafo_types,i0_pct,TypTr2,curmg,% 原值,spikes/SP-07/output.txt:281,
+trafo_types,vector,TypTr2,tr2cn_h tr2cn_l nt2ag vecgrp,连接和时钟数合成,spikes/SP-07/output.txt:298；spikes/SP-07/output-station.txt:244,Dyn11 为 D/YN/11；YNd11 为 YN/D/11，另读 vecgrp
+trafo_types,uk0_pct,TypTr2,uk0tr,% 原值,spikes/SP-07/output.txt:283,
+trafo_types,ukr0_pct,TypTr2,ur0tr,% 原值,spikes/SP-07/output.txt:285,
+trafo_types,tap_side,TypTr2,tap_side,0 高压侧,spikes/SP-07/output.txt:296,itapch=1，nntap0=0；固定档 ntrcn=0
+trafo_types,tap_min,TypTr2,ntpmn,原值,spikes/SP-07/output.txt:287,
+trafo_types,tap_max,TypTr2,ntpmx,原值,spikes/SP-07/output.txt:289,
+trafo_types,tap_step_pct,TypTr2,dutap,% 原值,spikes/SP-07/output.txt:291,
+trafo_types,lv_neutral,ElmTr2,iintgnd ignd_l re0tr_l xe0tr_l,逐实例核对；三角形侧无引出星点,spikes/SP-07/output.txt:300；spikes/SP-07/output-station.txt:247,solid：ignd_l=0、R=X=0；isolated：低压 D 侧 ignd_l=2，高压 YN 侧 ignd_h=0、R=X=0
+network,trafo3w_types,TypTr3,loc_name,字典键作类型名,spikes/SP-07/output-station.txt:606,对象总表见 models.csv
+trafo3w_types,sn_hv_mva,TypTr3,strn3_h,MVA 原值,spikes/SP-07/output-station.txt:803,
+trafo3w_types,sn_mv_mva,TypTr3,strn3_m,MVA 原值,spikes/SP-07/output-station.txt:805,
+trafo3w_types,sn_lv_mva,TypTr3,strn3_l,MVA 原值,spikes/SP-07/output-station.txt:807,
+trafo3w_types,hv_kv,TypTr3,utrn3_h,kV 原值,spikes/SP-07/output-station.txt:809,
+trafo3w_types,mv_kv,TypTr3,utrn3_m,kV 原值,spikes/SP-07/output-station.txt:811,
+trafo3w_types,lv_kv,TypTr3,utrn3_l,kV 原值,spikes/SP-07/output-station.txt:813,
+trafo3w_types,uk_hm_pct,TypTr3,uktr3_h,% 原值,spikes/SP-07/output-station.txt:815,
+trafo3w_types,uk_ml_pct,TypTr3,uktr3_m,% 原值,spikes/SP-07/output-station.txt:817,
+trafo3w_types,uk_hl_pct,TypTr3,uktr3_l,% 原值,spikes/SP-07/output-station.txt:819,
+trafo3w_types,ukr_hm_pct,TypTr3,pcut3_h strn3_h strn3_m uktrr3_h,铜损 kW÷(10×该对较小 MVA)；并核对百分量,spikes/SP-07/output-station.txt:831,写入铜损=10×本对较小额定 MVA×百分数；h/m/l 后缀对应高中/中低/高低
+trafo3w_types,ukr_ml_pct,TypTr3,pcut3_m strn3_m strn3_l uktrr3_m,铜损 kW÷(10×该对较小 MVA)；并核对百分量,spikes/SP-07/output-station.txt:833,写入铜损=10×本对较小额定 MVA×百分数；h/m/l 后缀对应高中/中低/高低
+trafo3w_types,ukr_hl_pct,TypTr3,pcut3_l strn3_h strn3_l uktrr3_l,铜损 kW÷(10×该对较小 MVA)；并核对百分量,spikes/SP-07/output-station.txt:835,写入铜损=10×本对较小额定 MVA×百分数；h/m/l 后缀对应高中/中低/高低
+trafo3w_types,pfe_kw,TypTr3,pfe,kW 原值,spikes/SP-07/output-station.txt:821,
+trafo3w_types,i0_pct,TypTr3,curm3,% 原值,spikes/SP-07/output-station.txt:823,
+trafo3w_types,vector,TypTr3,tr3cn_h tr3cn_m tr3cn_l nt3ag_h nt3ag_m nt3ag_l vecgrp,去除首绕组显式 0 时钟数,spikes/SP-07/output-station.txt:837,YNyn0d11 写 YN/YN/D，时钟 0/0/11，回读 YN0yn0d11
+trafo3w_types,tap_side,TypTr3,oltc_h,高压侧分接开关启用,spikes/SP-07/output-station.txt:839,oltc_h=1，n3tp0_h=0；固定档 ntrcn=0
+trafo3w_types,tap_min,TypTr3,n3tmn_h,原值,spikes/SP-07/output-station.txt:825,
+trafo3w_types,tap_max,TypTr3,n3tmx_h,原值,spikes/SP-07/output-station.txt:827,
+trafo3w_types,tap_step_pct,TypTr3,du3tp_h,% 原值,spikes/SP-07/output-station.txt:829,
+trafo3w_types,uk_base,,,定义元数据；以每对较小额定容量反算铜损，见同类型三项 ukr,spikes/SP-07/output-station.txt:840,不作 PF 属性实测

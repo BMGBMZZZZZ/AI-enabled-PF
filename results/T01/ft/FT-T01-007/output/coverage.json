@@ -1,0 +1,75 @@
+{
+  "sources": [
+    {
+      "file": "spikes/SP-04/output.txt",
+      "sha256_lf": "183181e26c530da3f8773590f54be4183f0a3114db6a509de404ac020b4677b1"
+    },
+    {
+      "file": "spikes/SP-05/output.txt",
+      "sha256_lf": "56e26e8adf077273df0f04f2afd106676321fefa3554dc17850e3431114582eb"
+    },
+    {
+      "file": "spikes/SP-07/output.txt",
+      "sha256_lf": "cd8d0246ed543dc4a5fde79b8ec89b6e12bd0698c06ab810ecdc8f80ff7c9956"
+    },
+    {
+      "file": "spikes/SP-07/output-radial.txt",
+      "sha256_lf": "adedc8cd54b9e19ffe0f8b3930ef25ff64ca492122b6a9edd8b05ef2743c9ee5"
+    },
+    {
+      "file": "spikes/SP-07/output-station.txt",
+      "sha256_lf": "0104ff737aa52235e94aeb9dffa876f8a4557ede66640d2a35e6bdf8b3e1a933"
+    },
+    {
+      "file": "spikes/SP-07/output-big.txt",
+      "sha256_lf": "05d83d758162e5526ddc55e4b0130568db32c04b05e95a6626c3f93bfc77620d"
+    },
+    {
+      "file": "spikes/SP-07/output-island-checked.txt",
+      "sha256_lf": "1e06a7356615640d2395cd82ce452ae2d378327eb88218d11e1f455002740d98"
+    },
+    {
+      "file": "spikes/SP-07/output-motor.txt",
+      "sha256_lf": "bcf54389b32d059da5398d6df8c89259b80edf2ab240e0f2095adb8aed28c039"
+    },
+    {
+      "file": "spikes/SP-07/output-partition.txt",
+      "sha256_lf": "b95db21ca49a5776215f4b95e2ca5c092a893b10acad6c578852b4b4ae72ebe4"
+    }
+  ],
+  "core_sha256_lf": "cb6dc39ad886be61e8a3a8de269a4e10632299377461ec1db6bfc9076b978c8f",
+  "normal": 33,
+  "negative": [
+    "N03-X01"
+  ],
+  "lf_valid": 34,
+  "sc_planned": 238,
+  "sc_valid": 238,
+  "sc_failed": 0,
+  "sc_unevaluated": 0,
+  "fault_types": {
+    "3ph": 190,
+    "1ph_g": 40,
+    "2ph": 8
+  },
+  "minmax_pairs": 31,
+  "confidence": {
+    "B": 231,
+    "C": 7
+  },
+  "excluded": 5,
+  "totals": {
+    "lf_bus": 263,
+    "lf_branch": 224,
+    "sc_results": 238
+  },
+  "operating_screen": {
+    "p.u.": 17,
+    "%": 2
+  },
+  "normal_rows": {
+    "lf_bus": 257,
+    "lf_branch": 219,
+    "sc_results": 238
+  }
+}

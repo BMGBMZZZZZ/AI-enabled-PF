@@ -1,18 +1,78 @@
 {
-  "cases": [
-    "N01-C01",
-    "N01-C02",
-    "N01-C04"
-  ],
-  "all_rows": 851,
-  "in_scope": 172,
-  "verdicts": {
-    "一致": 168,
-    "缺失": 2,
+  "all": {
+    "cases": 34,
+    "items": 2719,
+    "matched": 2665,
+    "verdicts": {
+      "一致": 2659,
+      "缺失": 5,
+      "超差": 49,
+      "一致（未超上限）": 6
+    }
+  },
+  "normal": {
+    "cases": 33,
+    "items": 2672,
+    "matched": 2618,
+    "verdicts": {
+      "一致": 2612,
+      "缺失": 5,
+      "超差": 49,
+      "一致（未超上限）": 6
+    }
+  },
+  "negative": {
+    "cases": 1,
+    "items": 47,
+    "matched": 47,
+    "verdicts": {
+      "一致": 47
+    }
+  },
+  "by_category": {
+    "约定差异": 5,
+    "建模差异": 20,
+    "算法差异": 29
+  },
+  "by_field": {
+    "缺行": 5,
+    "angle_deg": 12,
+    "u_pu": 4,
+    "q_from_mvar": 3,
+    "loss_mw": 1,
+    "ith_ka": 17,
+    "ip_ka": 12
+  },
+  "numeric_total": 2714,
+  "ikss": {
+    "数值": 231,
+    "上限": 6,
+    "无有效馈入": 1
+  },
+  "largest_ikss_relative": {
+    "kind": "短路",
+    "key": "N07-C03|B10|3ph|iec60909|min",
+    "field": "ikss_ka",
+    "expected": "7.93441",
+    "actual": "7.856978371016342",
+    "diff": "-0.077432",
+    "rel_pct": "-0.976",
+    "verdict": "一致",
+    "line": 2324
+  },
+  "empty_reference_fields": {
+    "ip_ka": 47,
+    "ith_ka": 47
+  },
+  "zero_reference_nan": 59,
+  "third_end": {
+    "一致": 4,
     "超差": 2
   },
-  "not_in_scope": {
-    "缺失": 679
+  "relative_only": {
+    "超差": 2,
+    "相对值无定义": 3
   },
-  "ikss_matches": 18
+  "extra_issues": 4,
+  "coverage_audit": true
 }

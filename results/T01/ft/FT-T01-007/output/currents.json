@@ -1,0 +1,21 @@
+{
+  "diagnostic_points": 33,
+  "peak_exceeds": 12,
+  "thermal_exceeds": 17,
+  "ref_generator_rx": [
+    0.0699965264724325,
+    0.07000105494070528
+  ],
+  "max_abs_pf_ip_residual_ka": 4.432973241819127e-07,
+  "max_abs_ref_ip_residual_ka": 4.916130768695126e-06,
+  "pf_n": [
+    0.5068670345243009,
+    0.9500686807386614
+  ],
+  "reference_n": [
+    0.9999979385470003,
+    1.0025394131599499
+  ],
+  "thermal_with_sg": 11,
+  "pf_total_below_one": 13
+}

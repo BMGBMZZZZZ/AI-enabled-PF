@@ -1,0 +1,35 @@
+{
+  "hand": {
+    "total": 15,
+    "within": 15,
+    "max_cases": 14,
+    "max_largest_abs_pct": 0.7997344930242622,
+    "max_rebuilt_abs_ka": 1.0418665929989857e-06
+  },
+  "consistency": {
+    "offline_converters": {
+      "exact": true,
+      "rows": 19
+    },
+    "max_min_lf": {
+      "exact": true,
+      "networks": 5,
+      "rows": 43
+    },
+    "two_phase": {
+      "points": 8,
+      "min": 0.8660254037823076,
+      "max": 0.8660254037844286
+    },
+    "island_source": {
+      "lf_exact": true,
+      "max_abs_residual_ka": 0.0010426741826186081
+    },
+    "single_grid": {
+      "c01_ka": 18.37023687971832,
+      "c03_ka": 18.370236879326292,
+      "difference_ka": -3.920277436009201e-10,
+      "relative_pct": -2.134037391243737e-09
+    }
+  }
+}

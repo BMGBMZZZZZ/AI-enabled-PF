@@ -1,0 +1,7 @@
+﻿case_id,expect,load_scale,missing_limit,buses_without_reference,evidence,ref
+N01-X01,reject:E_GATE_LF_NOT_CONVERGED,8.0,,,未在 PF 执行，未判定,
+N02-X01,reject:E_TOPOLOGY_INVALID,1.0,,B11_I;B11_II;R1;R2;R3,离线拓扑发现带负荷岛无参考电源，未在 PF 执行,
+N03-X01,reject:E_GATE_MISSING_CONVERTER_DATA,1.0,PV1,,现场潮流有效；实验脚本拒绝短路，未调用短路命令,spikes/SP-07/output-radial.txt:1126
+N05-X01,reject:E_TOPOLOGY_INVALID,1.0,,LD1;M11;PVB,离线拓扑发现带负荷岛无参考电源，未在 PF 执行,
+N09-X01,reject:E_TOPOLOGY_INVALID,1.0,,LDA;LDB;M11,离线拓扑发现带负荷岛无参考电源，未在 PF 执行,
+N10-X01,reject:E_TOPOLOGY_INVALID,1.0,,LV_A1;LV_A2;LV_B1;LV_B2;MV_A;MV_B,离线拓扑发现带负荷岛无参考电源，未在 PF 执行,

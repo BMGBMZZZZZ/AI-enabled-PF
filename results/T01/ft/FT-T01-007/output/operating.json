@@ -1,0 +1,110 @@
+{
+  "power": {
+    "cases": 34,
+    "live_islands": 38,
+    "source_rows": 58,
+    "largest_island_residual": {
+      "case_id": "N08-C02",
+      "island": 1,
+      "buses": "B11_I;B11_II;B33;F1N1;F1N2;F1N3;F1N4;F1N5;F1N6;F1N7;F1N8;F2N1;F2N2;F2N3;F2N4;F2N5;F2N6;F2N7;F2N8;F3N1;F3N2;F3N3;F3N4;F3N5;F3N6;F3N7;F3N8;F4N1;F4N2;F4N3;F4N4;F4N5;F4N6;F4N7;F4N8;F5N1;F5N2;F5N3;F5N4;F5N5;F5N6;F5N7;F5N8;F6N1;F6N2;F6N3;F6N4;F6N5;F6N6;F6N7;F6N8",
+      "reference": "GRID",
+      "source_p_mw": 12.137142027590134,
+      "source_q_mvar": 4.430082925706671,
+      "load_p_mw": 12.0,
+      "load_q_mvar": 3.840000000000002,
+      "motor_p_mw": 0.0,
+      "motor_q_mvar": 0.0,
+      "capacitor_mvar": 0.0,
+      "loss_mw": 0.13773351057140104,
+      "branch_q_mvar": 0.5942153039304254,
+      "p_residual_kw": -0.5914829812674327,
+      "q_residual_kvar": -4.132378223756561,
+      "residual_kva": 4.1744942090397545,
+      "largest_node": "F2N8",
+      "largest_node_kva": 0.09324448972726083,
+      "state_ref": "spikes/SP-07/output-big.txt:2234",
+      "source_ref": "spikes/SP-07/output-big.txt:2495",
+      "first_branch_ref": "spikes/SP-07/output-big.txt:2396"
+    },
+    "largest_node_kva": 1.4433264819613412,
+    "largest_abs_s_minus_ui_mva": 3.552713678800501e-15,
+    "overlimit": {
+      "case_id": "N10-C04",
+      "island": 1,
+      "buses": "LV_A1;LV_A2;LV_B1;LV_B2;MV_A;MV_B",
+      "reference": "DG_A",
+      "source_p_mw": 3.8650091796228,
+      "source_q_mvar": 1.3870068058930445,
+      "load_p_mw": 3.84,
+      "load_q_mvar": 1.272,
+      "motor_p_mw": 0.0,
+      "motor_q_mvar": 0.0,
+      "capacitor_mvar": 0.0,
+      "loss_mw": 0.02500890484694751,
+      "branch_q_mvar": 0.1150068240436829,
+      "p_residual_kw": 0.00027477585251567405,
+      "q_residual_kvar": -1.815063843668696e-05,
+      "residual_kva": 0.0002753746807558291,
+      "largest_node": "LV_A1",
+      "largest_node_kva": 6.335650274272459e-05,
+      "state_ref": "spikes/SP-07/output-island-checked.txt:1290",
+      "source_ref": "spikes/SP-07/output-island-checked.txt:1327",
+      "first_branch_ref": "spikes/SP-07/output-island-checked.txt:1318",
+      "fixed_mw": 1.5,
+      "reference_pmax_mw": 2.0000000298023224,
+      "estimated_reference_mw": 2.365008904846947,
+      "measured_reference_mw": 2.3650091796228,
+      "excess_mw": 0.3650091498204775,
+      "excess_without_losses_mw": 0.33999997019767747,
+      "rating_ref": "spikes/SP-07/output-rating.txt:383"
+    }
+  },
+  "capacity": {
+    "3ph": {
+      "points": 190,
+      "reference_zeros": 1,
+      "pf_ratio": [
+        0.9999999776482583,
+        1.0000000149011612
+      ],
+      "ref_ratio": [
+        0.9999823966005138,
+        1.0000196778258292
+      ]
+    },
+    "1ph_g": {
+      "points": 40,
+      "reference_zeros": 0,
+      "pf_ratio": [
+        0.3333333258827528,
+        0.33333333830038714
+      ],
+      "ref_ratio": [
+        0.9999901536056279,
+        1.0000258890063929
+      ]
+    },
+    "2ph": {
+      "points": 8,
+      "reference_zeros": 0,
+      "pf_ratio": [
+        0.33333333333333337,
+        0.3333333333333334
+      ],
+      "ref_ratio": [
+        0.9999858646178612,
+        1.000002281850014
+      ]
+    }
+  },
+  "screens": {
+    "counts": {
+      "p.u.低": 10,
+      "%高": 2,
+      "p.u.高": 7
+    },
+    "normal": 18,
+    "negative": 1,
+    "same_keys_and_directions": true
+  }
+}

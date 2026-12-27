@@ -130,6 +130,7 @@ def checks(tables):
         models.append(dict(id=h["id"],method=text,hand_rebuilt_ka=hv,model_rebuilt_ka=reconstructed,
                            pf_minus_model_ka=raw-reconstructed,**extra))
     require(all(r["within"] for r in rows),"手算复核差异需要复查")
+    require(all(r["also_within_one_pct"] for r in rows if r["mode"]=="max"),"最大方式超过任务的 1% 限差")
     write(OUT/"hand.csv",rows)
     write(OUT/"hand-models.csv",models)
     return dict(total=len(rows),within=sum(x["within"] for x in rows),

@@ -1,0 +1,11 @@
+﻿case_id,lf_bus,lf_branch,sc_results,exact,first_solve,last_solve
+N03-C01,6,5,4,True,spikes/SP-07/output-angles.txt:389,spikes/SP-07/output-angles.txt:485
+N04-C01,3,2,3,True,spikes/SP-07/output-angles.txt:727,spikes/SP-07/output-angles.txt:793
+N04-C02,3,2,3,True,spikes/SP-07/output-angles.txt:817,spikes/SP-07/output-angles.txt:879
+N07-C01,5,3,4,True,spikes/SP-07/output-angles.txt:1182,spikes/SP-07/output-angles.txt:1265
+N07-C02,5,3,4,True,spikes/SP-07/output-angles.txt:1285,spikes/SP-07/output-angles.txt:1363
+N07-C03,5,3,4,True,spikes/SP-07/output-angles.txt:1382,spikes/SP-07/output-angles.txt:1468
+N09-C01,4,3,3,True,spikes/SP-07/output-angles.txt:1798,spikes/SP-07/output-angles.txt:1872
+N09-C02,4,3,3,True,spikes/SP-07/output-angles.txt:1895,spikes/SP-07/output-angles.txt:1975
+N11-C01,3,2,2,True,spikes/SP-07/output-angles.txt:2206,spikes/SP-07/output-angles.txt:2255
+N10-C04,6,4,3,True,spikes/SP-07/output-rating.txt:350,spikes/SP-07/output-rating.txt:430

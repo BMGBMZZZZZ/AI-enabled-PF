@@ -1,0 +1,6 @@
+﻿case_id,kind,key,reason,outserv,ref
+N01-C04,潮流母线,N01-C04|F2A,dead_bus,,spikes/SP-04/output.txt:331
+N01-C04,潮流支路,N01-C04|L_F2,dead_branch,1,spikes/SP-04/output.txt:339
+N02-C03,潮流支路,N02-C03|T1,dead_branch,1,spikes/SP-07/output.txt:1009
+N02-C05,潮流支路,N02-C05|L1,dead_branch,1,spikes/SP-07/output.txt:1246
+N08-C02,潮流支路,N08-C02|T1,dead_branch,1,spikes/SP-07/output-big.txt:2491
