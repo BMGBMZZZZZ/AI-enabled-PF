@@ -145,5 +145,23 @@ def check_inputs(app, pf):
                     net.inspect(m.obj[x["name"]], "ip_ctrl bustp m:P:bus1 m:Q:bus1 m:I:bus1", "source_probe")
 
 
+def station_probe(app, pf):
+    """同母线多台同步机的联合调压接口；只在临时空工程盘点。"""
+    net.PROJECT, net.GRID = "AIPF_T01_STATION", "AIPF_STATION_GRID"
+    project, case, grid = net.new_grid(app)
+    station = net.create(grid, "ElmStactrl", "AIPF_Station")
+    keys = "i_ctrl i_phase selBus uset_mode rembar usetp imode psym outserv i_droop iTrfCtrl consQdisp"
+    net.inspect(station, keys)
+    term = net.create(grid, "ElmTerm", "AIPF_Common")
+    machines = [net.create(grid, "ElmSym", "AIPF_S"+n) for n in "12"]
+    configure(station, rembar=term, usetp=1., psym=machines)
+    net.inspect(station, keys, "joint_control")
+    for obj in machines:
+        net.inspect(obj, "ip_ctrl bustp av_mode c_pstac")
+    lab.window(app, pf, "station")
+    net.delete(app, project)
+
+
 if __name__ == "__main__":
-    lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs})
+    lab.stage(__file__, {"fields": fields, "enums": enums, "build": build, "audit": check_inputs,
+                         "station": station_probe})

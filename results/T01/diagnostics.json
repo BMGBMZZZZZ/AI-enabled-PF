@@ -1321,5 +1321,126 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-05",
+    "source": "output-audit.txt:214",
+    "at": "2026-12-27T19:27:09.896+08:00",
+    "pid": 34588,
+    "event": "exit",
+    "label": "audit-1",
+    "worker": 53664,
+    "start": "2026-12-27T19:26:41.558575+08:00",
+    "end": "2026-12-27T19:27:09.350597+08:00",
+    "exit_code": 1,
+    "phase": "returned",
+    "pipe_error": "EOFError",
+    "done": false,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-audit-1.txt",
+    "trace": "calls-audit-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T19:27:00.493+08:00",
+        "pid": 53664,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T19:27:04.079+08:00",
+        "pid": 53664,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798370824077,
+          "end_ms": 1798370824077
+        },
+        "read": {
+          "start_ms": 1798370824079,
+          "end_ms": 1798370824079
+        }
+      }
+    ],
+    "calls": 1191,
+    "workspace_log": {
+      "lines": 18,
+      "first": "2026-12-27 19:26:46.788",
+      "last": "2026-12-27 19:27:04.340",
+      "timestamps": [
+        "2026-12-27 19:26:46.788",
+        "2026-12-27 19:26:46.788",
+        "2026-12-27 19:26:46.794",
+        "2026-12-27 19:26:46.795",
+        "2026-12-27 19:26:46.796",
+        "2026-12-27 19:26:58.537",
+        "2026-12-27 19:26:58.542",
+        "2026-12-27 19:26:58.549",
+        "2026-12-27 19:26:59.476",
+        "2026-12-27 19:26:59.479",
+        "2026-12-27 19:26:59.482",
+        "2026-12-27 19:26:59.486",
+        "2026-12-27 19:26:59.489",
+        "2026-12-27 19:27:04.066",
+        "2026-12-27 19:27:04.067",
+        "2026-12-27 19:27:04.186",
+        "2026-12-27 19:27:04.340",
+        "2026-12-27 19:27:04.340"
+      ],
+      "warning_count": 3,
+      "warnings": [
+        {
+          "at": "2026-12-27 19:27:04.066",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              1187,
+              "Execute"
+            ]
+          ],
+          "stop": true
+        },
+        {
+          "at": "2026-12-27 19:27:04.067",
+          "level": "ERROR",
+          "category": "原生模块-5101be85ce07",
+          "calls": [
+            [
+              1187,
+              "Execute"
+            ]
+          ],
+          "stop": true
+        },
+        {
+          "at": "2026-12-27 19:27:04.186",
+          "level": "WARN",
+          "category": "内部断言-a2dd1c78318e",
+          "calls": [],
+          "stop": false
+        }
+      ],
+      "warning_first": "2026-12-27 19:27:04.066",
+      "warning_last": "2026-12-27 19:27:04.186"
+    },
+    "stderr_sha256_lf": "740f257baa19a5330fd066824ace4acccf3304623a8720c74be4a757bc07ff3c",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

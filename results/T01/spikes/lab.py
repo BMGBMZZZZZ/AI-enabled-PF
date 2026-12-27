@@ -103,6 +103,24 @@ class LogIndex:
         emit("history_unchanged", count=len(self.history), changed=changed)
         check(not changed, "异进程独占日志发生变化，请隔离核查")
 
+    def guard(self, bounds=None):
+        """与 T00 同一分级。已触发异常的行只抛一次，允许 finally 核对恢复；父进程仍拒收。"""
+        stop = False
+        for file in self.rglob("*.log"):
+            with file.open("rb") as stream:
+                size = stream.seek(0, 2)
+                offset = self.positions.get(file, 0)
+                stream.seek(offset if offset <= size else 0)
+                for line in stream:
+                    if not line.endswith(b"\n"):
+                        break
+                    r = classify(line, os.getpid())
+                    self.positions[file] = stream.tell()
+                    if r and r[3] and not s.expected_rejection(r, bounds):
+                        emit("log_stop", stamp=r[0], level=r[1], category=r[2], risk=r[4])
+                        stop = True
+        check(not stop, "工作库日志达到停止条件")
+
 
 def paired_write(obj, key, target, *, exact=True):
     """先取得同一次写操作的诊断回读，再联合检查日志。任何异常均不再写下一项。"""
@@ -236,7 +254,8 @@ def worker(pipe, fn, db, stderr, tools):
     index = None
     try:
         index = LogIndex(db)
-        s._guard = s.guard(index)
+        index.positions = {}
+        s._guard = index.guard
         emit("diagnostics", file=stderr.name, faulthandler=s.faulthandler.is_enabled())
         if tools:
             pf, app = tools_trial(db)
