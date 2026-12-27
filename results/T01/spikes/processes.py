@@ -80,7 +80,7 @@ def environment(rows,d):
     cleanup = [{k:v for k,v in x.items() if k not in ("ref","line")} for x in rows
                if x["event"] in ("delete","deactivated","mode","restore","retained")]
     require(cleanup==d["cleanup"],"退出清单与现场不符")
-    if h["spike"]>="SP-05":
+    if h["spike"]>="SP-05" or key==("SP-01","verify-fields"):
         src = one(rows,"sources")["sha256_lf"]
         keys = [*CASES.glob("networks/*.json"),*CASES.glob("suites/*.csv")]
         require(all(src[x.relative_to(CASES.parent).as_posix()]==digest(x) for x in keys),"案例摘要不符")
@@ -266,7 +266,7 @@ def main():
     sources = {p:raw(p) for p in (ROOT/"spikes").glob("SP-*/output*.txt")}
     logs = sorted(((diagnostic(p,r),p,r) for p,r in sources.items()),key=lambda x:x[0]["start"])
     require([d for d,p,r in logs]==json.loads((ROOT/"diagnostics.json").read_text(encoding="utf8")),"进程诊断与原文不同")
-    require(len(logs)==len({d["worker"] for d,p,r in logs})==48,"进程遗漏或重复")
+    require(len(logs)==len({d["worker"] for d,p,r in logs})==49,"进程遗漏或重复")
     for pattern,k in (("calls-*.tsv","trace"),("stderr-*.txt","stderr")):
         require(set((ROOT/"spikes").glob("SP-*/"+pattern))=={p.parent/d[k] for d,p,r in logs},"诊断文件不完整")
     totals = defaultdict(Counter)
@@ -311,7 +311,7 @@ def main():
                 mode_readbacks=counts["mode"],valid_lf=counts["lf"],valid_sc=counts["sc"],invalid=counts["invalid"],
                 interrupted=counts["interrupted"],exit_ref=one(rows,"exit")["ref"],terminal_ref=tail["ref"]))
     require(len(errors)==len(HALTS) and len(exceptions)==6 and all(samples.values()),"诊断缺口或抽查集变化")
-    require(len(projects)==26 and sum(x["outcome"]=="停用保留" for x in projects.values())==14,"工程清单不全")
+    require(len(projects)==27 and sum(x["outcome"]=="停用保留" for x in projects.values())==14,"工程清单不全")
     require(all(x["deactivated_ref"] for x in projects.values() if x["outcome"]=="停用保留"),"缺停用证据")
     require(not ({r["source"].split(":")[0] for r in exceptions} &
                  {r["result_ref"].split(":")[0] for r in read_csv(DATA/"provenance.csv")}),"历史失败混入主表")

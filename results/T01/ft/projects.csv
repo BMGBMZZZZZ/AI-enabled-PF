@@ -25,3 +25,4 @@ t01-pf,AIPF_T01_PFD_EXPORT,新建,spikes/SP-08/output.txt:1528,专用库回收�
 t01-import,AIPF_T01_PFD_IMPORT,新建,spikes/SP-08/output-load.txt:18,专用库回收站,临时试验结束,spikes/SP-08/output-load.txt:49,
 t01-import,AIPF_T01_RT_N02,导入改名,spikes/SP-08/output-load.txt:35,停用保留,独立导入库；另起进程回读重算,spikes/SP-08/output-load.txt:36,spikes/SP-08/output-recalculate.txt:963
 t01-import,AIPF_T01_RT_N07,导入改名,spikes/SP-08/output-load.txt:46,停用保留,独立导入库；另起进程回读重算,spikes/SP-08/output-load.txt:47,spikes/SP-08/output-recalculate.txt:1527
+t01-pf,AIPF_T01_CHECK_FIELDS,新建,spikes/SP-01/output-verify-fields.txt:18,专用库回收站,临时试验结束,spikes/SP-01/output-verify-fields.txt:61,

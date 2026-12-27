@@ -81,13 +81,20 @@ def record(n):
     ft = ROOT/f"ft/FT-T01-{n:03}"
     out = ft/"output"
     out.mkdir(exist_ok=True, parents=True)
-    history = b""
+    history,after = b"",b""
     if n == 1:
         history = b"".join(lf_bytes(src.with_name(f"output-{k}.txt")) for k in ("fields","enums","motor","motor2"))
+        after = lf_bytes(src.with_name("output-verify-fields.txt"))
     target = ft/"log.txt"
+    body = history + lf_bytes(src) + after
     if target.exists():
-        assert lf_bytes(target) in (history, history + lf_bytes(src))
-    target.write_bytes(history + lf_bytes(src))
+        previous = lf_bytes(target)
+        assert previous in (history, history + lf_bytes(src), body)
+        if previous!=body:
+            with target.open("ab") as stream:
+                stream.write(body[len(previous):])
+    else:
+        target.write_bytes(body)
     brief = dict(run=start, suite_sha256_lf=digest(SUITE), log_sha256_lf=digest(src), worker=exit_row["worker"],
                  calls=exit_row["calls"], counts=Counter(x["event"] for x in rows),
                  inventory={k:inventory[k] for k in ("elements", "types", "cubicles", "reciprocal")},

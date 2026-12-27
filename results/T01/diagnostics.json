@@ -6701,5 +6701,99 @@
       0,
       0
     ]
+  },
+  {
+    "spike": "SP-01",
+    "source": "output-verify-fields.txt:69",
+    "at": "2026-12-27T21:20:18.223+08:00",
+    "pid": 48576,
+    "event": "exit",
+    "label": "verify-fields-1",
+    "worker": 50560,
+    "start": "2026-12-27T21:19:50.283985+08:00",
+    "end": "2026-12-27T21:20:18.099816+08:00",
+    "exit_code": 0,
+    "phase": "release",
+    "pipe_error": null,
+    "done": true,
+    "timeout": false,
+    "release_timeout": false,
+    "stderr": "stderr-verify-fields-1.txt",
+    "trace": "calls-verify-fields-1.tsv",
+    "windows_event": {
+      "TimeCreated": null,
+      "ExceptionCode": null,
+      "ModuleName": null,
+      "FaultingOffset": null
+    },
+    "cleanup": [
+      {
+        "at": "2026-12-27T21:20:09.554+08:00",
+        "pid": 50560,
+        "event": "mode",
+        "reason": "internal",
+        "requested": 1,
+        "readback": true
+      },
+      {
+        "at": "2026-12-27T21:20:12.470+08:00",
+        "pid": 50560,
+        "event": "delete",
+        "name": "AIPF_T01_CHECK_FIELDS",
+        "rc": 0,
+        "absent": true
+      },
+      {
+        "at": "2026-12-27T21:20:12.486+08:00",
+        "pid": 50560,
+        "event": "mode",
+        "reason": "restore",
+        "requested": false,
+        "readback": false,
+        "write": {
+          "start_ms": 1798377612483,
+          "end_ms": 1798377612483
+        },
+        "read": {
+          "start_ms": 1798377612486,
+          "end_ms": 1798377612486
+        }
+      }
+    ],
+    "calls": 759,
+    "workspace_log": {
+      "lines": 15,
+      "first": "2026-12-27 21:19:55.584",
+      "last": "2026-12-27 21:20:12.643",
+      "timestamps": [
+        "2026-12-27 21:19:55.584",
+        "2026-12-27 21:19:55.584",
+        "2026-12-27 21:19:55.589",
+        "2026-12-27 21:19:55.590",
+        "2026-12-27 21:19:55.590",
+        "2026-12-27 21:20:07.688",
+        "2026-12-27 21:20:07.696",
+        "2026-12-27 21:20:07.698",
+        "2026-12-27 21:20:08.638",
+        "2026-12-27 21:20:08.641",
+        "2026-12-27 21:20:08.644",
+        "2026-12-27 21:20:08.649",
+        "2026-12-27 21:20:08.652",
+        "2026-12-27 21:20:12.642",
+        "2026-12-27 21:20:12.643"
+      ],
+      "warning_count": 0,
+      "warnings": [],
+      "warning_first": null,
+      "warning_last": null
+    },
+    "stderr_sha256_lf": "a864ee2bd62635bace527ab5f31076b95796d966b17dd5f058d48c36fc8b226d",
+    "faulthandler_counts": {
+      "0x80000004": 2
+    },
+    "archive_retries": [
+      0,
+      0
+    ]
   }
 ]

@@ -84,7 +84,7 @@ def local():
             "仅使用原环境的离线归档函数")
     jobs = json.loads((ROOT/"diagnostics.json").read_text(encoding="utf8"))
     workers = {int(r["pid"]):r for r in read_csv(FT/"workers.csv")}
-    require(len(jobs)==len(workers)==48,"任务清单不全")
+    require(len(jobs)==len(workers)==49,"任务清单不全")
     counts = Counter()
     receipts = []
     for job in jobs:

@@ -1,7 +1,7 @@
 {
-  "entries": 1000,
-  "distinct_inputs": 379,
-  "recorded_revision": 999,
+  "entries": 1033,
+  "distinct_inputs": 412,
+  "recorded_revision": 1032,
   "later_revision": [
     {
       "source": "spikes/SP-07/output-details.txt:2",
@@ -13,5 +13,5 @@
     }
   ],
   "n01_anchor_only": 8,
-  "source_lists": 40
+  "source_lists": 41
 }

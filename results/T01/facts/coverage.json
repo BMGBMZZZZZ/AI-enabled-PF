@@ -15,23 +15,31 @@
     "G2": 4
   },
   "evidence_status": {
-    "mixed": 139,
-    "halt_only": 20,
+    "mixed": 159,
     "complete": 374
   },
   "references": {
     "halt": 192,
-    "complete": 1593,
+    "complete": 1640,
     "derived": 4
   },
   "default_status": {
     "not_recorded": 185,
-    "halt": 104,
-    "complete": 244
+    "complete": 348
   },
   "defaults": 348,
-  "added_complete_evidence": 37,
-  "only_first_inventory": [
+  "repeat": {
+    "classes": 11,
+    "candidates": 134,
+    "present": 133,
+    "missing": [
+      "TypTr2.urtr"
+    ],
+    "changed": 0,
+    "first_status": "halt",
+    "repeat_status": "complete"
+  },
+  "first_completed_in_repeat": [
     "F-171",
     "F-190",
     "F-195",

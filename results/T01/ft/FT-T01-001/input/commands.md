@@ -54,3 +54,13 @@ py -3.12 -I -B -m venv spikes/.venv
 ```powershell
 & 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-01/script.py build
 ```
+
+## 全网复盘后补测默认值
+
+`589b038`，环境同上。按 `script.py` 的 `fields()` 原清单重新创建未接线样本。仅使用已登记的 `t01-pf`，创建并删除另一个全新的 `AIPF_T01_CHECK_FIELDS`，不执行 `fields` 的建库流程。日志、计时文件和标准错误必须不存在；现场命令只执行过一次。
+
+```powershell
+& 'spikes/.venv/Scripts/python.exe' -I -B -X utf8 spikes/SP-01/script.py verify-fields
+```
+
+本次连同其余批次的实际提交、命令及原文位置见 [runs.csv](runs.csv)。全部现场工作结束后，离线执行 `py -3.12 -I -B -X utf8 spikes/facts.py`，逐项比较两次盘点。

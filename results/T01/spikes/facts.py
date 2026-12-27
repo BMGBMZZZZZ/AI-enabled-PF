@@ -9,8 +9,33 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evidence import dump, read_csv
 from neutral import require
-from records import raw, write
+from records import logfile, raw, read, write
 ROOT = Path(__file__).resolve().parents[1]
+CHECK = "spikes/SP-01/output-verify-fields.txt:"
+
+
+def verify_inventory():
+    """对齐首次 worker 盘点和独立工程重读；保留原归档失败状态和未检出的候选。"""
+    first,second = raw(logfile(1,"fields")),read(1,"verify-fields")
+    require(first[-1]["event"]=="halt" and first[0]["pid"]!=second[0]["pid"] and
+            not any(r["event"] in ("write","solve","measurement") for r in second),"补测范围不同")
+    def by_key(rows):
+        return {(r["obj"][0],k):(f,r["ref"]) for r in rows if r["event"]=="fields" for k,f in r["fields"].items()}
+    a,b = by_key(first),by_key(second)
+    require(a.keys()==b.keys() and len(a)==134,"补测对象或候选不同")
+    rows = []
+    for pair,(f,ref) in a.items():
+        g,other = b[pair]
+        require(f==g,"默认值、单位、说明或可见性变化："+str(pair))
+        rows.append(dict(pf_class=pair[0],pf_name=pair[1],found=f is not None,identical=f==g,
+                         default_value=text(f["value"]) if f is not None else "",
+                         unit=f["unit"].strip() if f is not None else "",first_ref=ref,repeat_ref=other))
+    missing = [r["pf_class"]+"."+r["pf_name"] for r in rows if not r["found"]]
+    require(missing==["TypTr2.urtr"],"未检出候选不同")
+    write(ROOT/"ft/FT-T01-001/output/defaults-repeat.csv",rows)
+    return dict(classes=len({c for c,k in a}),candidates=len(rows),present=len(rows)-len(missing),
+                missing=missing,changed=sum(not r["identical"] for r in rows),
+                first_status=first[-1]["event"],repeat_status=second[-1]["event"])
 
 
 def rows():
@@ -179,10 +204,11 @@ def extended():
         status = rows[-1]["event"]
         require(status in ("complete","halt"),"现场记录未结束")
         origins[p.relative_to(ROOT).as_posix()] = status,len(rows)
+        fresh_inventory = p.name in ("output-fields.txt","output-verify-fields.txt")
         for r in rows:
             if r["event"]=="archive_field":
                 initial[r["cls"],r["key"]][r["ref"]] = text(r["value"])
-            if (r["event"]=="fields" and p.name=="output-fields.txt") or r["event"]=="motor_initial":
+            if (r["event"]=="fields" and fresh_inventory) or r["event"]=="motor_initial":
                 for k,f in r["fields"].items():
                     if f is not None:
                         initial[r["obj"][0],k][r["ref"]] = text(f["value"])
@@ -217,7 +243,7 @@ def extended():
             if "obj" in r and "fields" in r and e!="post_error":
                 for k,t in r["fields"].items():
                     if t is not None:
-                        fresh = (e=="fields" and p.name=="output-fields.txt") or e=="motor_initial"
+                        fresh = (e=="fields" and fresh_inventory) or e=="motor_initial"
                         add(r["obj"][0],k,t["value"],t["description"],t["unit"],r,fresh)
             if e=="archive_field":
                 add(r["cls"],r["key"],r["value"],r["description"],r["unit"],r,True)
@@ -296,7 +322,7 @@ def extended():
         fid = f"F-{i:03}"
         refs[pair] = fid
         # 旧版按值去重，历史盘点先读到同值会遮掉后续成功证据。每种写入另保留成功回读。
-        historical_only = all(proof_lines(s,origins)[0]=="halt" for s in proof)
+        new_evidence = not any(not ref.startswith(CHECK) for ref in direct[pair])
         for tag in ("write","read"):
             if samples.get(pair,{}).get(tag):
                 proof.append(next(iter(samples[pair][tag].values())))
@@ -309,27 +335,26 @@ def extended():
             counted[parent]+=1
             lines.update(span)
         success = sorted(direct[pair]&lines)
-        require(success or not status["complete"],"无成功批次的本字段记录："+fid)
+        require(success and status["complete"],"无成功批次的本字段记录："+fid)
         expected = initial.get(pair,{})
         require(set(expected.values())==({default} if default else set()),"新建值缺失或冲突："+fid)
         default_refs = [s for s in expected if s in lines]
         require(bool(default_refs)==bool(default),"新建值没有原文："+fid)
         default_refs.sort(key=lambda s:proof_lines(s,origins)[0]!="complete")
         default_source = proof_lines(default_refs[0],origins)[0] if default_refs else ""
-        label = "mixed" if status["halt"] and status["complete"] else "halt_only" if status["halt"] else "complete"
-        if label=="halt_only":
-            require(all(s.startswith("spikes/SP-01/output-fields.txt:") for s in proof) and
-                    pair not in samples and default,"中止批次不能独立支撑此事实："+fid)
-            notes.append("仅首次新建盘点；子进程正常退出，父进程归档中止，未在完成批次重读；不作写入或求解依据")
-        elif default_source=="halt":
-            notes.append("默认值来自历史盘点；完成批次另有该字段读数")
+        require(not default or default_source=="complete","默认值仅有历史记录："+fid)
+        label = "mixed" if status["halt"] else "complete"
+        if new_evidence:
+            require(default_source=="complete" and status["halt"] and default_refs[0].startswith(CHECK),
+                    "复查属性未找到新建值："+fid)
+            notes.append("新建值已在独立工程重读；未验证写入或物理作用")
         if pair==("TypAsmo","cosn"):
             notes.append("含历史失败回读；正式写法见 SP-01 方案 A")
         audit.append(dict(fact_id=fid,pf_class=cls,pf_name=key,evidence_status=label,
                           complete_refs=status["complete"],halt_refs=status["halt"],derived_refs=status["derived"],
                           first_direct_complete=success[0] if success else "",default_status=default_source,
                           default_ref=default_refs[0] if default_refs else "",pf_default=default,
-                          added_complete_evidence=bool(historical_only and success)))
+                          first_completed_in_repeat=new_evidence))
         final.append(dict(fact_id=fid,topic=topic if pair in samples else "N01",subject=subject,pf_class=cls,
                            pf_name=key,values="；".join(vals),pf_default=default,evidence="实测",
                            evidence_ref="；".join(proof),note="；".join(notes)))
@@ -346,14 +371,15 @@ def extended():
                    distinct_classes=len({c for c,k in ordered}),covered={k:len(v) for k,v in needed.items()},
                    evidence_status=Counter(x["evidence_status"] for x in audit),
                    references=counted,default_status=Counter(x["default_status"] or "not_recorded" for x in audit),
-                   defaults=len(initial),added_complete_evidence=sum(x["added_complete_evidence"] for x in audit),
-                   only_first_inventory=[x["fact_id"] for x in audit if x["evidence_status"]=="halt_only"],
+                   defaults=len(initial),repeat=verify_inventory(),
+                   first_completed_in_repeat=[x["fact_id"] for x in audit if x["first_completed_in_repeat"]],
                    G2={d[0]:refs[pair] for pair,d in G2.items()},
                    G1={".".join(pair):refs[pair] for pair in sorted(needed["G1"])},
                    uses={name:refs[tuple(name.split(".",1))] for name in
                          ("TypSym.xdsss","ElmStactrl.psym","ElmGenstat.imax","ElmGenstat.Ikss3PF","ElmSym.c:Pmax",
                           "ElmTerm.m:upref","ElmGenstat.c:du1ss","ElmGenstat.c:di1ss","Application.IsScenarioAttribute",
                           "IntScenario.Deactivate","ComPfdimport.GetImportedObjects","ComWr.ExportGraphicTab")})
+    require(len(summary["first_completed_in_repeat"])==20,"补齐的属性清单变化")
     return final,audit,summary
 
 
