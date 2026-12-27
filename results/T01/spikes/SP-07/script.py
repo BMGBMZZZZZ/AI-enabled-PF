@@ -79,6 +79,7 @@ def partition(app,pf):
 
 if __name__ == "__main__":
     from details import details
+    from feeders import feeders
     actions = {"build-"+label: partial(construct, codes=codes) for label,codes in BUILD.items()}
     actions.update({"run" if label == "base" else label: partial(run, codes=codes)
                     for label,codes in SOLVE.items()})
@@ -91,4 +92,4 @@ if __name__ == "__main__":
             actions["build-"+code.lower()] = partial(construct, codes=[code])
     actions["angles"] = partial(details,codes=("N03","N04","N07","N09","N11"))
     actions["rating"] = partial(details,codes=("N10",))
-    lab.stage(__file__, dict(actions,partition=partition,details=details))
+    lab.stage(__file__, dict(actions,partition=partition,details=details,feeders=feeders))
