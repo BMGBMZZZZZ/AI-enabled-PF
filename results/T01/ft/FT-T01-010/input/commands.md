@@ -6,4 +6,4 @@
 & 'spikes/.venv/Scripts/python.exe' -I -B spikes/SP-10/script.py run
 ```
 
-离线重算：`py -3.12 -I -B -X utf8 spikes/SP-10/timings.py`。使用原始调用时序、SP-07 的 N08 记录与 `cases/expected/summary-batch-n08.csv`，不重新计时。
+离线重算：依次执行 `py -3.12 -I -B -X utf8 spikes/SP-10/timings.py` 和 `py -3.12 -I -B -X utf8 spikes/SP-10/batch_check.py`。使用原始调用时序、SP-07 的 N08 记录与 `cases/expected/summary-batch-n08.csv`。后者复用 SP-07 的潮流方程、测量和切换检查，先算独立解，后用实测功率偏差检查电压差；不重新计时或调用 PF。

@@ -80,6 +80,21 @@ def product(matrix, v):
     return [sum(a*b for a, b in zip(r, v, strict=True)) for r in matrix]
 
 
+def jacobian(y, v, current, free, pv):
+    """直角坐标下的雅可比矩阵。PV 节点第二个方程约束幅值平方。"""
+    jac = []
+    for i in free:
+        dp, dq = [], []
+        for j in free:
+            for du in (1, 1j):
+                own = du if i == j else 0j
+                ds = own*current[i].conjugate()+v[i]*(y[i][j]*du).conjugate()
+                dp.append(ds.real)
+                dq.append(2*(own*v[i].conjugate()).real if i in pv else ds.imag)
+        jac.extend((dp, dq))
+    return jac
+
+
 def solve(y, slack, pq, pv):
     """先解无注入的线性方程，再用直角坐标及解析雅可比矩阵求解 PQ、PV 节点。"""
     free = [i for i in range(len(y)) if i not in slack]
@@ -90,23 +105,15 @@ def solve(y, slack, pq, pv):
         v[i] = u
     for iteration in range(16):
         current = product(y, v)
-        rhs, jac = [], []
+        rhs = []
         for i in free:
             f = pq[i]-v[i]*current[i].conjugate()
             rhs.extend((f.real, pv[i]**2-abs(v[i])**2 if i in pv else f.imag))
-            dp, dq = [], []
-            for j in free:
-                for du in (1, 1j):
-                    own = du if i == j else 0j
-                    ds = own*current[i].conjugate()+v[i]*(y[i][j]*du).conjugate()
-                    dp.append(ds.real)
-                    dq.append(2*(own*v[i].conjugate()).real if i in pv else ds.imag)
-            jac.extend((dp, dq))
         error = max(map(abs, rhs), default=0.)
         if error < 1e-10:
             require(all(math.isfinite(abs(u)) and abs(u) > 0 for u in v), "非有限值或失电节点")
             return v, iteration, error
-        dx = solve_linear(jac, rhs)
+        dx = solve_linear(jacobian(y, v, current, free, pv), rhs)
         for i, re, im in zip(free, dx[::2], dx[1::2], strict=True):
             v[i] += complex(re, im)
     raise ValueError("独立交流潮流未收敛")
