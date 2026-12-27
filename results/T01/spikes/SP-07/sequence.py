@@ -65,15 +65,16 @@ def bus_matrix(d,case,area,zero=False,keep_kg=False,peak=False,topology=None):
     if zero:
         require(not (peak or stars or area["converters"] or area["synchronous"]),"超出本组零序数据范围")
     if topology is not None:
-        topology.update(order=order,edges=[],sources={})
+        topology.update(order=order,edges=[],sources={},series=[],supply_z={})
 
     def at_frequency(z):
         return complex(z.real,freq*z.imag)
 
-    def pair(i,j,z,hi=1.,lo=1.):
+    def pair(name,i,j,z,hi=1.,lo=1.):
+        z = at_frequency(z)
         if topology is not None:
             topology["edges"].append((i,j))
-        z = at_frequency(z)
+            topology["series"].append((name,i,j,z,hi,lo))
         y[i][i] += hi*hi/z
         y[j][j] += lo*lo/z
         y[i][j] -= hi*lo/z
@@ -86,6 +87,7 @@ def bus_matrix(d,case,area,zero=False,keep_kg=False,peak=False,topology=None):
         i = idx[x["bus"]]
         if topology is not None:
             topology["sources"][x["name"]] = (group,i)
+            topology["supply_z"][x["name"]] = (i,at_frequency(z))
         y[i][i] += 1/at_frequency(z)
 
     for x in d["ext_grids"]:
@@ -108,7 +110,7 @@ def bus_matrix(d,case,area,zero=False,keep_kg=False,peak=False,topology=None):
         sh = 1j*math.pi*d["f_hz"]*t["c0_nf"]*1e-9*x["km"]*u[a]**2 if zero else 0j
         if len(ends)==2:
             i,j = ends
-            pair(i,j,z)
+            pair(x["name"],i,j,z)
             y[i][i] += sh
             y[j][j] += sh
         else:
@@ -127,7 +129,7 @@ def bus_matrix(d,case,area,zero=False,keep_kg=False,peak=False,topology=None):
             z0 = complex(r,math.sqrt((t["uk0_pct"]/100)**2-r*r))/t["sn_mva"]
             y[idx[b]][idx[b]] += (u[b]/t["lv_kv"])**2/(mult*z0)
         else:
-            pair(idx[a],idx[b],mult*z,u[a]/t["hv_kv"],u[b]/t["lv_kv"])
+            pair(x["name"],idx[a],idx[b],mult*z,u[a]/t["hv_kv"],u[b]/t["lv_kv"])
     for x in d["trafos3w"]:
         if x["name"] not in stars:
             continue
@@ -142,7 +144,7 @@ def bus_matrix(d,case,area,zero=False,keep_kg=False,peak=False,topology=None):
             kt = 1. if minimum else .95*1.1/(1+.6*xeq)
             impedances.append(kt*complex(r,xeq)/s)
         for k,z in zip(side,impedances,strict=True):
-            pair(idx[x[k]],len(nodes)+stars.index(x["name"]),sum(impedances)/2-z,u[x[k]]/t[k+"_kv"])
+            pair(x["name"],idx[x[k]],len(nodes)+stars.index(x["name"]),sum(impedances)/2-z,u[x[k]]/t[k+"_kv"])
     if not zero:
         for x in d["sync_gens"]:
             if x["name"] not in area["synchronous"]:

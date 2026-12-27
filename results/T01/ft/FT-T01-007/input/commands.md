@@ -17,8 +17,10 @@
 离线在原始文本副本内依次执行。`consolidate.py` 自动调用原版 `cases/tools/compare.py`，命令和返回摘要存于 `compare/execution.json`。`loadflow.py` 用中立输入独立求解后，读取主表、参考表及 `three_winding.py` 两套模型的预测值作对照。各步失败即停止。
 
 ```powershell
-foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence','currents','thermal','mapping','operating','feeder_check','differences') {
+foreach ($name in 'consolidate','physics','three_winding','loadflow','sequence','currents','thermal','mapping','operating','feeder_check','infeed','differences') {
     py -3.12 -I -B -X utf8 "spikes/SP-07/$name.py"
     if ($LASTEXITCODE -ne 0) { throw $name }
 }
 ```
+
+`infeed.py` 在 `mapping.py`、`operating.py` 和 `feeder_check.py` 后执行。相量网络用 `sequence.py` 的支路和电源阻抗，按设备侧额定电压换算；端口投影另用 N03-C01/C03 的实测相量作条件对照。这部分在端口试验后提出，未计入事前预测。离线命令只读测量原文；重建时会写入当前副本的派生表。

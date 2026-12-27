@@ -98,7 +98,7 @@ def collect(rows,tests):
                 key = (*r["obj"],k)
                 require(key not in active["measure"],"重复取值："+r["ref"])
                 active["measure"][key] = (item,r["ref"])
-        elif e in (*KEYS,"dead_bus","dead_branch","island","sc_observation","rejected","sources_lf","partition"):
+        elif e in (*KEYS,"dead_bus","dead_branch","island","impedance","sc_observation","rejected","sources_lf","partition"):
             require(active is not None,"无对应求解的结果："+r["ref"])
             active["events"][e].append(r)
     return batches

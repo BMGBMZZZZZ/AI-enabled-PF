@@ -22,4 +22,6 @@
 
 **离线复核。** `output/hand.csv`、`physics.json` 给出手算和五项一致性；`output/models.json`、`n07.json`、`loadflow.json`、`sequence.json`、`currents.json`、`operating.json` 分别记录映射、三绕组、全网交流潮流、序网络、峰值热效应、逐岛平衡和运行约束。原版比较、逐项证据和额外比较分别见 `../../compare/`、`../../discrepancies.csv` 和 [SP-07 说明](../../spikes/SP-07/notes.md)。两批拒收时间、版本与处置见 `../../questions.md:98–102,110–118`。
 
+**三相相量核对。** `output/infeed.json` 覆盖 183 个带电压源的故障点、63 条相应机组或电机记录、18 条纯变流器岛源端记录及 47 个靠近故障母线的端口。N09-C02 两处远端故障的 6 条源侧峰值读数为零，同一批次的故障母线峰值均非零，见 `output/source-vectors.csv:5–10`。N03 仅一对端口有效区分三种峰值合成假设，见 `output/paired-peaks.csv:3` 和 [相量说明](../../spikes/SP-07/vectors.md)。这些是已有现场数据的事后分析。
+
 各工程停用保留，见 `../projects.csv`。没有正式保护写回；N03X 不补默认倍数，N05、N09 纯变流器故障岛只作 C 级筛查。未核对标准原文。
