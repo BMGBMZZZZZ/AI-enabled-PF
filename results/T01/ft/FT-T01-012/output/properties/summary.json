@@ -1,0 +1,32 @@
+{
+  "candidates": 623,
+  "mixed": 159,
+  "mixed_basis": {
+    "其他完成批写入": 25,
+    "无完成批直接写入": 56,
+    "建模写入": 78
+  },
+  "permissions_granted": 0,
+  "ordinary": {
+    "fact_id": "F-633",
+    "pf_class": "TypSym",
+    "attribute": "xdss",
+    "history": "complete",
+    "direct_basis": "无完成批直接写入",
+    "read_sample": "spikes/SP-05/output-audit-joint.txt:115",
+    "ledger_line": "",
+    "write_sample": "",
+    "product_write_permission": "未授予"
+  },
+  "saturated": {
+    "fact_id": "F-634",
+    "pf_class": "TypSym",
+    "attribute": "xdsss",
+    "history": "complete",
+    "direct_basis": "建模写入",
+    "read_sample": "spikes/SP-05/output-audit-joint.txt:109",
+    "ledger_line": 449,
+    "write_sample": "spikes/SP-05/output-build.txt:88",
+    "product_write_permission": "未授予"
+  }
+}

@@ -1,0 +1,8 @@
+﻿ref,set_call,get_call,target,readback_available,matches
+ft/FT-T01-012/p02-ordinary/log.txt:20,18,19,internal,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:33,109,110,sgn,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:36,116,117,ugn,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:39,123,124,cosn,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:42,130,131,rstr,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:46,183,184,xdss,True,True
+ft/FT-T01-012/p02-ordinary/log.txt:53,189,190,restore,True,True

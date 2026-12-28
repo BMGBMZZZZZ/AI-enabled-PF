@@ -1,0 +1,5 @@
+﻿ref,set_call,get_call,target,readback_available,matches
+ft/FT-T01-012/p01-default/log.txt:20,18,19,internal,True,True
+ft/FT-T01-012/p01-default/log.txt:34,207,208,ugn,True,True
+ft/FT-T01-012/p01-default/log.txt:37,215,216,cosn,True,False
+ft/FT-T01-012/p01-default/log.txt:43,221,222,restore,True,True

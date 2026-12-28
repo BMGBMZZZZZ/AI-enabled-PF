@@ -1,0 +1,39 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000e6bc (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000e6bc (most recent call first):
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\rework_session.py", line 113, in worker
+    action(app, pf)
+  File "<WORKSPACE>\spikes\rework.py", line 69, in p03_stop
+    with session.command_restore(command, ("iopt_lim",)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "<WORKSPACE>\spikes\rework_session.py", line 50, in command_restore
+    configure(obj, **saved)
+  File "<WORKSPACE>\spikes\n01.py", line 37, in configure
+    write(obj, key, value)
+  File "<WORKSPACE>\spikes\n01.py", line 30, in write
+    actual = net.write(obj, key, value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\spikes\rework_session.py", line 37, in write
+    return GATE.pair(obj, value, identity=net.value(obj), attribute=key,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\spikes\guarded.py", line 103, in pair
+    raise Isolated("写入及回读未核实：" + (attribute or getter))
+guarded.Isolated: 写入及回读未核实：iopt_lim

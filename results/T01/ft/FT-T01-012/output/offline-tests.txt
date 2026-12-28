@@ -1,0 +1,20 @@
+test_direct_write_is_rejected_before_native_call (__main__.Writes.test_direct_write_is_rejected_before_native_call) ... ok
+test_mismatch_is_not_a_success (__main__.Writes.test_mismatch_is_not_a_success) ... ok
+test_mode_read_follows_failed_switch (__main__.Writes.test_mode_read_follows_failed_switch) ... ok
+test_mode_restore_uncertain_after_read_error (__main__.Writes.test_mode_restore_uncertain_after_read_error) ... ok
+test_nonfinite_readback_is_not_reported_as_a_number (__main__.Writes.test_nonfinite_readback_is_not_reported_as_a_number) ... ok
+test_null_reference_can_be_verified (__main__.Writes.test_null_reference_can_be_verified) ... ok
+test_object_decoding_error_is_not_an_empty_reference (__main__.Writes.test_object_decoding_error_is_not_an_empty_reference) ... ok
+test_read_error_is_missing_not_null_reference (__main__.Writes.test_read_error_is_missing_not_null_reference) ... ok
+test_reference_identity_survives_asynchronous_error (__main__.Writes.test_reference_identity_survives_asynchronous_error) ... ok
+test_regular_pair (__main__.Writes.test_regular_pair) ... ok
+test_write_error_may_leave_changed_value (__main__.Writes.test_write_error_may_leave_changed_value) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+
+将中止的 N02 批按正常批录用：按预期拒绝（未完成）
+改动访问模式的即时读调用：按预期拒绝（写与读之间出现其他调用）
+移除全新库为空的证据：按预期拒绝（没有空库新建证据）

@@ -1,0 +1,133 @@
+{
+  "stopped": {
+    "file": "ft/FT-T01-012/p03-stop/log.txt",
+    "sha256_lf": "14cdbc29f390a3a62893b29284aecfefd15fcb0b9206782141b7d3f1124c168a",
+    "library": "db-n02-failed",
+    "fresh": true,
+    "worker": 34984,
+    "calls": 5522,
+    "pairs": 164,
+    "workspace_warnings": [
+      {
+        "at": "2026-12-28 16:08:37.184",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            4673,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:08:37.222",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            4673,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      }
+    ],
+    "solves": {
+      "lf": 1,
+      "sc": 6
+    },
+    "exits": [
+      1
+    ],
+    "qualified": false,
+    "reason": "模拟命令恢复读失败",
+    "original_ref": "ft/FT-T01-012/p03-stop/log.txt:1010",
+    "excluded_solves": 7
+  },
+  "rebuilt": {
+    "file": "ft/FT-T01-012/p04-rebuild/log.txt",
+    "sha256_lf": "ad42598718ca4bfc35de399463b14d7519ce68c17cc38f9d08e5cf5535ca6da7",
+    "library": "db-n02-rebuilt",
+    "fresh": true,
+    "worker": 63032,
+    "calls": 9390,
+    "pairs": 234,
+    "workspace_warnings": [
+      {
+        "at": "2026-12-28 16:11:31.257",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            4673,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:11:31.296",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            4673,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      }
+    ],
+    "solves": {
+      "lf": 4,
+      "sc": 24
+    },
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "reopened": {
+    "file": "ft/FT-T01-012/p04-reopen/log.txt",
+    "sha256_lf": "07c9f9a1175454fc4a64ffb3c7372f5457dcc481e5609a913e0c821e3fa093d8",
+    "library": "db-n02-rebuilt",
+    "fresh": false,
+    "worker": 41792,
+    "calls": 2063,
+    "pairs": 2,
+    "workspace_warnings": [],
+    "solves": {},
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "field_count": 124,
+  "baseline_refs": [
+    "ft/FT-T01-012/p03-stop/log.txt:745",
+    "ft/FT-T01-012/p04-rebuild/log.txt:745",
+    "ft/FT-T01-012/p04-rebuild/log.txt:1506",
+    "ft/FT-T01-012/p04-reopen/log.txt:321"
+  ],
+  "exact_against_sp06": true,
+  "exact_first_last": true,
+  "cases": [
+    "N02-C01",
+    "N02-C03",
+    "N02-C05",
+    "N02-C01"
+  ],
+  "result_rows": [
+    18,
+    17,
+    17,
+    18
+  ],
+  "measurements": [
+    111,
+    103,
+    103,
+    111
+  ]
+}
