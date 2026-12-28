@@ -1,0 +1,752 @@
+{
+  "attempts": 742,
+  "roles": {
+    "电机专项": 3,
+    "主表同点": 341,
+    "主表": 272,
+    "中断无返回值": 1,
+    "完整法专项": 9,
+    "完整法复测": 3,
+    "中止批次排除": 81,
+    "调节专项": 3,
+    "无效解排除": 1,
+    "批量其他断面": 28
+  },
+  "crosschecks": 344,
+  "lf": 72,
+  "sc": 272,
+  "primary_distinct": 150,
+  "shared_channels": 7483,
+  "only_baseline": 32,
+  "only_trial": 120,
+  "repeated_reads": 12,
+  "compared_rows": 1615,
+  "checked_state": 337,
+  "trial_states": 62,
+  "common_exact": 344,
+  "region_changes": [
+    {
+      "line": 706,
+      "label": "N09-C02-lf",
+      "solve_ref": "spikes/SP-07/output-feeders.txt:2774",
+      "baseline_ref": "spikes/SP-07/output-island-checked.txt:399",
+      "region_changes": "B33:2→1;LDA:1→2;LDB:1→2;M11:1→2"
+    }
+  ],
+  "plans": 138,
+  "planned_attempts": 719,
+  "by_role": {
+    "中断无返回值": {
+      "lf": 1
+    },
+    "中止批次排除": {
+      "lf": 18,
+      "sc": 63
+    },
+    "主表": {
+      "lf": 34,
+      "sc": 238
+    },
+    "主表同点": {
+      "lf": 72,
+      "sc": 269
+    },
+    "完整法专项": {
+      "sc": 9
+    },
+    "完整法复测": {
+      "sc": 3
+    },
+    "批量其他断面": {
+      "lf": 28
+    },
+    "无效解排除": {
+      "lf": 1
+    },
+    "电机专项": {
+      "sc": 3
+    },
+    "调节专项": {
+      "lf": 3
+    }
+  },
+  "by_file": {
+    "spikes/SP-03/output.txt": {
+      "crosschecks": 1,
+      "lf": 1,
+      "sc": 0,
+      "primary_distinct": 1,
+      "shared_channels": 52,
+      "only_baseline": 0,
+      "only_trial": 2,
+      "repeated_reads": 0,
+      "compared_rows": 11,
+      "checked_state": 0,
+      "trial_states": 0,
+      "common_exact": 1
+    },
+    "spikes/SP-05/output-audit-joint.txt": {
+      "crosschecks": 2,
+      "lf": 2,
+      "sc": 0,
+      "primary_distinct": 2,
+      "shared_channels": 27,
+      "only_baseline": 32,
+      "only_trial": 16,
+      "repeated_reads": 0,
+      "compared_rows": 0,
+      "checked_state": 0,
+      "trial_states": 0,
+      "common_exact": 2
+    },
+    "spikes/SP-05/output-full.txt": {
+      "crosschecks": 3,
+      "lf": 3,
+      "sc": 0,
+      "primary_distinct": 3,
+      "shared_channels": 84,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 18,
+      "checked_state": 3,
+      "trial_states": 3,
+      "common_exact": 3
+    },
+    "spikes/SP-06/output.txt": {
+      "crosschecks": 56,
+      "lf": 8,
+      "sc": 48,
+      "primary_distinct": 21,
+      "shared_channels": 856,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 196,
+      "checked_state": 56,
+      "trial_states": 8,
+      "common_exact": 56
+    },
+    "spikes/SP-05/output-injection.txt": {
+      "crosschecks": 4,
+      "lf": 1,
+      "sc": 3,
+      "primary_distinct": 1,
+      "shared_channels": 67,
+      "only_baseline": 0,
+      "only_trial": 42,
+      "repeated_reads": 12,
+      "compared_rows": 12,
+      "checked_state": 4,
+      "trial_states": 1,
+      "common_exact": 4
+    },
+    "spikes/SP-11/output-fields.txt": {
+      "crosschecks": 1,
+      "lf": 1,
+      "sc": 0,
+      "primary_distinct": 1,
+      "shared_channels": 45,
+      "only_baseline": 0,
+      "only_trial": 8,
+      "repeated_reads": 0,
+      "compared_rows": 10,
+      "checked_state": 1,
+      "trial_states": 1,
+      "common_exact": 1
+    },
+    "spikes/SP-08/output.txt": {
+      "crosschecks": 50,
+      "lf": 8,
+      "sc": 42,
+      "primary_distinct": 50,
+      "shared_channels": 769,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 174,
+      "checked_state": 50,
+      "trial_states": 8,
+      "common_exact": 50
+    },
+    "spikes/SP-08/output-recalculate.txt": {
+      "crosschecks": 50,
+      "lf": 8,
+      "sc": 42,
+      "primary_distinct": 50,
+      "shared_channels": 769,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 174,
+      "checked_state": 50,
+      "trial_states": 8,
+      "common_exact": 50
+    },
+    "spikes/SP-07/output-partition.txt": {
+      "crosschecks": 3,
+      "lf": 3,
+      "sc": 0,
+      "primary_distinct": 3,
+      "shared_channels": 146,
+      "only_baseline": 0,
+      "only_trial": 9,
+      "repeated_reads": 0,
+      "compared_rows": 31,
+      "checked_state": 0,
+      "trial_states": 0,
+      "common_exact": 3
+    },
+    "spikes/SP-11/output.txt": {
+      "crosschecks": 3,
+      "lf": 3,
+      "sc": 0,
+      "primary_distinct": 1,
+      "shared_channels": 135,
+      "only_baseline": 0,
+      "only_trial": 24,
+      "repeated_reads": 0,
+      "compared_rows": 30,
+      "checked_state": 3,
+      "trial_states": 1,
+      "common_exact": 3
+    },
+    "spikes/SP-11/output-tight.txt": {
+      "crosschecks": 2,
+      "lf": 2,
+      "sc": 0,
+      "primary_distinct": 1,
+      "shared_channels": 90,
+      "only_baseline": 0,
+      "only_trial": 16,
+      "repeated_reads": 0,
+      "compared_rows": 20,
+      "checked_state": 2,
+      "trial_states": 1,
+      "common_exact": 2
+    },
+    "spikes/SP-10/output.txt": {
+      "crosschecks": 54,
+      "lf": 3,
+      "sc": 51,
+      "primary_distinct": 53,
+      "shared_channels": 1915,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 407,
+      "checked_state": 54,
+      "trial_states": 3,
+      "common_exact": 54
+    },
+    "spikes/SP-07/output-angles.txt": {
+      "crosschecks": 39,
+      "lf": 9,
+      "sc": 30,
+      "primary_distinct": 39,
+      "shared_channels": 642,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 133,
+      "checked_state": 39,
+      "trial_states": 9,
+      "common_exact": 39
+    },
+    "spikes/SP-07/output-rating.txt": {
+      "crosschecks": 4,
+      "lf": 1,
+      "sc": 3,
+      "primary_distinct": 4,
+      "shared_channels": 80,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 17,
+      "checked_state": 4,
+      "trial_states": 1,
+      "common_exact": 4
+    },
+    "spikes/SP-09/output.txt": {
+      "crosschecks": 2,
+      "lf": 2,
+      "sc": 0,
+      "primary_distinct": 2,
+      "shared_channels": 557,
+      "only_baseline": 0,
+      "only_trial": 3,
+      "repeated_reads": 0,
+      "compared_rows": 113,
+      "checked_state": 1,
+      "trial_states": 1,
+      "common_exact": 2
+    },
+    "spikes/SP-07/output-feeders.txt": {
+      "crosschecks": 39,
+      "lf": 9,
+      "sc": 30,
+      "primary_distinct": 39,
+      "shared_channels": 661,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 136,
+      "checked_state": 39,
+      "trial_states": 9,
+      "common_exact": 39
+    },
+    "spikes/SP-07/output-ground.txt": {
+      "crosschecks": 31,
+      "lf": 8,
+      "sc": 23,
+      "primary_distinct": 31,
+      "shared_channels": 588,
+      "only_baseline": 0,
+      "only_trial": 0,
+      "repeated_reads": 0,
+      "compared_rows": 133,
+      "checked_state": 31,
+      "trial_states": 8,
+      "common_exact": 31
+    }
+  },
+  "evidence": {
+    "reset_ref": 742,
+    "before_ref": 742,
+    "before": 741,
+    "window_before_ref": 742,
+    "valid_ref": 741,
+    "window_ref": 741,
+    "grid_ref": 742,
+    "inventory_ref": 739,
+    "fault_ref": 585,
+    "active_ref": 739,
+    "relevant_ref": 714,
+    "first_sample_ref": 740,
+    "last_sample_ref": 740
+  },
+  "samples": {
+    "complete": {
+      "with_samples": 659,
+      "sample_groups": 5700,
+      "read_fields": 27911,
+      "null_fields": 174,
+      "energized_checks": 2252,
+      "region_checks": 2227,
+      "island_checks": 2221
+    },
+    "halt": {
+      "with_samples": 81,
+      "sample_groups": 389,
+      "read_fields": 1686,
+      "null_fields": 3,
+      "energized_checks": 85,
+      "region_checks": 85,
+      "island_checks": 85
+    },
+    "主表": {
+      "with_samples": 272,
+      "sample_groups": 919,
+      "read_fields": 4473,
+      "null_fields": 0,
+      "energized_checks": 264,
+      "region_checks": 246,
+      "island_checks": 246
+    }
+  },
+  "channel_index": {
+    "keys": 236,
+    "present": 208,
+    "absent": 28,
+    "distinct_attributes": 222,
+    "readable_attributes": 194,
+    "different_descriptions": [
+      {
+        "pf_class": "ElmGenstat",
+        "pf_name": "m:I:bus1",
+        "descriptions": {
+          "lf": "电流, 幅值",
+          "iec60909": "短路电流"
+        }
+      },
+      {
+        "pf_class": "ElmSym",
+        "pf_name": "m:I:bus1",
+        "descriptions": {
+          "lf": "电流, 幅值",
+          "iec60909": "短路电流"
+        }
+      }
+    ],
+    "methods": {
+      "lf": {
+        "with_samples": 155,
+        "complete_solves": 137,
+        "halt_solves": 18,
+        "sample_groups": 4791,
+        "read_fields": 22888,
+        "result_fields": 22814,
+        "model_fields": 74,
+        "zero_fields": 193,
+        "null_fields": 30,
+        "primary_fields": 2492,
+        "primary_zeros": 46
+      },
+      "iec60909": {
+        "with_samples": 573,
+        "complete_solves": 510,
+        "halt_solves": 63,
+        "sample_groups": 1229,
+        "read_fields": 6373,
+        "result_fields": 6373,
+        "model_fields": 0,
+        "zero_fields": 436,
+        "null_fields": 138,
+        "primary_fields": 1981,
+        "primary_zeros": 100
+      },
+      "complete": {
+        "with_samples": 12,
+        "complete_solves": 12,
+        "halt_solves": 0,
+        "sample_groups": 69,
+        "read_fields": 336,
+        "result_fields": 291,
+        "model_fields": 45,
+        "zero_fields": 17,
+        "null_fields": 9,
+        "primary_fields": 0,
+        "primary_zeros": 0
+      }
+    }
+  },
+  "branch_checks": {
+    "solves": 153,
+    "branches": 2154,
+    "connected": 4300,
+    "open": 25,
+    "exact_ploss": 2154,
+    "by_class": {
+      "ElmLne": 1922,
+      "ElmTr2": 215,
+      "ElmTr3": 17
+    },
+    "by_role": {
+      "主表同点": {
+        "solves": 70,
+        "branches": 468,
+        "connected": 930,
+        "open": 17,
+        "max_abs_s_minus_ui_mva": 3.552713678800501e-15,
+        "max_ref": "spikes/SP-06/output.txt:487",
+        "max_port": "buslv"
+      },
+      "主表": {
+        "solves": 34,
+        "branches": 224,
+        "connected": 446,
+        "open": 5,
+        "max_abs_s_minus_ui_mva": 3.552713678800501e-15,
+        "max_ref": "spikes/SP-07/output.txt:1010",
+        "max_port": "buslv"
+      },
+      "中止批次排除": {
+        "solves": 18,
+        "branches": 59,
+        "connected": 118,
+        "open": 3,
+        "max_abs_s_minus_ui_mva": 3.552713678800501e-15,
+        "max_ref": "spikes/SP-07/output-details.txt:1307",
+        "max_port": "bushv"
+      },
+      "调节专项": {
+        "solves": 3,
+        "branches": 12,
+        "connected": 24,
+        "open": 0,
+        "max_abs_s_minus_ui_mva": 8.881784197001252e-16,
+        "max_ref": "spikes/SP-11/output.txt:338",
+        "max_port": "bushv"
+      },
+      "批量其他断面": {
+        "solves": 28,
+        "branches": 1391,
+        "connected": 2782,
+        "open": 0,
+        "max_abs_s_minus_ui_mva": 3.552713678800501e-15,
+        "max_ref": "spikes/SP-10/output.txt:11771",
+        "max_port": "buslv"
+      }
+    },
+    "open_refs": [
+      {
+        "ledger_line": 56,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:362"
+      },
+      {
+        "ledger_line": 63,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:484"
+      },
+      {
+        "ledger_line": 77,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:728"
+      },
+      {
+        "ledger_line": 84,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:882"
+      },
+      {
+        "ledger_line": 91,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:1006"
+      },
+      {
+        "ledger_line": 105,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-06/output.txt:1250"
+      },
+      {
+        "ledger_line": 117,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output.txt:763"
+      },
+      {
+        "ledger_line": 124,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output.txt:884"
+      },
+      {
+        "ledger_line": 131,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output.txt:1007"
+      },
+      {
+        "ledger_line": 206,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-island.txt:417"
+      },
+      {
+        "ledger_line": 210,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-island.txt:512"
+      },
+      {
+        "ledger_line": 244,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-island-checked.txt:418"
+      },
+      {
+        "ledger_line": 248,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-island-checked.txt:513"
+      },
+      {
+        "ledger_line": 391,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output.txt:360"
+      },
+      {
+        "ledger_line": 398,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output.txt:481"
+      },
+      {
+        "ledger_line": 405,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output.txt:604"
+      },
+      {
+        "ledger_line": 441,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output-recalculate.txt:360"
+      },
+      {
+        "ledger_line": 448,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output-recalculate.txt:481"
+      },
+      {
+        "ledger_line": 455,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-08/output-recalculate.txt:604"
+      },
+      {
+        "ledger_line": 618,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-details.txt:1914"
+      },
+      {
+        "ledger_line": 661,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-angles.txt:1914"
+      },
+      {
+        "ledger_line": 706,
+        "switch": "QF_PCC",
+        "measurement_ref": "spikes/SP-07/output-feeders.txt:2793"
+      },
+      {
+        "ledger_line": 713,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output-ground.txt:359"
+      },
+      {
+        "ledger_line": 717,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output-ground.txt:472"
+      },
+      {
+        "ledger_line": 721,
+        "switch": "QS_NOP",
+        "measurement_ref": "spikes/SP-07/output-ground.txt:591"
+      }
+    ],
+    "setup_snapshots": {
+      "available": 146,
+      "switches": 226,
+      "outserv": 2144,
+      "tap": 235,
+      "unavailable": [
+        "spikes/SP-03/output.txt:30",
+        "spikes/SP-04/output.txt:32",
+        "spikes/SP-04/output.txt:169",
+        "spikes/SP-04/output.txt:316",
+        "spikes/SP-07/output-partition.txt:342",
+        "spikes/SP-07/output-partition.txt:381",
+        "spikes/SP-07/output-partition.txt:422"
+      ],
+      "line_states": [
+        "spikes/SP-04/output.txt:24",
+        "spikes/SP-04/output.txt:152",
+        "spikes/SP-04/output.txt:308"
+      ],
+      "early_outages": [
+        "spikes/SP-04/output.txt:307",
+        "spikes/SP-07/output-partition.txt:418"
+      ]
+    },
+    "topology": {
+      "live_buses": 2329,
+      "live_islands": 164,
+      "dead_bus": 2,
+      "dead_branch": 25,
+      "partition": 149,
+      "island": 2306,
+      "energized": 24
+    },
+    "nameplates": {
+      "instances": 91,
+      "single_circuit_lines": 73,
+      "types": {
+        "TypLne": 23,
+        "TypTr2": 12,
+        "TypTr3": 1
+      },
+      "rating_fields": 65
+    },
+    "loading_by_role": {
+      "主表同点": {
+        "rows": 468,
+        "ports": 947,
+        "max_by_port": {
+          "ElmLne.bus2": 351,
+          "ElmTr2.bushv": 84,
+          "ElmLne.bus1": 22,
+          "ElmTr3.bushv": 11
+        },
+        "different_ports": [],
+        "over_100": 10,
+        "max_abs_reopened": {
+          "abs_pct": 1.4210854715202004e-14,
+          "measurement_ref": "spikes/SP-03/output.txt:58"
+        },
+        "max_abs_input": {
+          "abs_pct": 3.305995491587055e-06,
+          "measurement_ref": "spikes/SP-07/output-angles.txt:2218"
+        }
+      },
+      "主表": {
+        "rows": 224,
+        "ports": 451,
+        "max_by_port": {
+          "ElmLne.bus2": 163,
+          "ElmTr2.bushv": 51,
+          "ElmLne.bus1": 6,
+          "ElmTr2.buslv": 1,
+          "ElmTr3.bushv": 3
+        },
+        "different_ports": [
+          "spikes/SP-07/output-radial.txt:531"
+        ],
+        "over_100": 2,
+        "max_abs_reopened": {
+          "abs_pct": 1.4210854715202004e-14,
+          "measurement_ref": "spikes/SP-04/output.txt:60"
+        },
+        "max_abs_input": {
+          "abs_pct": 3.305995491587055e-06,
+          "measurement_ref": "spikes/SP-07/output-motor.txt:216"
+        }
+      },
+      "中止批次排除": {
+        "rows": 59,
+        "ports": 121,
+        "max_by_port": {
+          "ElmLne.bus2": 27,
+          "ElmTr2.bushv": 29,
+          "ElmTr3.bushv": 3
+        },
+        "different_ports": [],
+        "over_100": 0,
+        "max_abs_reopened": {
+          "abs_pct": 1.4210854715202004e-14,
+          "measurement_ref": "spikes/SP-07/output-island.txt:1184"
+        },
+        "max_abs_input": {
+          "abs_pct": 3.305995491587055e-06,
+          "measurement_ref": "spikes/SP-07/output-details.txt:2672"
+        }
+      },
+      "调节专项": {
+        "rows": 12,
+        "ports": 24,
+        "max_by_port": {
+          "ElmLne.bus2": 9,
+          "ElmTr2.bushv": 3
+        },
+        "different_ports": [],
+        "over_100": 0,
+        "max_abs_reopened": {
+          "abs_pct": 1.4210854715202004e-14,
+          "measurement_ref": "spikes/SP-11/output.txt:338"
+        },
+        "max_abs_input": {
+          "abs_pct": 1.1195895837090575e-06,
+          "measurement_ref": "spikes/SP-11/output.txt:436"
+        }
+      },
+      "批量其他断面": {
+        "rows": 1391,
+        "ports": 2782,
+        "max_by_port": {
+          "ElmLne.bus2": 1344,
+          "ElmTr2.bushv": 47
+        },
+        "different_ports": [],
+        "over_100": 0,
+        "max_abs_reopened": {
+          "abs_pct": 1.4210854715202004e-14,
+          "measurement_ref": "spikes/SP-10/output.txt:11771"
+        },
+        "max_abs_input": {
+          "abs_pct": 1.0388726323640185e-06,
+          "measurement_ref": "spikes/SP-10/output.txt:12042"
+        }
+      }
+    }
+  }
+}

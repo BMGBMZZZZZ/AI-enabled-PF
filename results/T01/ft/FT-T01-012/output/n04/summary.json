@@ -1,0 +1,152 @@
+{
+  "batch": {
+    "file": "ft/FT-T01-012/n04-rebuild/log.txt",
+    "sha256_lf": "563b942319085853dd38988fe471792cd8257353b4bb305fd60237ec73ae8ce8",
+    "library": "db-n04-rebuilt",
+    "fresh": true,
+    "worker": 34016,
+    "calls": 5836,
+    "pairs": 174,
+    "workspace_warnings": [
+      {
+        "at": "2026-12-28 16:19:11.162",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            3121,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:19:11.202",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            3121,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:19:12.417",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            3514,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:19:12.427",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            3514,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:19:12.462",
+        "level": "WARN",
+        "category": "输出格式占位符不足",
+        "calls": [
+          [
+            3514,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      }
+    ],
+    "solves": {
+      "lf": 2,
+      "sc": 12
+    },
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "reopened": {
+    "file": "ft/FT-T01-012/n04-reopen/log.txt",
+    "sha256_lf": "1efd4e06077d35b5b1bacf245ef213e63e003ca8b68a313afe0cf0fc81b25222",
+    "library": "db-n04-rebuilt",
+    "fresh": false,
+    "worker": 15420,
+    "calls": 1341,
+    "pairs": 2,
+    "workspace_warnings": [],
+    "solves": {},
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "fields": 72,
+  "baseline_refs": [
+    "ft/FT-T01-012/n04-rebuild/log.txt:494",
+    "ft/FT-T01-012/n04-rebuild/log.txt:985",
+    "ft/FT-T01-012/n04-reopen/log.txt:206"
+  ],
+  "historical_input_match": true,
+  "historical_option_sets_matched": 20,
+  "historical_comparison": {
+    "lf_bus": {
+      "rows": 6,
+      "exact": true,
+      "different_fields": 0,
+      "max_absolute_delta": 0.0
+    },
+    "lf_branch": {
+      "rows": 4,
+      "exact": true,
+      "different_fields": 0,
+      "max_absolute_delta": 0.0
+    },
+    "sc_results": {
+      "rows": 6,
+      "exact": true,
+      "different_fields": 0,
+      "max_absolute_delta": 0.0
+    },
+    "complete_results": {
+      "rows": 6,
+      "exact": true,
+      "different_fields": 0,
+      "max_absolute_delta": 0.0
+    }
+  },
+  "reference_comparison": {
+    "comparisons": 58,
+    "outside": 12
+  },
+  "prefault": 6,
+  "max_prefault_pu": 1.4326367869799128e-09,
+  "max_prefault_deg": 1.1460950016587797e-07,
+  "hand_pct": {
+    "HC-03": -0.0034981949223689135,
+    "HC-04": 0.002092251336538453
+  },
+  "heat": {
+    "inferred_fast_over_slow": [
+      0.10000000103691725,
+      0.10000000023035363,
+      0.10000000008628301
+    ],
+    "max_refit_shift": 0.0,
+    "cross_network_points": 5,
+    "same_point_ports": 4,
+    "largest_shift_ka": 1.2859695530664794e-09
+  }
+}

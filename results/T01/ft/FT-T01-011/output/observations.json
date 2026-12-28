@@ -1,0 +1,65 @@
+{
+  "tap": {
+    "target_pu": 1.0463541515274928,
+    "readback_pu": 1.0463541746139526,
+    "lower_pu": 1.0363541841506958,
+    "upper_pu": 1.0563541650772095,
+    "before_pu": 1.0663541515274928,
+    "after_pu": 1.0383287679976207,
+    "changed": true,
+    "closer": true,
+    "in_band": true
+  },
+  "loads_max_abs_error": 4.440892098500626e-16,
+  "capacitor": {
+    "terminal_kv": 10.663541515274929,
+    "predicted_mvar": 1.364533411775903,
+    "observed_mvar": -1.3645334117759957,
+    "magnitude_deviation_pct": 6.794564910705958e-12,
+    "within": true
+  },
+  "limit": {
+    "solve": "spikes/SP-11/output-limit.txt:301",
+    "rc": 1,
+    "valid": 0,
+    "accepted": false,
+    "warnings": 1,
+    "errors": 2,
+    "read_after_failure": false,
+    "restored_limit": 25,
+    "worker_exit": 1,
+    "final_event": "halt"
+  },
+  "tight": {
+    "before": {
+      "iopt_net": 0,
+      "iopt_lim": 0,
+      "iopt_at": 0,
+      "iopt_asht": 0,
+      "iopt_pq": 0,
+      "itrlx": 25,
+      "ictrlx": 20,
+      "iopt_noinit": 0,
+      "errlf": 1.0,
+      "allowedBusErrMv": 1.0,
+      "allowedBusErrLv": 0.01,
+      "erreq": 0.10000000149011612
+    },
+    "after": {
+      "iopt_net": 0,
+      "iopt_lim": 0,
+      "iopt_at": 0,
+      "iopt_asht": 0,
+      "iopt_pq": 0,
+      "itrlx": 25,
+      "ictrlx": 20,
+      "iopt_noinit": 0,
+      "errlf": 0.009999999776482582,
+      "allowedBusErrMv": 0.01,
+      "allowedBusErrLv": 0.0001,
+      "erreq": 0.0010000000474974513
+    },
+    "residual_reduction": 37796.86832136482
+  },
+  "restored_exact": true
+}

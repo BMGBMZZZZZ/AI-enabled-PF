@@ -1,0 +1,244 @@
+{
+  "cases": 30,
+  "ref_values": 120,
+  "fields": {
+    "u_pu": 1530,
+    "u_kv": 1530,
+    "angle_deg": 1530,
+    "i_ka": 1490,
+    "loading_pct": 1490,
+    "loss_mw": 1490,
+    "p_from_mw": 1490,
+    "p_to_mw": 1490,
+    "q_from_mvar": 1490,
+    "q_to_mvar": 1490
+  },
+  "values": 15020,
+  "reduced": 30,
+  "repeats": [
+    {
+      "case_id": "N08-B07",
+      "core": "N08-C01",
+      "channels": 505,
+      "identical": true,
+      "batch_ref": "spikes/SP-10/output.txt:3682",
+      "core_ref": "spikes/SP-07/output-big.txt:1493"
+    },
+    {
+      "case_id": "N08-B27",
+      "core": "N08-C02",
+      "channels": 497,
+      "identical": true,
+      "batch_ref": "spikes/SP-10/output.txt:10830",
+      "core_ref": "spikes/SP-07/output-big.txt:2239"
+    }
+  ],
+  "maxima": {
+    "max_pq_kva": 0.2784236790652578,
+    "before_pu": 7.604575037922175e-05,
+    "after_pu": 5.335660494840714e-09,
+    "observed_imbalance_kva": 12.456811641439522,
+    "largest_node_kva": 0.2784236790652578
+  },
+  "largest": {
+    "independent": {
+      "u_pu": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "u_pu",
+        "items": 51,
+        "object": "F5N8",
+        "model": 0.9534544202271722,
+        "pf": 0.9535304142812205,
+        "residual": 7.599405404834503e-05,
+        "result_ref": "spikes/SP-10/output.txt:12016"
+      },
+      "u_kv": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "u_kv",
+        "items": 51,
+        "object": "F5N8",
+        "model": 10.487998622498894,
+        "pf": 10.488834557093426,
+        "residual": 0.0008359345945319063,
+        "result_ref": "spikes/SP-10/output.txt:12016"
+      },
+      "angle_deg": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "angle_deg",
+        "items": 51,
+        "object": "B11_I",
+        "model": 25.410715956805564,
+        "pf": 25.41141303519704,
+        "residual": 0.0006970783914752587,
+        "result_ref": "spikes/SP-10/output.txt:11893"
+      },
+      "i_ka": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "i_ka",
+        "items": 49,
+        "object": "T2",
+        "model": 0.29766642331473625,
+        "pf": 0.29754757154863243,
+        "residual": -0.00011885176610382242,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "loading_pct": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "loading_pct",
+        "items": 49,
+        "object": "T2",
+        "model": 85.06960586659065,
+        "pf": 85.03563941250957,
+        "residual": -0.033966454081081565,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "loss_mw": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "loss_mw",
+        "items": 49,
+        "object": "T2",
+        "model": 0.08582722611827087,
+        "pf": 0.08577043614838686,
+        "residual": -5.6789969884007974e-05,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "p_from_mw": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "p_from_mw",
+        "items": 49,
+        "object": "T2",
+        "model": 15.828862181368937,
+        "pf": 15.826914565571025,
+        "residual": -0.0019476157979116948,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "p_to_mw": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "p_to_mw",
+        "items": 49,
+        "object": "T2",
+        "model": -15.743034955250666,
+        "pf": -15.741144129422638,
+        "residual": 0.0018908258280276868,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "q_from_mvar": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "q_from_mvar",
+        "items": 49,
+        "object": "T2",
+        "model": 6.238640535814767,
+        "pf": 6.225044107947326,
+        "residual": -0.013596427867440752,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "q_to_mvar": {
+        "case_id": "N08-B30",
+        "mode": "independent",
+        "field": "q_to_mvar",
+        "items": 49,
+        "object": "T2",
+        "model": -4.780772660464866,
+        "pf": -4.76832832070613,
+        "residual": 0.012444339758735268,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      }
+    },
+    "at_pf_voltage": {
+      "i_ka": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "i_ka",
+        "items": 49,
+        "object": "L_F1_1",
+        "model": 0.14873080415652018,
+        "pf": 0.1487307966850611,
+        "residual": -7.471459090302446e-09,
+        "result_ref": "spikes/SP-10/output.txt:12043"
+      },
+      "loading_pct": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "loading_pct",
+        "items": 49,
+        "object": "L_F1_1",
+        "model": 46.47837629891256,
+        "pf": 46.47837500295422,
+        "residual": -1.2959583344240855e-06,
+        "result_ref": "spikes/SP-10/output.txt:12043"
+      },
+      "loss_mw": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "loss_mw",
+        "items": 49,
+        "object": "T2",
+        "model": 0.08577043990630351,
+        "pf": 0.08577043614838686,
+        "residual": -3.7579166445311785e-09,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "p_from_mw": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "p_from_mw",
+        "items": 49,
+        "object": "T2",
+        "model": 15.826914812807491,
+        "pf": 15.826914565571025,
+        "residual": -2.472364659666937e-07,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "p_to_mw": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "p_to_mw",
+        "items": 49,
+        "object": "T2",
+        "model": -15.741144372901188,
+        "pf": -15.741144129422638,
+        "residual": 2.434785493221625e-07,
+        "result_ref": "spikes/SP-10/output.txt:12140"
+      },
+      "q_from_mvar": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "q_from_mvar",
+        "items": 49,
+        "object": "L_F2_1",
+        "model": 0.7947217955285779,
+        "pf": 0.7947216850348489,
+        "residual": -1.104937290552499e-07,
+        "result_ref": "spikes/SP-10/output.txt:12059"
+      },
+      "q_to_mvar": {
+        "case_id": "N08-B30",
+        "mode": "at_pf_voltage",
+        "field": "q_to_mvar",
+        "items": 49,
+        "object": "L_F2_1",
+        "model": -0.7975789729432499,
+        "pf": -0.7975788633899279,
+        "residual": 1.0955332196971312e-07,
+        "result_ref": "spikes/SP-10/output.txt:12059"
+      }
+    }
+  },
+  "unscaled": {
+    "cases": 3,
+    "median_s": 4.2034452999942005
+  },
+  "scaled": {
+    "cases": 26,
+    "median_s": 5.950644500029739
+  }
+}

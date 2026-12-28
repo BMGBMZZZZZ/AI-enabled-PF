@@ -1,0 +1,66 @@
+{
+  "revision": "c35dc99f0aa1fc96b0834c2d311dd03523e675ae",
+  "plan_sha256_lf": "40548a50f83ac77513574f68fb19736f08046e6caca0f5596c4aff938a0c531c",
+  "cases": 9,
+  "repeated_rows": {
+    "lf_bus": 39,
+    "lf_branch": 28,
+    "sc_results": 30
+  },
+  "points": 30,
+  "ports": 47,
+  "checks": {
+    "initial_ka": {
+      "相符": 28,
+      "未预测": 19
+    },
+    "steady_ka": {
+      "相符": 28,
+      "未预测": 19
+    },
+    "ith_ka": {
+      "相符": 28,
+      "未预测": 19
+    },
+    "ith_over_initial": {
+      "相符": 47
+    }
+  },
+  "additional_checks": {
+    "max_vector_error_ka": 1.746796397511771e-08,
+    "max_abs_angle_deg": 1.1334040763699704e-06,
+    "prior_bus_rx_equal": 26,
+    "max_abs_bus_rx": 2.73592830613012e-08,
+    "direct_ip": 28,
+    "max_abs_ip_residual_ka": 3.519505455074068e-06,
+    "max_abs_inferred_rx_residual": 1.2782795044685713e-08,
+    "common_ports": 19,
+    "common_multiple_ports": 2,
+    "common_max_abs_ka": {
+      "steady": 0.0,
+      "ith": 0.0
+    },
+    "separate_multiple_ports": 10,
+    "separate_max_abs_sum_minus_bus_ka": {
+      "initial": 0.019964823091321193,
+      "steady": 1.7763568394002505e-15,
+      "ith": 1.7763568394002505e-15,
+      "peak": 7.105427357601002e-15
+    },
+    "direct_n": 22,
+    "max_abs_n_residual": 8.881784197001252e-16
+  },
+  "missing": {
+    "m:RtoX:bus1": 19,
+    "m:RtoX:buslv": 8,
+    "m:RtoX:bus2": 17,
+    "m:RtoX:busmv": 2,
+    "m:RtoX:bushv": 1
+  },
+  "max_abs": {
+    "initial_ka": 1.3136221852505514e-06,
+    "steady_ka": 1.312473749237597e-06,
+    "ith_ka": 1.3307473238910461e-06,
+    "ith_over_initial": 5.632072819228284e-08
+  }
+}

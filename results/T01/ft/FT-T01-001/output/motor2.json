@@ -1,0 +1,249 @@
+[
+  {
+    "source": 56,
+    "at": "2026-12-26T10:37:33.982+08:00",
+    "pid": 51308,
+    "event": "consistency",
+    "stage": "M2-2b",
+    "sync_rpm": 3000.0,
+    "rpm": 2971.4189453125,
+    "efficiency_pct": 99.04729461669922,
+    "pgn_kw": 800.0,
+    "derived_kw": 799.9999447384581,
+    "relative": 6.907692736035642e-08,
+    "matches": true
+  },
+  {
+    "source": 73,
+    "at": "2026-12-26T10:37:38.218+08:00",
+    "pid": 51308,
+    "event": "placeholders",
+    "keys": [
+      "anend",
+      "aiazn",
+      "amazn",
+      "amkzn",
+      "rstr",
+      "xstr",
+      "xm",
+      "rrtrA",
+      "xrtrA"
+    ],
+    "initial": {
+      "anend": 2971.4189453125,
+      "aiazn": 9.258881568908691,
+      "amazn": 0.8702239394187927,
+      "amkzn": 4.824456691741943,
+      "rstr": 0.0,
+      "xstr": 0.009999999776482582,
+      "xm": 4.0,
+      "rrtrA": 0.009999999776482582,
+      "xrtrA": 0.10000000149011612
+    },
+    "switch": {},
+    "cosn": {
+      "amazn": [
+        0.8702239394187927,
+        0.9272226691246033
+      ]
+    },
+    "effic": {
+      "amazn": [
+        0.9272226691246033,
+        0.9667252898216248
+      ]
+    }
+  },
+  {
+    "source": 74,
+    "at": "2026-12-26T10:37:38.218+08:00",
+    "pid": 51308,
+    "event": "rating_check",
+    "tag": "A0",
+    "stage": "M2-2e",
+    "values": {
+      "i_mode": 0,
+      "ugn": 11.0,
+      "i_optpn": 1,
+      "pgn": 800.0,
+      "cosn": 0.8799999952316284,
+      "effic": 95.0,
+      "aiaznshc": 6.0,
+      "rtoxshc": 0.1,
+      "sgn": 956.9378051757812,
+      "nppol": 1,
+      "frequ": 50.0,
+      "i_trans": 0
+    },
+    "relative": {
+      "ugn": 0.0,
+      "pgn": 0.0,
+      "cosn": 5.418604075536525e-09,
+      "effic": 0.0,
+      "aiaznshc": 0.0,
+      "rtoxshc": 0.0
+    },
+    "sgn_relative": 2.035912658272287e-07,
+    "reference_kva": 956.938,
+    "matches": true
+  },
+  {
+    "source": 75,
+    "at": "2026-12-26T10:37:38.218+08:00",
+    "pid": 51308,
+    "event": "candidate",
+    "choice": "A",
+    "eligible": true,
+    "errors": [],
+    "mismatches": [],
+    "order": [
+      "ugn",
+      "i_optpn",
+      "pgn",
+      "aiaznshc",
+      "rtoxshc",
+      "i_mode",
+      "cosn",
+      "effic"
+    ]
+  },
+  {
+    "source": 124,
+    "at": "2026-12-26T10:37:48.276+08:00",
+    "pid": 51308,
+    "event": "rating_check",
+    "tag": "A0",
+    "stage": "M3-initial",
+    "values": {
+      "i_mode": 0,
+      "ugn": 11.0,
+      "i_optpn": 1,
+      "pgn": 800.0,
+      "cosn": 0.8799999952316284,
+      "effic": 95.0,
+      "aiaznshc": 6.0,
+      "rtoxshc": 0.1,
+      "sgn": 956.9378051757812,
+      "nppol": 1,
+      "frequ": 50.0,
+      "i_trans": 0
+    },
+    "relative": {
+      "ugn": 0.0,
+      "pgn": 0.0,
+      "cosn": 5.418604075536525e-09,
+      "effic": 0.0,
+      "aiaznshc": 0.0,
+      "rtoxshc": 0.0
+    },
+    "sgn_relative": 2.035912658272287e-07,
+    "reference_kva": 956.938,
+    "matches": true
+  },
+  {
+    "source": 131,
+    "at": "2026-12-26T10:37:49.676+08:00",
+    "pid": 51308,
+    "event": "contribution",
+    "label": "M3-b",
+    "variable": "m:Ikss:bus1",
+    "unit": "kA",
+    "total_ka": 79.06107961343231,
+    "motor_a": 331.49298682292743,
+    "rated_a": 50.22620871593091,
+    "hand_a": 331.492977525144,
+    "target_a": 331.5,
+    "relative": 2.1155888605023267e-05,
+    "multiple": 6
+  },
+  {
+    "source": 139,
+    "at": "2026-12-26T10:37:51.023+08:00",
+    "pid": 51308,
+    "event": "contribution",
+    "label": "M3-c5",
+    "variable": "m:Ikss:bus1",
+    "unit": "kA",
+    "total_ka": 79.00583078229538,
+    "motor_a": 276.24415568581327,
+    "rated_a": 50.22620871593091,
+    "hand_a": 276.24414793762,
+    "target_a": 276.2,
+    "relative": 0.00015986852213352603,
+    "multiple": 5
+  },
+  {
+    "source": 148,
+    "at": "2026-12-26T10:37:52.320+08:00",
+    "pid": 51308,
+    "event": "contribution",
+    "label": "M3-c6",
+    "variable": "m:Ikss:bus1",
+    "unit": "kA",
+    "total_ka": 79.06107961343231,
+    "motor_a": 331.49298682292743,
+    "rated_a": 50.22620871593091,
+    "hand_a": 331.492977525144,
+    "target_a": 331.5,
+    "relative": 2.1155888605023267e-05,
+    "multiple": 6
+  },
+  {
+    "source": 149,
+    "at": "2026-12-26T10:37:52.321+08:00",
+    "pid": 51308,
+    "event": "M3c",
+    "first_a": 331.49298682292743,
+    "reduced_a": 276.24415568581327,
+    "restored_a": 331.49298682292743,
+    "identical": true
+  },
+  {
+    "source": 151,
+    "at": "2026-12-26T10:37:52.805+08:00",
+    "pid": 51308,
+    "event": "M3d",
+    "changed": {}
+  },
+  {
+    "source": 152,
+    "at": "2026-12-26T10:37:52.805+08:00",
+    "pid": 51308,
+    "event": "rating_check",
+    "tag": "A0",
+    "stage": "M3-final",
+    "values": {
+      "i_mode": 0,
+      "ugn": 11.0,
+      "i_optpn": 1,
+      "pgn": 800.0,
+      "cosn": 0.8799999952316284,
+      "effic": 95.0,
+      "aiaznshc": 6.0,
+      "rtoxshc": 0.1,
+      "sgn": 956.9378051757812,
+      "nppol": 1,
+      "frequ": 50.0,
+      "i_trans": 0
+    },
+    "relative": {
+      "ugn": 0.0,
+      "pgn": 0.0,
+      "cosn": 5.418604075536525e-09,
+      "effic": 0.0,
+      "aiaznshc": 0.0,
+      "rtoxshc": 0.0
+    },
+    "sgn_relative": 2.035912658272287e-07,
+    "reference_kva": 956.938,
+    "matches": true
+  },
+  {
+    "source": 153,
+    "at": "2026-12-26T10:37:52.805+08:00",
+    "pid": 51308,
+    "event": "motor_gate",
+    "stopped": null,
+    "passed": true
+  }
+]

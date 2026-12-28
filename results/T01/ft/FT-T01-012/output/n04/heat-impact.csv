@@ -1,0 +1,6 @@
+﻿issue_line,case_id,location,historical_measurement_ka,old_prediction_ka,max_delta_ka,same_point_port_ref,scope,new_pf_for_other_network
+44,N07-C01,B10,8.986993554808087,8.986993494571692,1.079335731901665e-09,spikes/SP-07/output-feeders.txt:1949;spikes/SP-07/output-feeders.txt:1951,仅历史解释复核,False
+45,N07-C03,B10,7.115987096194347,7.1159870985657,1.2859695530664794e-09,spikes/SP-07/output-feeders.txt:2069;spikes/SP-07/output-feeders.txt:2071,仅历史解释复核,False
+46,N09-C01,M11,10.485579562237051,10.485579553584428,3.5990765923088475e-10,spikes/SP-07/output-feeders.txt:2718;spikes/SP-07/output-feeders.txt:2720;spikes/SP-07/output-feeders.txt:2722;spikes/SP-07/output-feeders.txt:2724,仅历史解释复核,False
+48,N09-C02,M11,1.0829677387341143,1.0829677249298506,3.599083253646995e-10,spikes/SP-07/output-feeders.txt:2831;spikes/SP-07/output-feeders.txt:2833;spikes/SP-07/output-feeders.txt:2835,仅历史解释复核,False
+52,N10-C04,MV_A,1.3156568771044856,1.3156568498595997,7.198164286847941e-10,,仅历史解释复核,False

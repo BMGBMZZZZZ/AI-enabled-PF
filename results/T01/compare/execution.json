@@ -1,0 +1,8 @@
+{
+  "script": "cases/tools/compare.py",
+  "sha256_lf": "7ffd4f7e7c2379a15a4f09e32d5fe20bdd7360eb1cf4bd1a9cab9cd4fe816adf",
+  "command": "python -I -B -X utf8 cases/tools/compare.py cases/expected results/T01/pf-results results/T01/compare",
+  "return_code": 0,
+  "stdout": "对比 2719 项，不一致 54 项。明细见 compare_detail.csv\n",
+  "stderr": ""
+}

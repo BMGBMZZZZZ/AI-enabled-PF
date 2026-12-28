@@ -1,0 +1,119 @@
+{
+  "total": 623,
+  "first": "F-141",
+  "last": "F-763",
+  "legacy": 204,
+  "distinct_classes": 34,
+  "covered": {
+    "writes": 208,
+    "measurements": 72,
+    "options": 52,
+    "state": 39,
+    "heat_fields": 51,
+    "ground_fields": 58,
+    "model": 139,
+    "construction": 153,
+    "G1": 31,
+    "G2": 4
+  },
+  "evidence_status": {
+    "mixed": 159,
+    "complete": 464
+  },
+  "references": {
+    "halt": 192,
+    "complete": 1938,
+    "derived": 4
+  },
+  "default_status": {
+    "not_recorded": 275,
+    "complete": 348
+  },
+  "defaults": 348,
+  "repeat": {
+    "classes": 11,
+    "candidates": 134,
+    "present": 133,
+    "missing": [
+      "TypTr2.urtr"
+    ],
+    "changed": 0,
+    "first_status": "halt",
+    "repeat_status": "complete"
+  },
+  "first_completed_in_repeat": [
+    "F-171",
+    "F-190",
+    "F-195",
+    "F-196",
+    "F-197",
+    "F-198",
+    "F-202",
+    "F-204",
+    "F-221",
+    "F-223",
+    "F-224",
+    "F-232",
+    "F-233",
+    "F-234",
+    "F-235",
+    "F-236",
+    "F-241",
+    "F-275",
+    "F-277",
+    "F-278"
+  ],
+  "G2": {
+    "F-117": "F-345",
+    "F-129": "F-346",
+    "F-130": "F-347",
+    "F-131": "F-348"
+  },
+  "G1": {
+    "ComLdf.allowedBusErrLv": "F-351",
+    "ComLdf.allowedBusErrMv": "F-352",
+    "ComLdf.erreq": "F-353",
+    "ComLdf.errlf": "F-354",
+    "ComLdf.iopt_at": "F-264",
+    "ComLdf.iopt_pq": "F-266",
+    "ComLdf.itrlx": "F-359",
+    "ElmLod.typ_id": "F-476",
+    "ElmShnt.m:Q:bus1": "F-482",
+    "ElmShnt.ncapa": "F-484",
+    "ElmShnt.ncapx": "F-485",
+    "ElmShnt.qcapn": "F-487",
+    "ElmShnt.shtype": "F-489",
+    "ElmShnt.ushnm": "F-491",
+    "ElmTr2.c:nntap": "F-549",
+    "ElmTr2.i_cont": "F-554",
+    "ElmTr2.i_rem": "F-555",
+    "ElmTr2.imldc": "F-559",
+    "ElmTr2.m:nntap": "F-560",
+    "ElmTr2.nntap": "F-175",
+    "ElmTr2.ntrcn": "F-176",
+    "ElmTr2.t2ldc": "F-563",
+    "ElmTr2.usetp": "F-566",
+    "ElmTr2.usp_low": "F-567",
+    "ElmTr2.usp_up": "F-568",
+    "TypLod.aP": "F-607",
+    "TypLod.aQ": "F-608",
+    "TypLod.bP": "F-609",
+    "TypLod.bQ": "F-610",
+    "TypLod.kpu": "F-612",
+    "TypLod.kqu": "F-615"
+  },
+  "uses": {
+    "TypSym.xdsss": "F-634",
+    "ElmStactrl.psym": "F-500",
+    "ElmGenstat.imax": "F-443",
+    "ElmGenstat.Ikss3PF": "F-425",
+    "ElmSym.c:Pmax": "F-512",
+    "ElmTerm.m:upref": "F-547",
+    "ElmGenstat.c:du1ss": "F-436",
+    "ElmGenstat.c:di1ss": "F-434",
+    "Application.IsScenarioAttribute": "F-349",
+    "IntScenario.Deactivate": "F-600",
+    "ComPfdimport.GetImportedObjects": "F-374",
+    "ComWr.ExportGraphicTab": "F-406"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "source": "output-motor.txt:1–55",
+  "log_sha256_lf": "06d445aeb8e95014bc5481f83ee392b99af0362f3d9fcb7b899d9660e4c32d4b",
+  "post_exit": {
+    "at": "2026-12-25T23:53:18.621+08:00",
+    "pid": 45156,
+    "event": "preflight",
+    "elevated": false,
+    "engines": [],
+    "integrity": "S-1-16-8192",
+    "other_python_engines": 0
+  },
+  "trace_sha256_lf": "134cd9855bf11cf654c7e2eb25dd28317d87d0c708e1ad59a9f5d8e0e073d5fb",
+  "error": {
+    "at": "2026-12-25 23:51:29.688",
+    "level": "ERROR",
+    "category": "原生模块-5101be85ce07",
+    "calls": [],
+    "stop": true
+  },
+  "classification": {
+    "type_name": true,
+    "type_class": true,
+    "parameter_issue": true
+  },
+  "preceding_call": {
+    "id": "426",
+    "method": "SetAttribute",
+    "start_unix_ms": "1798213889677",
+    "end_unix_ms": "1798213889687",
+    "end_source": "worker"
+  },
+  "following_call": {
+    "id": "427",
+    "method": "SetAttributeModeInternal",
+    "start_unix_ms": "1798213889701",
+    "end_unix_ms": "1798213889701",
+    "end_source": "worker"
+  },
+  "ms_after_write": 1,
+  "ms_before_restore": 13,
+  "i_mode_readback_verified": false,
+  "mode_restore_verified": false,
+  "M1c": {
+    "slip": 0.009526758259987713,
+    "hand": 0.9376379362300976,
+    "pf": 0.937639057636261,
+    "relative": 1.1959891753621221e-06
+  },
+  "M1d": {
+    "slip": 0.009772661693265648,
+    "hand": 0.9628928472554066,
+    "pf": 0.9628923535346985,
+    "relative": 5.127475632971112e-07
+  }
+}

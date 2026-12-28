@@ -1,0 +1,3 @@
+﻿code,layout_s,graphics,objects,missing,lf_bus,lf_branch,lf_exact,layout_ref,drawing_ref,solve_ref
+N01,0.5795651000225917,17,17,0,6,5,True,spikes/SP-09/output.txt:337,spikes/SP-09/output.txt:341,spikes/SP-09/output.txt:357
+N08,0.3130408999277279,151,151,0,51,50,True,spikes/SP-09/output.txt:1875,spikes/SP-09/output.txt:1879,spikes/SP-09/output.txt:1895

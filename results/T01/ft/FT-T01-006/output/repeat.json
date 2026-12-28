@@ -1,0 +1,25 @@
+{
+  "raw_equal": true,
+  "export_equal": true,
+  "order": [
+    "N02-C01",
+    "N02-C03",
+    "N02-C05",
+    "N02-C01"
+  ],
+  "clean_scenario_s": 0.02869429998099804,
+  "direct": {
+    "all_s": 11.179460800020024,
+    "mean_before_after_s": 0.3687264249601867,
+    "mean_setup_s": 0.240191724995384,
+    "mean_teardown_s": 0.1285346999648027,
+    "mean_calculation_and_readout_s": 2.2607347250450402
+  },
+  "isolated": {
+    "all_s": 10.576955700060353,
+    "mean_before_after_s": 0.36804967501666397,
+    "mean_setup_s": 0.25494762501330115,
+    "mean_teardown_s": 0.11310205000336282,
+    "mean_calculation_and_readout_s": 2.1181710999808274
+  }
+}

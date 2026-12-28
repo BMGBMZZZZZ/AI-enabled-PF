@@ -1,0 +1,128 @@
+{
+  "historical_m1": [
+    {
+      "stage": "M1c",
+      "sample": "spikes/SP-01/output-motor.txt:38",
+      "test": "spikes/SP-01/output-motor.txt:40",
+      "slip": 0.009526758259987713,
+      "from_speed": 0.009527018229166684,
+      "calculated_cos": 0.9376379362300976,
+      "at_measured_speed": 0.9376392322718582,
+      "measured_cos": 0.937639057636261,
+      "equivalent_locked_pu": 9.258881308879456,
+      "measured_aiazn_pu": 9.258881568908691
+    },
+    {
+      "stage": "M1d",
+      "sample": "spikes/SP-01/output-motor.txt:43",
+      "test": "spikes/SP-01/output-motor.txt:45",
+      "slip": 0.009772661693265648,
+      "from_speed": 0.00977229817708336,
+      "calculated_cos": 0.9628928472554066,
+      "at_measured_speed": 0.9628922759650301,
+      "measured_cos": 0.9628923535346985,
+      "equivalent_locked_pu": 9.190543301216533,
+      "measured_aiazn_pu": 9.190543174743652
+    }
+  ],
+  "m2": {
+    "order": [
+      {
+        "key": "ugn",
+        "trial": "spikes/SP-01/output-motor2.txt:34",
+        "formal": "spikes/SP-01/output.txt:181",
+        "fields": 24
+      },
+      {
+        "key": "i_optpn",
+        "trial": "spikes/SP-01/output-motor2.txt:39",
+        "formal": "spikes/SP-01/output.txt:183",
+        "fields": 24
+      },
+      {
+        "key": "pgn",
+        "trial": "spikes/SP-01/output-motor2.txt:44",
+        "formal": "spikes/SP-01/output.txt:185",
+        "fields": 24
+      },
+      {
+        "key": "aiaznshc",
+        "trial": "spikes/SP-01/output-motor2.txt:49",
+        "formal": "spikes/SP-01/output.txt:187",
+        "fields": 24
+      },
+      {
+        "key": "rtoxshc",
+        "trial": "spikes/SP-01/output-motor2.txt:54",
+        "formal": "spikes/SP-01/output.txt:189",
+        "fields": 24
+      },
+      {
+        "key": "i_mode",
+        "trial": "spikes/SP-01/output-motor2.txt:60",
+        "formal": "spikes/SP-01/output.txt:192",
+        "fields": 24
+      },
+      {
+        "key": "cosn",
+        "trial": "spikes/SP-01/output-motor2.txt:65",
+        "formal": "spikes/SP-01/output.txt:194",
+        "fields": 24
+      },
+      {
+        "key": "effic",
+        "trial": "spikes/SP-01/output-motor2.txt:70",
+        "formal": "spikes/SP-01/output.txt:196",
+        "fields": 24
+      }
+    ],
+    "fields_per_step": 24,
+    "consistent_kw": 799.9999447384581,
+    "rated_kva": 956.9378051757812,
+    "computed_kva": 956.9377990430622,
+    "formal_ref": "spikes/SP-01/output.txt:197",
+    "restored_ref": "spikes/SP-01/output-motor2.txt:150",
+    "restored": true
+  },
+  "m3": [
+    {
+      "label": "M3-b",
+      "multiple": 6,
+      "rated_a": 50.22620871593091,
+      "computed_a": 331.492977525144,
+      "observed_a": 331.49298682292743,
+      "estimate_total_ka": 79.06107513974685,
+      "observed_total_ka": 79.06107961343231,
+      "total_residual_ka": 4.473685464745358e-06,
+      "write_ref": "spikes/SP-01/output-motor2.txt:48",
+      "motor_ref": "spikes/SP-01/output-motor2.txt:129",
+      "bus_ref": "spikes/SP-01/output-motor2.txt:130"
+    },
+    {
+      "label": "M3-c5",
+      "multiple": 5,
+      "rated_a": 50.22620871593091,
+      "computed_a": 276.24414793762,
+      "observed_a": 276.24415568581327,
+      "estimate_total_ka": 79.00582631015932,
+      "observed_total_ka": 79.00583078229538,
+      "total_residual_ka": 4.47213605525576e-06,
+      "write_ref": "spikes/SP-01/output-motor2.txt:132",
+      "motor_ref": "spikes/SP-01/output-motor2.txt:137",
+      "bus_ref": "spikes/SP-01/output-motor2.txt:138"
+    },
+    {
+      "label": "M3-c6",
+      "multiple": 6,
+      "rated_a": 50.22620871593091,
+      "computed_a": 331.492977525144,
+      "observed_a": 331.49298682292743,
+      "estimate_total_ka": 79.06107513974685,
+      "observed_total_ka": 79.06107961343231,
+      "total_residual_ka": 4.473685464745358e-06,
+      "write_ref": "spikes/SP-01/output-motor2.txt:140",
+      "motor_ref": "spikes/SP-01/output-motor2.txt:146",
+      "bus_ref": "spikes/SP-01/output-motor2.txt:147"
+    }
+  ]
+}

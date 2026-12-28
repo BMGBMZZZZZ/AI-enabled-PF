@@ -1,0 +1,97 @@
+Windows fatal exception: code 0x80000004
+
+Current thread 0x000094a0 (most recent call first):
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x000094a0 (most recent call first):
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\solve.py", line 25, in temporary
+    yield
+  File "<WORKSPACE>\spikes\SP-05\script.py", line 138, in check_inputs
+    execute(m, pf, "lf", code+"-reference-probe", LF)
+  File "<WORKSPACE>\spikes\solve.py", line 42, in execute
+    rc = call(cmd, "Execute")
+         ^^^^^^^^^^^^^^^^^^^^
+<REDACTED>
+    _guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\models.py", line 250, in project
+    yield m
+  File "<WORKSPACE>\spikes\SP-05\script.py", line 136, in check_inputs
+    with temporary(m.lf, LF):
+         ^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "<WORKSPACE>\spikes\solve.py", line 27, in temporary
+    configure(obj, **saved)
+  File "<WORKSPACE>\spikes\n01.py", line 37, in configure
+    write(obj, key, value)
+  File "<WORKSPACE>\spikes\n01.py", line 30, in write
+    actual = net.write(obj, key, value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>\spikes\lab.py", line 109, in paired_write
+    check(exact and call(obj, "HasAttribute", key), "属性不存在或写入模式不符：" + key)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<REDACTED>
+    _guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\lab.py", line 261, in worker
+    fn(app, pf)
+  File "<WORKSPACE>\spikes\SP-05\script.py", line 134, in check_inputs
+    with project(app, pf, code) as m:
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "<WORKSPACE>\spikes\models.py", line 257, in project
+    if call(app, "GetActiveProject") == prj and call(app, "GetActiveScenario") is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<REDACTED>
+    _guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<WORKSPACE>\spikes\lab.py", line 264, in worker
+    switch(app, mode, "restore")
+  File "<WORKSPACE>\spikes\lab.py", line 178, in switch
+    s._guard()
+<REDACTED>
+    check(not record[3] or expected_rejection(record, bounds), "工作库日志达到停止条件")
+<REDACTED>
+    raise RuntimeError(message)
+RuntimeError: 工作库日志达到停止条件

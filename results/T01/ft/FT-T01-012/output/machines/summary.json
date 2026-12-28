@@ -1,0 +1,182 @@
+{
+  "default_motor": {
+    "file": "ft/FT-T01-012/p01-default/log.txt",
+    "sha256_lf": "e03b13c1d068a6a444c1311402cefd45a004793cdb836cee4a3f39519950c2e1",
+    "library": "db-motor-default",
+    "fresh": true,
+    "worker": 8232,
+    "calls": 223,
+    "pairs": 4,
+    "workspace_warnings": [],
+    "solves": {},
+    "exits": [
+      1
+    ],
+    "qualified": false
+  },
+  "default_motor_readback": 0.937639057636261,
+  "motor": {
+    "file": "ft/FT-T01-012/p01-motor/log.txt",
+    "sha256_lf": "0eb09b2d1c7f4a57b0d4afff2e828c168dc3c6df286d6f387b92abd8509ef5c2",
+    "library": "db-motor-verified",
+    "fresh": true,
+    "worker": 62984,
+    "calls": 7633,
+    "pairs": 201,
+    "workspace_warnings": [
+      {
+        "at": "2026-12-28 16:14:12.655",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            5232,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      },
+      {
+        "at": "2026-12-28 16:14:12.689",
+        "level": "WARN",
+        "category": "压缩包内文件定位",
+        "calls": [
+          [
+            5232,
+            "Execute"
+          ]
+        ],
+        "stop": false
+      }
+    ],
+    "solves": {
+      "lf": 3,
+      "sc": 3
+    },
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "motor_reopened": {
+    "file": "ft/FT-T01-012/p01-reopen/log.txt",
+    "sha256_lf": "91bdc624e6b61352ffff13c0f85de0bceb653cee90436ee9d5c9b0c9f11b0844",
+    "library": "db-motor-verified",
+    "fresh": false,
+    "worker": 24888,
+    "calls": 2184,
+    "pairs": 2,
+    "workspace_warnings": [],
+    "solves": {},
+    "exits": [
+      0
+    ],
+    "qualified": true
+  },
+  "motor_checkpoints": [
+    "ft/FT-T01-012/p01-motor/log.txt:886",
+    "ft/FT-T01-012/p01-motor/log.txt:1490",
+    "ft/FT-T01-012/p01-reopen/log.txt:336"
+  ],
+  "current": [
+    {
+      "at": "2026-12-28T16:14:12.930+08:00",
+      "pid": 62984,
+      "event": "motor_contribution",
+      "stage": "before",
+      "measured_a": 331.49298683423325,
+      "hand_a": 331.4929796495802,
+      "matches": true,
+      "variable": "m:Ikss:bus1",
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\M_F2A.ElmAsm",
+      "fault_bus": "F2A",
+      "line": 1004,
+      "ref": "ft/FT-T01-012/p01-motor/log.txt:1004"
+    },
+    {
+      "at": "2026-12-28T16:14:13.769+08:00",
+      "pid": 62984,
+      "event": "motor_contribution",
+      "stage": "trial",
+      "measured_a": 276.2441556952445,
+      "hand_a": 276.2441497079835,
+      "matches": true,
+      "variable": "m:Ikss:bus1",
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\M_F2A.ElmAsm",
+      "fault_bus": "F2A",
+      "line": 1058,
+      "ref": "ft/FT-T01-012/p01-motor/log.txt:1058"
+    },
+    {
+      "at": "2026-12-28T16:14:14.615+08:00",
+      "pid": 62984,
+      "event": "motor_contribution",
+      "stage": "restored",
+      "measured_a": 331.49298683423325,
+      "hand_a": 331.4929796495802,
+      "matches": true,
+      "variable": "m:Ikss:bus1",
+      "path": "<REDACTED>\\AIPF_N01_RAD.IntPrj\\电网模型.IntPrjfolder\\电网数据.IntPrjfolder\\AIPF_N01_GRID.ElmNet\\M_F2A.ElmAsm",
+      "fault_bus": "F2A",
+      "line": 1112,
+      "ref": "ft/FT-T01-012/p01-motor/log.txt:1112"
+    }
+  ],
+  "ordinary_sync": {
+    "file": "ft/FT-T01-012/p02-ordinary/log.txt",
+    "sha256_lf": "ed9e807b1370865385f40edcd9a4b1d16dc807d372fe858655326998b56998cd",
+    "library": "db-sync-ordinary",
+    "fresh": true,
+    "worker": 54732,
+    "calls": 191,
+    "pairs": 7,
+    "workspace_warnings": [
+      {
+        "at": "2026-12-28 16:16:39.432",
+        "level": "ERROR",
+        "category": "原生模块-5101be85ce07",
+        "calls": [
+          [
+            183,
+            "SetAttribute"
+          ]
+        ],
+        "stop": true
+      }
+    ],
+    "solves": {},
+    "exits": [
+      1
+    ],
+    "qualified": false
+  },
+  "ordinary_attempt": {
+    "at": "2026-12-28T16:16:39.433+08:00",
+    "pid": 54732,
+    "event": "write",
+    "obj": [
+      "TypSym",
+      "AIPF_SYNC_UNSAT_TYPE"
+    ],
+    "key": "xdss",
+    "description": "次暂态电抗: xd''",
+    "unit": "p.u.",
+    "requested": 0.16,
+    "reason": null,
+    "readback": 0.1599999964237213,
+    "write": {
+      "start_ms": 1798445799426,
+      "end_ms": 1798445799432
+    },
+    "read": {
+      "start_ms": 1798445799433,
+      "end_ms": 1798445799433
+    },
+    "readback_available": true,
+    "matches": true,
+    "line": 46,
+    "ref": "ft/FT-T01-012/p02-ordinary/log.txt:46"
+  },
+  "ordinary_authorized": false,
+  "product_permissions_granted": 0
+}

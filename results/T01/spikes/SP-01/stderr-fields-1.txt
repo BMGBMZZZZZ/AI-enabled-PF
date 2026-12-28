@@ -1,0 +1,30 @@
+2026-12-22 11:53:12.605 +08:00 | WARNING  | powerfactory_tools.utils.io:PandasIoHandler:93 - Missing optional dependency 'pandas'. Use uv pip, pip or conda to install pandas, otherwise errors will occur when using PandasIoHandler() functions.
+2026-12-22 11:53:12.609 +08:00 | WARNING  | powerfactory_tools.utils.io:PolarsIoHandler:326 - Missing optional dependency 'polars'. Use uv pip, pip or conda to install polars, otherwise errors will occur when using PolarsIoHandler() functions.
+2026-12-22 11:53:12.668 +08:00 | DEBUG    | powerfactory_tools.versions.pf2024.interface:load_powerfactory_module_from_path:164 - Loading PowerFactory Python module...
+2026-12-22 11:53:12.676 +08:00 | DEBUG    | powerfactory_tools.versions.pf2024.interface:connect_to_app:206 - Connecting to PowerFactory application...
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000c1dc (most recent call first):
+<REDACTED>
+<REDACTED>
+<REDACTED>
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>
+Windows fatal exception: code 0x80000004
+
+Current thread 0x0000c1dc (most recent call first):
+<REDACTED>
+<REDACTED>
+<REDACTED>
+<REDACTED>
+<REDACTED>
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108 in run
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314 in _bootstrap
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 135 in _main
+  File "<USER_HOME>\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\spawn.py", line 122 in spawn_main
+  File "<string>", line 1 in <module>

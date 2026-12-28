@@ -1,0 +1,37 @@
+{
+  "file": "ft/FT-T01-012/n04-unassigned/log.txt",
+  "sha256_lf": "34d798591b5b0774db46b859b83679079d856cade637104465b58da265f1c727",
+  "worker": 52248,
+  "calls": 5836,
+  "pairs": 174,
+  "worker_exit_code": 0,
+  "solves_excluded": 14,
+  "result_admissible": false,
+  "unassigned": [
+    {
+      "warning": {
+        "at": "2026-12-28 16:17:24.458",
+        "level": "WARN",
+        "category": "输出格式占位符不足",
+        "calls": [],
+        "stop": false
+      },
+      "preceding_call": {
+        "id": "3514",
+        "method": "Execute",
+        "start_unix_ms": "1798445844382",
+        "end_unix_ms": "1798445844457",
+        "end_source": "worker"
+      },
+      "following_call": {
+        "id": "3515",
+        "method": "IsShcValid",
+        "start_unix_ms": "1798445844459",
+        "end_unix_ms": "1798445844459",
+        "end_source": "worker"
+      },
+      "ms_after_preceding_end": 1,
+      "ms_before_following_begin": 1
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "three_phase": 183,
+  "impedance": {
+    "z_error_ohm": 2.3447111015857273e-07,
+    "z_error_relative": 5.1947049953709866e-08,
+    "delta_ka": 1.6343089228598728e-06,
+    "kcl_pu": 2.7016910109236265e-12
+  },
+  "source_count": 63,
+  "source_classes": {
+    "ElmAsm": 14,
+    "ElmSym": 29,
+    "ElmGenstat": 20
+  },
+  "source_zero": 3,
+  "source": {
+    "delta_ka": 1.9636443937542936e-07
+  },
+  "converter_only": {
+    "records": 18,
+    "zero": 3,
+    "delta_ka": 2.7755575615628914e-17,
+    "bus_minus_source_sum_ka": 1.9052667221686193e-09
+  },
+  "ports": 47,
+  "near": {
+    "vector_error_ka": 1.3537773759124663e-06,
+    "angle_error_deg": 1.1377421529346066e-06,
+    "projection_residual_ka": 3.5195054266523584e-06,
+    "vector_residual_ka": 3.5195054266523584e-06,
+    "scalar_residual_ka": 0.00016618660116307638
+  },
+  "pairs": 4,
+  "paired": {
+    "projection_residual_ka": 1.7763568394002505e-15,
+    "vector_residual_ka": 6.183082366106873e-07,
+    "scalar_residual_ka": 0.00016641622472324258
+  },
+  "diesel": {
+    "observed_gap_ka": 0.0010426741826186081,
+    "residual_ka": 1.7156855935951398e-09,
+    "c03_minus_inv_ka": 1.9052666111463168e-09,
+    "measured_kcl_ka": 1.9052526223366722e-09
+  },
+  "same_voltage_sources": 9,
+  "remote_sources": 6,
+  "remote_ip_zero": 6,
+  "angle_check": {
+    "vector_error_ka": 3.547423378269384e-08
+  }
+}

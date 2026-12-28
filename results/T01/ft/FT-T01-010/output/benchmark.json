@@ -1,0 +1,102 @@
+{
+  "benchmark_ref": "spikes/SP-10/output.txt:13028",
+  "batch_s": 181.99207499995828,
+  "loop_total_s": 181.28859340050258,
+  "command_context_s": 0.7034815994556993,
+  "first_s": 10.791244000080042,
+  "following_mean_s": 5.879218944842156,
+  "median_s": 5.936594450031407,
+  "min_s": 4.148415700066835,
+  "max_s": 10.791244000080042,
+  "mean_including_commands_s": 6.066402499998609,
+  "mean_setup_s": 2.1296728433381458,
+  "mean_calculation_and_readout_s": 2.4108894966736747,
+  "mean_lf_execute_s": 0.001966836648837974,
+  "mean_teardown_s": 1.5023905200030034,
+  "mean_total_s": 6.042953113350086,
+  "open_and_audit_s": 30.118759200093336,
+  "lf_and_scan_s": 22.36200349999126,
+  "scan_points": 51,
+  "core_repeat_exact": true,
+  "scan_execute_total_s": 0.3818919990444556,
+  "scan_first_execute_s": 0.18194319994654506,
+  "estimated_1000_lf_s": 6066.4024999986095,
+  "estimated_1000_lf_h": 1.6851118055551693,
+  "estimated_1000_scans_h": 6.211667638886461,
+  "sample_worker_s": 261.925193,
+  "calls": 87432,
+  "top_methods": [
+    [
+      "GetAttribute",
+      54356
+    ],
+    [
+      "HasAttribute",
+      6605
+    ],
+    [
+      "GetClassName",
+      5588
+    ],
+    [
+      "GetAttributeDescription",
+      5164
+    ],
+    [
+      "GetAttributeUnit",
+      5164
+    ],
+    [
+      "SetAttribute",
+      2770
+    ],
+    [
+      "IsEnergized",
+      1581
+    ],
+    [
+      "GetRegion",
+      1581
+    ]
+  ],
+  "max_abs_difference_from_batch_summary": {
+    "u_min_pu": 7.641427296645187e-05,
+    "u_max_pu": 0.0,
+    "loading_max_pct": 0.03436058749042559,
+    "loss_mw": 0.00018000772398796272
+  },
+  "execute_windows": {
+    "paired": 82,
+    "batch_lf": {
+      "calls": 30,
+      "elapsed_s": 0.05900509946513921,
+      "trace_s": 0.058
+    },
+    "scan_lf": {
+      "elapsed_s": 0.0040611999575048685,
+      "solve_ref": "spikes/SP-10/output.txt:12266",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:79816",
+      "trace_s": 0.005,
+      "elapsed_minus_trace_s": -0.0009388000424951316
+    },
+    "scan_sc": {
+      "calls": 51,
+      "elapsed_s": 0.3818919990444556,
+      "trace_s": 0.374
+    },
+    "min_difference": {
+      "label": "N08-B08-lf",
+      "solve_ref": "spikes/SP-10/output.txt:3999",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:28434",
+      "trace_s": 0.003,
+      "elapsed_minus_trace_s": -0.0014452000353485346
+    },
+    "max_difference": {
+      "label": "N08-C01|F4N5|3ph|iec60909",
+      "solve_ref": "spikes/SP-10/output.txt:12823",
+      "trace_ref": "spikes/SP-10/calls-run-1.tsv:85173",
+      "trace_s": 0.003,
+      "elapsed_minus_trace_s": 0.0019495999701321124
+    }
+  }
+}

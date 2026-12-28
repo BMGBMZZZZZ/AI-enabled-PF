@@ -1,0 +1,33 @@
+{
+  "networks": 12,
+  "json_paths": 141,
+  "mapping_rows": 151,
+  "elements": 322,
+  "types": 46,
+  "cubicles": 303,
+  "writes": 1827,
+  "checked": 1784,
+  "annotations": 81,
+  "differences": 0,
+  "critical": 267,
+  "write_checks": {
+    "原值": 1814,
+    "盘点核对类型对象引用": 10,
+    "随后 ip_ctrl=1 联动为 SL": 2,
+    "另进程补读": 1
+  },
+  "critical_groups": {
+    "外网零序": 44,
+    "最小外网": 22,
+    "线路零序": 69,
+    "末温": 23,
+    "双绕组零序": 24,
+    "中性点": 69,
+    "变流器限流": 16
+  },
+  "external_grids": 11,
+  "conductor_end_temp_c": {
+    "250": 18,
+    "200": 5
+  }
+}

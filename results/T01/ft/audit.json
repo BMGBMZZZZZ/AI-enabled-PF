@@ -1,0 +1,153 @@
+{
+  "worker_exit": {
+    "0": 46,
+    "1": 5
+  },
+  "parent": {
+    "halt": {
+      "SetAttribute": 641,
+      "write": 639,
+      "SetAttributeModeInternal": 16,
+      "mode": 15,
+      "timed": 1332,
+      "workers": 8,
+      "calls": 35151,
+      "windows": 197,
+      "preflight": 8,
+      "release": 3,
+      "history": 4,
+      "mismatch": 3,
+      "interrupted": 1,
+      "lf": 18,
+      "sc": 63,
+      "invalid": 1
+    },
+    "complete": {
+      "SetAttribute": 7746,
+      "write": 7746,
+      "timed": 15578,
+      "SetAttributeModeInternal": 86,
+      "mode": 86,
+      "sc": 522,
+      "workers": 43,
+      "calls": 335445,
+      "windows": 1579,
+      "preflight": 86,
+      "release": 43,
+      "history": 37,
+      "lf": 137,
+      "archive_execute": 4,
+      "layout_execute": 2,
+      "export_graphic": 4
+    }
+  },
+  "workspace": {
+    "t01-pf": 49,
+    "t01-import": 2
+  },
+  "projects": {
+    "专用库回收站": 13,
+    "停用保留": 14
+  },
+  "calls": 370596,
+  "largest_call_ms": 25693,
+  "launch_ms": [
+    12888,
+    25693
+  ],
+  "max_release_to_exit_ms": 5608,
+  "trace_timestamps_compared": 16910,
+  "historical_halts_after_worker_success": 3,
+  "archive_retries": 1,
+  "archive_supplements": 1,
+  "notices": {
+    "0x80000004": 102
+  },
+  "start_crash": 0,
+  "release_timeout": 0,
+  "call_timeout": 0,
+  "zero_substitution": 0,
+  "workspace_entries": {
+    "halt_ERROR": 6,
+    "complete_WARN": 55,
+    "halt_WARN": 8
+  },
+  "workspace_unassigned": 4,
+  "window_entries": {
+    "warnings": 12,
+    "errors": 2
+  },
+  "sample": 36,
+  "event_and_restore_checks": {
+    "halt": {
+      "parent_events": 67,
+      "worker_events": 4861,
+      "lifecycle": 19,
+      "saved_groups": 19,
+      "restored_groups": 18,
+      "restored_fields": 174,
+      "unverified_groups": 1,
+      "legacy_write_times": 0
+    },
+    "complete": {
+      "parent_events": 425,
+      "worker_events": 46598,
+      "lifecycle": 129,
+      "saved_groups": 97,
+      "restored_groups": 97,
+      "restored_fields": 868,
+      "unverified_groups": 0,
+      "legacy_write_times": 8
+    }
+  },
+  "command_checks": {
+    "halt": {
+      "attempts": 83,
+      "written_fields": 1109,
+      "baseline_fields": 13
+    },
+    "complete": {
+      "attempts": 659,
+      "written_fields": 8964,
+      "initializations": 12,
+      "initialization_fields": 60,
+      "baseline_fields": 55
+    }
+  },
+  "reopened_command": {
+    "saved": "spikes/SP-05/output-audit.txt:200",
+    "reopened": "spikes/SP-05/output-joint.txt:199",
+    "equal_fields": 5,
+    "restoration_verified": false
+  },
+  "write_index": {
+    "complete": {
+      "actions": 7832,
+      "outcomes": {
+        "模式核实": 86,
+        "原值相同": 6031,
+        "与单精度舍入相同": 1715
+      },
+      "model_fields": 1827,
+      "restored_fields": 868,
+      "matched_nonzero_floats": 3960,
+      "max_relative_error": 5.39815651298733e-08,
+      "max_error_ref": "spikes/SP-07/output-build-island.txt:323"
+    },
+    "halt": {
+      "actions": 657,
+      "outcomes": {
+        "模式核实": 15,
+        "原值相同": 605,
+        "与单精度舍入相同": 31,
+        "写入回读不同": 3,
+        "无即时回读": 3
+      },
+      "model_fields": 0,
+      "restored_fields": 174,
+      "matched_nonzero_floats": 81,
+      "max_relative_error": 4.749745128457272e-08,
+      "max_error_ref": "spikes/SP-05/output-enums.txt:29"
+    }
+  }
+}

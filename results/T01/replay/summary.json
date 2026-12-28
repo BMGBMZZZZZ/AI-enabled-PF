@@ -1,0 +1,219 @@
+{
+  "implementation": "CPython",
+  "python": "3.12.10",
+  "system": "Windows",
+  "bits": 64,
+  "started_pf": false,
+  "manifest_sha256_lf": "e9598a44f5c96ee84a74b58f89839bcf99c2d4522dde3a9472d13415b0a0b9b7",
+  "files": 505,
+  "task_files": 477,
+  "roles": {
+    "baseline": 1,
+    "case": 26,
+    "document": 46,
+    "offline": 36,
+    "raw": 153,
+    "rebuilt": 198,
+    "retained": 15,
+    "script": 29,
+    "verifier": 1
+  },
+  "copied": 232,
+  "preexisting_outputs": 0,
+  "rebuilt": 198,
+  "different": 0,
+  "steps": [
+    {
+      "step": 1,
+      "program": "tools/verify_manifest.py",
+      "exit_code": 0,
+      "new_files": 0
+    },
+    {
+      "step": 2,
+      "program": "results/T01/spikes/archive_check.py",
+      "exit_code": 0,
+      "new_files": 2
+    },
+    {
+      "step": 3,
+      "program": "results/T01/spikes/evidence.py",
+      "exit_code": 0,
+      "new_files": 16
+    },
+    {
+      "step": 4,
+      "program": "results/T01/spikes/SP-01/motor_check.py",
+      "exit_code": 0,
+      "new_files": 2
+    },
+    {
+      "step": 5,
+      "program": "cases/tools/compare.py",
+      "exit_code": 0,
+      "new_files": 2
+    },
+    {
+      "step": 6,
+      "program": "results/T01/spikes/SP-04/crosscheck.py",
+      "exit_code": 0,
+      "new_files": 7
+    },
+    {
+      "step": 7,
+      "program": "results/T01/spikes/SP-05/crosscheck.py",
+      "exit_code": 0,
+      "new_files": 7
+    },
+    {
+      "step": 8,
+      "program": "results/T01/spikes/SP-05/island.py",
+      "exit_code": 0,
+      "new_files": 4
+    },
+    {
+      "step": 9,
+      "program": "results/T01/spikes/SP-06/repeat.py",
+      "exit_code": 0,
+      "new_files": 2
+    },
+    {
+      "step": 10,
+      "program": "results/T01/spikes/SP-07/consolidate.py",
+      "exit_code": 0,
+      "new_files": 14
+    },
+    {
+      "step": 11,
+      "program": "results/T01/spikes/SP-07/physics.py",
+      "exit_code": 0,
+      "new_files": 7
+    },
+    {
+      "step": 12,
+      "program": "results/T01/spikes/SP-07/three_winding.py",
+      "exit_code": 0,
+      "new_files": 6
+    },
+    {
+      "step": 13,
+      "program": "results/T01/spikes/SP-07/loadflow.py",
+      "exit_code": 0,
+      "new_files": 6
+    },
+    {
+      "step": 14,
+      "program": "results/T01/spikes/SP-07/sequence.py",
+      "exit_code": 0,
+      "new_files": 6
+    },
+    {
+      "step": 15,
+      "program": "results/T01/spikes/SP-07/currents.py",
+      "exit_code": 0,
+      "new_files": 6
+    },
+    {
+      "step": 16,
+      "program": "results/T01/spikes/SP-07/thermal.py",
+      "exit_code": 0,
+      "new_files": 5
+    },
+    {
+      "step": 17,
+      "program": "results/T01/spikes/SP-07/mapping.py",
+      "exit_code": 0,
+      "new_files": 7
+    },
+    {
+      "step": 18,
+      "program": "results/T01/spikes/SP-07/operating.py",
+      "exit_code": 0,
+      "new_files": 5
+    },
+    {
+      "step": 19,
+      "program": "results/T01/spikes/SP-07/feeder_check.py",
+      "exit_code": 0,
+      "new_files": 4
+    },
+    {
+      "step": 20,
+      "program": "results/T01/spikes/SP-07/infeed.py",
+      "exit_code": 0,
+      "new_files": 8
+    },
+    {
+      "step": 21,
+      "program": "results/T01/spikes/SP-07/ground.py",
+      "exit_code": 0,
+      "new_files": 5
+    },
+    {
+      "step": 22,
+      "program": "results/T01/spikes/SP-07/ground_check.py",
+      "exit_code": 0,
+      "new_files": 6
+    },
+    {
+      "step": 23,
+      "program": "results/T01/spikes/SP-07/differences.py",
+      "exit_code": 0,
+      "new_files": 8
+    },
+    {
+      "step": 24,
+      "program": "results/T01/spikes/SP-08/roundtrip.py",
+      "exit_code": 0,
+      "new_files": 4
+    },
+    {
+      "step": 25,
+      "program": "results/T01/spikes/SP-09/diagrams.py",
+      "exit_code": 0,
+      "new_files": 3
+    },
+    {
+      "step": 26,
+      "program": "results/T01/spikes/SP-10/timings.py",
+      "exit_code": 0,
+      "new_files": 4
+    },
+    {
+      "step": 27,
+      "program": "results/T01/spikes/SP-10/batch_check.py",
+      "exit_code": 0,
+      "new_files": 3
+    },
+    {
+      "step": 28,
+      "program": "results/T01/spikes/SP-11/observe.py",
+      "exit_code": 0,
+      "new_files": 5
+    },
+    {
+      "step": 29,
+      "program": "results/T01/spikes/facts.py",
+      "exit_code": 0,
+      "new_files": 4
+    },
+    {
+      "step": 30,
+      "program": "results/T01/spikes/processes.py",
+      "exit_code": 0,
+      "new_files": 29
+    },
+    {
+      "step": 31,
+      "program": "results/T01/spikes/SP-07/repeats.py",
+      "exit_code": 0,
+      "new_files": 5
+    },
+    {
+      "step": 32,
+      "program": "results/T01/spikes/SP-07/overview.py",
+      "exit_code": 0,
+      "new_files": 6
+    }
+  ]
+}

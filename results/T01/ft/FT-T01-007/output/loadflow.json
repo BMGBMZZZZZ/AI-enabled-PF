@@ -1,0 +1,190 @@
+{
+  "cases": 34,
+  "islands": 38,
+  "values": 2363,
+  "fields": {
+    "u_pu": 263,
+    "u_kv": 263,
+    "angle_deg": 263,
+    "i_ka": 224,
+    "loading_pct": 224,
+    "loss_mw": 224,
+    "p_from_mw": 224,
+    "q_from_mvar": 224,
+    "p_to_mw": 224,
+    "q_to_mvar": 224,
+    "p_third_mw": 3,
+    "q_third_mvar": 3
+  },
+  "ref_rounds": 2363,
+  "n07_second_check": 90,
+  "max_n07_cross_error": 6.918909889463976e-13,
+  "max_equation_error": 2.8954491582133812e-11,
+  "summary_extrema_verified": 34,
+  "closed_couplers": 5,
+  "max_tie_delta_pu": 9.699689852222697e-12,
+  "loss_omits_t3w": [
+    "N07-C01",
+    "N07-C02",
+    "N07-C03"
+  ],
+  "max_abs_at_pf_voltage": {
+    "i_ka": 1.8501904438974863e-08,
+    "loading_pct": 5.778256711691521e-06,
+    "loss_mw": 1.0489497270782522e-08,
+    "p_from_mw": 1.2032069776068965e-06,
+    "p_to_mw": 2.186203531095998e-06,
+    "p_third_mw": 9.955765984948073e-07,
+    "q_from_mvar": 3.8215581099620977e-07,
+    "q_to_mvar": 5.496122348347399e-07,
+    "q_third_mvar": 2.1585991172301533e-07
+  },
+  "pf_largest": {
+    "u_pu": {
+      "line": 1589,
+      "case_id": "N08-C02",
+      "object": "F4N8",
+      "residual": 2.4802606928941984e-05
+    },
+    "u_kv": {
+      "line": 1590,
+      "case_id": "N08-C02",
+      "object": "F4N8",
+      "residual": 0.0002728286762181398
+    },
+    "angle_deg": {
+      "line": 1492,
+      "case_id": "N08-C02",
+      "object": "B11_I",
+      "residual": 0.00020015626739322556
+    },
+    "i_ka": {
+      "line": 1976,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": -3.7043162557870435e-05
+    },
+    "loading_pct": {
+      "line": 1977,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": -0.01058650553784446
+    },
+    "loss_mw": {
+      "line": 858,
+      "case_id": "N06-C03",
+      "object": "L3",
+      "residual": -1.9063505871663722e-05
+    },
+    "p_from_mw": {
+      "line": 1979,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": -0.0006341373654183968
+    },
+    "p_to_mw": {
+      "line": 1981,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": 0.0006207822750852188
+    },
+    "p_third_mw": {
+      "line": 944,
+      "case_id": "N07-C02",
+      "object": "T3W",
+      "residual": 5.229328134959133e-07
+    },
+    "q_from_mvar": {
+      "line": 1980,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": -0.0044360096868558685
+    },
+    "q_to_mvar": {
+      "line": 1982,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": 0.004163443605146977
+    },
+    "q_third_mvar": {
+      "line": 907,
+      "case_id": "N07-C01",
+      "object": "T3W",
+      "residual": -2.1006396047074105e-06
+    }
+  },
+  "reference_largest": {
+    "u_pu": {
+      "line": 1020,
+      "case_id": "N08-C01",
+      "object": "F2N2",
+      "residual": -4.982198253955517e-07
+    },
+    "u_kv": {
+      "line": 494,
+      "case_id": "N03-C01",
+      "object": "B11",
+      "residual": 4.920838259536708e-06
+    },
+    "angle_deg": {
+      "line": 1546,
+      "case_id": "N08-C02",
+      "object": "F3N1",
+      "residual": 4.963460682105847e-05
+    },
+    "i_ka": {
+      "line": 222,
+      "case_id": "N02-C01",
+      "object": "L1",
+      "residual": -4.882593223981546e-06
+    },
+    "loading_pct": {
+      "line": 857,
+      "case_id": "N06-C03",
+      "object": "L3",
+      "residual": 0.0004992693179737273
+    },
+    "loss_mw": {
+      "line": 1656,
+      "case_id": "N08-C02",
+      "object": "L_F1_3",
+      "residual": -4.963236238278261e-07
+    },
+    "p_from_mw": {
+      "line": 129,
+      "case_id": "N01-C03",
+      "object": "L_F1a",
+      "residual": -4.9877280179355665e-06
+    },
+    "p_to_mw": {
+      "line": 1478,
+      "case_id": "N08-C01",
+      "object": "T1",
+      "residual": -4.992163750827672e-06
+    },
+    "p_third_mw": {
+      "line": 906,
+      "case_id": "N07-C01",
+      "object": "T3W",
+      "residual": -3.6197757198319636e-06
+    },
+    "q_from_mvar": {
+      "line": 353,
+      "case_id": "N02-C03",
+      "object": "L2",
+      "residual": 4.9671690652841605e-06
+    },
+    "q_to_mvar": {
+      "line": 1982,
+      "case_id": "N08-C02",
+      "object": "T2",
+      "residual": -4.992250472568571e-06
+    },
+    "q_third_mvar": {
+      "line": 945,
+      "case_id": "N07-C02",
+      "object": "T3W",
+      "residual": 2.5818105113817325e-06
+    }
+  }
+}

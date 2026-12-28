@@ -1,0 +1,10 @@
+﻿label,b10_pu,stored_tap,actual_tap,cap_mvar,iteration_labels,max_imbalance_kva,channels,solve_ref,observation_ref
+baseline,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output.txt:268,spikes/SP-11/output.txt:301
+tap,1.0383287679976207,-1,0.0,-1.2937519565418374,0;1;2;0;1,0.43580048512413366,53,spikes/SP-11/output.txt:314,spikes/SP-11/output.txt:347
+tap-restored,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output.txt:361,spikes/SP-11/output.txt:394
+load-u2,1.064237758441828,-1,-1.0,-1.3591224077920376,0;1;2,0.6966201800704782,53,spikes/SP-11/output.txt:418,spikes/SP-11/output.txt:451
+load-u2-restored,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output.txt:468,spikes/SP-11/output.txt:501
+limit-baseline,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output-limit.txt:262,spikes/SP-11/output-limit.txt:295
+tight-baseline,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output-tight.txt:269,spikes/SP-11/output-tight.txt:302
+tight,1.066343699217193,-1,-1.0,-1.3645066618323423,0;1;2;3,1.4711406495357569e-05,53,spikes/SP-11/output-tight.txt:310,spikes/SP-11/output-tight.txt:343
+tight-restored,1.0663541515274928,-1,-1.0,-1.3645334117759957,0;1;2,0.5560450941271011,53,spikes/SP-11/output-tight.txt:353,spikes/SP-11/output-tight.txt:386

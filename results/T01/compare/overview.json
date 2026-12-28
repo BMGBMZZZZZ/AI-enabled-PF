@@ -1,0 +1,179 @@
+{
+  "cases": {
+    "core": 39,
+    "field_lf": 34,
+    "with_original_issues": 16,
+    "with_additional_issues": 4,
+    "with_voltage_or_loading_flags": 12,
+    "with_active_power_flags": 1
+  },
+  "numeric_ikss": 231,
+  "largest_by_fault": [
+    {
+      "minmax": "max",
+      "fault_type": "3ph",
+      "points": 166,
+      "case_id": "N03-C01",
+      "location": "B11",
+      "relative_pct": 0.26448789097052056,
+      "tolerance_pct": 1,
+      "rounding_worst_abs_pct": 0.2645329692010329,
+      "detail_line": "2199"
+    },
+    {
+      "minmax": "max",
+      "fault_type": "1ph_g",
+      "points": 31,
+      "case_id": "N01-C01",
+      "location": "F2A",
+      "relative_pct": 0.00024171638068199653,
+      "tolerance_pct": 2,
+      "rounding_worst_abs_pct": 0.0004945148318326964,
+      "detail_line": "2115"
+    },
+    {
+      "minmax": "min",
+      "fault_type": "3ph",
+      "points": 17,
+      "case_id": "N07-C03",
+      "location": "B10",
+      "relative_pct": -0.9758964936732265,
+      "tolerance_pct": 2,
+      "rounding_worst_abs_pct": 0.97595889531437,
+      "detail_line": "2324"
+    },
+    {
+      "minmax": "min",
+      "fault_type": "1ph_g",
+      "points": 9,
+      "case_id": "N01-C02",
+      "location": "F1B",
+      "relative_pct": -0.00014130380553457113,
+      "tolerance_pct": 2,
+      "rounding_worst_abs_pct": 0.0004140482973068117,
+      "detail_line": "2130"
+    },
+    {
+      "minmax": "max",
+      "fault_type": "2ph",
+      "points": 4,
+      "case_id": "N06-C01",
+      "location": "K3",
+      "relative_pct": 0.0001450086276149969,
+      "tolerance_pct": 2,
+      "rounding_worst_abs_pct": 0.00041882483972719223,
+      "detail_line": "2270"
+    },
+    {
+      "minmax": "min",
+      "fault_type": "2ph",
+      "points": 4,
+      "case_id": "N06-C02",
+      "location": "K2",
+      "relative_pct": -9.985604682561793e-05,
+      "tolerance_pct": 2,
+      "rounding_worst_abs_pct": 0.0004614257884815512,
+      "detail_line": "2291"
+    }
+  ],
+  "numeric_ikss_within_at_both_endpoints": 231,
+  "peak_and_thermal": {
+    "with_synchronous": {
+      "points": 23,
+      "ip_exceeded": 12,
+      "ith_exceeded": 11
+    },
+    "without_synchronous": {
+      "points": 168,
+      "ip_exceeded": 0,
+      "ith_exceeded": 6
+    }
+  },
+  "analytical_ik_values": 6,
+  "analytical_ik_pf_zero_lines": [
+    68,
+    208
+  ],
+  "quantitative_issues": 49,
+  "matching_sign": 49,
+  "still_exceeded_at_both_endpoints": 49,
+  "still_exceeded_throughout_interval": 49,
+  "model_gaps": {
+    "angle_deg": {
+      "points": 12,
+      "unit": "deg",
+      "max_abs_remaining": 4.246426800236236e-05,
+      "max_abs_remaining_pct_of_gap": 0.027175851813504792,
+      "issue_line": 4
+    },
+    "u_pu": {
+      "points": 4,
+      "unit": "p.u.",
+      "max_abs_remaining": 4.7179462892010804e-07,
+      "max_abs_remaining_pct_of_gap": 0.0284008917890058,
+      "issue_line": 7
+    },
+    "q_from_mvar": {
+      "points": 3,
+      "unit": "Mvar",
+      "max_abs_remaining": 2.4224370180903065e-06,
+      "max_abs_remaining_pct_of_gap": 0.007312742089458153,
+      "issue_line": 22
+    },
+    "loss_mw": {
+      "points": 1,
+      "unit": "MW",
+      "max_abs_remaining": 3.1452079733013116e-07,
+      "max_abs_remaining_pct_of_gap": 0.022076751815079287,
+      "issue_line": 24
+    },
+    "ith_ka": {
+      "points": 17,
+      "unit": "kA",
+      "max_abs_remaining": 4.75753431494752e-06,
+      "max_abs_remaining_pct_of_gap": 0.0020262976937322525,
+      "issue_line": 35
+    },
+    "ip_ka": {
+      "points": 12,
+      "unit": "kA",
+      "max_abs_remaining": 4.821081200478972e-06,
+      "max_abs_remaining_pct_of_gap": 0.004808968947496571,
+      "issue_line": 40
+    }
+  },
+  "additional_unstable_fields": [
+    2,
+    3
+  ],
+  "two_sided": {
+    "items": 2707,
+    "normal": 2660,
+    "negative": 47,
+    "matched": 2658,
+    "exceeded": 49,
+    "zero_reference": 58,
+    "same_at_precision": 1602,
+    "stable_in_rounding_interval": 2707
+  },
+  "extrema": {
+    "total": 102,
+    "cases_with_different_first": 7,
+    "different_first": 9,
+    "not_exact": 6,
+    "tied": 18,
+    "same_set_at_precision": 102,
+    "u_min_pu": {
+      "max_abs_choice_spread": 6.25888230132432e-12,
+      "max_abs_gap": 0.0016263996295747818
+    },
+    "u_max_pu": {
+      "max_abs_choice_spread": 6.024104104440653e-09,
+      "max_abs_gap": 0.001661196530112985
+    },
+    "loading_max_pct": {
+      "max_abs_choice_spread": 1.8900436771218665e-11,
+      "max_abs_gap": 0.07963303324625315
+    }
+  }
+}

@@ -1,0 +1,2 @@
+﻿order,pid,workspace,revision,command,first_line,last_line,status,exit_code,source,sha256_lf,calls,calls_sha256_lf,stderr,stderr_sha256_lf
+6,52176,t01-pf,7638da647d09af47ef4854aacd76071064347fbf,python -I -B spikes/SP-02/script.py,1,303,complete,0,spikes/SP-02/output.txt,83e8a330f5eb1b311dc58d15ec40c539a26c7db837abf0a3c1526848dd7b1f34,calls-run-1.tsv,47ca839b5d024bb7e1c053a114bfcd8ea32913111cc551337049f1a7b227daea,stderr-run-1.txt,a15485fe934b070679760a9a05c38da2a6032896fc58bf79e980182ff4d180de

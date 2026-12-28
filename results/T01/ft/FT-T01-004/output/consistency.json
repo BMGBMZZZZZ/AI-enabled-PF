@@ -1,0 +1,36 @@
+{
+  "lf_bus": {
+    "rows": 6,
+    "compared_fields": [
+      "bus",
+      "un_kv",
+      "u_pu",
+      "u_kv",
+      "angle_deg",
+      "island"
+    ],
+    "sp03_vs_sp04_c01_equal": true,
+    "c01_vs_c02_equal": true
+  },
+  "lf_branch": {
+    "rows": 5,
+    "compared_fields": [
+      "element",
+      "from_bus",
+      "to_bus",
+      "p_from_mw",
+      "q_from_mvar",
+      "p_to_mw",
+      "q_to_mvar",
+      "i_ka",
+      "loading_pct",
+      "loss_mw",
+      "third_bus",
+      "p_third_mw",
+      "q_third_mvar",
+      "class"
+    ],
+    "sp03_vs_sp04_c01_equal": true,
+    "c01_vs_c02_equal": true
+  }
+}

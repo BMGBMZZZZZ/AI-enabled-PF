@@ -1,0 +1,21 @@
+{
+  "entries": 1122,
+  "distinct_inputs": 501,
+  "recorded_revision": 1121,
+  "later_revision": [
+    {
+      "source": "spikes/SP-07/output-details.txt:2",
+      "revision": "dcad93c82d7eedde28451aac94f22fb8f45af3de",
+      "path": "results/T01/spikes/SP-07/consolidate.py",
+      "sha256_lf": "b54058724814e88c24abe66f6bf4f54e1e469aabd5f590578a570c9104e090ab",
+      "verified_at": "fc6e1b96ca0a277897600738e8855edac2a5079c",
+      "same_revision": false
+    }
+  ],
+  "n01_anchor_only": 8,
+  "source_lists": 43,
+  "frozen_plan": "c35dc99f0aa1fc96b0834c2d311dd03523e675ae:results/T01/ft/FT-T01-007/output/heat-plan.csv",
+  "plan_sha256_lf": "40548a50f83ac77513574f68fb19736f08046e6caca0f5596c4aff938a0c531c",
+  "ground_plan": "d5c35c21dfd714950eecb955fef448e64495c1de:results/T01/ft/FT-T01-007/output/ground-plan.csv",
+  "ground_sha256_lf": "b40f53da60adf5fc172ddeab096db434b250c3e57884d854e1b51c36e4ca1063"
+}

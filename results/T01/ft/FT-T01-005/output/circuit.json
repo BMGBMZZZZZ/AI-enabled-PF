@@ -1,0 +1,28 @@
+{
+  "case_id": "N05-C01",
+  "confidence": "C",
+  "formal_use": false,
+  "computed_before_observations": true,
+  "inputs": "N05_ISL_GFM.json;core.csv",
+  "command_ref": "spikes/SP-05/output-injection.txt:244",
+  "lf_kcl_ka": 7.105427357601002e-15,
+  "lf_voltage_error_pu": 1.171807095801114e-10,
+  "lf_degree_error_deg": 2.1339621944505005e-09,
+  "lf_source_error_mva": 1.2287812263542101e-08,
+  "normalized_shape_error": 4.3762070238922226e-11,
+  "fault_voltage_error_pu": 5.865576434282982e-08,
+  "terminal_rotation_range_deg": [
+    25.572103148473072,
+    25.57210719787333
+  ],
+  "terminal_max_abs_error_ka": 5.88488852093505e-09,
+  "fault_max_abs_error_ka": 3.806978232656633e-09,
+  "identity_max_abs_error_ka": 1.6692210593972971e-16,
+  "measured_product_spread_ka": 1.2831846696315097e-11,
+  "command_only_fault_max_abs_error_ka": 0.0019380992698504462,
+  "off_bus_excess_ka": [
+    0.00022430598953496195,
+    0.0011373989589765765
+  ],
+  "on_bus_max_abs_error_ka": 5.88488852093505e-09
+}

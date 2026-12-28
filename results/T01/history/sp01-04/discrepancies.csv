@@ -1,0 +1,5 @@
+﻿case_id,kind,key,field,expected,actual,rel_pct,category,reason
+N01-C04,潮流母线,N01-C04|F2A,,,,,约定差异,母线失电，参考表保留空电压行；实测见 spikes/SP-04/output.txt:330-331。按设计 §8.4 不输出失电对象。
+N01-C04,潮流支路,N01-C04|L_F2,,,,,约定差异,"线路停运，参考表保留零功率行；实测见 spikes/SP-04/output.txt:307-308,339。按设计 §8.4 不输出失电对象。"
+N01-C01,短路,N01-C01|B11|3ph|iec60909|max,ith_ka,10.80541,10.548114956572212,-2.381,算法差异,同点 I″k 和 ip 在限差内；Tk=1 s。按各自峰值估算交流热效应，参考 n≈1，PF 有衰减。见 ft/FT-T01-004/output/thermal.csv:2 和 spikes/SP-04/notes.md。
+N01-C01,短路,N01-C01|F2A|3ph|iec60909|max,ith_ka,3.31824,3.0648430250733885,-7.636,算法差异,同点 I″k 和 ip 在限差内；Tk=1 s。按各自峰值估算交流热效应，参考 n≈1，PF 有衰减。见 ft/FT-T01-004/output/thermal.csv:4 和 spikes/SP-04/notes.md。

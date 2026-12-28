@@ -1,0 +1,47 @@
+{
+  "points": 191,
+  "uses_pf_ik": true,
+  "uses_pf_ith_for_prediction": false,
+  "probe_cases": [
+    "N03-C01",
+    "N03-C03",
+    "N04-C01",
+    "N04-C02",
+    "N07-C01",
+    "N07-C03",
+    "N09-C01",
+    "N09-C02",
+    "N11-C01"
+  ],
+  "probe_points": 30,
+  "probe_ports": 47,
+  "probe_direct": 28,
+  "timescale_hypothesis": 0.1,
+  "inverse_cases": 3,
+  "inverse_range": [
+    0.10000000008628301,
+    0.10000000103691725
+  ],
+  "parts": 209,
+  "methods": {
+    "交流项取一": 183,
+    "电机交流项取零": 7,
+    "另加变流器": 6,
+    "双指数": 13
+  },
+  "max_integral_error": 6.150635556423367e-14,
+  "max_relative_residual_pct": 6.972016156226726e-06,
+  "max_abs_residual_ka": 1.687833247387971e-06,
+  "original_exceeds": 17,
+  "exceeds_by_method": {
+    "交流项取一;电机交流项取零": 5,
+    "交流项取一;电机交流项取零;另加变流器;另加变流器": 1,
+    "双指数;双指数": 2,
+    "双指数": 5,
+    "交流项取一;双指数": 2,
+    "交流项取一;双指数;另加变流器;另加变流器": 1,
+    "双指数;另加变流器;另加变流器": 1
+  },
+  "max_before_ka": 2.556142062757118,
+  "max_after_ka": 1.3260882028021115e-06
+}

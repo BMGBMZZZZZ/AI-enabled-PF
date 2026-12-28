@@ -1,0 +1,30 @@
+{
+  "source": "spikes/SP-01/output-enums.txt:42",
+  "write": {
+    "at": "2026-12-22T12:02:29.911+08:00",
+    "pid": 7040,
+    "event": "write",
+    "obj": [
+      "TypAsmo",
+      "AIPF_Motor"
+    ],
+    "key": "cosn",
+    "description": "Rated power factor",
+    "unit": " ",
+    "requested": 0.88,
+    "readback": 0.937639057636261,
+    "matches": false
+  },
+  "relative_error": 0.06549892913211475,
+  "limit": 1e-06,
+  "post_exit": {
+    "at": "2026-12-22T12:04:06.065+08:00",
+    "pid": 36136,
+    "event": "preflight",
+    "elevated": false,
+    "engines": [],
+    "integrity": "S-1-16-8192",
+    "other_python_engines": 0
+  },
+  "raw_log_sha256_lf": "82cc7430345fd118ad5176123ced244816239849d07562b2054feb528ad2ee12"
+}
